@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>System Maroh Rēsen v2.2 — Academia Redes Sociales, IA y Compilación HTML</title>
+<style>
+  :root {
+    --bg: #060913;
+    --panel: #0d1425;
+    --panel2: #121c33;
+    --input: #080e1c;
+    --border: rgba(0, 240, 255, 0.22);
+    --border-soft: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #00f0ff;
+    --violet: #8b5cf6;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --radius: 20px;
+    --shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.82);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px; line-height: 1.5; overflow-x: hidden; min-height: 100vh;
+  }
+  #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.58; }
+  #appRoot { position: relative; z-index: 10; min-height: 100vh; display: flex; flex-direction: column; }
+  .hidden { display: none !important; }
+
+  /* Glassmorphism & Cards */
+  .glass {
+    background: rgba(13, 20, 37, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: var(--radius);
+  }
+  .glass-soft { background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-soft); border-radius: 16px; }
+  .pad { padding: 18px; }
+  .text-gradient {
+    background: linear-gradient(90deg, #00f0ff, #a78bfa, #38bdf8, #00f0ff);
+    background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 240% center; } }
+
+  /* Buttons & Inputs */
+  button {
+    font-family: inherit; cursor: pointer; border: none; color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn-neon {
+    background: linear-gradient(135deg, #00d2ff 0%, #7c3aed 100%); color: #fff; font-weight: 800;
+    border-radius: 14px; padding: 12px 18px; font-size: 14px; box-shadow: 0 0 22px rgba(0, 240, 255, 0.28);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-neon:hover { box-shadow: 0 0 30px rgba(139, 92, 246, 0.55); transform: translateY(-1px); }
+  .btn-dark {
+    background: rgba(18, 28, 51, 0.92); color: var(--text); border: 1px solid var(--border-soft);
+    border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-dark:hover { border-color: var(--cyan); }
+  .btn-emerald {
+    background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-rose {
+    background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45);
+    border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .btn-audio {
+    background: rgba(0, 240, 255, 0.12); color: #67e8f9; border: 1px solid rgba(0, 240, 255, 0.4);
+    border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-audio.muted { background: rgba(148, 163, 184, 0.12); color: #94a3b8; border-color: rgba(148, 163, 184, 0.3); }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+  .w-full { width: 100%; }
+
+  input, select, textarea {
+    font-family: inherit; width: 100%; background: var(--input); color: var(--text);
+    border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 11px 13px; font-size: 14px; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.18); }
+  .input-err { border-color: var(--rose) !important; box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.28) !important; }
+  .err-msg { color: #fda4af; font-size: 11px; margin-top: 4px; font-weight: 600; }
+
+  /* Grids & Flex */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .flex-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+
+  @media (max-width: 860px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Shell Navigation */
+  .shell { display: flex; flex: 1; max-width: 1340px; width: 100%; margin: 0 auto; }
+  .sidebar { width: 270px; flex-shrink: 0; padding: 16px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
+  .main-area { flex: 1; min-width: 0; padding: 20px; padding-bottom: 92px; }
+  .mobile-header { display: none; position: sticky; top: 0; z-index: 40; padding: 10px 12px; border-radius: 0; border-left: 0; border-right: 0; border-top: 0; }
+  .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; padding: 7px 4px; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; justify-content: space-around; }
+  @media (max-width: 980px) {
+    .sidebar { display: none; }
+    .mobile-header, .mobile-nav { display: flex; }
+    .main-area { padding: 14px; padding-bottom: 96px; }
+  }
+
+  .nav-btn {
+    width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 13px;
+    background: transparent; color: var(--muted); font-size: 14px; font-weight: 700; text-align: left;
+  }
+  .nav-btn:hover { background: rgba(30, 41, 59, 0.6); color: #fff; }
+  .nav-btn.active { background: rgba(0, 240, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0, 240, 255, 0.42); }
+  .m-nav-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px;
+    border-radius: 12px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700;
+  }
+  .m-nav-btn.active { color: var(--cyan); background: rgba(0, 240, 255, 0.14); }
+
+  /* Badges & Progress */
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+  .b-cyan { background: rgba(0, 240, 255, 0.16); color: #67e8f9; border: 1px solid rgba(0, 240, 255, 0.35); }
+  .b-violet { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.38); }
+  .b-emerald { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.38); }
+  .b-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.38); }
+  .b-rose { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
+  .bar-track { height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width 0.45s ease; }
+
+  /* Animated Icon Pickers */
+  .pick-card {
+    background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 163, 184, 0.22);
+    border-radius: 15px; padding: 12px 10px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: #cbd5e1;
+  }
+  .pick-card .ico { font-size: 24px; transition: transform 0.25s ease; display: inline-block; }
+  .pick-card:hover { border-color: rgba(0, 240, 255, 0.55); }
+  .pick-card.selected {
+    background: rgba(0, 240, 255, 0.14); border-color: var(--cyan); color: #fff;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+  }
+  .pick-card.selected .ico { animation: iconPop 1.4s ease-in-out infinite; }
+  @keyframes iconPop { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.18) rotate(-6deg); } }
+
+  /* Quiz Options with Clear Visible State */
+  .quiz-opt {
+    width: 100%; text-align: left; padding: 12px 14px; border-radius: 13px;
+    background: rgba(8, 14, 28, 0.88); border: 1.5px solid rgba(148, 163, 184, 0.24);
+    color: #e2e8f0; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .quiz-opt:hover { border-color: var(--cyan); }
+  .quiz-opt.opt-correct { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); color: #ecfdf5; box-shadow: 0 0 18px rgba(16, 185, 129, 0.25); }
+  .quiz-opt.opt-wrong { background: rgba(244, 63, 94, 0.2); border-color: var(--rose); color: #fff1f2; box-shadow: 0 0 18px rgba(244, 63, 94, 0.22); }
+
+  /* Mascot Animations + Welcome Pulse */
+  @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes sparkPulse { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.1); } }
+  @keyframes blinkEye { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+  @keyframes dashFlow { to { stroke-dashoffset: -48; } }
+  @keyframes welcomeBurst {
+    0% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(0,240,255,0.4)); }
+    50% { transform: scale(1.18); filter: drop-shadow(0 0 42px rgba(0,240,255,0.98)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 16px rgba(139,92,246,0.7)); }
+  }
+  .mascot-float { animation: floatSlow 3.5s ease-in-out infinite; }
+  .mascot-burst { animation: welcomeBurst 0.55s ease-out forwards !important; }
+  .spark-anim { animation: sparkPulse 2.2s ease-in-out infinite; transform-origin: center; }
+  .eye-blink { animation: blinkEye 4.2s infinite; transform-origin: center; }
+  .zigzag-flow { stroke-dasharray: 10 6; animation: dashFlow 2.2s linear infinite; }
+  .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Profile Banner & Avatar */
+  .banner-box { height: 148px; border-radius: 18px; position: relative; overflow: hidden; background-size: cover; background-position: center; border: 1px solid var(--border); }
+  .avatar-ring {
+    width: 88px; height: 88px; border-radius: 50%; overflow: hidden; border: 3px solid var(--cyan);
+    background: #0d1425; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.35); flex-shrink: 0;
+  }
+  .avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Live HTML Compiler */
+  .code-editor {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px; line-height: 1.45; background: #050811; color: #7dd3fc;
+    border: 1px solid rgba(0, 240, 255, 0.38); border-radius: 12px; padding: 12px;
+  }
+  .preview-frame { width: 100%; height: 230px; border-radius: 12px; background: #fff; border: 2px solid rgba(16, 185, 129, 0.5); }
+
+  /* Toasts, Modals, Tutor */
+  #toastContainer { position: fixed; top: 14px; right: 14px; z-index: 120; display: flex; flex-direction: column; gap: 8px; max-width: 340px; width: calc(100% - 28px); pointer-events: none; }
+  .toast { pointer-events: auto; padding: 12px 14px; border-radius: 14px; font-size: 13px; font-weight: 700; }
+  #modalOverlay { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  #modalContent { width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto; padding: 22px; }
+  #tutorWidget { position: fixed; bottom: 76px; right: 16px; z-index: 65; }
+  @media (min-width: 981px) { #tutorWidget { bottom: 22px; right: 22px; } }
+  #tutorPanel { position: fixed; bottom: 76px; right: 12px; left: 12px; max-width: 390px; margin-left: auto; height: 495px; max-height: 76vh; z-index: 75; display: flex; flex-direction: column; overflow: hidden; }
+  @media (min-width: 981px) { #tutorPanel { bottom: 84px; right: 22px; left: auto; width: 390px; } }
+  .msg-list { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg-bubble { max-width: 88%; padding: 10px 13px; border-radius: 15px; font-size: 13px; line-height: 1.45; }
+  .msg-user { align-self: flex-end; background: rgba(0, 240, 255, 0.16); border: 1px solid rgba(0, 240, 255, 0.35); }
+  .msg-ai { align-self: flex-start; background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(148, 163, 184, 0.22); }
+  .bell-btn { position: relative; padding: 7px 9px; border-radius: 12px; background: rgba(18, 28, 51, 0.92); border: 1px solid var(--border-soft); }
+  .bell-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 999px; background: var(--rose); color: #fff; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div id="appRoot"></div>
+<div id="toastContainer"></div>
+<div id="modalOverlay" class="hidden"><div id="modalContent" class="glass fade-in"></div></div>
+
+<!-- Botón Flotante Tutor IA -->
+<div id="tutorWidget" class="hidden">
+  <button onclick="toggleTutorChat()" class="glass" style="border-radius:999px; padding:8px 14px 8px 8px; display:flex; align-items:center; gap:10px; border-color:rgba(0,240,255,0.45);">
+    <div id="tutorFabAvatar" style="width:40px; height:40px; border-radius:50%; background:#080e1c; display:flex; align-items:center; justify-content:center; border:1px solid rgba(0,240,255,0.4);"></div>
+    <div style="text-align:left;">
+      <div id="tutorFabName" style="font-size:12px; font-weight:800; color:#67e8f9;">Núcleo en Formación</div>
+      <div id="tutorFabSub" style="font-size:10px; color:#94a3b8;">Evolución 0/3</div>
+    </div>
+  </button>
+</div>
+
+<!-- Panel Flotante Tutor IA -->
+<div id="tutorPanel" class="glass hidden">
+  <div class="flex-between" style="padding:12px 14px; background:rgba(8,14,28,0.92); border-bottom:1px solid var(--border-soft);">
+    <div class="flex-row" style="gap:9px;">
+      <div id="tutorHeaderAvatar" style="width:36px; height:36px; border-radius:50%; background:#121c33; display:flex; align-items:center; justify-content:center;"></div>
+      <div>
+        <div id="tutorHeaderName" style="font-size:13px; font-weight:800;">Núcleo en Formación</div>
+        <div id="tutorHeaderSub" style="font-size:11px; color:#67e8f9;">Modo activo</div>
+      </div>
+    </div>
+    <div class="flex-row" style="gap:6px;">
+      <button onclick="openTutorGuardrailsModal()" class="btn-dark btn-sm" title="Límites psicológicos">🛡️</button>
+      <button onclick="toggleTutorChat()" class="btn-dark btn-sm">✕</button>
+    </div>
+  </div>
+  <div id="tutorMessages" class="msg-list"></div>
+  <form onsubmit="handleTutorSend(event)" style="padding:10px; background:rgba(8,14,28,0.92); border-top:1px solid var(--border-soft); display:flex; gap:8px;">
+    <input id="tutorInput" type="text" placeholder="Pregunta sobre redes, IA o HTML..." style="padding:9px 12px; font-size:13px;" />
+    <button type="submit" class="btn-neon btn-sm">Enviar</button>
+  </form>
+</div>
+
+<script>
+/* ============================================================================
+   SYSTEM MAROH RĒSEN v2.2 — 100% OFFLINE + WEB AUDIO + ES-MX VOICE + HAPTICS
+   ============================================================================ */
+const STORAGE_KEY = 'system_maroh_resen_v2_2';
+const LEGACY_KEYS = ['system_maroh_resen_v2_1', 'system_maroh_resen_v2', 'system_maroh_resen_v1'];
+const MASTER_PIN = '0128';
+
+const DEFAULT_SANDBOX_HTML = [
+  '<!DOCTYPE html>',
+  '<html lang="es">',
+  '<head>',
+  '<meta charset="UTF-8">',
+  '<style>',
+  '  body { font-family: sans-serif; background: #0d1425; color: #f8fafc; text-align: center; padding: 20px; }',
+  '  h1 { color: #00f0ff; margin-bottom: 8px; }',
+  '  button { background: linear-gradient(135deg,#00d2ff,#7c3aed); color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; }',
+  '</style>',
+  '</head>',
+  '<body>',
+  '  <h1>¡Mi Primera App HTML!</h1>',
+  '  <p id="msg">Edita este texto o el color y presiona Compilar y Ver.</p>',
+  '  <button onclick="document.getElementById(\'msg\').innerText=\'🔥 ¡Compilado y ejecutado con éxito!\'">Probar Botón</button>',
+  '</body>',
+  '</html>'
+].join('\n');
+
+const AUDIO_MODES = [
+  { id: 'voice_fx', icon: '🔊', label: 'Voz + FX' },
+  { id: 'fx_only', icon: '🎵', label: 'Solo FX' },
+  { id: 'silent', icon: '🔇', label: 'Silencio' }
+];
+
+const INTEREST_OPTIONS = [
+  { id: 'gaming', icon: '🎮', label: 'Gaming' },
+  { id: 'comida', icon: '🍕', label: 'Comida / Negocio Local' },
+  { id: 'diseno', icon: '🎨', label: 'Diseño & Arte' },
+  { id: 'ia', icon: '🤖', label: 'Tecnología & IA' },
+  { id: 'ventas', icon: '📈', label: 'Ventas & Marketing' },
+  { id: 'fitness', icon: '🏋️', label: 'Fitness & Salud' },
+  { id: 'musica', icon: '🎵', label: 'Música & Audio' },
+  { id: 'motos', icon: '🏍️', label: 'Autos & Motos' },
+  { id: 'docencia', icon: '📚', label: 'Docencia & Educación' }
+];
+
+const GENDER_OPTIONS = [
+  { id: 'Hombre', icon: '👨', label: 'Hombre' },
+  { id: 'Mujer', icon: '👩', label: 'Mujer' },
+  { id: 'Prefiero no decir', icon: '✨', label: 'Prefiero no decir' }
+];
+
+const GOAL_PRESETS = [
+  { icon: '📘', text: 'Crear Fanpage Pro' },
+  { icon: '💬', text: 'Automatizar WhatsApp' },
+  { icon: '🤖', text: 'Dominar Prompts IA' },
+  { icon: '💻', text: 'Aprender a Compilar HTML' },
+  { icon: '🎯', text: 'Conseguir 10 Clientes' },
+  { icon: '⚡', text: 'Crear mi Propia App Offline' }
+];
+
+const BANNER_PRESETS = [
+  { id: 'cyber', name: 'Cyber Neón', css: 'linear-gradient(135deg,#061326 0%,#0e4f6e 48%,#4c1d95 100%)' },
+  { id: 'aurora', name: 'Aurora', css: 'linear-gradient(135deg,#042f2e 0%,#0f766e 50%,#312e81 100%)' },
+  { id: 'solar', name: 'Fuego Digital', css: 'linear-gradient(135deg,#2a0a18 0%,#9f1239 50%,#b45309 100%)' },
+  { id: 'matrix', name: 'Código HTML', css: 'linear-gradient(135deg,#022c22 0%,#065f46 50%,#0f172a 100%)' },
+  { id: 'royal', name: 'Galaxia', css: 'linear-gradient(135deg,#1e1b4b 0%,#6d28d9 52%,#0284c7 100%)' },
+  { id: 'obsidian', name: 'Obsidiana', css: 'linear-gradient(135deg,#090d16 0%,#1e293b 55%,#0f172a 100%)' }
+];
+
+const LEVELS = {
+  basico: { id: 'basico', icon: '🌱', name: 'BÁSICO', desc: 'Empiezo desde cero en redes, IA y compilación.' },
+  medio: { id: 'medio', icon: '⚡', name: 'MEDIO', desc: 'Ya tengo páginas o WhatsApp y quiero profesionalizar.' },
+  alto: { id: 'alto', icon: '🚀', name: 'ALTO', desc: 'Busco escalar con IA, embudos y apps HTML propias.' }
+};
+
+const MODES = {
+  flexible: {
+    id: 'flexible', icon: '💚', name: 'Flexible', badge: 'Empático y Motivador', color: 'emerald',
+    pitch: 1.05, rate: 1.0,
+    desc: 'Trato amable, guía paciente y refuerzo positivo para avanzar sin presión.',
+    sample: '¡Vas increíble! Paso a paso vas a dominar tus redes, la IA y tus propias apps.'
+  },
+  chistes: {
+    id: 'chistes', icon: '🔥', name: 'Chistes Fuertes', badge: 'Burla del Aprendiz + Yucateco', color: 'amber',
+    pitch: 1.12, rate: 1.15,
+    desc: 'Humor ácido y modismos yucatecos dirigidos SOLO a la flojera o la tarea, nunca a tu persona.',
+    sample: '¡Uay, mares! Prende esa ardilla que aquí venimos a aprender de verdad, no a entregar puro aire.'
+  },
+  estricto: {
+    id: 'estricto', icon: '🎯', name: 'Estricto', badge: 'Ejecutivo "Pum Pum"', color: 'rose',
+    pitch: 0.88, rate: 1.08,
+    desc: 'Directo, profesional, al grano, cero excusas, enfocado en ejecución y métricas.',
+    sample: 'Sin rodeos. Ejecuta el paso, valida el resultado y optimiza. Aquí venimos a facturar.'
+  }
+};
+
+/* ============================================================================
+   MOTOR OFFLINE DE AUDIO (WEB AUDIO API), VOZ (SPEECHSYNTHESIS) Y VIBRACIÓN
+   ============================================================================ */
+let audioCtx = null;
+let cachedVoice = null;
+
+function ensureAudioCtx() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (_) { return null; }
+}
+
+function playTone(freq, startOffset, duration, type = 'sine', gainPeak = 0.14) {
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  try {
+    const t0 = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  } catch (_) {}
+}
+
+function triggerHaptic(kind) {
+  if (!state?.settings?.haptics) return;
+  if (state?.settings?.audioMode === 'silent') return;
+  if (!navigator.vibrate) return;
+  const patterns = {
+    tap: [10],
+    success: [25, 30, 45],
+    error: [60, 40, 60],
+    badge: [30, 40, 30, 40, 90],
+    awakening: [30, 40, 30, 40, 90]
+  };
+  try { navigator.vibrate(patterns[kind] || [12]); } catch (_) {}
+}
+
+function playSFX(kind) {
+  if (state?.settings?.audioMode === 'silent') return;
+  if (kind === 'click') {
+    playTone(740, 0, 0.045, 'triangle', 0.06);
+    triggerHaptic('tap');
+  } else if (kind === 'welcome') {
+    // Arpegio neón C4-E4-G4-B4-D5
+    [261.63, 329.63, 392.00, 493.88, 587.33].forEach((f, i) => playTone(f, i * 0.075, 0.32, 'triangle', 0.14));
+    triggerHaptic('badge');
+  } else if (kind === 'success') {
+    playTone(587.33, 0, 0.14, 'sine', 0.13);
+    playTone(880.00, 0.1, 0.24, 'sine', 0.14);
+    triggerHaptic('success');
+  } else if (kind === 'error') {
+    playTone(170, 0, 0.13, 'sawtooth', 0.1);
+    playTone(135, 0.14, 0.18, 'sawtooth', 0.1);
+    triggerHaptic('error');
+  } else if (kind === 'badge') {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, i * 0.085, 0.34, 'triangle', 0.14));
+    triggerHaptic('badge');
+  } else if (kind === 'awakening') {
+    [293.66, 440.00, 554.37, 659.25, 880.00, 1174.66].forEach((f, i) => playTone(f, i * 0.09, 0.5, 'sine', 0.13));
+    triggerHaptic('awakening');
+  } else if (kind === 'timer') {
+    [659.25, 880.00, 1318.5].forEach((f, i) => playTone(f, i * 0.14, 0.4, 'sine', 0.15));
+    triggerHaptic('badge');
+  }
+}
+
+function pickSpanishVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  const prefs = ['es-MX', 'es-US', 'es-419', 'es-ES'];
+  for (const lang of prefs) {
+    const v = voices.find(x => (x.lang || '').toLowerCase() === lang.toLowerCase());
+    if (v) return v;
+  }
+  return voices.find(x => (x.lang || '').toLowerCase().startsWith('es')) || null;
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { cachedVoice = pickSpanishVoice(); };
+}
+
+function speakText(text, forceSpeak = false) {
+  if (!('speechSynthesis' in window)) return;
+  if (!forceSpeak && state?.settings?.audioMode !== 'voice_fx') return;
+  if (state?.settings?.audioMode === 'silent' && !forceSpeak) return;
+  const clean = String(text || '').replace(/[🚀🔥💚🎯📘💬🤖💻🧠📊⚙️✨🏆🛡️👉•⚡✅❌⚠️🔊🎵🔇]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!clean) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    const v = cachedVoice || pickSpanishVoice();
+    if (v) { cachedVoice = v; u.voice = v; u.lang = v.lang; }
+    else { u.lang = 'es-MX'; }
+    const m = MODES[state?.settings?.mode] || MODES.flexible;
+    u.pitch = m.pitch;
+    u.rate = m.rate;
+    window.speechSynthesis.speak(u);
+  } catch (_) {}
+}
+
+function cycleAudioMode() {
+  const idx = AUDIO_MODES.findIndex(a => a.id === state.settings.audioMode);
+  const next = AUDIO_MODES[(idx + 1) % AUDIO_MODES.length];
+  state.settings.audioMode = next.id;
+  if (next.id === 'silent' && 'speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+  saveState();
+  if (next.id !== 'silent') playSFX('click');
+  render();
+  showToast(`Audio: ${next.icon} ${next.label}`, 'info');
+}
+
+function renderAudioPill() {
+  const cur = AUDIO_MODES.find(a => a.id === state.settings.audioMode) || AUDIO_MODES[0];
+  return `<button onclick="cycleAudioMode()" class="btn-audio ${cur.id==='silent'?'muted':''}" title="Cambiar modo de audio">${cur.icon} <span>${cur.label}</span></button>`;
+}
+
+/* ============================================================================
+   CATÁLOGO DE 4 CURSOS (13 LECCIONES COMPLETAS)
+   ============================================================================ */
+const COURSES = [
+  {
+    id: 'fb', phase: 1, icon: '📘', title: 'Facebook Profesional',
+    subtitle: 'De Cero → Herramientas → Uso de IA', accent: 'linear-gradient(90deg,#3b82f6,#00f0ff)',
+    lessons: [
+      {
+        id: 'fb-1', icon: '🏪', title: 'Lección 1: Crear página profesional desde cero', stage: 'De Cero', duration: '12 min',
+        svgType: 'fb-setup',
+        keywords: ['página','pagina','fanpage','portada','logo','biografía','biografia','whatsapp','oferta','beneficio','ciudad','cta','meta','negocio','cliente'],
+        summary: 'Diferencia clave entre perfil personal y Fanpage, identidad visual clara, biografía de 3 líneas que convierte y Meta Business Suite.',
+        steps: [
+          'Separa tu Perfil Personal de tu Fanpage: solo la Fanpage te da métricas, anuncios y botón de WhatsApp.',
+          'Identidad visual limpia: logo legible en círculo y portada que diga QUÉ vendes + DÓNDE + CÓMO pedir.',
+          'Biografía en 3 líneas: Problema que resuelves + Beneficio principal + Llamado a la acción (CTA).',
+          'Configura categoría exacta, botón principal a WhatsApp Business y acceso en Meta Business Suite.'
+        ],
+        secretEdge: 'Incluye tu ciudad + palabra clave de búsqueda en tu bio (ej. "Pizzas artesanales en Hunucmá | Pedidos hoy") para aparecer gratis en el buscador interno de Facebook.',
+        quizzes: [
+          {
+            q: '¿Por qué nunca debes operar tu negocio solo desde un Perfil Personal?',
+            options: [
+              { icon: '🖼️', text: 'Porque no permite subir fotos de productos.' },
+              { icon: '📊', text: 'Porque no ofrece métricas, botones de acción ni Meta Business Suite.' },
+              { icon: '💳', text: 'Porque Facebook cobra mensualidad por tener amigos.' }
+            ],
+            correct: 1, explain: 'La Fanpage desbloquea estadísticas, automatizaciones y botón directo a WhatsApp.'
+          },
+          {
+            q: '¿Qué debe incluir una biografía profesional de 3 líneas?',
+            options: [
+              { icon: '🎯', text: 'Oferta/Problema que resuelves + Beneficio + Llamado a la acción (CTA).' },
+              { icon: '🎵', text: 'Solo tu canción favorita y frases sueltas.' },
+              { icon: '🔒', text: 'Dejarla vacía para generar misterio.' }
+            ],
+            correct: 0, explain: 'El cliente decide en 3 segundos si le sirves y cómo contactarte.'
+          }
+        ],
+        taskPrompt: 'Redacta la biografía profesional de 3 líneas para tu Página de Facebook (Oferta + Diferenciador + Llamado a la acción) y describe qué pondrás en tu foto de portada.',
+        miniTemplate: 'Ejemplo: "🍕 Pizzas artesanales en Hunucmá. Masa fresca diaria y entrega rápida. 📲 Pide por WhatsApp aquí: [enlace]. Portada: Foto de producto estrella + horario + WhatsApp."'
+      },
+      {
+        id: 'fb-2', icon: '⚙️', title: 'Lección 2: Herramientas profesionales y operación', stage: 'Herramientas', duration: '15 min',
+        svgType: 'fb-tools',
+        keywords: ['messenger','respuesta','automática','automatica','pregunta','frecuente','etiqueta','horario','precio','ubicación','ubicacion','agenda','métrica','metrica','conversación','conversacion'],
+        summary: 'Domina Meta Business Suite: respuestas automáticas en Messenger, preguntas frecuentes, etiquetas CRM, agenda y métricas reales.',
+        steps: [
+          'Configura en Meta Business Suite > Automatizaciones: Mensaje instantáneo y 3 Preguntas Frecuentes.',
+          'Usa Etiquetas CRM en Messenger: Nuevo Lead, Cotizado, Pendiente de Pago, Cliente Frecuente.',
+          'Activa Agenda de Citas o enlace de reserva directa para ahorrar tiempo.',
+          'Programa tu semana en el Planificador y mide Alcance, Clics y Conversaciones iniciadas.'
+        ],
+        secretEdge: 'Los likes no pagan la renta; mide Conversaciones Iniciadas y etiqueta cada chat para hacer seguimiento a las 24 horas.',
+        quizzes: [
+          {
+            q: '¿Qué métrica refleja mejor el interés real de compra en Facebook?',
+            options: [
+              { icon: '😂', text: 'Cantidad de reacciones de "Me divierte".' },
+              { icon: '💬', text: 'Conversaciones iniciadas y clics hacia tu WhatsApp/catálogo.' },
+              { icon: '🔄', text: 'Veces que cambiaste tu foto de perfil.' }
+            ],
+            correct: 1, explain: 'Las conversaciones y clics miden intención real de compra.'
+          },
+          {
+            q: '¿Para qué sirven las Etiquetas en Meta Business Suite?',
+            options: [
+              { icon: '🏷️', text: 'Para clasificar clientes (Nuevo, Cotizado, Pagado) y dar seguimiento.' },
+              { icon: '🎨', text: 'Para cambiar el color del logo de Facebook.' },
+              { icon: '🚫', text: 'Para borrar mensajes antiguos automáticamente.' }
+            ],
+            correct: 0, explain: 'Etiquetar evita olvidar prospectos listos para cerrar.'
+          }
+        ],
+        taskPrompt: 'Escribe tu Mensaje Instantáneo de Messenger y tus 3 Preguntas Frecuentes (con respuesta corta) listas para Meta Business Suite.',
+        miniTemplate: 'Ejemplo: "Bienvenida: ¡Hola! Gracias por escribirnos, ¿qué deseas cotizar? FAQ 1 Horarios: 6pm-11pm. FAQ 2 Precios: Desde $129. FAQ 3 Envíos: Sí, a domicilio."'
+      },
+      {
+        id: 'fb-3', icon: '🤖', title: 'Lección 3: Integración de IA en Facebook', stage: 'Uso de IA', duration: '18 min',
+        svgType: 'fb-ai',
+        keywords: ['flujo','saludo','diagnóstico','diagnostico','objeción','objecion','caro','precio','beneficio','calendario','contenido','whatsapp','cierre','guion','cliente'],
+        summary: 'Diseña flujos de atención asistidos por IA, guiones de objeciones y calendarios semanales con tono humano.',
+        steps: [
+          'Flujo de atención: Saludo rápido → Pregunta de diagnóstico → Propuesta con beneficio → Cierre a WhatsApp.',
+          'Genera con IA 3 respuestas ante objeciones comunes ("está caro", "lo voy a pensar", "¿tienen envío?").',
+          'Calendario semanal con IA: 40% Valor, 30% Prueba social, 30% Oferta directa.',
+          'Humaniza siempre el texto: quita frases robóticas y usa lenguaje natural.'
+        ],
+        secretEdge: 'Dale a la IA tus 3 casos reales de clientes y pídele texto conversacional corto para no sonar idéntico a tu competencia.',
+        quizzes: [
+          {
+            q: '¿Cuál es el error #1 al usar IA para responder en Facebook?',
+            options: [
+              { icon: '📅', text: 'Usarla para planear calendarios semanales.' },
+              { icon: '🤖', text: 'Copiar y pegar textos largos y robóticos sin adaptarlos al cliente.' },
+              { icon: '💡', text: 'Pedirle ideas para responder objeciones.' }
+            ],
+            correct: 1, explain: 'El texto crudo y largo aleja al cliente; siempre edítalo a tono humano.'
+          },
+          {
+            q: '¿Cómo se balancea un calendario semanal efectivo con IA?',
+            options: [
+              { icon: '📢', text: '100% ofertas repetidas todos los días.' },
+              { icon: '⚖️', text: '40% Valor/Educación, 30% Prueba social, 30% Oferta directa.' },
+              { icon: '😴', text: 'Publicar solo una vez al mes.' }
+            ],
+            correct: 1, explain: 'Educar y mostrar pruebas reales genera confianza antes de vender.'
+          }
+        ],
+        taskPrompt: 'Crea un flujo de 4 pasos asistido por IA para atender a alguien que comenta "Info", incluyendo una respuesta a la objeción "está caro".',
+        miniTemplate: 'Ejemplo: "1) Saludo y pregunto qué busca. 2) Presento beneficio. 3) Si dice está caro: explico calidad y ofrezco opción accesible. 4) Cierro con enlace a WhatsApp."'
+      }
+    ]
+  },
+  {
+    id: 'wa', phase: 1, icon: '💬', title: 'WhatsApp Business Profesional',
+    subtitle: 'De Cero → Herramientas → Uso de IA', accent: 'linear-gradient(90deg,#10b981,#14b8a6)',
+    lessons: [
+      {
+        id: 'wa-1', icon: '🛍️', title: 'Lección 1: Configuración y catálogo desde cero', stage: 'De Cero', duration: '12 min',
+        svgType: 'wa-setup',
+        keywords: ['perfil','horario','ubicación','ubicacion','catálogo','catalogo','precio','foto','producto','servicio','beneficio','enlace','wa.me','cliente'],
+        summary: 'Construye un perfil confiable con horarios, mapa, catálogo visual con precios claros y enlaces directos wa.me.',
+        steps: [
+          'Completa al 100% tu Perfil de Empresa: nombre, categoría, descripción, mapa y horarios reales.',
+          'Crea un Catálogo visual ordenado: foto limpia, título claro, precio y beneficio.',
+          'Genera tu Enlace Directo con mensaje prellenado para saber de qué campaña viene el cliente.',
+          'Coloca ese enlace en Facebook, Instagram y tarjetas.'
+        ],
+        secretEdge: 'Poner precios y fotos claras en el Catálogo filtra curiosos y acelera hasta 3x el cierre con compradores reales.',
+        quizzes: [
+          {
+            q: '¿Para qué sirve un mensaje prellenado en tu enlace directo de WhatsApp?',
+            options: [
+              { icon: '🚫', text: 'Para bloquear números desconocidos.' },
+              { icon: '⚡', text: 'Para que el cliente escriba en 1 clic e identificar qué producto le interesó.' },
+              { icon: '🎨', text: 'Para cambiar el ícono de WhatsApp.' }
+            ],
+            correct: 1, explain: 'Reduce fricción y te da contexto inmediato del interés del cliente.'
+          },
+          {
+            q: '¿Qué hace que un Catálogo de WhatsApp venda más rápido?',
+            options: [
+              { icon: '📸', text: 'Fotos limpias, precios transparentes y descripción enfocada en beneficios.' },
+              { icon: '❓', text: 'Ocultar todos los precios y no subir fotos.' },
+              { icon: '📄', text: 'Subir solo un PDF de 40 páginas.' }
+            ],
+            correct: 0, explain: 'La claridad genera confianza y evita decenas de preguntas repetitivas.'
+          }
+        ],
+        taskPrompt: 'Redacta la descripción de tu Perfil de WhatsApp Business y estructura 2 artículos de tu Catálogo (Nombre, Precio y Beneficio).',
+        miniTemplate: 'Ejemplo: "Perfil: Negocio local con entregas rápidas. Art 1: Combo Familiar $220 - ideal para 4 personas. Art 2: Paquete Dúo $189 - incluye envío."'
+      },
+      {
+        id: 'wa-2', icon: '⚡', title: 'Lección 2: Automatización, etiquetas y operación', stage: 'Herramientas', duration: '15 min',
+        svgType: 'wa-tools',
+        keywords: ['bienvenida','ausencia','respuesta','rápida','rapida','atajo','/','etiqueta','difusión','difusion','seguimiento','pagos','agenda','horario'],
+        summary: 'Domina mensajes de bienvenida, ausencia, respuestas rápidas con atajos (/), etiquetas de embudo y listas de difusión.',
+        steps: [
+          'Mensaje de bienvenida breve: saluda, agradece y haz UNA pregunta para abrir conversación.',
+          'Mensaje de ausencia honesto con horario real y enlace al catálogo.',
+          'Crea 5 Respuestas Rápidas con atajos: /catalogo, /ubicacion, /pagos, /envios, /seguimiento.',
+          'Organiza tu embudo con Etiquetas: Nuevo, Cotizando, Agendado, Pagado, Recompra.'
+        ],
+        secretEdge: 'El atajo /seguimiento ("Hola [Nombre], ¿te quedó alguna duda de la opción de ayer?") recupera 15%–30% de ventas perdidas.',
+        quizzes: [
+          {
+            q: '¿Qué requisito es obligatorio para que un cliente reciba tu Lista de Difusión?',
+            options: [
+              { icon: '📇', text: 'Que tenga tu número guardado en sus contactos.' },
+              { icon: '👥', text: 'Que sea administrador de un grupo.' },
+              { icon: '🛒', text: 'Que haya comprado 5 veces.' }
+            ],
+            correct: 0, explain: 'WhatsApp exige que el destinatario te tenga agendado para evitar spam.'
+          },
+          {
+            q: '¿Cómo se activan las Respuestas Rápidas dentro de un chat?',
+            options: [
+              { icon: '⌨️', text: 'Escribiendo la barra diagonal (/) seguida del atajo, ej. /pagos.' },
+              { icon: '📞', text: 'Haciendo una videollamada.' },
+              { icon: '🔄', text: 'Reiniciando el teléfono.' }
+            ],
+            correct: 0, explain: 'Los atajos con / te ahorran horas escribiendo lo mismo cada día.'
+          }
+        ],
+        taskPrompt: 'Escribe tu Mensaje de Bienvenida, Mensaje de Ausencia y 3 Respuestas Rápidas con su atajo (/pagos, /envios, /seguimiento).',
+        miniTemplate: 'Ejemplo: "Bienvenida: ¡Hola! ¿Qué te gustaría ordenar hoy? Ausencia: Abrimos a las 6pm, mira el catálogo. /pagos: Efectivo o transferencia. /envios: Entrega en 30 min."'
+      },
+      {
+        id: 'wa-3', icon: '🧠', title: 'Lección 3: Integración de IA en WhatsApp', stage: 'Uso de IA', duration: '18 min',
+        svgType: 'wa-ai',
+        keywords: ['cliente','pregunta','calificar','cierre','objeción','objecion','presupuesto','agenda','opción','opcion','humano','breve','turno','whatsapp'],
+        summary: 'Califica prospectos, maneja objeciones y cierra ventas con micro-mensajes naturales apoyados por IA.',
+        steps: [
+          'Califica en 3 preguntas: ¿Qué necesitas? ¿Para cuándo? ¿Qué versión o presupuesto prefieres?',
+          'Usa micro-mensajes (máx. 3 líneas) y termina siempre con una pregunta de avance.',
+          'Responde objeciones con Empatía + Prueba + Alternativa.',
+          'Pasa a atención humana en quejas, tratos especiales o cierres grandes.'
+        ],
+        secretEdge: 'Los mensajes de 2 a 3 líneas con pregunta final duplican la tasa de respuesta en celular.',
+        quizzes: [
+          {
+            q: '¿Cómo debe terminar casi siempre un mensaje de ventas en WhatsApp?',
+            options: [
+              { icon: '📜', text: 'Con un párrafo de 20 líneas sobre tu historia.' },
+              { icon: '❓', text: 'Con una pregunta sencilla que invite al siguiente paso.' },
+              { icon: '🤐', text: 'Con "quedo a sus órdenes" sin dar opciones.' }
+            ],
+            correct: 1, explain: 'Una pregunta concreta mantiene viva la conversación hacia el cierre.'
+          },
+          {
+            q: '¿Cuándo debe intervenir un humano en un flujo asistido por IA?',
+            options: [
+              { icon: '🤝', text: 'En quejas, negociaciones especiales o cierres de alto valor.' },
+              { icon: '❌', text: 'Nunca, la IA debe hacerlo todo sola.' },
+              { icon: '👋', text: 'Solo para decir buenos días.' }
+            ],
+            correct: 0, explain: 'La IA filtra y agiliza; el humano cierra casos complejos.'
+          }
+        ],
+        taskPrompt: 'Redacta una conversación simulada de 4 turnos entre tu asistente y un cliente indeciso en WhatsApp hasta llevarlo al cierre o agenda.',
+        miniTemplate: 'Ejemplo: "Cliente: ¿Cuánto cuesta? Yo: Desde $129, ¿para cuántas personas buscas? Cliente: Para 4. Yo: Te conviene el paquete familiar $220, ¿te lo aparto para las 8pm?"'
+      }
+    ]
+  },
+  {
+    id: 'ai', phase: 2, icon: '🤖', title: 'Maestría en IA, Prompts y Funciones',
+    subtitle: 'Prompts R-C-R-F + Flujos + Proyecto 7 Días', accent: 'linear-gradient(90deg,#8b5cf6,#ec4899)',
+    lessons: [
+      {
+        id: 'ai-1', icon: '✍️', title: 'Lección 1: Ingeniería de Prompts (R-C-R-F)', stage: 'Prompts Pro', duration: '16 min',
+        svgType: 'ai-prompt',
+        keywords: ['rol','contexto','restricciones','formato','actúa','actua','negocio','cliente','tabla','guion','palabras','tono','prompt'],
+        summary: 'Domina Rol + Contexto + Restricciones + Formato para obtener resultados de nivel consultor.',
+        steps: [
+          'ROL: Define quién es la IA (ej. "Actúa como director comercial experto en ventas locales").',
+          'CONTEXTO: Dale datos reales de tu negocio, cliente y ciudad.',
+          'RESTRICCIONES: Qué NO debe hacer (sin lenguaje robótico, máx. 80 palabras).',
+          'FORMATO: Pide tabla, guion por pasos o 3 variaciones A/B/C.'
+        ],
+        secretEdge: 'Añade al final: "Antes de responder, hazme 2 preguntas clave si te falta información".',
+        quizzes: [
+          {
+            q: '¿Qué significa la fórmula R-C-R-F en ingeniería de prompts?',
+            options: [
+              { icon: '🎯', text: 'Rol, Contexto, Restricciones y Formato.' },
+              { icon: '🎨', text: 'Rapidez, Color, Ruido y Foto.' },
+              { icon: '📱', text: 'Redes, Clientes, Reacciones y Followers.' }
+            ],
+            correct: 0, explain: 'Dar rol, contexto, límites y formato elimina respuestas genéricas.'
+          },
+          {
+            q: '¿Qué frase al final de un prompt multiplica la precisión de la IA?',
+            options: [
+              { icon: '❓', text: '"Antes de responder, hazme 2 preguntas clave si te falta información."' },
+              { icon: '⚡', text: '"Responde lo más rápido que puedas sin pensar."' },
+              { icon: '🎲', text: '"Inventa los datos que no sepas."' }
+            ],
+            correct: 0, explain: 'Obliga a la IA a aclarar tu contexto real antes de responder.'
+          }
+        ],
+        taskPrompt: 'Construye un Prompt Maestro usando R-C-R-F (Rol, Contexto, Restricciones y Formato) para una campaña real de tu negocio.',
+        miniTemplate: 'Ejemplo: "Rol: Experto en ventas locales. Contexto: Vendo [producto] en [ciudad]. Restricciones: Máx 60 palabras, sin clichés. Formato: 3 textos para WhatsApp."'
+      },
+      {
+        id: 'ai-2', icon: '🔄', title: 'Lección 2: Flujos de IA para Negocios', stage: 'Flujos IA', duration: '18 min',
+        svgType: 'ai-flows',
+        keywords: ['cuello','botella','flujo','prompt','cotizador','seguimiento','objeción','objecion','rutina','tiempo','whatsapp','facebook','automatizar'],
+        summary: 'Mapea tu cuello de botella #1 y crea una biblioteca de 5 prompts reutilizables.',
+        steps: [
+          'Detecta dónde pierdes más tiempo: cotizar, crear posts o dar seguimiento.',
+          'Crea 5 Prompts Reutilizables: Cotizador, Guion, Objeción, Seguimiento y Oferta.',
+          'Dedica 30 min semanales a auditar chats reales y mejorar tus plantillas.',
+          'Mide el tiempo ahorrado y tu tasa de cierre.'
+        ],
+        secretEdge: '5 prompts bien calibrados + WhatsApp Business + Meta Suite superan al 90% de los negocios locales.',
+        quizzes: [
+          {
+            q: '¿Cuál es el primer paso antes de automatizar un proceso con IA?',
+            options: [
+              { icon: '💳', text: 'Comprar 10 suscripciones caras de IA.' },
+              { icon: '🔍', text: 'Identificar el cuello de botella real y validar el proceso manual.' },
+              { icon: '🤖', text: 'Eliminar el trato humano por completo.' }
+            ],
+            correct: 1, explain: 'Automatizar un proceso desordenado solo multiplica el desorden.'
+          },
+          {
+            q: '¿Por qué sirve tener una biblioteca de 5 prompts reutilizables?',
+            options: [
+              { icon: '⚡', text: 'Ahorra tiempo diario y mantiene calidad constante en ventas y contenido.' },
+              { icon: '📦', text: 'Para llenar la memoria del celular.' },
+              { icon: '🔒', text: 'Para no volver a leer nunca lo que se envía.' }
+            ],
+            correct: 0, explain: 'Te convierte en un operador rápido con estándares repetibles.'
+          }
+        ],
+        taskPrompt: 'Diseña tu flujo de 3 pasos para automatizar el cuello de botella principal de tu negocio usando IA + Facebook/WhatsApp.',
+        miniTemplate: 'Ejemplo: "Cuello de botella: Responder precios. Paso 1: Enlace wa.me desde FB. Paso 2: Catálogo + atajo /precios. Paso 3: Prompt IA para seguimiento a las 24h."'
+      },
+      {
+        id: 'ai-3', icon: '🏆', title: 'Lección 3: Proyecto Final Integrador (7 Días)', stage: 'Maestría', duration: '20 min',
+        svgType: 'ai-final',
+        keywords: ['oferta','facebook','whatsapp','ia','meta','ventas','días','dias','plan','seguimiento','precio','cliente','enlace'],
+        summary: 'Integra Facebook + WhatsApp Business + IA en un plan ejecutable de 7 días con meta numérica.',
+        steps: [
+          'Define tu oferta estrella de la semana con precio y beneficio claros.',
+          'Conecta 1 publicación en Facebook con tu enlace directo de WhatsApp.',
+          'Prepara respuestas rápidas y prompt de seguimiento para todos los leads.',
+          'Fija una meta numérica de conversaciones y ventas en 7 días.'
+        ],
+        secretEdge: 'La ejecución imperfecta en 7 días vence a la planeación perfecta de 6 meses.',
+        quizzes: [
+          {
+            q: '¿Cuál es el objetivo del Proyecto Final Integrador?',
+            options: [
+              { icon: '🚀', text: 'Conectar Facebook, WhatsApp e IA en un plan real de 7 días con meta medible.' },
+              { icon: '📚', text: 'Memorizar teoría sin publicar nada.' },
+              { icon: '📄', text: 'Crear 10 páginas vacías.' }
+            ],
+            correct: 0, explain: 'El aprendizaje real se consolida cuando ejecutas y mides.'
+          },
+          {
+            q: '¿Qué hace que una meta de 7 días sea accionable?',
+            options: [
+              { icon: '🔢', text: 'Tener un número concreto (ej. 20 chats y 5 ventas) y una oferta clara.' },
+              { icon: '☁️', text: 'Decir "quiero que me vaya bien" sin medir nada.' },
+              { icon: '🙈', text: 'No revisar los resultados al final de la semana.' }
+            ],
+            correct: 0, explain: 'Lo que se mide se puede mejorar.'
+          }
+        ],
+        taskPrompt: 'Presenta tu Plan de 7 días: Oferta estrella, atracción en Facebook, cierre en WhatsApp, uso de IA y meta numérica de ventas.',
+        miniTemplate: 'Ejemplo: "Oferta: Combo $199. FB: 2 posts con enlace wa.me. WA: Catálogo + /seguimiento. IA: Guiones de objeción. Meta: 15 conversaciones y 6 ventas."'
+      }
+    ]
+  },
+  {
+    id: 'html', phase: 0, icon: '💻', title: 'Aprende a Compilar HTML desde Cero',
+    subtitle: 'Taller Dedicado • De Notas a tu Propia App Offline', accent: 'linear-gradient(90deg,#f59e0b,#00f0ff)',
+    lessons: [
+      {
+        id: 'html-1', icon: '🧱', title: 'Lección 1: ¿Qué es HTML, CSS, JS y compilar una web app?', stage: 'Fundamentos', duration: '14 min',
+        svgType: 'html-core',
+        keywords: ['html','css','javascript','js','esqueleto','diseño','diseno','lógica','logica','navegador','archivo','compilar','offline','app','web'],
+        summary: 'Entiende sin tecnicismos qué es HTML (esqueleto), CSS (diseño/piel), JavaScript (cerebro/lógica) y qué significa ensamblar una app completa en un solo archivo .html.',
+        steps: [
+          'HTML es el ESQUELETO: define títulos, botones, textos y cajas (como los ladrillos de una casa).',
+          'CSS es el DISEÑO: colores, tamaños, animaciones, fondo oscuro y adaptación a celular.',
+          'JavaScript (JS) es el CEREBRO: hace que los botones respondan, guarda datos y calcula.',
+          'Ensamblar/compilar una Web App en 1 archivo .html significa juntar HTML + CSS + JS para que corra directo en Chrome o cualquier navegador, incluso sin internet.'
+        ],
+        secretEdge: 'Una app de un solo archivo .html es portátil: la pasas por WhatsApp o Drive, la abres en Android o PC y funciona al instante sin pagar tiendas de apps.',
+        quizzes: [
+          {
+            q: 'En una aplicación web, ¿qué función cumple cada tecnología?',
+            options: [
+              { icon: '🦴', text: 'HTML = esqueleto, CSS = diseño/colores, JavaScript = lógica/interacción.' },
+              { icon: '🎨', text: 'HTML = solo colores, CSS = base de datos, JS = imágenes.' },
+              { icon: '📱', text: 'Las tres sirven exactamente para lo mismo.' }
+            ],
+            correct: 0, explain: 'Separar estructura (HTML), estilo (CSS) y comportamiento (JS) es la base de toda app web.'
+          },
+          {
+            q: '¿Qué ventaja tiene ensamblar una app en un solo archivo .html sin CDNs externos?',
+            options: [
+              { icon: '⚡', text: 'Funciona 100% offline en cualquier navegador de celular o PC.' },
+              { icon: '💸', text: 'Requiere pagar licencia mensual para abrirse.' },
+              { icon: '🐌', text: 'Solo sirve si tienes fibra óptica.' }
+            ],
+            correct: 0, explain: 'Al no depender de links externos, nunca se rompe cuando te quedas sin datos.'
+          }
+        ],
+        taskPrompt: 'Explica con tus propias palabras qué hace HTML, qué hace CSS, qué hace JavaScript y qué ventaja tiene armar tu app en un solo archivo .html.',
+        miniTemplate: 'Ejemplo: "HTML es la estructura (botones y textos), CSS da el diseño y colores, y JavaScript da la lógica. Empaquetarlo en un solo .html permite abrirlo offline en celular o PC."'
+      },
+      {
+        id: 'html-2', icon: '🛠️', title: 'Lección 2: Herramientas correctas (Notas vs. Word vs. Editores)', stage: 'Herramientas', duration: '15 min',
+        svgType: 'html-tools',
+        keywords: ['word','bloc','notas','editor','vscode','acode','spck','quickedit','utf-8','utf8','extensión','extension','.html','txt','comillas','chrome','guardar'],
+        summary: 'Por qué NUNCA debes usar Word para código, cómo usar Bloc de Notas o VS Code en PC y Acode/Spck en Android, guardar como .html (UTF-8) y abrirlo.',
+        steps: [
+          'NUNCA uses Microsoft Word ni Google Docs para código: meten formato XML oculto y cambian comillas rectas " " por comillas curvas “ ” que rompen HTML y JavaScript.',
+          'Herramientas correctas en PC: Bloc de Notas (texto plano) o Visual Studio Code (VS Code, gratis y colorea tu código).',
+          'Herramientas correctas en Android: Acode, Spck Editor o QuickEdit (texto plano puro con vista previa).',
+          'Proceso exacto al guardar: Codificación UTF-8 → Tipo "Todos los archivos" → Nombre terminado en .html (ej. mi_app.html, NUNCA mi_app.html.txt) → Abrir con Chrome.'
+        ],
+        secretEdge: 'Si tu archivo en Windows se abre como texto en el Bloc de Notas, es porque Windows ocultó el ".txt" al final (app.html.txt). Activa "Extensiones de nombre de archivo" en el Explorador.',
+        quizzes: [
+          {
+            q: '¿Por qué NUNCA debes guardar código HTML usando Microsoft Word?',
+            options: [
+              { icon: '💥', text: 'Porque inserta formato oculto y comillas curvas “ ” que rompen el código.' },
+              { icon: '🐢', text: 'Porque Word solo funciona los lunes.' },
+              { icon: '🎨', text: 'Porque Word borra el color azul.' }
+            ],
+            correct: 0, explain: 'El código requiere texto plano puro (UTF-8), nunca procesadores de documentos.'
+          },
+          {
+            q: 'Al guardar desde el Bloc de Notas en PC, ¿cuál es el paso clave para que funcione?',
+            options: [
+              { icon: '💾', text: 'Elegir "Todos los archivos", codificación UTF-8 y terminar el nombre en .html.' },
+              { icon: '📄', text: 'Guardarlo como .docx y cambiarle el ícono.' },
+              { icon: '🖨️', text: 'Imprimirlo en PDF primero.' }
+            ],
+            correct: 0, explain: 'Sin "Todos los archivos", el Bloc de Notas le pega .txt al final y no ejecuta como web.'
+          }
+        ],
+        taskPrompt: 'Describe paso a paso qué herramienta elegirías (en celular o PC), por qué evitarías Word y cómo guardarías y abrirías tu archivo mi_app.html.',
+        miniTemplate: 'Ejemplo: "En Android usaría Acode (o Bloc de Notas/VS Code en PC). Evito Word porque mete formato oculto y comillas curvas. Guardo en UTF-8 como mi_app.html y lo abro en Chrome."'
+      },
+      {
+        id: 'html-3', icon: '⚡', title: 'Lección 3: Anatomía HTML + Mini Compilador en Vivo', stage: 'Práctica Real', duration: '20 min',
+        svgType: 'html-live',
+        hasSandbox: true,
+        keywords: ['doctype','head','body','style','script','viewport','localstorage','json','etiqueta','botón','boton','html','compilar','código','codigo'],
+        summary: 'Conoce la anatomía de un archivo HTML completo (DOCTYPE, head, style, body, bloque de script y localStorage) y compila código en vivo aquí mismo.',
+        steps: [
+          'La declaración DOCTYPE avisa al navegador que es HTML5 moderno, y la etiqueta meta viewport hace que se adapte al celular.',
+          'La sección de estilos CSS guarda todo tu diseño nativo sin depender de CDNs externos.',
+          'La sección body contiene lo que el usuario ve: títulos, tarjetas, botones e inputs.',
+          'El bloque de JavaScript da la lógica y usa localStorage con JSON para guardar datos offline. Regla pro: nunca escribas un cierre literal de etiqueta script dentro de un texto de JavaScript.'
+        ],
+        secretEdge: 'Prueba abajo el Mini Compilador en Vivo: cambia el título, cambia un color hexadecimal (#00f0ff), presiona "▶ Compilar y Ver" y descárgalo como .html.',
+        quizzes: [
+          {
+            q: '¿Para qué sirve la etiqueta meta viewport en un archivo HTML?',
+            options: [
+              { icon: '📱', text: 'Para que la app se adapte al tamaño de pantalla del celular sin verse diminuta.' },
+              { icon: '🔊', text: 'Para subir el volumen del micrófono.' },
+              { icon: '☁️', text: 'Para subir archivos a la nube.' }
+            ],
+            correct: 0, explain: 'Sin viewport, los celulares encogen la página como si fuera un monitor de escritorio.'
+          },
+          {
+            q: '¿Qué API del navegador permite guardar el progreso offline en un solo archivo HTML?',
+            options: [
+              { icon: '💾', text: 'localStorage junto con JSON.stringify y JSON.parse.' },
+              { icon: '🎨', text: 'background-color.' },
+              { icon: '🖼️', text: 'La etiqueta de imagen.' }
+            ],
+            correct: 0, explain: 'localStorage guarda datos localmente en el navegador incluso al cerrar la pestaña.'
+          }
+        ],
+        taskPrompt: 'Prueba el Mini Compilador de arriba, modifica el título y un color, y explica qué secciones modificaste (estilos, cuerpo o lógica) y qué resultado viste.',
+        miniTemplate: 'Ejemplo: "Modifiqué el título h1 en el body para poner mi nombre, cambié el color en style a #10b981 y probé el botón en el compilador en vivo."'
+      },
+      {
+        id: 'html-4', icon: '🧭', title: 'Lección 4: Apoyarte en la IA para aprender sin dependencia', stage: 'Maestría Dev', duration: '18 min',
+        svgType: 'html-ai',
+        keywords: ['ia','aprender','explicar','línea','linea','checklist','regresión','regresion','error','captura','copia','respaldo','probar','editar','control'],
+        summary: 'Usa la IA como copiloto para aprender de verdad, leer errores, evitar regresiones y armar tu propia app completa manteniendo el control.',
+        steps: [
+          'Regla de oro: pide a la IA "explícame línea por línea qué hace esta función" en lugar de solo copiar a ciegas.',
+          'Entrena tu criterio haciendo micro-ediciones manuales (cambia un color, un texto o un precio tú mismo).',
+          'Usa siempre una Lista de No-Regresión antes de pedir cambios: "Conserva A, B y C intactos; solo agrega D".',
+          'Para depurar errores: guarda respaldo previo, toma captura del fallo o copia el error exacto y pide un parche quirúrgico.'
+        ],
+        secretEdge: 'El verdadero dueño del software es quien entiende la arquitectura, mantiene respaldos y controla qué entra y qué no en cada versión.',
+        quizzes: [
+          {
+            q: '¿Cómo evitas que la IA borre funciones que ya servían al actualizar tu app?',
+            options: [
+              { icon: '🛡️', text: 'Dándole una Lista de No-Regresión y guardando respaldo de la versión anterior.' },
+              { icon: '🎲', text: 'Pidiéndole que borre todo y empiece desde cero cada vez.' },
+              { icon: '🙈', text: 'No probar nunca los cambios.' }
+            ],
+            correct: 0, explain: 'La lista de no-regresión y el respaldo te dan control total sobre cada versión.'
+          },
+          {
+            q: '¿Cuál es la mejor forma de usar la IA para aprender a compilar?',
+            options: [
+              { icon: '🧠', text: 'Pedir explicaciones paso a paso, modificar partes tú mismo y probar qué cambia.' },
+              { icon: '📋', text: 'Copiar sin leer nunca una sola línea.' },
+              { icon: '🚫', text: 'No hacer preguntas cuando algo falla.' }
+            ],
+            correct: 0, explain: 'Experimentar y entender qué hace cada bloque te da independencia real.'
+          }
+        ],
+        taskPrompt: 'Escribe tu propio protocolo de 3 reglas para trabajar con la IA al compilar tus apps (cómo pedir explicaciones, cómo evitar regresiones y cómo respaldar).',
+        miniTemplate: 'Ejemplo: "1) Guardar copia antes de editar. 2) Dar lista de no-regresión con lo que no se toca. 3) Pedir explicación de los cambios y probar cada botón en Chrome."'
+      }
+    ]
+  }
+];
+
+const BADGES_DEF = [
+  { id: 'primer_paso', icon: '🏁', name: 'Primer Paso', desc: 'Completaste tu perfil real sin datos basura.' },
+  { id: 'cero_basura', icon: '🔥', name: 'Cero Basura', desc: 'Aprobaste tu primera lección con tarea real.' },
+  { id: 'maestro_quiz', icon: '🧠', name: 'Maestro Quiz', desc: 'Dominaste al menos 3 quizzes de recuperación.' },
+  { id: 'compilador_novato', icon: '💻', name: 'Compilador Novato', desc: 'Compilaste código en el Mini Compilador HTML.' },
+  { id: 'fase_1_completa', icon: '📘', name: 'Fase 1 Completa', desc: 'Completaste Facebook y WhatsApp al 100%.' },
+  { id: 'nota_90', icon: '🏆', name: 'Nota 90+', desc: 'Lograste una calificación de 90/100 o superior.' },
+  { id: 'racha_activa', icon: '⚡', name: 'Racha Activa', desc: 'Mantuviste 2+ días de racha o completaste el temporizador 2 min.' },
+  { id: 'metas_cumplidas', icon: '🎯', name: 'Metas Cumplidas', desc: 'Marcaste tus 3 metas claras como logradas.' },
+  { id: 'despertar_tutor', icon: '✨', name: 'Despertar del Tutor', desc: 'Tu Tutor IA evolucionó y eligió su propio nombre.' },
+  { id: 'arquitecto_offline', icon: '👑', name: 'Arquitecto Offline', desc: 'Completaste los 4 cursos al 100%.' }
+];
+
+/* ============================================================================
+   ESTADO GLOBAL, PERSISTENCIA Y MIGRACIÓN AUTOMÁTICA
+   ============================================================================ */
+function getDefaultState() {
+  return {
+    version: '2.2',
+    screen: 'welcome',
+    activeTab: 'courses',
+    activeLessonId: null,
+    profile: {
+      name: '', age: '', gender: 'Hombre', interests: [], customInterest: '', bio: '',
+      goals: ['', '', ''], goalsDone: [false, false, false],
+      avatarData: '', bannerData: '', bannerPreset: 'cyber',
+      streakDays: 1, lastActiveDate: new Date().toISOString().slice(0, 10), xp: 0,
+      compiledOnce: false, timerCompleted: false
+    },
+    settings: { level: 'basico', mode: 'flexible', audioMode: 'voice_fx', haptics: true },
+    progress: {},
+    badges: [],
+    notifications: [
+      { id: 'n-welcome', ts: new Date().toISOString(), read: false, icon: '🔊', text: 'System Maroh Rēsen v2.2 activo: Audio Web Audio, Voz es-MX y Vibración listos.' }
+    ],
+    tutor: {
+      evolved: false, name: 'Núcleo en Formación', personalityTag: 'Aprendiendo de ti',
+      learnedTraits: [], milestones: 0
+    },
+    tutorHistory: [],
+    neuro: { focusLevel: 7, energyLevel: 7, frictionIndex: 50 },
+    auditLog: [{ ts: new Date().toISOString(), type: 'SYSTEM', msg: 'Inicialización System Maroh Rēsen v2.2 Offline' }],
+    userFeedback: [],
+    systemRecommendations: [],
+    lastBackupAt: '',
+    master: {
+      minPassScore: 70, unlockPhase2Test: false, geminiApiKey: '',
+      updates: [
+        { id: 'upd-22', date: '2026-12-01', title: 'v2.2: Motor de Audio, Voz es-MX y Vibración', body: 'Efectos Web Audio API, voz hablada calibrada por modo, vibración Android y selector rápido de 3 estados.' }
+      ]
+    },
+    sandboxCode: DEFAULT_SANDBOX_HTML
+  };
+}
+
+function loadState() {
+  const def = getDefaultState();
+  try {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const oldKey of LEGACY_KEYS) {
+        const legacy = localStorage.getItem(oldKey);
+        if (legacy) { raw = legacy; break; }
+      }
+    }
+    if (!raw) return def;
+    const p = JSON.parse(raw);
+    return {
+      ...def, ...p, version: '2.2',
+      profile: { ...def.profile, ...(p.profile || {}) },
+      settings: { ...def.settings, ...(p.settings || {}) },
+      tutor: { ...def.tutor, ...(p.tutor || {}) },
+      neuro: { ...def.neuro, ...(p.neuro || {}) },
+      master: { ...def.master, ...(p.master || {}) }
+    };
+  } catch (_) { return def; }
+}
+
+let state = loadState();
+let timerInterval = null;
+let timerSeconds = 120;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (_) {
+    Object.keys(state.progress).forEach(k => { if (state.progress[k].imagePreview) state.progress[k].imagePreview = ''; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (__) {}
+  }
+}
+
+function updateStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.profile.lastActiveDate !== today) {
+    const diff = Math.round((new Date(today) - new Date(state.profile.lastActiveDate)) / 86400000);
+    state.profile.streakDays = diff === 1 ? (state.profile.streakDays || 1) + 1 : 1;
+    state.profile.lastActiveDate = today;
+    saveState();
+  }
+}
+
+function logAudit(type, msg) {
+  state.auditLog.unshift({ ts: new Date().toISOString(), type, msg });
+  if (state.auditLog.length > 150) state.auditLog.pop();
+  saveState();
+}
+
+function pushNotification(icon, text) {
+  state.notifications.unshift({ id: 'n-' + Date.now() + Math.random(), ts: new Date().toISOString(), read: false, icon, text });
+  if (state.notifications.length > 40) state.notifications.pop();
+  saveState();
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+/* ============================================================================
+   VALIDADOR ANTI-BASURA
+   ============================================================================ */
+function isGibberishWord(w) {
+  const clean = w.toLowerCase().replace(/[^a-záéíóúüñ]/g, '');
+  if (clean.length < 2) return true;
+  if (/^(.)\1{2,}$/.test(clean)) return true;
+  if (!/[aeiouáéíóúü]/.test(clean)) return true;
+  if (/[bcdfghjklmnpqrstvwxyz]{5,}/.test(clean)) return true;
+  if (/(asdf|qwer|zxcv|hjkl|jkjk|sdsd|fghj)/.test(clean)) return true;
+  return false;
+}
+
+function validateHumanText(text, minRealWords = 1, minChars = 2) {
+  const t = String(text || '').trim();
+  if (t.length < minChars) return false;
+  const words = t.split(/\s+/).filter(Boolean);
+  const valid = words.filter(w => !isGibberishWord(w));
+  if (valid.length < minRealWords) return false;
+  if (words.length >= 2 && (valid.length / words.length) < 0.5) return false;
+  return true;
+}
+
+/* ============================================================================
+   UI HELPERS: TOASTS, MODALES, MASCOTA SVG, DIAGRAMAS SVG
+   ============================================================================ */
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const map = {
+    info: 'border:1px solid rgba(0,240,255,0.5); color:#cffafe;',
+    success: 'border:1px solid rgba(16,185,129,0.55); color:#d1fae5;',
+    warn: 'border:1px solid rgba(245,158,11,0.55); color:#fef3c7;',
+    error: 'border:1px solid rgba(244,63,94,0.6); color:#ffe4e6;'
+  };
+  const el = document.createElement('div');
+  el.className = 'glass toast fade-in';
+  el.style.cssText = map[type] || map.info;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3400);
+}
+
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+function getMascotSVG(mode = state.settings.mode, size = 120, idAttr = '') {
+  const stroke = mode === 'chistes' ? '#f59e0b' : mode === 'estricto' ? '#f43f5e' : '#00f0ff';
+  const glow = mode === 'chistes' ? 'rgba(245,158,11,0.35)' : mode === 'estricto' ? 'rgba(244,63,94,0.35)' : 'rgba(0,240,255,0.35)';
+  const mouth = mode === 'estricto' ? 'M 42 74 L 78 74' : mode === 'chistes' ? 'M 36 68 Q 60 95 86 64 Q 62 76 36 68 Z' : 'M 38 68 Q 60 94 82 68 Z';
+  return `<svg ${idAttr ? `id="${idAttr}"` : ''} width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" class="mascot-float" style="filter:drop-shadow(0 0 12px ${glow});">
+    <path d="M96 22 C104 14,112 20,106 28" stroke="${stroke}" stroke-width="3" stroke-linecap="round" class="spark-anim"/>
+    <path d="M102 36 C112 32,116 40,108 44" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" class="spark-anim"/>
+    <circle cx="20" cy="24" r="3" fill="${stroke}" class="spark-anim"/>
+    <rect x="16" y="18" width="88" height="84" rx="28" fill="rgba(13,20,37,0.92)" stroke="${stroke}" stroke-width="3"/>
+    <path d="M34 48 L50 48" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round"/>
+    <g class="eye-blink"><circle cx="76" cy="46" r="10" stroke="${stroke}" stroke-width="4" fill="rgba(0,240,255,0.08)"/><circle cx="79" cy="43" r="3" fill="#fff"/></g>
+    <path d="${mouth}" stroke="${stroke}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="${mode==='estricto'?'none':glow}"/>
+  </svg>`;
+}
+
+function getLessonSVG(type) {
+  const box = (x, title, sub, col) => `<rect x="${x}" y="24" width="102" height="72" rx="14" fill="#0b1224" stroke="${col}" stroke-width="2"/><text x="${x+51}" y="56" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">${title}</text><text x="${x+51}" y="73" fill="${col}" font-size="9" text-anchor="middle">${sub}</text>`;
+  const arr = (x1, x2, col) => `<path d="M${x1} 60 L${x2} 60" stroke="${col}" stroke-width="2.5" class="zigzag-flow"/>`;
+  const presets = {
+    'fb-setup': box(12,'FANPAGE','Logo + Portada','#38bdf8') + arr(116,158,'#00f0ff') + box(160,'BIO 3 LÍNEAS','Oferta + CTA','#a78bfa') + arr(264,306,'#00f0ff') + box(308,'META SUITE','Botón WhatsApp','#10b981'),
+    'fb-tools': box(12,'MESSENGER','Auto-Respuesta','#38bdf8') + arr(116,158,'#a78bfa') + box(160,'ETIQUETAS','Lead → Cliente','#f59e0b') + arr(264,306,'#a78bfa') + box(308,'MÉTRICAS','Chats Reales','#10b981'),
+    'wa-setup': box(12,'PERFIL PRO','Horario + Mapa','#10b981') + arr(116,158,'#10b981') + box(160,'CATÁLOGO','Fotos + Precios','#00f0ff') + arr(264,306,'#10b981') + box(308,'LINK WA.ME','1 Clic a Venta','#a78bfa'),
+    'html-core': box(12,'HTML','Esqueleto','#f59e0b') + arr(116,158,'#00f0ff') + box(160,'CSS','Diseño / Piel','#00f0ff') + arr(264,306,'#10b981') + box(308,'JAVASCRIPT','Cerebro / App','#10b981'),
+    'html-tools': box(12,'TEXTO PLANO','Acode / VS Code','#00f0ff') + arr(116,158,'#f59e0b') + box(160,'UTF-8 .HTML','Sin Word ❌','#f59e0b') + arr(264,306,'#10b981') + box(308,'NAVEGADOR','Chrome / Local','#10b981'),
+    'html-live': box(12,'ESTILOS','CSS Nativo','#a78bfa') + arr(116,158,'#00f0ff') + box(160,'CUERPO','Interfaz','#00f0ff') + arr(264,306,'#10b981') + box(308,'LÓGICA JS','localStorage','#10b981'),
+    'html-ai': box(12,'RESPALDO','Copia Segura','#10b981') + arr(116,158,'#a78bfa') + box(160,'NO-REGRESIÓN','Reglas Claras','#a78bfa') + arr(264,306,'#00f0ff') + box(308,'COPILOTO IA','Aprender + Crear','#00f0ff')
+  };
+  const body = presets[type] || (box(12,'CONTEXTO','Tu Negocio','#a78bfa') + arr(116,158,'#00f0ff') + box(160,'MOTOR IA','Prompt / Flujo','#00f0ff') + arr(264,306,'#10b981') + box(308,'CONVERSIÓN','Clientes Reales','#10b981'));
+  return `<svg viewBox="0 0 422 120" style="width:100%; height:112px;">${body}</svg>`;
+}
+
+/* ============================================================================
+   PROGRESO, INSIGNIAS Y EVOLUCIÓN DEL TUTOR IA
+   ============================================================================ */
+function getCourseProgress(id) {
+  const c = COURSES.find(x => x.id === id);
+  if (!c) return { done: 0, total: 0, pct: 0 };
+  const done = c.lessons.filter(l => state.progress[l.id]?.completed).length;
+  return { done, total: c.lessons.length, pct: Math.round((done / c.lessons.length) * 100) };
+}
+function isPhase2Unlocked() { return state.master.unlockPhase2Test || (getCourseProgress('fb').pct === 100 && getCourseProgress('wa').pct === 100); }
+function getOverallProgress() {
+  let done = 0, total = 0;
+  COURSES.forEach(c => { total += c.lessons.length; done += c.lessons.filter(l => state.progress[l.id]?.completed).length; });
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+function getAverageScore() {
+  const arr = Object.values(state.progress).map(p => p.score).filter(s => typeof s === 'number');
+  return arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+}
+function findLessonById(id) {
+  for (const c of COURSES) {
+    const l = c.lessons.find(x => x.id === id);
+    if (l) return { course: c, lesson: l };
+  }
+  return null;
+}
+
+function checkAndUnlockBadges() {
+  const newly = [];
+  const grant = (id) => {
+    if (!state.badges.includes(id)) {
+      state.badges.push(id);
+      const b = BADGES_DEF.find(x => x.id === id);
+      if (b) {
+        newly.push(b);
+        state.profile.xp = (state.profile.xp || 0) + 50;
+        pushNotification(b.icon, `¡Insignia desbloqueada: ${b.name}! (+50 XP)`);
+        logAudit('INSIGNIA', `Desbloqueada: ${b.name}`);
+      }
+    }
+  };
+  if (state.profile.name && (state.profile.interests.length > 0 || state.profile.customInterest)) grant('primer_paso');
+  const allP = Object.values(state.progress);
+  if (allP.some(p => p.completed)) grant('cero_basura');
+  let qOk = 0;
+  allP.forEach(p => { if (p.quizCorrectMap) qOk += Object.values(p.quizCorrectMap).filter(Boolean).length; });
+  if (qOk >= 3) grant('maestro_quiz');
+  if (state.profile.compiledOnce) grant('compilador_novato');
+  if (getCourseProgress('fb').pct === 100 && getCourseProgress('wa').pct === 100) grant('fase_1_completa');
+  if (allP.some(p => (p.score || 0) >= 90)) grant('nota_90');
+  if ((state.profile.streakDays || 1) >= 2 || state.profile.timerCompleted) grant('racha_activa');
+  if (state.profile.goalsDone.filter(Boolean).length === 3) grant('metas_cumplidas');
+  if (state.tutor.evolved) grant('despertar_tutor');
+  if (getOverallProgress().pct === 100) grant('arquitecto_offline');
+
+  if (newly.length) {
+    saveState();
+    playSFX('badge');
+    newly.forEach(b => showToast(`${b.icon} ¡Logro desbloqueado: ${b.name}!`, 'success'));
+    speakText(`¡Felicidades! Desbloqueaste la insignia ${newly[0].name}.`);
+  }
+}
+
+function recordTutorMilestone(src) {
+  if (state.tutor.evolved) return;
+  state.tutor.milestones = Math.min(3, (state.tutor.milestones || 0) + 1);
+  logAudit('TUTOR_EVO', `Hito ${state.tutor.milestones}/3 (${src})`);
+  if (state.tutor.milestones >= 3) evolveTutorIdentity();
+  saveState();
+}
+
+function evolveTutorIdentity() {
+  const ints = state.profile.interests || [];
+  const mode = state.settings.mode;
+  const htmlDone = getCourseProgress('html').done > 0 || state.profile.compiledOnce;
+  let chosenName = 'Kairo', tag = 'Estratega Adaptativo';
+
+  if (htmlDone || ints.includes('ia')) { chosenName = 'Nexo'; tag = 'Arquitecto Digital & HTML'; }
+  else if (ints.includes('gaming')) { chosenName = 'Vex'; tag = 'Táctico de Misiones'; }
+  else if (ints.includes('diseno') || ints.includes('musica')) { chosenName = 'Lyra'; tag = 'Creativa Estratégica'; }
+  else if (ints.includes('docencia')) { chosenName = 'Sora'; tag = 'Mentora de Claridad'; }
+  else if (mode === 'estricto') { chosenName = 'Aegis'; tag = 'Director de Ejecución'; }
+  else if (ints.includes('fitness')) { chosenName = 'Kael'; tag = 'Impulsor de Disciplina'; }
+  else { chosenName = 'Nova'; tag = 'Compañero de Crecimiento Real'; }
+
+  const intNames = ints.slice(0, 2).map(id => INTEREST_OPTIONS.find(o => o.id === id)?.label || id).join(' y ') || 'Negocios digitales';
+  state.tutor.evolved = true;
+  state.tutor.name = chosenName;
+  state.tutor.personalityTag = tag;
+  state.tutor.learnedTraits = [
+    `Intereses principales: ${intNames}`,
+    `Estilo de mentoría elegido: ${MODES[mode].name}`,
+    `Ruta activa: ${htmlDone ? 'Compilación HTML y Redes' : 'Redes Sociales e IA'}`
+  ];
+
+  pushNotification('✨', `Gracias a ti ahora tengo personalidad y me llamo ${chosenName}.`);
+  logAudit('TUTOR_EVO', `Evolucionó como ${chosenName} (${tag})`);
+  checkAndUnlockBadges();
+  saveState();
+
+  playSFX('awakening');
+  speakText(`Gracias a ti ahora tengo personalidad y me llamo ${chosenName}. Estoy listo para entrenarte.`);
+
+  openModal(`
+    <div style="text-align:center;" class="stack-sm">
+      <div style="display:flex; justify-content:center;">${getMascotSVG(state.settings.mode, 112)}</div>
+      <span class="badge b-violet" style="margin:0 auto;">✨ DESPERTAR DEL TUTOR IA</span>
+      <h2 style="margin:4px 0; font-size:21px; font-weight:900;" class="text-gradient">Gracias a ti ahora tengo personalidad y me llamo ${escapeHtml(chosenName)}</h2>
+      <p style="font-size:13px; color:#cbd5e1; margin:0;">Me adapté a tu progreso real como <strong>${escapeHtml(tag)}</strong>:</p>
+      <div class="glass-soft" style="padding:12px; text-align:left; font-size:12px;">
+        ${state.tutor.learnedTraits.map(t => `<div style="margin:4px 0;">✅ ${escapeHtml(t)}</div>`).join('')}
+      </div>
+      <p style="font-size:11px; color:#94a3b8; margin:0;">🛡️ Firewall psicológico activo: soy una herramienta IA transparente, sin manipulación emocional y puedes editar mis límites o mi nombre en tu Perfil.</p>
+      <button onclick="playSFX('click'); closeModal(); render();" class="btn-neon w-full">¡Vamos con todo, ${escapeHtml(chosenName)}! →</button>
+    </div>
+  `);
+}
+
+/* ============================================================================
+   EVALUADOR ESTRICTO DESDE 0/100 + MODISMOS YUCATECOS + RESGUARDO PSICOLÓGICO
+   ============================================================================ */
+function localEvaluateTask(text, hasImage, lesson, prevAttempts = 0) {
+  const clean = text.trim();
+  const lower = clean.toLowerCase();
+  const words = clean.split(/\s+/).filter(Boolean);
+  const realWords = words.filter(w => !isGibberishWord(w));
+  const keywords = lesson.keywords || [];
+  const hits = keywords.filter(k => lower.includes(k)).length;
+
+  const frustrationRegex = /(no entend[ií]|estoy muy mal|no entiendo|no puedo|me ator[eé]|ayuda|me rindo|frustrad)/i;
+  const evasiveRegex = /(no s[eé]|cualquier cosa|ni idea|prueba|test|hola|nada|equis|blah|asdf)/i;
+  const isFrustrated = frustrationRegex.test(lower);
+  const isEmptyOrTrash = realWords.length < 5 || (words.length > 0 && (realWords.length / words.length) < 0.5) || ((isFrustrated || evasiveRegex.test(lower)) && hits === 0);
+
+  const name = state.profile.name || 'Emprendedor';
+  const mode = state.settings.mode;
+  const passMin = state.master.minPassScore || 70;
+
+  if (isEmptyOrTrash) {
+    const score = 0; // Estricto 0/100
+    const triggerRescue = isFrustrated || prevAttempts >= 2;
+    let fb = '', spoken = '';
+
+    if (triggerRescue) {
+      fb = `Calificación: 0/100.\n\n🛡️ Resguardo de apoyo activado: tranquilo ${name}, si te atoraste o te sientes bloqueado, respira y vamos paso a paso. Copia esta estructura base y cámbiale solo los datos por los de tu negocio:\n👉 ${lesson.miniTemplate}`;
+      spoken = `Tranquilo ${name}, si te atoraste vamos paso a paso. Usa el ejemplo guía de la pantalla para avanzar.`;
+    } else if (mode === 'chistes') {
+      const roasts = [
+        `Oye, ¿por qué estás diciendo tonterías? ¡No ni mergas, güey! Cero pelado (0/100). Escribe algo de verdad.`,
+        `¿Qué me jaló mi cabello? ¡Te asaltan, te bajan y te dejan con la ardilla patinando! 0/100 — aquí no se regalan puntos por entregar aire.`,
+        `¡Mare, ponte trucha, sobrino! 0/100. Oye, no me estás respondiendo nada de la consigna.`
+      ];
+      const pick = roasts[prevAttempts % roasts.length];
+      fb = `${pick}\n\n👉 Guíate con esta base para aprobar ahorita:\n${lesson.miniTemplate}`;
+      spoken = pick;
+    } else if (mode === 'estricto') {
+      fb = `Calificación: 0/100. Sin contenido evaluable. No respondiste la consigna.\n👉 Usa esta estructura exacta y reenvía:\n${lesson.miniTemplate}`;
+      spoken = `Cero de cien. No respondiste la consigna. Corrige y reenvía.`;
+    } else {
+      fb = `Calificación: 0/100. Tranquilo ${name}, veo que todavía no desarrollaste la respuesta. Aquí tienes un ejemplo claro para guiarte:\n👉 ${lesson.miniTemplate}`;
+      spoken = `Cero de cien. Todavía falta desarrollar tu respuesta, revisa el ejemplo guía.`;
+    }
+    return { score, feedback: fb, spoken };
+  }
+
+  let score = 0;
+  score += Math.min(55, hits * 14);
+  if (realWords.length >= 8) score += 10;
+  if (realWords.length >= 16) score += 10;
+  if (realWords.length >= 26) score += 10;
+  if (/[.,:;!?\n]/.test(clean) || /\d/.test(clean)) score += 10;
+  if (hasImage) score += 5;
+  if (hits === 0) score = Math.min(score, 20);
+  score = Math.min(100, Math.max(0, score));
+  const passed = score >= passMin;
+
+  let fb = '', spoken = '';
+  if (mode === 'chistes') {
+    fb = passed
+      ? `¡Mare, ahora sí prendió la ardilla, ${name}! Sacaste ${score}/100. Eso ya tiene estructura real y sirve para ejecutar hoy.`
+      : `¡Bax, vas a medias, sobrino! Sacaste ${score}/100 (mínimo ${passMin}). Ya arrancaste, pero te faltó incluir puntos clave.\n👉 Base: ${lesson.miniTemplate}`;
+    spoken = passed ? `¡Mare, ahora sí prendió la ardilla! Aprobaste con ${score} de cien.` : `Vas a medias con ${score} de cien. Agrega un poco más de detalle.`;
+  } else if (mode === 'estricto') {
+    fb = passed
+      ? `Aprobado: ${score}/100. Entregable sólido y accionable. Pasa a la siguiente lección.`
+      : `Insuficiente: ${score}/100 (mínimo ${passMin}). Incluye los elementos clave pedidos.\n👉 Base: ${lesson.miniTemplate}`;
+    spoken = passed ? `Aprobado con ${score} de cien. Excelente ejecución.` : `Insuficiente, ${score} de cien. Ajusta tu entregable.`;
+  } else {
+    fb = passed
+      ? `¡Excelente trabajo, ${name}! Obtuviste ${score}/100. Aplicaste muy bien los conceptos a tu proyecto.`
+      : `¡Buen intento, ${name}! Obtuviste ${score}/100 (necesitas ${passMin}+). Agrega un par de detalles concretos:\n👉 ${lesson.miniTemplate}`;
+    spoken = passed ? `¡Excelente trabajo ${name}! Aprobaste con ${score} de cien.` : `Buen intento, obtuviste ${score} de cien. Un ajuste más y apruebas.`;
+  }
+  return { score, feedback: fb, spoken };
+}
+
+async function callGeminiOptional(sys, usr) {
+  const key = (state.master.geminiApiKey || '').trim();
+  if (!key || !navigator.onLine) return null;
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: usr }] }], systemInstruction: { parts: [{ text: sys }] } })
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+  } catch (_) { return null; }
+}
+
+function compressImageFile(file, maxW, maxH, quality, cb) {
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * ratio); cv.height = Math.round(img.height * ratio);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      cb(cv.toDataURL('image/jpeg', quality));
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+/* ============================================================================
+   RENDERIZADO DE PANTALLAS
+   ============================================================================ */
+function render() {
+  updateStreak();
+  const root = document.getElementById('appRoot');
+  const tw = document.getElementById('tutorWidget');
+  if (state.screen === 'welcome') { tw.classList.add('hidden'); root.innerHTML = renderWelcome(); }
+  else if (state.screen === 'onboarding') { tw.classList.add('hidden'); root.innerHTML = renderOnboarding(); }
+  else if (state.screen === 'config') { tw.classList.add('hidden'); root.innerHTML = renderConfig(); }
+  else { tw.classList.remove('hidden'); updateTutorVisuals(); root.innerHTML = renderWorkspace(); }
+}
+
+/* PANTALLA 1: BIENVENIDA CON AUDIO PILL Y ACORDE NEÓN AL ENTRAR */
+function renderWelcome() {
+  const hasP = Boolean(state.profile.name);
+  return `
+    <main class="fade-in" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:28px 20px; max-width:560px; margin:0 auto; width:100%; text-align:center;">
+      <div class="w-full">
+        <span class="badge b-cyan" style="letter-spacing:1.5px; margin-bottom:10px;">APP APRENDIZAJE REDES SOCIALES</span>
+        <h1 class="text-gradient" style="font-size:44px; font-weight:900; margin:0 0 8px; line-height:1.1;">BIENVENIDO</h1>
+        <p style="color:var(--muted); font-size:14px; margin:0;">De cero a nivel profesional en Facebook, WhatsApp Business, IA y Compilación HTML</p>
+      </div>
+
+      <div style="margin:18px 0;">${getMascotSVG(state.settings.mode, 148, 'welcomeMascot')}</div>
+
+      <div class="glass pad w-full" style="margin-bottom:16px;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:1.6px; color:#c4b5fd; text-transform:uppercase; margin-bottom:8px;">TU CARRERA COMIENZA</div>
+        <svg viewBox="0 0 360 76" style="width:100%; height:72px;">
+          <defs><linearGradient id="zg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+          <path d="M 80 42 L 122 22 L 158 50 L 198 20 L 236 48 L 278 32" fill="none" stroke="url(#zg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="zigzag-flow"/>
+          <rect x="6" y="22" width="76" height="36" rx="12" fill="#0d1425" stroke="#00f0ff" stroke-width="2"/>
+          <text x="44" y="38" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">Aquí</text>
+          <text x="44" y="50" fill="#00f0ff" font-size="9" font-weight="700" text-anchor="middle">INICIA</text>
+          <rect x="278" y="14" width="76" height="36" rx="12" fill="#0d1425" stroke="#10b981" stroke-width="2"/>
+          <text x="316" y="36" fill="#34d399" font-size="12" font-weight="800" text-anchor="middle">META ★</text>
+        </svg>
+      </div>
+
+      <div class="w-full stack-sm">
+        <div style="display:flex; justify-content:center; margin-bottom:2px;">${renderAudioPill()}</div>
+        <button onclick="startJourneyWithWelcomeFX()" class="btn-neon w-full" style="padding:16px; font-size:16px;">
+          ${hasP ? `🚀 Continuar como ${escapeHtml(state.profile.name)} →` : '🚀 Comenzar mi Carrera →'}
+        </button>
+        ${hasP ? `<button onclick="playSFX('click'); goToScreen('onboarding')" class="btn-dark w-full">✏️ Editar mi perfil inicial</button>` : ''}
+      </div>
+
+      <footer style="margin-top:22px; padding-top:12px; border-top:1px solid var(--border-soft); width:100%;">
+        <button onclick="playSFX('click'); openMasterPinModal()" style="background:transparent; color:#64748b; font-size:12px; font-weight:700; letter-spacing:1.2px;">
+          System Maroh Rēsen v2.2 • Click Master 🔒
+        </button>
+      </footer>
+    </main>
+  `;
+}
+
+function startJourneyWithWelcomeFX() {
+  ensureAudioCtx();
+  playSFX('welcome');
+  const m = document.getElementById('welcomeMascot');
+  if (m) m.classList.add('mascot-burst');
+  const greet = state.profile.name
+    ? `Bienvenido de vuelta, ${state.profile.name}. Vamos a seguir avanzando.`
+    : `Bienvenido a System Maroh Rēsen. Vamos a configurar tu perfil.`;
+  speakText(greet);
+  setTimeout(() => {
+    state.screen = state.profile.name ? 'app' : 'onboarding';
+    saveState(); render();
+  }, 420);
+}
+
+/* PANTALLA 2: ONBOARDING ANTI-BASURA */
+function renderOnboarding() {
+  const p = state.profile;
+  return `
+    <main class="fade-in" style="max-width:740px; width:100%; margin:0 auto; padding:24px 16px;">
+      <div class="glass pad stack">
+        <div class="flex-between">
+          <div class="flex-row" style="gap:14px;">
+            <div>${getMascotSVG('flexible', 68)}</div>
+            <div>
+              <span class="badge b-cyan">👋 SALUDO INICIAL</span>
+              <h2 style="margin:4px 0 2px; font-size:22px; font-weight:900;">¡Hola! Quiero Conocerte</h2>
+              <p style="margin:0; font-size:12px; color:var(--muted);">Elige opciones con íconos animados. Validación anti-basura activa.</p>
+            </div>
+          </div>
+          ${renderAudioPill()}
+        </div>
+
+        <form onsubmit="saveOnboarding(event)" class="stack">
+          <div class="grid-2">
+            <div><label style="font-size:12px; font-weight:700; display:block; margin-bottom:5px;">👤 Nombre real *</label><input id="obName" type="text" value="${escapeHtml(p.name)}" placeholder="Ej. Marco" /><div id="errName" class="err-msg hidden"></div></div>
+            <div><label style="font-size:12px; font-weight:700; display:block; margin-bottom:5px;">🎂 Edad (12–99) *</label><input id="obAge" type="number" min="12" max="99" value="${escapeHtml(p.age)}" placeholder="Ej. 28" /><div id="errAge" class="err-msg hidden"></div></div>
+          </div>
+
+          <div>
+            <label style="font-size:12px; font-weight:700; display:block; margin-bottom:6px;">⚧ Sexo</label>
+            <div class="grid-3">
+              ${GENDER_OPTIONS.map(g => `<button type="button" onclick="playSFX('click'); state.profile.gender='${g.id}'; saveState(); render();" class="pick-card ${p.gender===g.id?'selected':''}"><span class="ico">${g.icon}</span><span>${g.label}</span></button>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="flex-between" style="margin-bottom:8px;">
+              <label style="font-size:12px; font-weight:800; color:var(--cyan);">✨ Gustos / Intereses (Elige al menos 1) *</label>
+              <span class="badge b-violet">${p.interests.length} seleccionados</span>
+            </div>
+            <div class="grid-auto">
+              ${INTEREST_OPTIONS.map(o => `<button type="button" onclick="toggleInterest('${o.id}')" class="pick-card ${p.interests.includes(o.id)?'selected':''}"><span class="ico">${o.icon}</span><span>${o.label}</span></button>`).join('')}
+            </div>
+            <input id="obCustomInt" type="text" value="${escapeHtml(p.customInterest)}" placeholder="+ Otro interés opcional (validado)" style="margin-top:8px;" />
+            <div id="errInterests" class="err-msg hidden"></div>
+          </div>
+
+          <div>
+            <label style="font-size:12px; font-weight:700; display:block; margin-bottom:5px;">📝 Descríbeme tu proyecto o por qué estás aquí (mín. 4 palabras reales) *</label>
+            <textarea id="obBio" rows="3" placeholder="Ej. Tengo un negocio local y quiero dominar redes, IA y compilación HTML...">${escapeHtml(p.bio)}</textarea>
+            <div id="errBio" class="err-msg hidden"></div>
+          </div>
+
+          <div>
+            <label style="font-size:12px; font-weight:800; color:var(--emerald); display:block; margin-bottom:8px;">🎯 3 Metas Claras (Toca las tarjetas con íconos o edita) *</label>
+            <div class="grid-auto" style="margin-bottom:10px;">
+              ${GOAL_PRESETS.map((g, i) => `<button type="button" onclick="applyGoalPreset(${i})" class="pick-card" style="padding:9px;"><span class="ico" style="font-size:20px;">${g.icon}</span><span>${g.text}</span></button>`).join('')}
+            </div>
+            <div class="stack-sm">
+              <input id="obGoal1" type="text" value="${escapeHtml(p.goals[0]||'')}" placeholder="Meta 1..." />
+              <input id="obGoal2" type="text" value="${escapeHtml(p.goals[1]||'')}" placeholder="Meta 2..." />
+              <input id="obGoal3" type="text" value="${escapeHtml(p.goals[2]||'')}" placeholder="Meta 3..." />
+            </div>
+            <div id="errGoals" class="err-msg hidden"></div>
+          </div>
+
+          <div class="flex-row">
+            <button type="button" onclick="playSFX('click'); goToScreen('welcome')" class="btn-dark">← Atrás</button>
+            <button type="submit" class="btn-neon" style="flex:1;">Guardar y Elegir Nivel →</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  `;
+}
+
+function toggleInterest(id) {
+  playSFX('click');
+  const a = state.profile.interests, i = a.indexOf(id);
+  if (i >= 0) a.splice(i, 1); else a.push(id);
+  saveState(); render();
+}
+function applyGoalPreset(idx) {
+  playSFX('click');
+  const t = GOAL_PRESETS[idx].text;
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('obGoal' + i);
+    if (el && !el.value.trim()) { el.value = t; state.profile.goals[i - 1] = t; saveState(); return; }
+  }
+  const el3 = document.getElementById('obGoal3');
+  if (el3) { el3.value = t; state.profile.goals[2] = t; saveState(); }
+}
+function saveOnboarding(e) {
+  e.preventDefault();
+  const nameEl = document.getElementById('obName');
+  const ageEl = document.getElementById('obAge');
+  const bioEl = document.getElementById('obBio');
+  const name = nameEl.value.trim(), age = Number(ageEl.value), customInt = document.getElementById('obCustomInt').value.trim(), bio = bioEl.value.trim();
+  const g1 = document.getElementById('obGoal1').value.trim(), g2 = document.getElementById('obGoal2').value.trim(), g3 = document.getElementById('obGoal3').value.trim();
+
+  let ok = true;
+  const setErr = (errId, inputEl, msg) => {
+    const el = document.getElementById(errId);
+    if (inputEl) inputEl.classList.toggle('input-err', Boolean(msg));
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.classList.remove('hidden'); ok = false; }
+    else { el.textContent = ''; el.classList.add('hidden'); }
+  };
+  setErr('errName', nameEl, validateHumanText(name, 1, 2) ? '' : '⚠️ Escribe un nombre real (sin teclas al azar).');
+  setErr('errAge', ageEl, (age >= 12 && age <= 99) ? '' : '⚠️ Edad válida entre 12 y 99.');
+  const hasInts = state.profile.interests.length > 0 || (customInt && validateHumanText(customInt, 1, 3));
+  setErr('errInterests', null, hasInts ? '' : '⚠️ Selecciona al menos 1 interés o escribe uno real.');
+  setErr('errBio', bioEl, validateHumanText(bio, 4, 15) ? '' : '⚠️ Escribe al menos 4 palabras reales sobre tu proyecto.');
+  setErr('errGoals', null, (validateHumanText(g1, 2, 5) && validateHumanText(g2, 2, 5) && validateHumanText(g3, 2, 5)) ? '' : '⚠️ Define 3 metas reales (toca las sugerencias).');
+
+  if (!ok) {
+    playSFX('error');
+    speakText('Oye, revisa los campos en rojo. No acepto datos basura.');
+    showToast('Revisa los campos marcados en rojo.', 'error');
+    return;
+  }
+
+  state.profile.name = name; state.profile.age = String(age); state.profile.customInterest = customInt;
+  state.profile.bio = bio; state.profile.goals = [g1, g2, g3];
+  logAudit('ONBOARDING', `Perfil validado: ${name}`);
+  playSFX('success');
+  checkAndUnlockBadges();
+  state.screen = 'config';
+  saveState(); render();
+}
+
+/* PANTALLA 3: CONFIGURACIÓN */
+function renderConfig() {
+  return `
+    <main class="fade-in" style="max-width:820px; width:100%; margin:0 auto; padding:24px 16px;">
+      <div class="glass pad stack">
+        <div class="flex-between">
+          <span class="badge b-violet">⚙️ CONFIGURACIÓN INICIAL</span>
+          ${renderAudioPill()}
+        </div>
+        <div style="text-align:center;">
+          <div style="display:flex; justify-content:center; margin-bottom:8px;">${getMascotSVG(state.settings.mode, 94)}</div>
+          <h2 style="margin:0; font-size:24px; font-weight:900;">Ya tenemos todo listo, <span class="text-gradient">${escapeHtml(state.profile.name)}</span></h2>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Elige tu nivel y el modo de tu mentor IA.</p>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:800; color:var(--cyan); text-transform:uppercase; margin-bottom:10px;">1. Nivel de Inicio</div>
+          <div class="grid-3">
+            ${Object.values(LEVELS).map(lv => `<button type="button" onclick="playSFX('click'); state.settings.level='${lv.id}'; saveState(); render();" class="pick-card ${state.settings.level===lv.id?'selected':''}" style="text-align:left; align-items:flex-start; padding:14px;"><span class="ico">${lv.icon}</span><div style="font-size:14px; font-weight:900; color:#fff;">${lv.name}</div><div style="font-size:12px; color:var(--muted);">${lv.desc}</div></button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:800; color:#c4b5fd; text-transform:uppercase; margin-bottom:10px;">2. Modo de Mentoría</div>
+          <div class="grid-3">
+            ${Object.values(MODES).map(m => `<button type="button" onclick="playSFX('click'); state.settings.mode='${m.id}'; saveState(); render(); speakText('${escapeHtml(m.sample)}');" class="pick-card ${state.settings.mode===m.id?'selected':''}" style="text-align:left; align-items:flex-start; padding:14px; justify-content:space-between;"><div><div class="flex-between w-full"><span class="ico">${m.icon}</span><span class="badge b-${m.color}">${m.badge}</span></div><div style="font-size:14px; font-weight:900; color:#fff; margin-top:6px;">${m.name}</div><div style="font-size:12px; color:#cbd5e1; margin-top:4px;">${m.desc}</div></div><div style="font-size:11px; font-style:italic; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px solid var(--border-soft);">"${m.sample}"</div></button>`).join('')}
+          </div>
+        </div>
+        <div class="flex-row">
+          <button type="button" onclick="playSFX('click'); goToScreen('onboarding')" class="btn-dark">← Atrás</button>
+          <button type="button" onclick="enterApp()" class="btn-neon" style="flex:1;">🎓 Entrar a mi Academia →</button>
+        </div>
+      </div>
+    </main>
+  `;
+}
+function enterApp() {
+  playSFX('success');
+  logAudit('CONFIG', `Nivel ${state.settings.level} | Modo ${state.settings.mode}`);
+  state.screen = 'app'; saveState(); render();
+  showToast(`¡Bienvenido, ${state.profile.name}!`, 'success');
+}
+
+/* ============================================================================
+   WORKSPACE PRINCIPAL (5 PESTAÑAS + SELECTOR DE AUDIO EN HEADER)
+   ============================================================================ */
+function renderWorkspace() {
+  const unread = state.notifications.filter(n => !n.read).length;
+  const nav = [
+    { id: 'courses', icon: '🎓', label: 'Cursos' },
+    { id: 'html', icon: '💻', label: 'Compilar HTML' },
+    { id: 'neuro', icon: '🧠', label: 'Neuro & IA' },
+    { id: 'audit', icon: '📊', label: 'Auditoría' },
+    { id: 'profile', icon: '⚙️', label: 'Perfil' }
+  ];
+
+  let body = '';
+  if (state.activeLessonId) body = renderLessonDetail(state.activeLessonId);
+  else if (state.activeTab === 'courses') body = renderCoursesTab();
+  else if (state.activeTab === 'html') body = renderHtmlTab();
+  else if (state.activeTab === 'neuro') body = renderNeuroTab();
+  else if (state.activeTab === 'audit') body = renderAuditTab();
+  else body = renderProfileTab();
+
+  return `
+    <header class="glass mobile-header flex-between">
+      <div class="flex-row" style="gap:7px;">
+        ${getMascotSVG(state.settings.mode, 32)}
+        <div>
+          <div class="text-gradient" style="font-size:12px; font-weight:900;">Maroh Rēsen v2.2</div>
+          <div style="font-size:10px; color:var(--muted);">${escapeHtml(state.profile.name)} • ${MODES[state.settings.mode].icon}</div>
+        </div>
+      </div>
+      <div class="flex-row" style="gap:6px;">
+        ${renderAudioPill()}
+        <button onclick="playSFX('click'); openNotificationsModal()" class="bell-btn">🔔${unread?`<span class="bell-dot">${unread}</span>`:''}</button>
+        <button onclick="playSFX('click'); openExitModal()" class="btn-dark btn-sm">🚪</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="glass pad" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="stack-sm">
+            <div class="flex-row" style="padding-bottom:10px; border-bottom:1px solid var(--border-soft);">
+              ${getMascotSVG(state.settings.mode, 42)}
+              <div style="min-width:0;">
+                <div class="text-gradient" style="font-size:12px; font-weight:900;">System Maroh Rēsen</div>
+                <div style="font-size:11px; color:var(--muted);">${escapeHtml(state.profile.name)} • ${LEVELS[state.settings.level].icon}</div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:center;">${renderAudioPill()}</div>
+            <nav class="stack-sm">
+              ${nav.map(n => `<button onclick="switchTab('${n.id}')" class="nav-btn ${!state.activeLessonId && state.activeTab===n.id?'active':''}"><span>${n.icon}</span><span>${n.label}</span></button>`).join('')}
+            </nav>
+            <div class="glass-soft" style="padding:12px; margin-top:4px;">
+              <div style="font-size:10px; color:var(--muted); text-transform:uppercase;">Tutor IA</div>
+              <div style="font-size:13px; font-weight:800; color:var(--cyan);">${escapeHtml(state.tutor.name)}</div>
+              <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">XP: <strong>${state.profile.xp || 0}</strong> • Prom: <strong>${getAverageScore()}</strong></div>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <div class="flex-row">
+              <button onclick="playSFX('click'); openNotificationsModal()" class="btn-dark btn-sm" style="flex:1;">🔔 Alertas ${unread?`(${unread})`:''}</button>
+              <button onclick="playSFX('click'); openExitModal()" class="btn-rose btn-sm">🚪 Salir</button>
+            </div>
+            <button onclick="playSFX('click'); openMasterPinModal()" class="btn-dark btn-sm w-full">🔒 Click Master (0128)</button>
+          </div>
+        </div>
+      </aside>
+      <main class="main-area fade-in">${body}</main>
+    </div>
+
+    <nav class="glass mobile-nav">
+      ${nav.map(n => `<button onclick="switchTab('${n.id}')" class="m-nav-btn ${!state.activeLessonId && state.activeTab===n.id?'active':''}"><span style="font-size:18px;">${n.icon}</span><span>${n.label}</span></button>`).join('')}
+    </nav>
+  `;
+}
+
+function renderCoursesTab() {
+  const ov = getOverallProgress(), p2Open = isPhase2Unlocked(), latest = state.master.updates[0];
+  return `
+    <div class="stack">
+      <div class="glass pad flex-between">
+        <div>
+          <span class="badge b-cyan">🎓 RUTA PROGRESIVA • 100% OFFLINE</span>
+          <h2 style="margin:6px 0 4px; font-size:22px; font-weight:900;">¡A darle, ${escapeHtml(state.profile.name)}!</h2>
+          <p style="margin:0; font-size:13px; color:var(--muted);">
+            ${state.tutor.evolved ? `Tu Tutor IA <strong>${escapeHtml(state.tutor.name)}</strong> (${escapeHtml(state.tutor.personalityTag)}) te acompaña.` : `Completa ${3 - state.tutor.milestones} hito(s) real(es) para que tu Tutor IA despierte y elija su nombre.`}
+          </p>
+        </div>
+        <div style="min-width:210px; flex:0 1 240px;">
+          <div class="flex-between" style="font-size:12px; margin-bottom:4px;"><span>Avance Global (${ov.done}/${ov.total})</span><strong style="color:var(--cyan);">${ov.pct}%</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ov.pct}%"></div></div>
+        </div>
+      </div>
+
+      ${latest ? `<div class="glass-soft flex-row" style="padding:12px 14px; border-color:rgba(139,92,246,0.4);"><span>✨</span><div style="font-size:12px;"><strong style="color:#c4b5fd;">${escapeHtml(latest.title)} (${latest.date})</strong><div style="color:#cbd5e1;">${escapeHtml(latest.body)}</div></div></div>` : ''}
+
+      <div>
+        <div style="font-size:12px; font-weight:800; color:var(--cyan); text-transform:uppercase; margin-bottom:10px;">📘 Fase 1 — Redes Sociales Profesionales</div>
+        <div class="grid-2">${COURSES.filter(c => c.phase === 1).map(c => renderCourseCard(c, false)).join('')}</div>
+      </div>
+
+      <div>
+        <div class="flex-between" style="margin-bottom:10px;">
+          <span style="font-size:12px; font-weight:800; color:#c4b5fd; text-transform:uppercase;">🤖 Fase 2 — Maestría Avanzada en IA</span>
+          <span class="badge ${p2Open?'b-emerald':'b-rose'}">${p2Open?'🔓 Desbloqueada':'🔒 Completa Fase 1'}</span>
+        </div>
+        ${renderCourseCard(COURSES.find(c => c.id === 'ai'), !p2Open)}
+      </div>
+    </div>
+  `;
+}
+
+function renderHtmlTab() {
+  const c = COURSES.find(x => x.id === 'html');
+  return `
+    <div class="stack">
+      <div class="glass pad">
+        <span class="badge b-amber">💻 TALLER DEDICADO • SIEMPRE DESBLOQUEADO</span>
+        <h2 style="margin:6px 0 4px; font-size:22px; font-weight:900;">Aprende a Compilar HTML desde Cero</h2>
+        <p style="margin:0; font-size:13px; color:#cbd5e1;">Domina cómo funciona un archivo HTML, qué herramientas usar en celular/PC, prueba el Mini Compilador en Vivo y apóyate en la IA sin perder el control.</p>
+      </div>
+      ${renderCourseCard(c, false)}
+    </div>
+  `;
+}
+
+function renderCourseCard(course, locked) {
+  const prog = getCourseProgress(course.id);
+  return `
+    <div class="glass pad stack-sm" style="${locked?'opacity:0.75;':''}">
+      <div class="flex-between">
+        <div class="flex-row"><span style="font-size:28px;">${course.icon}</span><div><div style="font-size:16px; font-weight:900;">${course.title}</div><div style="font-size:12px; color:var(--muted);">${course.subtitle}</div></div></div>
+        <div style="text-align:right;"><div style="font-size:18px; font-weight:900; color:var(--cyan);">${prog.pct}%</div><div style="font-size:11px; color:var(--muted);">${prog.done}/${prog.total}</div></div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${prog.pct}%; background:${course.accent};"></div></div>
+      <div class="stack-sm">
+        ${course.lessons.map(l => {
+          const lp = state.progress[l.id], done = lp?.completed;
+          return `<button ${locked?'disabled':`onclick="openLesson('${l.id}')"`} class="quiz-opt ${done?'opt-correct':''}" style="padding:11px 12px;">
+            <div class="flex-row" style="gap:9px;"><span style="font-size:18px;">${l.icon}</span><div><div style="font-size:13px; font-weight:800;">${l.title}</div><div style="font-size:11px; color:var(--muted);">${l.stage} • ${l.duration} ${typeof lp?.score==='number'?`• Nota: ${lp.score}/100`:''}</div></div></div>
+            <span>${locked?'🔒':done?'✅':'▶'}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* DETALLE DE LECCIÓN + BOTONES ESCUCHAR + MINI COMPILADOR */
+function renderLessonDetail(lessonId) {
+  const found = findLessonById(lessonId);
+  if (!found) return '';
+  const { course, lesson } = found;
+  const lp = state.progress[lesson.id] || {};
+  const passMin = state.master.minPassScore || 70;
+
+  return `
+    <div class="stack" style="max-width:860px; margin:0 auto;">
+      <div class="flex-between">
+        <button onclick="playSFX('click'); closeLesson()" class="btn-dark btn-sm">← Volver</button>
+        <button onclick="speakLessonSummary('${lesson.id}')" class="btn-audio">🔊 Escuchar Resumen</button>
+      </div>
+      <div class="glass pad stack">
+        <div>
+          <span class="badge b-violet">${course.icon} ${course.title} • ${lesson.stage}</span>
+          <h2 style="margin:8px 0 6px; font-size:22px; font-weight:900;">${lesson.icon} ${lesson.title}</h2>
+          <p style="margin:0; font-size:14px; color:#cbd5e1;">${lesson.summary}</p>
+        </div>
+
+        <div class="glass-soft" style="padding:10px;">${getLessonSVG(lesson.svgType)}</div>
+
+        <div class="stack-sm">
+          <div style="font-size:12px; font-weight:800; color:var(--cyan); text-transform:uppercase;">📖 Lectura y Guía Paso a Paso</div>
+          ${lesson.steps.map((s, i) => `<div class="glass-soft" style="padding:12px; display:flex; gap:10px; font-size:13px;"><span class="badge b-cyan" style="height:24px; flex-shrink:0;">${i+1}</span><span>${s}</span></div>`).join('')}
+        </div>
+
+        <div style="padding:14px; border-radius:16px; background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(139,92,246,0.16)); border:1px solid rgba(245,158,11,0.45);">
+          <div style="font-size:12px; font-weight:900; color:#fcd34d; margin-bottom:4px;">⚡ LO QUE OTROS NO TE ENSEÑAN</div>
+          <div style="font-size:13px;">${lesson.secretEdge}</div>
+        </div>
+
+        ${lesson.hasSandbox ? `
+          <div class="glass-soft pad stack-sm" style="border-color:rgba(0,240,255,0.42);">
+            <div class="flex-between">
+              <div style="font-size:13px; font-weight:900; color:var(--cyan);">⚡ Mini Compilador HTML en Vivo</div>
+              <div class="flex-row" style="gap:6px;">
+                <button onclick="runLiveCompiler()" class="btn-neon btn-sm">▶ Compilar y Ver</button>
+                <button onclick="resetLiveCompiler()" class="btn-dark btn-sm">🔄 Reiniciar</button>
+                <button onclick="downloadSandboxHTML()" class="btn-emerald btn-sm">⬇ Descargar .html</button>
+              </div>
+            </div>
+            <textarea id="htmlSandboxInput" rows="11" class="code-editor">${escapeHtml(state.sandboxCode)}</textarea>
+            <iframe id="htmlSandboxFrame" class="preview-frame" sandbox="allow-scripts" srcdoc="${escapeHtml(state.sandboxCode)}"></iframe>
+          </div>
+        ` : ''}
+
+        <div class="glass-soft pad stack">
+          <div style="font-size:12px; font-weight:800; color:var(--emerald); text-transform:uppercase;">🧠 Retos de Recuperación Activa</div>
+          ${lesson.quizzes.map((qz, qIdx) => {
+            const selIdx = lp.quizSelected ? lp.quizSelected[qIdx] : undefined;
+            const answered = typeof selIdx === 'number';
+            const isRight = answered && selIdx === qz.correct;
+            return `
+              <div class="stack-sm" style="padding-bottom:12px; border-bottom:1px solid var(--border-soft);">
+                <div style="font-size:14px; font-weight:800;">${qIdx+1}. ${qz.q}</div>
+                ${qz.options.map((op, oIdx) => {
+                  let cls = '', tag = '';
+                  if (answered && selIdx === oIdx) {
+                    cls = isRight ? 'opt-correct' : 'opt-wrong';
+                    tag = isRight ? '<span class="badge b-emerald">✓ Correcta</span>' : '<span class="badge b-rose">✕ Incorrecta</span>';
+                  }
+                  return `<button onclick="answerQuiz('${lesson.id}',${qIdx},${oIdx})" class="quiz-opt ${cls}"><span class="flex-row" style="gap:8px;"><span style="font-size:18px;">${op.icon}</span><span>${op.text}</span></span>${tag}</button>`;
+                }).join('')}
+                ${answered ? `<div style="font-size:12px; font-weight:600; color:${isRight?'#6ee7b7':'#fda4af'};">${isRight ? '💡 ' + qz.explain : '🔁 Pista: revisa la lectura de arriba e intenta otra opción.'}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="glass-soft pad stack-sm" style="border-color:rgba(0,240,255,0.35);">
+          <div class="flex-between">
+            <div style="font-size:12px; font-weight:900; color:var(--cyan); text-transform:uppercase;">📝 Tarea Práctica Evaluable (Mínimo ${passMin}/100)</div>
+            <span class="badge b-amber">${MODES[state.settings.mode].icon} ${MODES[state.settings.mode].name}</span>
+          </div>
+          <p style="margin:0; font-size:13px;">${lesson.taskPrompt}</p>
+          <textarea id="taskSubmission" rows="4" placeholder="Escribe aquí tu entregable real (respuestas vacías o evasivas = 0/100)...">${escapeHtml(lp.submission || '')}</textarea>
+          <div class="flex-between">
+            <label class="btn-dark btn-sm" style="cursor:pointer;">📎 Subir captura (opcional)<input type="file" accept="image/*" onchange="handleEvidenceUpload(event,'${lesson.id}')" class="hidden" /></label>
+            <button id="gradeBtn" onclick="gradeTask('${lesson.id}')" class="btn-neon">✨ Calificar Tarea</button>
+          </div>
+          <div id="evidencePreviewBox" class="${lp.imagePreview?'':'hidden'}"><img id="evidencePreviewImg" src="${lp.imagePreview||''}" style="max-height:160px; border-radius:12px; border:1px solid var(--border);" /></div>
+          ${lp.feedback ? `
+            <div style="padding:14px; border-radius:14px; background:${lp.completed?'rgba(16,185,129,0.14)':'rgba(244,63,94,0.14)'}; border:1px solid ${lp.completed?'rgba(16,185,129,0.5)':'rgba(244,63,94,0.5)'};">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <strong style="font-size:12px; color:${lp.completed?'#6ee7b7':'#fda4af'};">${lp.completed?'✅ LECCIÓN APROBADA':'⚠️ CORRIGE Y REENVÍA'}</strong>
+                <div class="flex-row" style="gap:8px;">
+                  <button onclick="speakFeedback('${lesson.id}')" class="btn-audio" style="padding:4px 9px; font-size:11px;">🔊 Escuchar</button>
+                  <strong style="font-size:16px;">${lp.score}/100</strong>
+                </div>
+              </div>
+              <div style="font-size:13px; white-space:pre-line;">${escapeHtml(lp.feedback)}</div>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function speakLessonSummary(lessonId) {
+  const f = findLessonById(lessonId); if (!f) return;
+  speakText(`${f.lesson.title}. ${f.lesson.summary}. Lo que otros no te enseñan: ${f.lesson.secretEdge}`, true);
+}
+function speakFeedback(lessonId) {
+  const fb = state.progress[lessonId]?.feedback;
+  if (fb) speakText(fb, true);
+}
+
+function runLiveCompiler() {
+  const code = document.getElementById('htmlSandboxInput').value;
+  state.sandboxCode = code;
+  const firstTime = !state.profile.compiledOnce;
+  state.profile.compiledOnce = true;
+  saveState();
+  const fr = document.getElementById('htmlSandboxFrame');
+  if (fr) fr.srcdoc = code;
+  playSFX('success');
+  if (firstTime) { recordTutorMilestone('Primera compilación HTML'); checkAndUnlockBadges(); }
+  showToast('⚡ Código compilado en vivo.', 'success');
+}
+function resetLiveCompiler() {
+  playSFX('click');
+  state.sandboxCode = DEFAULT_SANDBOX_HTML; saveState();
+  const ta = document.getElementById('htmlSandboxInput'); if (ta) ta.value = DEFAULT_SANDBOX_HTML;
+  const fr = document.getElementById('htmlSandboxFrame'); if (fr) fr.srcdoc = DEFAULT_SANDBOX_HTML;
+  showToast('🔄 Código reiniciado.', 'info');
+}
+function downloadSandboxHTML() {
+  playSFX('success');
+  const code = document.getElementById('htmlSandboxInput')?.value || state.sandboxCode;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], { type: 'text/html' })); a.download = 'mi_primera_app.html'; a.click();
+  showToast('⬇ Archivo mi_primera_app.html descargado.', 'success');
+}
+
+function answerQuiz(lessonId, qIdx, oIdx) {
+  const found = findLessonById(lessonId); if (!found) return;
+  if (!state.progress[lessonId]) state.progress[lessonId] = {};
+  const lp = state.progress[lessonId];
+  if (!lp.quizSelected) lp.quizSelected = {};
+  if (!lp.quizCorrectMap) lp.quizCorrectMap = {};
+  lp.quizSelected[qIdx] = oIdx;
+  const ok = oIdx === found.lesson.quizzes[qIdx].correct;
+  const wasRight = lp.quizCorrectMap[qIdx];
+  lp.quizCorrectMap[qIdx] = ok;
+
+  if (ok) {
+    playSFX('success');
+    if (!wasRight) {
+      state.profile.xp = (state.profile.xp || 0) + 20;
+      logAudit('QUIZ', `Acierto Q${qIdx+1} en ${found.lesson.title}`);
+      recordTutorMilestone('Quiz dominado');
+      checkAndUnlockBadges();
+      showToast('✅ ¡Correcto! +20 XP', 'success');
+      speakText('¡Correcto! Bien hecho.');
+    }
+  } else {
+    playSFX('error');
+    const msg = state.settings.mode === 'chistes' ? '¡Neeeel, sobrino! Esa no es, prueba otra.' : 'Incorrecta, revisa la lectura e intenta de nuevo.';
+    showToast('❌ ' + msg, 'warn');
+    speakText(msg);
+  }
+  saveState(); render();
+}
+
+function handleEvidenceUpload(ev, lessonId) {
+  const f = ev.target.files?.[0]; if (!f) return;
+  compressImageFile(f, 720, 720, 0.72, data => {
+    if (!state.progress[lessonId]) state.progress[lessonId] = {};
+    state.progress[lessonId].imagePreview = data; saveState();
+    const b = document.getElementById('evidencePreviewBox'), im = document.getElementById('evidencePreviewImg');
+    if (b && im) { im.src = data; b.classList.remove('hidden'); }
+    playSFX('click');
+    showToast('📎 Evidencia comprimida.', 'success');
+  });
+}
+
+async function gradeTask(lessonId) {
+  const found = findLessonById(lessonId); if (!found) return;
+  const text = (document.getElementById('taskSubmission')?.value || '').trim();
+  const lp = state.progress[lessonId] || {};
+  const prevAttempts = lp.attempts || 0;
+  const passMin = state.master.minPassScore || 70;
+
+  let res = localEvaluateTask(text, Boolean(lp.imagePreview), found.lesson, prevAttempts);
+  if (res.score > 0 && state.master.geminiApiKey && navigator.onLine) {
+    const btn = document.getElementById('gradeBtn'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Evaluando...'; }
+    const raw = await callGeminiOptional(`Eres ${state.tutor.name}. Modo: ${MODES[state.settings.mode].desc}. Responde SOLO JSON {"score":0-100,"feedback":"max 65 palabras"}`, `Consigna: ${found.lesson.taskPrompt}\nEntregable: "${text}"`);
+    if (raw) { try { const p = JSON.parse(raw.replace(/```json|```/g, '').trim()); if (typeof p.score === 'number' && p.feedback) res = { ...p, spoken: p.feedback }; } catch (_) {} }
+  }
+
+  const attempts = prevAttempts + 1;
+  const completed = res.score >= passMin;
+  const wasCompleted = Boolean(lp.completed);
+  state.progress[lessonId] = { ...lp, submission: text, score: res.score, feedback: res.feedback, attempts, completed, lastReviewed: new Date().toISOString() };
+
+  if (completed) {
+    playSFX('success');
+    if (!wasCompleted) { state.profile.xp = (state.profile.xp || 0) + 40; recordTutorMilestone('Tarea aprobada'); }
+  } else {
+    playSFX('error');
+    if (res.score > 0) recordTutorMilestone('Intento real de tarea');
+  }
+  speakText(res.spoken || res.feedback);
+
+  state.neuro.frictionIndex = Math.min(100, (state.neuro.frictionIndex || 50) + (completed ? 6 : 2));
+  if (!completed && attempts >= 2 && !state.systemRecommendations.some(r => r.lessonId === lessonId && !r.applied)) {
+    state.systemRecommendations.unshift({ id: 'rec-' + Date.now(), lessonId, title: `Refuerzo en "${found.lesson.title}"`, detail: `${attempts} intentos, nota ${res.score}/100.`, applied: false, ts: new Date().toISOString() });
+  }
+  logAudit('EVALUACION', `${found.lesson.title}: ${res.score}/100`);
+  checkAndUnlockBadges(); saveState(); render();
+  showToast(completed ? `✅ ¡Aprobada con ${res.score}/100!` : `Nota: ${res.score}/100.`, completed ? 'success' : 'warn');
+}
+
+/* ============================================================================
+   PESTAÑA 3: NEURO & IA
+   ============================================================================ */
+function renderNeuroTab() {
+  const completed = [];
+  COURSES.forEach(c => c.lessons.forEach(l => { if (state.progress[l.id]?.completed) completed.push(l); }));
+  return `
+    <div class="stack">
+      <div class="glass pad flex-between">
+        <div><span class="badge b-cyan">🧠 MOTOR DE AUTOAPRENDIZAJE</span><h2 style="margin:6px 0 4px; font-size:20px; font-weight:900;">Neuropsicología y Fricción Productiva</h2></div>
+        <div class="glass-soft" style="padding:10px 16px; text-align:center;"><div style="font-size:10px; color:var(--cyan); font-weight:800;">ÍNDICE APRENDIZAJE</div><div style="font-size:24px; font-weight:900;">${state.neuro.frictionIndex}%</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="glass pad stack-sm"><span class="badge b-cyan" style="align-self:flex-start;">1. Recuperación Activa</span><h3 style="margin:0; font-size:16px;">Explica sin copiar</h3><p style="margin:0; font-size:13px; color:#cbd5e1;">Redactar tu propia bio o compilar tu primer bloque HTML consolida la memoria a largo plazo.</p></div>
+        <div class="glass pad stack-sm"><span class="badge b-violet" style="align-self:flex-start;">2. Fricción Productiva</span><h3 style="margin:0; font-size:16px;">El esfuerzo crea dominio</h3><p style="margin:0; font-size:13px; color:#cbd5e1;">Corregir un entregable o depurar un error HTML fortalece tu criterio técnico real.</p></div>
+        <div class="glass pad stack-sm">
+          <span class="badge b-emerald" style="align-self:flex-start;">3. Enfoque y Regla de 2 Minutos</span>
+          <div class="grid-2">
+            <div><label style="font-size:12px;">Enfoque: <strong id="focusVal">${state.neuro.focusLevel}/10</strong></label><input type="range" min="1" max="10" value="${state.neuro.focusLevel}" oninput="state.neuro.focusLevel=Number(this.value); saveState(); document.getElementById('focusVal').textContent=this.value+'/10';" /></div>
+            <div><label style="font-size:12px;">Energía: <strong id="energyVal">${state.neuro.energyLevel}/10</strong></label><input type="range" min="1" max="10" value="${state.neuro.energyLevel}" oninput="state.neuro.energyLevel=Number(this.value); saveState(); document.getElementById('energyVal').textContent=this.value+'/10';" /></div>
+          </div>
+          <div class="glass-soft flex-between" style="padding:12px;">
+            <div><div style="font-size:11px; color:var(--muted);">Temporizador 2 Min</div><div id="twoMinDisplay" style="font-size:22px; font-weight:900; color:var(--cyan);">02:00</div></div>
+            <div class="flex-row"><button onclick="startTwoMinTimer()" class="btn-neon btn-sm">▶ Iniciar</button><button onclick="resetTwoMinTimer()" class="btn-dark btn-sm">↺ Reset</button></div>
+          </div>
+        </div>
+        <div class="glass pad stack-sm">
+          <span class="badge b-amber" style="align-self:flex-start;">4. Sesgos Cognitivos y Repaso Espaciado</span>
+          <p style="margin:0; font-size:12px; color:#cbd5e1;">Prueba Social, Anclaje de Precio y Escasez Honesta multiplican tus cierres en WhatsApp y Facebook.</p>
+          ${completed.length ? completed.slice(0,3).map(l => `<div class="glass-soft flex-between" style="padding:8px 10px; font-size:12px;"><span>${l.icon} ${escapeHtml(l.title)}</span><button onclick="openLesson('${l.id}')" class="btn-dark btn-sm">Repasar</button></div>`).join('') : '<div style="font-size:12px; color:var(--muted);">Aprueba tu primera lección para llenar tu cola de repaso.</div>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function startTwoMinTimer() {
+  playSFX('click');
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    const d = document.getElementById('twoMinDisplay');
+    if (d) d.textContent = `${String(Math.floor(timerSeconds/60)).padStart(2,'0')}:${String(timerSeconds%60).padStart(2,'0')}`;
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval); timerInterval = null;
+      state.profile.timerCompleted = true;
+      playSFX('timer');
+      speakText('¡Dos minutos completados! Ya rompiste la inercia.');
+      recordTutorMilestone('Temporizador 2 min');
+      checkAndUnlockBadges();
+      showToast('🔔 ¡2 minutos completados!', 'success');
+    }
+  }, 1000);
+}
+function resetTwoMinTimer() { playSFX('click'); if (timerInterval) clearInterval(timerInterval); timerInterval = null; timerSeconds = 120; const d = document.getElementById('twoMinDisplay'); if (d) d.textContent = '02:00'; }
+
+/* ============================================================================
+   PESTAÑA 4: AUDITORÍA
+   ============================================================================ */
+function renderRadial(label, pct, color) {
+  const r = 32, c = 2 * Math.PI * r, off = c - (pct / 100) * c;
+  return `<div class="glass-soft" style="padding:12px; text-align:center;">
+    <svg width="80" height="80" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="${r}" stroke="#1e293b" stroke-width="7" fill="none"/>
+      <circle cx="40" cy="40" r="${r}" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 40 40)"/>
+      <text x="40" y="45" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">${pct}%</text>
+    </svg>
+    <div style="font-size:11px; font-weight:700; margin-top:4px;">${label}</div>
+  </div>`;
+}
+function renderAuditTab() {
+  return `
+    <div class="stack">
+      <div class="glass pad stack-sm">
+        <span class="badge b-cyan" style="align-self:flex-start;">📊 RESUMEN EJECUTIVO</span>
+        <h2 style="margin:0; font-size:20px; font-weight:900;">Métricas de Avance Real</h2>
+        <div class="grid-5">
+          ${renderRadial('📘 Facebook', getCourseProgress('fb').pct, '#38bdf8')}
+          ${renderRadial('💬 WhatsApp', getCourseProgress('wa').pct, '#10b981')}
+          ${renderRadial('🤖 IA', getCourseProgress('ai').pct, '#a78bfa')}
+          ${renderRadial('💻 HTML', getCourseProgress('html').pct, '#f59e0b')}
+          ${renderRadial('⭐ Promedio', getAverageScore(), '#f43f5e')}
+        </div>
+      </div>
+      <div class="glass pad stack-sm">
+        <div style="font-size:12px; font-weight:800; color:var(--emerald); text-transform:uppercase;">🎯 Tus 3 Metas Claras</div>
+        ${state.profile.goals.map((g, i) => `<label class="glass-soft flex-row" style="padding:12px; cursor:pointer;"><input type="checkbox" style="width:18px; height:18px;" ${state.profile.goalsDone[i]?'checked':''} onchange="toggleGoal(${i})" /><span style="font-size:13px; ${state.profile.goalsDone[i]?'text-decoration:line-through; color:#64748b;':''}">${escapeHtml(g || 'Meta ' + (i+1))}</span></label>`).join('')}
+      </div>
+      <div class="grid-2">
+        <div class="glass pad stack-sm">
+          <div style="font-size:12px; font-weight:800; color:var(--cyan);">💬 Enviar Feedback al Creador</div>
+          <form onsubmit="submitUserFeedback(event)" class="stack-sm">
+            <select id="fbRating"><option value="5">⭐⭐⭐⭐⭐ Excelente</option><option value="4">⭐⭐⭐⭐ Muy bueno</option><option value="3">⭐⭐⭐ Puede mejorar</option></select>
+            <textarea required id="fbText" rows="3" placeholder="¿Qué mejorarías o qué tema nuevo quieres?"></textarea>
+            <button type="submit" class="btn-neon w-full">Enviar Feedback</button>
+          </form>
+        </div>
+        <div class="glass pad stack-sm">
+          <div style="font-size:12px; font-weight:800; color:#c4b5fd;">🤖 Recomendaciones Auto-generadas</div>
+          ${state.systemRecommendations.length ? state.systemRecommendations.slice(0,3).map(r => `<div class="glass-soft" style="padding:10px; font-size:12px;"><strong>${escapeHtml(r.title)}</strong><div style="color:var(--muted);">${escapeHtml(r.detail)}</div></div>`).join('') : '<p style="font-size:12px; color:var(--muted); margin:0;">Sin cuellos de botella críticos detectados.</p>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function toggleGoal(i) {
+  state.profile.goalsDone[i] = !state.profile.goalsDone[i];
+  if (state.profile.goalsDone[i]) { playSFX('success'); recordTutorMilestone('Meta cumplida'); }
+  else playSFX('click');
+  checkAndUnlockBadges(); saveState(); render();
+}
+function submitUserFeedback(e) {
+  e.preventDefault();
+  const txt = document.getElementById('fbText').value.trim(); if (!txt) return;
+  state.userFeedback.unshift({ id: 'ufb-' + Date.now(), user: state.profile.name, rating: document.getElementById('fbRating').value, text: txt, ts: new Date().toISOString() });
+  logAudit('FEEDBACK', 'Feedback enviado'); playSFX('success'); saveState(); render(); showToast('¡Feedback guardado en Click Master!', 'success');
+}
+
+/* ============================================================================
+   PESTAÑA 5: PERFIL PRO, PNG COMPARTIBLE, HAPTICS Y RESPALDO DRIVE
+   ============================================================================ */
+function renderProfileTab() {
+  const p = state.profile, ov = getOverallProgress();
+  const preset = BANNER_PRESETS.find(b => b.id === p.bannerPreset) || BANNER_PRESETS[0];
+  const bannerStyle = p.bannerData ? `background-image:url('${p.bannerData}');` : `background:${preset.css};`;
+  const goalsDone = p.goalsDone.filter(Boolean).length;
+
+  return `
+    <div class="stack" style="max-width:920px; margin:0 auto;">
+      <div class="glass pad stack-sm">
+        <div class="banner-box" style="${bannerStyle}">
+          <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(6,9,19,0.85), transparent);"></div>
+          <label class="btn-dark btn-sm" style="position:absolute; top:10px; right:10px; cursor:pointer;">🖼️ Cambiar Banner<input type="file" accept="image/*" onchange="uploadBanner(event)" class="hidden" /></label>
+        </div>
+        <div class="flex-between" style="margin-top:-42px; padding:0 8px; position:relative; z-index:2;">
+          <div class="flex-row" style="align-items:flex-end; gap:14px;">
+            <div class="avatar-ring">${p.avatarData ? `<img src="${p.avatarData}" alt="Avatar" />` : getMascotSVG(state.settings.mode, 72)}</div>
+            <div style="padding-bottom:4px;">
+              <h2 style="margin:0; font-size:22px; font-weight:900;">${escapeHtml(p.name)}</h2>
+              <div style="font-size:12px; color:var(--muted);">${escapeHtml(p.age)} años • ${LEVELS[state.settings.level].icon} ${LEVELS[state.settings.level].name} • Tutor: <strong style="color:var(--cyan);">${escapeHtml(state.tutor.name)}</strong></div>
+            </div>
+          </div>
+          <label class="btn-dark btn-sm" style="cursor:pointer;">📷 Foto Perfil<input type="file" accept="image/*" onchange="uploadAvatar(event)" class="hidden" /></label>
+        </div>
+        <div class="flex-row" style="gap:6px; margin-top:4px;">
+          <span style="font-size:11px; color:var(--muted);">Fondos rápidos:</span>
+          ${BANNER_PRESETS.map(b => `<button onclick="playSFX('click'); setBannerPreset('${b.id}')" class="btn-dark btn-sm" style="background:${b.css}; border-color:${p.bannerPreset===b.id && !p.bannerData?'#00f0ff':'transparent'};">${b.name}</button>`).join('')}
+        </div>
+        <div class="grid-5" style="margin-top:8px;">
+          <div class="glass-soft" style="padding:10px; text-align:center;"><div style="font-size:18px; font-weight:900; color:var(--cyan);">${ov.done}/${ov.total}</div><div style="font-size:10px; color:var(--muted);">Lecciones</div></div>
+          <div class="glass-soft" style="padding:10px; text-align:center;"><div style="font-size:18px; font-weight:900; color:var(--emerald);">${getAverageScore()}</div><div style="font-size:10px; color:var(--muted);">Promedio</div></div>
+          <div class="glass-soft" style="padding:10px; text-align:center;"><div style="font-size:18px; font-weight:900; color:var(--amber);">🔥 ${p.streakDays}d</div><div style="font-size:10px; color:var(--muted);">Racha</div></div>
+          <div class="glass-soft" style="padding:10px; text-align:center;"><div style="font-size:18px; font-weight:900; color:#c4b5fd;">${p.xp || 0} XP</div><div style="font-size:10px; color:var(--muted);">XP Real</div></div>
+          <div class="glass-soft" style="padding:10px; text-align:center;"><div style="font-size:18px; font-weight:900; color:#fda4af;">${goalsDone}/3</div><div style="font-size:10px; color:var(--muted);">Metas</div></div>
+        </div>
+        <div class="flex-row" style="margin-top:6px;">
+          <button onclick="playSFX('click'); openShareCardModal()" class="btn-neon" style="flex:1;">📸 Compartir en Redes (PNG)</button>
+          <button onclick="playSFX('click'); downloadDailyReminderICS()" class="btn-dark">📅 Recordatorio (.ics)</button>
+        </div>
+      </div>
+
+      <!-- 10 INSIGNIAS -->
+      <div class="glass pad stack-sm">
+        <div class="flex-between"><div style="font-size:13px; font-weight:900; color:var(--amber);">🏆 INSIGNIAS POR LOGROS REALES</div><span class="badge b-amber">${state.badges.length}/${BADGES_DEF.length}</span></div>
+        <div class="grid-auto">
+          ${BADGES_DEF.map(b => {
+            const has = state.badges.includes(b.id);
+            return `<div class="glass-soft" style="padding:12px; text-align:center; opacity:${has?1:0.38}; border-color:${has?'rgba(245,158,11,0.5)':'var(--border-soft)'};"><div style="font-size:26px;">${b.icon}</div><div style="font-size:12px; font-weight:800; margin-top:4px;">${b.name}</div><div style="font-size:10px; color:var(--muted); margin-top:2px;">${b.desc}</div></div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- RESPALDO GOOGLE DRIVE -->
+      <div class="glass pad stack-sm" style="border-color:rgba(16,185,129,0.42);">
+        <div class="flex-between">
+          <div style="font-size:13px; font-weight:900; color:var(--emerald);">☁️ Respaldo y Restauración (Google Drive / Archivos)</div>
+          <span style="font-size:11px; color:var(--muted);">${state.lastBackupAt ? 'Último: ' + new Date(state.lastBackupAt).toLocaleString() : 'Sin respaldo aún'}</span>
+        </div>
+        <p style="margin:0; font-size:12px; color:#cbd5e1;">Guarda tu progreso, foto, banner, insignias y memoria del Tutor IA en JSON. Envía el archivo directo a tu Google Drive o restáuralo cuando quieras.</p>
+        <div class="grid-2">
+          <button onclick="backupToDriveOrDevice()" class="btn-emerald w-full">☁️ Guardar Respaldo en Drive / Dispositivo</button>
+          <label class="btn-dark w-full" style="cursor:pointer;">📥 Restaurar desde Drive / Archivos<input type="file" accept="application/json,.json" onchange="restoreFromBackup(event)" class="hidden" /></label>
+        </div>
+      </div>
+
+      <!-- AJUSTES, AUDIO/HAPTICS Y SALIR -->
+      <div class="glass pad stack-sm">
+        <div class="grid-2">
+          <div><label style="font-size:12px; font-weight:700; color:var(--cyan);">Nivel</label><select onchange="playSFX('click'); state.settings.level=this.value; saveState(); render();">${Object.values(LEVELS).map(l=>`<option value="${l.id}" ${state.settings.level===l.id?'selected':''}>${l.icon} ${l.name}</option>`).join('')}</select></div>
+          <div><label style="font-size:12px; font-weight:700; color:#c4b5fd;">Modo de Mentoría</label><select onchange="playSFX('click'); state.settings.mode=this.value; saveState(); render();">${Object.values(MODES).map(m=>`<option value="${m.id}" ${state.settings.mode===m.id?'selected':''}>${m.icon} ${m.name} (${m.badge})</option>`).join('')}</select></div>
+        </div>
+        <div class="glass-soft flex-between" style="padding:12px;">
+          <label class="flex-row" style="font-size:13px; font-weight:700; cursor:pointer;">
+            <input type="checkbox" style="width:18px; height:18px;" ${state.settings.haptics?'checked':''} onchange="state.settings.haptics=this.checked; saveState(); if(this.checked) triggerHaptic('success');" />
+            📳 Vibración táctil en Android (Haptics)
+          </label>
+          ${renderAudioPill()}
+        </div>
+        <div class="flex-row" style="margin-top:4px;">
+          <button onclick="playSFX('click'); openTutorGuardrailsModal()" class="btn-dark btn-sm">🛡️ Límites y Memoria de ${escapeHtml(state.tutor.name)}</button>
+          <button onclick="playSFX('click'); goToScreen('onboarding')" class="btn-dark btn-sm">✏️ Editar Perfil</button>
+          <button onclick="playSFX('click'); openMasterPinModal()" class="btn-dark btn-sm">🔒 Click Master</button>
+          <button onclick="playSFX('click'); openExitModal()" class="btn-rose btn-sm">🚪 Salir</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function uploadAvatar(ev) {
+  const f = ev.target.files?.[0]; if (!f) return;
+  compressImageFile(f, 320, 320, 0.78, data => { state.profile.avatarData = data; saveState(); playSFX('success'); render(); showToast('📷 Foto de perfil guardada.', 'success'); });
+}
+function uploadBanner(ev) {
+  const f = ev.target.files?.[0]; if (!f) return;
+  compressImageFile(f, 960, 420, 0.75, data => { state.profile.bannerData = data; saveState(); playSFX('success'); render(); showToast('🖼️ Banner guardado.', 'success'); });
+}
+function setBannerPreset(id) { state.profile.bannerData = ''; state.profile.bannerPreset = id; saveState(); render(); }
+
+/* TARJETA PNG COMPARTIBLE */
+function openShareCardModal() {
+  openModal(`
+    <div class="stack-sm" style="text-align:center;">
+      <h3 style="margin:0; font-weight:900;">📸 Tarjeta de Logros para Redes</h3>
+      <canvas id="shareCanvas" width="900" height="1200" style="width:100%; max-width:330px; margin:0 auto; border-radius:16px; border:1px solid var(--border);"></canvas>
+      <div class="flex-row">
+        <button onclick="downloadSharePNG()" class="btn-neon" style="flex:1;">⬇ Descargar Imagen PNG</button>
+        <button onclick="sharePNGNative()" class="btn-emerald" style="flex:1;">📤 Compartir en Redes</button>
+      </div>
+      <button onclick="playSFX('click'); closeModal()" class="btn-dark btn-sm">Cerrar</button>
+    </div>
+  `);
+  drawShareCard();
+}
+function drawShareCard() {
+  const cv = document.getElementById('shareCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), p = state.profile, ov = getOverallProgress();
+  const g = ctx.createLinearGradient(0, 0, 900, 1200);
+  g.addColorStop(0, '#060913'); g.addColorStop(0.5, '#0f172a'); g.addColorStop(1, '#1e1b4b');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 1200);
+  const bg = ctx.createLinearGradient(0, 0, 900, 300);
+  bg.addColorStop(0, '#00d2ff'); bg.addColorStop(1, '#7c3aed');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 300);
+
+  const finish = () => {
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = 'bold 52px sans-serif'; ctx.fillText(p.name || 'Estudiante', 450, 490);
+    ctx.fillStyle = '#67e8f9'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillText(`Nivel ${LEVELS[state.settings.level].name} • Tutor IA: ${state.tutor.name}`, 450, 538);
+    [['AVANCE', `${ov.pct}%`], ['PROMEDIO', `${getAverageScore()}/100`], ['RACHA', `${p.streakDays} DÍAS`], ['EXPERIENCIA', `${p.xp||0} XP`]].forEach((st, i) => {
+      const x = 90 + (i % 2) * 380, y = 600 + Math.floor(i / 2) * 150;
+      ctx.fillStyle = 'rgba(13,20,37,0.9)'; ctx.strokeStyle = 'rgba(0,240,255,0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(x, y, 340, 120, 22); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 22px sans-serif'; ctx.fillText(st[0], x + 170, y + 45);
+      ctx.fillStyle = '#00f0ff'; ctx.font = 'bold 42px sans-serif'; ctx.fillText(st[1], x + 170, y + 96);
+    });
+    ctx.fillStyle = '#fcd34d'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillText(`🏆 INSIGNIAS (${state.badges.length}/${BADGES_DEF.length})`, 450, 960);
+    ctx.font = '46px sans-serif';
+    ctx.fillText(state.badges.map(id => BADGES_DEF.find(b => b.id === id)?.icon || '').join('  ') || '🏁 ¡Iniciando carrera!', 450, 1030);
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 22px sans-serif';
+    ctx.fillText('SYSTEM MAROH RĒSEN v2.2 • REDES, IA Y HTML', 450, 1140);
+  };
+  if (p.avatarData) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.save(); ctx.beginPath(); ctx.arc(450, 300, 115, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(img, 335, 185, 230, 230); ctx.restore();
+      ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(450, 300, 115, 0, Math.PI * 2); ctx.stroke();
+      finish();
+    };
+    img.src = p.avatarData;
+  } else {
+    ctx.fillStyle = '#0d1425'; ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(450, 300, 115, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#00f0ff'; ctx.font = '88px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🚀', 450, 330);
+    finish();
+  }
+}
+function downloadSharePNG() {
+  playSFX('success');
+  const cv = document.getElementById('shareCanvas'); if (!cv) return;
+  const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `Logros_${(state.profile.name||'Maroh').replace(/\s+/g,'_')}.png`; a.click();
+  showToast('📸 PNG descargado.', 'success');
+}
+async function sharePNGNative() {
+  playSFX('click');
+  const cv = document.getElementById('shareCanvas'); if (!cv) return;
+  cv.toBlob(async blob => {
+    const file = new File([blob], 'mis_logros_maroh_resen.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: 'Mis logros en System Maroh Rēsen' }); return; } catch (_) {}
+    }
+    downloadSharePNG();
+  }, 'image/png');
+}
+
+/* RESPALDO DRIVE, NOTIFICACIONES, .ICS, SALIR */
+async function backupToDriveOrDevice() {
+  playSFX('success');
+  state.lastBackupAt = new Date().toISOString(); saveState();
+  const fileName = `System_Maroh_Resen_v2_2_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const file = new File([blob], fileName, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'Respaldo System Maroh Rēsen', text: 'Guárdalo en Google Drive.' }); pushNotification('☁️', 'Respaldo enviado a Drive.'); render(); return; } catch (_) {}
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; a.click();
+  pushNotification('💾', 'Respaldo JSON descargado.'); showToast('☁️ Respaldo descargado.', 'success'); render();
+}
+function restoreFromBackup(ev) {
+  const f = ev.target.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const p = JSON.parse(e.target.result);
+      if (!p.profile || !p.settings) throw new Error();
+      state = Object.assign(getDefaultState(), p); saveState(); playSFX('success'); render(); showToast('✅ Respaldo restaurado.', 'success');
+    } catch (_) { playSFX('error'); showToast('❌ Archivo inválido.', 'error'); }
+  };
+  r.readAsText(f);
+}
+function openNotificationsModal() {
+  state.notifications.forEach(n => n.read = true); saveState();
+  openModal(`
+    <div class="stack-sm">
+      <div class="flex-between"><h3 style="margin:0; font-weight:900;">🔔 Notificaciones</h3><button onclick="playSFX('click'); closeModal(); render();" class="btn-dark btn-sm">Cerrar ✕</button></div>
+      <div class="stack-sm" style="max-height:55vh; overflow-y:auto;">
+        ${state.notifications.map(n => `<div class="glass-soft flex-row" style="padding:10px 12px; font-size:12px;"><span style="font-size:18px;">${n.icon}</span><div><div>${escapeHtml(n.text)}</div><div style="font-size:10px; color:var(--muted);">${new Date(n.ts).toLocaleString()}</div></div></div>`).join('')}
+      </div>
+      <button onclick="downloadDailyReminderICS()" class="btn-neon w-full">📅 Exportar Recordatorio Diario (.ics)</button>
+    </div>
+  `);
+}
+function downloadDailyReminderICS() {
+  playSFX('success');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//System Maroh Resen//v2.2//ES','BEGIN:VEVENT','SUMMARY:🎓 15 min — System Maroh Rēsen','DESCRIPTION:Avanza 1 lección de Redes, IA o Compilar HTML.','DTSTART:20261202T190000','DTEND:20261202T191500','RRULE:FREQ=DAILY','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'Recordatorio_Maroh_Resen.ics'; a.click();
+  showToast('📅 Recordatorio .ics descargado.', 'success');
+}
+function openExitModal() {
+  openModal(`
+    <div class="stack-sm" style="text-align:center;">
+      <div style="font-size:36px;">🚪</div>
+      <h3 style="margin:0; font-weight:900;">Salir de la Aplicación</h3>
+      <button onclick="playSFX('click'); closeModal(); goToScreen('welcome');" class="btn-neon w-full">🏠 Volver a Portada (Conserva datos)</button>
+      <button onclick="logoutAndResetProfile()" class="btn-rose w-full">🔄 Cerrar Sesión y Reiniciar (Backup automático)</button>
+      <button onclick="playSFX('click'); closeModal()" class="btn-dark w-full">Cancelar</button>
+    </div>
+  `);
+}
+function logoutAndResetProfile() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = `Respaldo_Antes_Salir_${new Date().toISOString().slice(0,10)}.json`; a.click();
+  localStorage.removeItem(STORAGE_KEY); state = getDefaultState(); closeModal(); render();
+  showToast('Respaldo descargado y perfil reiniciado.', 'info');
+}
+
+/* ============================================================================
+   TUTOR IA FLOTANTE CON BOTÓN DE VOZ POR MENSAJE
+   ============================================================================ */
+function updateTutorVisuals() {
+  const t = state.tutor;
+  const fa = document.getElementById('tutorFabAvatar'), ha = document.getElementById('tutorHeaderAvatar');
+  if (fa) fa.innerHTML = getMascotSVG(state.settings.mode, 32);
+  if (ha) ha.innerHTML = getMascotSVG(state.settings.mode, 30);
+  const fn = document.getElementById('tutorFabName'); if (fn) fn.textContent = t.name;
+  const fs = document.getElementById('tutorFabSub'); if (fs) fs.textContent = t.evolved ? t.personalityTag : `Evolución ${t.milestones}/3`;
+  const hn = document.getElementById('tutorHeaderName'); if (hn) hn.textContent = t.name;
+  const hs = document.getElementById('tutorHeaderSub'); if (hs) hs.textContent = `${t.personalityTag} • ${MODES[state.settings.mode].name}`;
+  renderTutorMessages();
+}
+function toggleTutorChat() {
+  playSFX('click');
+  const p = document.getElementById('tutorPanel'); p.classList.toggle('hidden');
+  if (!p.classList.contains('hidden')) {
+    if (!state.tutorHistory.length) {
+      state.tutorHistory.push({ role: 'ai', text: `¡Hola ${state.profile.name}! Soy ${state.tutor.name}. ${MODES[state.settings.mode].sample} ¿En qué trabajamos hoy?` });
+      saveState();
+    }
+    renderTutorMessages();
+  }
+}
+function renderTutorMessages() {
+  const b = document.getElementById('tutorMessages'); if (!b) return;
+  b.innerHTML = state.tutorHistory.map((m, idx) => `
+    <div class="msg-bubble ${m.role==='user'?'msg-user':'msg-ai'}">
+      <div>${escapeHtml(m.text)}</div>
+      ${m.role === 'ai' ? `<div style="margin-top:6px; text-align:right;"><button onclick="speakTutorMsg(${idx})" class="btn-audio" style="padding:3px 8px; font-size:10px;">🔊 Escuchar</button></div>` : ''}
+    </div>
+  `).join('');
+  b.scrollTop = b.scrollHeight;
+}
+function speakTutorMsg(idx) {
+  const m = state.tutorHistory[idx];
+  if (m && m.text) speakText(m.text, true);
+}
+async function handleTutorSend(e) {
+  e.preventDefault();
+  const inp = document.getElementById('tutorInput'), q = inp.value.trim(); if (!q) return;
+  inp.value = ''; playSFX('click');
+  state.tutorHistory.push({ role: 'user', text: q }); renderTutorMessages();
+  const l = q.toLowerCase();
+  let reply = null;
+  if (state.master.geminiApiKey && navigator.onLine) {
+    reply = await callGeminiOptional(`Eres ${state.tutor.name}, tutor IA transparente y sano de System Maroh Rēsen. Usuario: ${state.profile.name}. Modo: ${MODES[state.settings.mode].desc}. Máx 65 palabras.`, q);
+  }
+  if (!reply) {
+    if (l.includes('html') || l.includes('compil') || l.includes('word')) {
+      reply = `Para compilar HTML usa texto plano (Acode/Spck en Android o Bloc de Notas/VS Code en PC), nunca Word, guarda en UTF-8 como .html y practica en el Mini Compilador.`;
+    } else if (l.includes('whatsapp') || l.includes('facebook')) {
+      reply = `En redes ve directo: oferta clara + foto limpia + enlace wa.me con mensaje prellenado. Usa el atajo /seguimiento a las 24 horas.`;
+    } else {
+      reply = state.settings.mode === 'chistes'
+        ? `¡Mare, ${state.profile.name}! Buena pregunta. Aterriza "${q}" en una acción de 5 minutos hoy y mide el resultado real.`
+        : `Buen punto, ${state.profile.name}. Aplica el paso práctico de tu lección activa enfocado en tus 3 metas.`;
+    }
+  }
+  state.tutorHistory.push({ role: 'ai', text: reply });
+  speakText(reply);
+  recordTutorMilestone('Consulta en Chat IA');
+  saveState(); renderTutorMessages(); updateTutorVisuals();
+}
+function openTutorGuardrailsModal() {
+  const t = state.tutor;
+  openModal(`
+    <div class="stack-sm">
+      <div class="flex-between"><h3 style="margin:0; font-weight:900;">🛡️ Límites y Memoria de ${escapeHtml(t.name)}</h3><button onclick="playSFX('click'); closeModal()" class="btn-dark btn-sm">✕</button></div>
+      <div class="glass-soft" style="padding:12px; font-size:12px; color:#cbd5e1;">
+        <div>✅ <strong>Transparencia IA:</strong> Herramienta de entrenamiento sin chantaje ni dependencia emocional.</div>
+        <div style="margin-top:4px;">✅ <strong>Resguardo en humor:</strong> La carrilla solo apunta a la flojera o tarea vacía, jamás a tu persona.</div>
+        <div style="margin-top:4px;">✅ <strong>Auto-rescate:</strong> Si detecta frustración o 3 fallos seguidos, activa guía calmada paso a paso.</div>
+      </div>
+      <div class="glass-soft" style="padding:12px; font-size:12px;">
+        <div style="font-weight:800; color:var(--cyan); margin-bottom:4px;">Rasgos aprendidos (${t.milestones}/3):</div>
+        ${t.learnedTraits.length ? t.learnedTraits.map(x => `<div>• ${escapeHtml(x)}</div>`).join('') : '<div style="color:var(--muted);">Aún en formación. Completa 3 hitos reales.</div>'}
+      </div>
+      <div class="flex-row">
+        <input id="renameTutorInput" type="text" value="${escapeHtml(t.name)}" style="flex:1;" />
+        <button onclick="renameTutorNow()" class="btn-neon btn-sm">Renombrar</button>
+      </div>
+      <button onclick="resetTutorEvolution()" class="btn-rose btn-sm">↺ Reiniciar evolución</button>
+    </div>
+  `);
+}
+function renameTutorNow() {
+  const v = document.getElementById('renameTutorInput').value.trim();
+  if (!validateHumanText(v, 1, 2)) { playSFX('error'); showToast('Escribe un nombre válido.', 'error'); return; }
+  state.tutor.name = v; saveState(); playSFX('success'); updateTutorVisuals(); closeModal(); render(); showToast(`Tutor renombrado a ${v}.`, 'success');
+}
+function resetTutorEvolution() { playSFX('click'); state.tutor = getDefaultState().tutor; saveState(); updateTutorVisuals(); closeModal(); render(); showToast('Tutor reiniciado.', 'info'); }
+
+/* ============================================================================
+   CLICK MASTER (PIN 0128)
+   ============================================================================ */
+let pinBuf = '';
+function openMasterPinModal() {
+  pinBuf = '';
+  openModal(`
+    <div style="text-align:center; max-width:300px; margin:0 auto;" class="stack-sm">
+      <div style="font-size:32px;">🔒</div>
+      <h3 style="margin:0; font-weight:900;">Click Master</h3>
+      <div id="pinDots" style="display:flex; justify-content:center; gap:12px; padding:6px 0;">
+        ${[0,1,2,3].map(()=>'<span style="width:14px;height:14px;border-radius:50%;border:2px solid #00f0ff;"></span>').join('')}
+      </div>
+      <div class="grid-3">${[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>`<button onclick="pressPin('${k}')" class="btn-dark" style="padding:14px; font-size:16px;">${k}</button>`).join('')}</div>
+      <button onclick="playSFX('click'); closeModal()" class="btn-dark btn-sm">Cancelar</button>
+    </div>
+  `);
+}
+function pressPin(k) {
+  playSFX('click');
+  if (k === 'C') pinBuf = ''; else if (k === '⌫') pinBuf = pinBuf.slice(0, -1); else if (pinBuf.length < 4) pinBuf += k;
+  const d = document.getElementById('pinDots');
+  if (d) d.innerHTML = [0,1,2,3].map(i=>`<span style="width:14px;height:14px;border-radius:50%;border:2px solid #00f0ff;background:${i<pinBuf.length?'#00f0ff':'transparent'};"></span>`).join('');
+  if (pinBuf.length === 4) {
+    if (pinBuf === MASTER_PIN) { playSFX('success'); logAudit('MASTER', 'Acceso Click Master'); openMasterDash(); }
+    else { playSFX('error'); logAudit('SEGURIDAD', 'PIN fallido Click Master'); showToast('PIN incorrecto.', 'error'); pinBuf = ''; setTimeout(()=>pressPin('C'), 200); }
+  }
+}
+function openMasterDash() {
+  openModal(`
+    <div class="stack-sm">
+      <div class="flex-between" style="border-bottom:1px solid var(--border-soft); padding-bottom:10px;">
+        <div><span class="badge b-cyan">CREADOR • PIN 0128</span><h3 style="margin:4px 0 0; font-weight:900;">Panel Click Master v2.2</h3></div>
+        <button onclick="playSFX('click'); closeModal()" class="btn-dark btn-sm">Cerrar ✕</button>
+      </div>
+      <div class="grid-2 glass-soft" style="padding:12px;">
+        <div><label style="font-size:11px;">Umbral aprobación (50-95)</label><input type="number" min="50" max="95" value="${state.master.minPassScore}" onchange="state.master.minPassScore=Number(this.value); saveState(); render();" /></div>
+        <div class="flex-row" style="padding-top:16px;"><input type="checkbox" style="width:18px;height:18px;" ${state.master.unlockPhase2Test?'checked':''} onchange="state.master.unlockPhase2Test=this.checked; saveState(); render();" /><label style="font-size:12px;">Modo Prueba: Desbloquear Fase 2</label></div>
+      </div>
+      <form onsubmit="publishMasterUpdate(event)" class="glass-soft stack-sm" style="padding:12px;">
+        <div style="font-size:11px; font-weight:800; color:#c4b5fd;">📢 Publicar Novedad / Cápsula</div>
+        <input required id="updTitle" placeholder="Título..." />
+        <textarea required id="updBody" rows="2" placeholder="Detalle visible para usuarios..."></textarea>
+        <button type="submit" class="btn-neon btn-sm">Publicar</button>
+      </form>
+      <div class="glass-soft" style="padding:12px;">
+        <label style="font-size:11px; color:var(--cyan); font-weight:700;">Gemini API Key Opcional (vacío = 100% offline instantáneo)</label>
+        <input type="password" value="${escapeHtml(state.master.geminiApiKey)}" placeholder="Opcional..." onchange="state.master.geminiApiKey=this.value.trim(); saveState(); showToast('API Key guardada','info');" />
+      </div>
+      <div class="glass-soft" style="padding:12px; max-height:140px; overflow-y:auto; font-family:monospace; font-size:11px;">
+        ${state.auditLog.slice(0,25).map(a=>`<div>[${new Date(a.ts).toLocaleTimeString()}] <b>${a.type}</b>: ${escapeHtml(a.msg)}</div>`).join('')}
+      </div>
+      <div class="flex-row">
+        <button onclick="backupToDriveOrDevice()" class="btn-emerald btn-sm">⬇ Exportar JSON</button>
+        <label class="btn-dark btn-sm" style="cursor:pointer;">⬆ Importar JSON<input type="file" accept="application/json" onchange="restoreFromBackup(event)" class="hidden" /></label>
+      </div>
+    </div>
+  `);
+}
+function publishMasterUpdate(e) {
+  e.preventDefault();
+  state.master.updates.unshift({ id: 'upd-' + Date.now(), date: new Date().toISOString().slice(0,10), title: document.getElementById('updTitle').value.trim(), body: document.getElementById('updBody').value.trim() });
+  logAudit('MASTER', 'Nueva actualización publicada'); playSFX('success'); saveState(); render(); openMasterDash(); showToast('Publicada.', 'success');
+}
+
+/* ============================================================================
+   NAVEGACIÓN Y PARTÍCULAS
+   ============================================================================ */
+function goToScreen(s) { state.screen = s; saveState(); render(); }
+function switchTab(t) { playSFX('click'); state.activeLessonId = null; state.activeTab = t; saveState(); render(); }
+function openLesson(id) { playSFX('click'); state.activeLessonId = id; saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function closeLesson() { state.activeLessonId = null; saveState(); render(); }
+
+function initParticles() {
+  const cv = document.getElementById('bgCanvas'), ctx = cv.getContext('2d');
+  let w, h, pts = [];
+  function resize() {
+    w = cv.width = window.innerWidth; h = cv.height = window.innerHeight;
+    pts = Array.from({ length: Math.min(36, Math.floor(w / 34)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32, r: Math.random() * 1.6 + 0.8 }));
+  }
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i]; p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,240,255,0.48)'; ctx.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        const p2 = pts[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (d < 115) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.strokeStyle = `rgba(139,92,246,${0.14*(1-d/115)})`; ctx.stroke(); }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', resize); resize(); loop();
+}
+
+window.onload = function () { initParticles(); render(); };
+</script>
+</body>
+</html>
