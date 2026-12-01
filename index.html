@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#090d16">
-<link rel="apple-touch-icon" href="icon-512.png">
+<head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#090d16" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon-512.png" />
 <title>System Maroh Rēsen v2.2 — Academia Redes Sociales, IA y Compilación HTML</title>
 <style>
   :root {
@@ -2548,13 +2549,13 @@ function initParticles() {
 
 window.onload = function () { initParticles(); render(); };
 </script>
-</body>
-  <script>
+<script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(err => console.error('SW error:', err));
     });
   }
-  </script>
-  
+</script>
+</body>
 </html>
+
