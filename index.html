@@ -6,11 +6,14 @@
   <meta name="theme-color" content="#090d16" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Academia Maroh Rēsen v3.6.1 - Plataforma educativa con 12 compañeros zodiacales animados, tienda de accesorios, cursos ampliados, IA empática y bóveda SHA-256." />
-  <title>Academia Maroh Rēsen v3.6.1</title>
+  <meta name="description" content="Academia Maroh Rēsen v3.7.0 - Plataforma educativa con 12 compañeros zodiacales animados, tienda de accesorios, cursos ampliados, IA empática y bóveda SHA-256." />
+  <title>Academia Maroh Rēsen v3.7.0</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.png" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
       --bg: #f3f6fb; --bg-2: #e8eef6; --card: rgba(255, 255, 255, 0.88); --card-2: rgba(248, 250, 252, 0.9);
@@ -438,9 +441,9 @@
 <input type="file" id="importInput" accept="application/json" style="display:none;" />
 
 <script>
-const APP_VERSION = '3.6.1';
-const APK_VERSION = '1.4.0';
-const STORAGE_KEY = 'maroh_resen_v3_6_1_state';
+const APP_VERSION = '3.7.0';
+const APK_VERSION = '1.5.0';
+const STORAGE_KEY = 'maroh_resen_v3_7_0_state';
 const SESSION_KEY = 'maroh_resen_session_active';
 const APP_URL = 'https://maroh-resen-eng.github.io/academia-maroh-resen/';
 const MASTER_PIN = '0128';
@@ -552,6 +555,13 @@ const PHOTO_FILTERS = [
 ];
 
 const UPDATE_HISTORY = [
+  { ver:'3.7.0', date:'Dic 2026', items:[
+    'Conexión real a la nube con Firebase Auth y Cloud Firestore (academia-maroh-resen).',
+    'Acceso real con Google (la ventana se cierra sola) y verificación real de correo electrónico.',
+    'Red @Academyname en tiempo real: directorio de Beta Testers, solicitudes de amistad y notificaciones en vivo.',
+    'Bandeja de mensajes en tiempo real entre celulares distintos con contador de no leídos.',
+    'Regalos en la Tienda: compra y envía accesorios a tus amigos para que se equipen en su compañero IA.'
+  ]},
   { ver:'3.6.1', date:'Dic 2026', items:[
     'Parche urgente de acceso: reactivado el botón de Cuenta de Google para entrar de inmediato.',
     'Pantalla de acceso enfocada en "Crear Contraseña" tras cerrar sesión por actualización (con Correo/@Usuario o Número telefónico local).',
@@ -1128,7 +1138,7 @@ function defaultState(){
     onboarded: false,
     auth: {
       loggedIn: false, rememberSession: true, provider: 'local',
-      username: '', email: '', phone: '', passHash: '', googleSub: ''
+      uid: '', username: '', email: '', phone: '', passHash: '', googleSub: '', emailVerified: false
     },
     security: { googleClientId: '', facebookAppId: '', securityNotif: true },
     profile: {
@@ -1233,7 +1243,7 @@ async function sha256Hex(str){ return sha256HexCustom('MR_V35_', str); }
 
 function loadState(){
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('maroh_resen_v3_6_0_state') || localStorage.getItem('maroh_resen_v3_5_0_state') || localStorage.getItem('maroh_resen_v3_4_0_state') || localStorage.getItem('maroh_resen_v3_state');
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('maroh_resen_v3_6_1_state') || localStorage.getItem('maroh_resen_v3_6_0_state') || localStorage.getItem('maroh_resen_v3_5_0_state') || localStorage.getItem('maroh_resen_v3_4_0_state') || localStorage.getItem('maroh_resen_v3_state');
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     const def = defaultState();
@@ -1438,6 +1448,481 @@ function getZodiacAvatarFrame(){
       <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="12s" repeatCount="indefinite" />
     </circle>
   </svg>`;
+}
+
+
+/* ========================================================================= */
+/* FIREBASE CLOUD ENGINE (AUTH + REAL-TIME FIRESTORE: FRIENDS, CHAT, GIFTS)  */
+/* ========================================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDSG2Ns_mDduq4pJ61KR8Vyfc6xeB74JoY",
+  authDomain: "academia-maroh-resen.firebaseapp.com",
+  projectId: "academia-maroh-resen",
+  storageBucket: "academia-maroh-resen.firebasestorage.app",
+  messagingSenderId: "937284369283",
+  appId: "1:937284369283:web:2d7f497c24c5931c56d4b6",
+  measurementId: "G-ENKQXCP0FL"
+};
+
+let fbApp = null, fbAuth = null, fbDb = null, fbReady = false;
+let cloudUser = null;
+let cloudListeners = [];
+let cloudFriends = [];       // [{ uid, handle, name, reqId }]
+let cloudPendingIn = [];     // [{ id, fromUid, fromHandle, fromName, ts }]
+let cloudPendingOut = [];    // [{ id, toUid, toHandle, toName, ts }]
+let cloudMsgsIn = [];
+let cloudMsgsOut = [];
+let cloudMessages = [];      // merged & sorted
+let cloudPosts = [];
+let cloudGifts = [];         // unclaimed incoming gifts
+let cloudDirectory = [];     // search results or recent beta testers
+let cloudSearchQuery = '';
+let cloudReqInRaw = [];
+let cloudReqOutRaw = [];
+let seenNotifIds = new Set();
+let activeGiftModalId = null;
+
+function initFirebaseEngine(){
+  try {
+    if (typeof firebase === 'undefined' || !firebase.initializeApp) return false;
+    fbApp = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    fbReady = true;
+
+    // Handle redirect result if mobile browser used signInWithRedirect
+    fbAuth.getRedirectResult().then(res => {
+      if (res && res.user) {
+        applyFirebaseUserSession(res.user, 'google', true);
+      }
+    }).catch(e => {
+      if (e && e.code) logAppError('fb_redirect', e.code + ': ' + e.message);
+    });
+
+    fbAuth.onAuthStateChanged(user => {
+      cloudUser = user || null;
+      if (user) {
+        state.auth.uid = user.uid;
+        state.auth.emailVerified = Boolean(user.emailVerified);
+        if (user.email && !state.auth.email) state.auth.email = user.email;
+        saveState();
+        syncMyCloudProfile();
+        startCloudListeners(user.uid);
+      } else {
+        stopCloudListeners();
+      }
+      if (['social','friends','inbox','shop'].includes(currentView.view)) render();
+    });
+    return true;
+  } catch(e){
+    fbReady = false;
+    logAppError('fb_init', e.message || 'Firebase init failed');
+    return false;
+  }
+}
+
+function isCloudConnected(){
+  return Boolean(fbReady && cloudUser && cloudUser.uid);
+}
+
+function stopCloudListeners(){
+  cloudListeners.forEach(unsub => { try { unsub(); } catch(_){} });
+  cloudListeners = [];
+  cloudFriends = []; cloudPendingIn = []; cloudPendingOut = [];
+  cloudMsgsIn = []; cloudMsgsOut = []; cloudMessages = [];
+  cloudGifts = [];
+}
+
+async function syncMyCloudProfile(){
+  if (!isCloudConnected() || !fbDb) return;
+  try {
+    const uid = cloudUser.uid;
+    const rawHandle = (state.profile.nickname || state.auth.username || (cloudUser.email||'usuario').split('@')[0] || 'beta').replace(/^@/,'').replace(/[^a-zA-Z0-9_]/g,'').slice(0,22) || ('user_' + uid.slice(0,5));
+    const safeAvatar = (state.profile.avatarImg && state.profile.avatarImg.startsWith('http')) ? state.profile.avatarImg : (cloudUser.photoURL || '');
+    await fbDb.collection('users').doc(uid).set({
+      uid,
+      handle: rawHandle,
+      handleLower: rawHandle.toLowerCase(),
+      name: state.profile.name || cloudUser.displayName || rawHandle,
+      xp: Number(state.profile.xp || 0),
+      credits: Number(state.profile.credits || 0),
+      zodiac: state.profile.constellation || 'libra',
+      statusNote: state.profile.statusNote || 'Enfocado en aprender',
+      avatarUrl: safeAvatar,
+      equipped: state.shop?.equipped || {},
+      appVersion: APP_VERSION,
+      updatedAt: Date.now()
+    }, { merge: true });
+  } catch(e){
+    logAppError('fb_sync_profile', e.code || e.message);
+  }
+}
+
+function rebuildCloudFriends(){
+  const map = new Map();
+  cloudPendingIn = [];
+  cloudPendingOut = [];
+
+  cloudReqInRaw.forEach(r => {
+    if (r.status === 'accepted') {
+      map.set(r.fromUid, { uid: r.fromUid, handle: r.fromHandle || 'usuario', name: r.fromName || r.fromHandle || 'Aliado', reqId: r.id });
+    } else if (r.status === 'pending') {
+      cloudPendingIn.push(r);
+      if (!seenNotifIds.has('req_' + r.id)) {
+        seenNotifIds.add('req_' + r.id);
+        addNotification('Nueva solicitud de amistad', `@${r.fromHandle} (${r.fromName||'Beta Tester'}) quiere conectar contigo.`, { view:'social' }, 'notif');
+      }
+    }
+  });
+
+  cloudReqOutRaw.forEach(r => {
+    if (r.status === 'accepted') {
+      map.set(r.toUid, { uid: r.toUid, handle: r.toHandle || 'usuario', name: r.toName || r.toHandle || 'Aliado', reqId: r.id });
+    } else if (r.status === 'pending') {
+      cloudPendingOut.push(r);
+    }
+  });
+
+  cloudFriends = Array.from(map.values());
+  updateBadgesUI();
+  if (['social','friends','inbox','shop'].includes(currentView.view)) render();
+}
+
+function rebuildCloudMessages(){
+  const byId = new Map();
+  [...cloudMsgsIn, ...cloudMsgsOut].forEach(m => byId.set(m.id, m));
+  cloudMessages = Array.from(byId.values()).sort((a,b) => (a.ts || 0) - (b.ts || 0));
+
+  const myUid = cloudUser?.uid;
+  cloudMsgsIn.forEach(m => {
+    if (m.toUid === myUid && !m.read && !seenNotifIds.has('msg_' + m.id)) {
+      seenNotifIds.add('msg_' + m.id);
+      if (currentView.view !== 'inbox' || activeFriendChat !== m.fromUid) {
+        playFX('msg');
+        showToast(`Mensaje de @${m.fromHandle || 'Aliado'}: ${String(m.text||'').slice(0,36)}`);
+      }
+    }
+  });
+
+  updateBadgesUI();
+  if (currentView.view === 'inbox') {
+    markChatRead(activeFriendChat);
+    render();
+  }
+}
+
+function startCloudListeners(uid){
+  stopCloudListeners();
+  if (!fbDb || !uid) return;
+
+  // 1. Incoming friend requests
+  cloudListeners.push(
+    fbDb.collection('friendRequests').where('toUid', '==', uid).onSnapshot(snap => {
+      cloudReqInRaw = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      rebuildCloudFriends();
+    }, err => logAppError('fb_req_in', err.code || err.message))
+  );
+
+  // 2. Outgoing friend requests
+  cloudListeners.push(
+    fbDb.collection('friendRequests').where('fromUid', '==', uid).onSnapshot(snap => {
+      cloudReqOutRaw = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      rebuildCloudFriends();
+    }, err => logAppError('fb_req_out', err.code || err.message))
+  );
+
+  // 3. Incoming messages
+  cloudListeners.push(
+    fbDb.collection('messages').where('toUid', '==', uid).onSnapshot(snap => {
+      cloudMsgsIn = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      rebuildCloudMessages();
+    }, err => logAppError('fb_msg_in', err.code || err.message))
+  );
+
+  // 4. Outgoing messages
+  cloudListeners.push(
+    fbDb.collection('messages').where('fromUid', '==', uid).onSnapshot(snap => {
+      cloudMsgsOut = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      rebuildCloudMessages();
+    }, err => logAppError('fb_msg_out', err.code || err.message))
+  );
+
+  // 5. Incoming gifts
+  cloudListeners.push(
+    fbDb.collection('gifts').where('toUid', '==', uid).onSnapshot(snap => {
+      cloudGifts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(g => !g.claimed).sort((a,b)=>(b.ts||0)-(a.ts||0));
+      updateBadgesUI();
+      if (cloudGifts.length && !activeGiftModalId && state.auth.loggedIn && state.onboarded) {
+        const g = cloudGifts[0];
+        if (!seenNotifIds.has('gift_' + g.id)) {
+          seenNotifIds.add('gift_' + g.id);
+          addNotification('¡Regalo recibido!', `@${g.fromHandle} te regaló ${g.itemName}.`, { view:'shop' }, 'badge');
+          setTimeout(() => openIncomingGiftModal(g), 350);
+        }
+      }
+      if (['social','shop'].includes(currentView.view)) render();
+    }, err => logAppError('fb_gifts', err.code || err.message))
+  );
+
+  // 6. Community posts (live)
+  cloudListeners.push(
+    fbDb.collection('posts').limit(30).onSnapshot(snap => {
+      cloudPosts = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.ts||0) - (a.ts||0));
+      if (currentView.view === 'social') render();
+    }, err => logAppError('fb_posts', err.code || err.message))
+  );
+
+  // Load initial beta directory
+  loadCloudDirectory('');
+}
+
+async function loadCloudDirectory(queryText=''){
+  if (!isCloudConnected() || !fbDb) return;
+  try {
+    const clean = String(queryText||'').trim().replace(/^@/,'').toLowerCase();
+    cloudSearchQuery = clean;
+    const snap = await fbDb.collection('users').limit(40).get();
+    const myUid = cloudUser.uid;
+    let list = snap.docs.map(d => d.data()).filter(u => u && u.uid && u.uid !== myUid);
+    if (clean) {
+      list = list.filter(u => (u.handleLower||'').includes(clean) || (u.name||'').toLowerCase().includes(clean));
+    }
+    list.sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0));
+    cloudDirectory = list.slice(0, 15);
+    if (['social','friends'].includes(currentView.view)) render();
+  } catch(e){
+    logAppError('fb_dir', e.code || e.message);
+  }
+}
+
+async function sendFriendRequestCloud(toUid, toHandle, toName){
+  if (!isCloudConnected() || !fbDb) { showToast('Conecta tu cuenta en la nube primero.'); return; }
+  if (toUid === cloudUser.uid) { showToast('Ese es tu propio usuario.'); return; }
+  if (cloudFriends.some(f => f.uid === toUid)) { showToast('Ya son aliados conectados.'); return; }
+  if (cloudPendingOut.some(r => r.toUid === toUid)) { showToast('Ya enviaste una solicitud a @' + toHandle); return; }
+  try {
+    const myHandle = academyHandle().replace(/^@/,'');
+    const docId = `${cloudUser.uid}_${toUid}`;
+    await fbDb.collection('friendRequests').doc(docId).set({
+      fromUid: cloudUser.uid,
+      fromHandle: myHandle,
+      fromName: state.profile.name || myHandle,
+      toUid,
+      toHandle: toHandle || 'usuario',
+      toName: toName || toHandle || 'Aliado',
+      status: 'pending',
+      ts: Date.now()
+    });
+    playFX('ok');
+    showToast(`Solicitud enviada en vivo a @${toHandle}.`);
+  } catch(e){
+    logAppError('fb_send_req', e.code || e.message);
+    showRobotError('No se pudo enviar la solicitud. Verifica tu conexión o las reglas de Firestore (' + (e.code||'error') + ').');
+  }
+}
+
+async function respondFriendRequestCloud(reqId, accept){
+  if (!isCloudConnected() || !fbDb) return;
+  try {
+    await fbDb.collection('friendRequests').doc(reqId).update({
+      status: accept ? 'accepted' : 'rejected',
+      respondedAt: Date.now()
+    });
+    playFX(accept ? 'badge' : 'click');
+    showToast(accept ? '¡Solicitud aceptada! Ya pueden chatear y enviarse regalos.' : 'Solicitud rechazada.');
+  } catch(e){
+    logAppError('fb_resp_req', e.code || e.message);
+    showRobotError('No se pudo responder la solicitud.');
+  }
+}
+
+async function markChatRead(friendUid){
+  if (!isCloudConnected() || !fbDb || !friendUid) return;
+  const myUid = cloudUser.uid;
+  const unread = cloudMsgsIn.filter(m => m.fromUid === friendUid && m.toUid === myUid && !m.read);
+  for (const m of unread) {
+    try { await fbDb.collection('messages').doc(m.id).update({ read: true }); } catch(_){}
+  }
+}
+
+async function sendCloudMessage(){
+  const inp = document.getElementById('friendMsgInp');
+  const txt = inp?.value.trim();
+  if (!txt || !activeFriendChat) return;
+  if (!isCloudConnected() || !fbDb) { showToast('Conecta Google o Correo para enviar mensajes en vivo.'); return; }
+  const friend = cloudFriends.find(f => f.uid === activeFriendChat);
+  if (!friend) { showToast('Selecciona un aliado conectado.'); return; }
+  inp.value = '';
+  const chatId = [cloudUser.uid, friend.uid].sort().join('_');
+  try {
+    await fbDb.collection('messages').add({
+      chatId,
+      fromUid: cloudUser.uid,
+      fromHandle: academyHandle().replace(/^@/,''),
+      toUid: friend.uid,
+      toHandle: friend.handle,
+      text: txt,
+      ts: Date.now(),
+      timeStr: new Date().toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }),
+      read: false
+    });
+    playFX('msg');
+  } catch(e){
+    logAppError('fb_send_msg', e.code || e.message);
+    showRobotError('No se pudo enviar el mensaje (' + (e.code || 'red') + ').');
+  }
+}
+
+async function publishCloudPost(){
+  const inp = document.getElementById('postTextInp');
+  const txt = inp?.value.trim();
+  if (!txt) return;
+  if (!isCloudConnected() || !fbDb) { showToast('Conecta tu cuenta en la nube para publicar.'); return; }
+  inp.value = '';
+  try {
+    await fbDb.collection('posts').add({
+      authorUid: cloudUser.uid,
+      author: academyHandle(),
+      type: selectedPostType || 'Logro',
+      text: txt,
+      likes: 1,
+      ts: Date.now(),
+      timeStr: new Date().toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' })
+    });
+    awardCredits(25, 35);
+    syncMyCloudProfile();
+    playFX('ok');
+    showToast('Publicado en vivo (+25 Créditos).');
+  } catch(e){
+    logAppError('fb_post', e.code || e.message);
+    showRobotError('No se pudo publicar en la nube.');
+  }
+}
+
+async function likeCloudPost(postId){
+  if (!isCloudConnected() || !fbDb) return;
+  try {
+    await fbDb.collection('posts').doc(postId).update({
+      likes: firebase.firestore.FieldValue.increment(1)
+    });
+    playFX('click');
+  } catch(e){ logAppError('fb_like', e.code || e.message); }
+}
+
+function openGiftItemModal(itemId){
+  const item = SHOP_ITEMS.find(x => x.id === itemId); if (!item) return;
+  if (!isCloudConnected()) {
+    openModal(`<h3>Conecta tu cuenta en la nube</h3><p class="muted" style="margin:8px 0 14px;">Para regalar accesorios en tiempo real a tus amigos, inicia sesión con Google o Correo primero.</p><div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="closeModal();initiateRealGoogleSignIn()">Conectar Google</button></div>`);
+    return;
+  }
+  if (!cloudFriends.length) {
+    openModal(`<h3>Agrega un amigo primero</h3><p class="muted" style="margin:8px 0 14px;">Ve a la pestaña <b>@Red</b> para aceptar o enviar una solicitud de amistad y así poder regalarle <b>${esc(item.name)}</b>.</p><div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cerrar</button><button class="btn btn-primary" onclick="closeModal();goTab('social')">Ir a @Red</button></div>`);
+    return;
+  }
+  if ((state.profile.credits || 0) < item.price) {
+    playFX('err');
+    showToast(`Te faltan ${item.price - (state.profile.credits||0)} créditos para regalar ${item.name}.`);
+    return;
+  }
+  openModal(`
+    <div style="text-align:center;">
+      <div style="margin:4px auto 8px;">${getTutorSVG(74, null, { ...(state.shop.equipped||{}), [item.cat]: item.id }, true)}</div>
+      <h3>Regalar: ${esc(item.name)}</h3>
+      <p class="muted" style="font-size:0.82rem;margin:4px 0 12px;">Costo: <b>${item.price} Créditos</b> · Tu amigo lo recibirá al instante y podrá equiparlo en su compañero.</p>
+      <div style="display:grid;gap:8px;margin-bottom:12px;">
+        ${cloudFriends.map(f => `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="sendGiftCloud('${item.id}','${esc(f.uid)}','${esc(f.handle)}')">Enviar regalo a @${esc(f.handle)} (${esc(f.name)})</button>`).join('')}
+      </div>
+      <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+    </div>
+  `);
+}
+
+async function sendGiftCloud(itemId, toUid, toHandle){
+  const item = SHOP_ITEMS.find(x => x.id === itemId); if (!item || !isCloudConnected() || !fbDb) return;
+  if ((state.profile.credits || 0) < item.price) { showToast('Créditos insuficientes.'); return; }
+  try {
+    state.profile.credits -= item.price;
+    state.telemetry.creditsSpent = (state.telemetry.creditsSpent || 0) + item.price;
+    saveState();
+    await fbDb.collection('gifts').add({
+      fromUid: cloudUser.uid,
+      fromHandle: academyHandle().replace(/^@/,''),
+      fromName: state.profile.name || shortName(),
+      toUid,
+      toHandle,
+      itemId: item.id,
+      itemName: item.name,
+      claimed: false,
+      ts: Date.now()
+    });
+    syncMyCloudProfile();
+    closeModal(); playFX('badge'); render();
+    showToast(`¡Regalo enviado! @${toHandle} recibirá ${item.name}.`);
+  } catch(e){
+    logAppError('fb_gift', e.code || e.message);
+    showRobotError('No se pudo enviar el regalo.');
+  }
+}
+
+function openIncomingGiftModal(gift){
+  const item = SHOP_ITEMS.find(x => x.id === gift.itemId); if (!item) return;
+  activeGiftModalId = gift.id;
+  playFX('badge');
+  openModal(`
+    <div style="text-align:center;">
+      <span class="beta-pill ok">¡Regalo de @${esc(gift.fromHandle)}!</span>
+      <div style="margin:10px auto 8px;">${getTutorSVG(96, null, { ...(state.shop.equipped||{}), [item.cat]: item.id }, true)}</div>
+      <h3>Recibiste: ${esc(item.name)}</h3>
+      <p class="muted" style="font-size:0.84rem;margin:6px 0 14px;"><b>${esc(gift.fromName || gift.fromHandle)}</b> te envió este accesorio de regalo para tu compañero IA.</p>
+      <div style="display:grid;gap:8px;">
+        <button class="btn btn-primary" onclick="claimGiftCloud('${esc(gift.id)}','${item.id}','${item.cat}',true)">Abrir y Equipar ahora</button>
+        <button class="btn btn-secondary" onclick="claimGiftCloud('${esc(gift.id)}','${item.id}','${item.cat}',false)">Guardar en mi inventario</button>
+      </div>
+    </div>
+  `);
+}
+
+async function claimGiftCloud(giftId, itemId, cat, equipNow){
+  try {
+    if (isCloudConnected() && fbDb) {
+      await fbDb.collection('gifts').doc(giftId).update({ claimed: true, claimedAt: Date.now() });
+    }
+  } catch(_){}
+  if (!state.shop.owned.includes(itemId)) state.shop.owned.push(itemId);
+  if (equipNow) state.shop.equipped[cat] = itemId;
+  activeGiftModalId = null;
+  saveState(); syncMyCloudProfile(); evaluateBadges(); closeModal(); playFX('badge'); render();
+  showToast(equipNow ? '¡Regalo equipado en tu compañero!' : 'Regalo guardado en tu Tienda.');
+}
+
+async function applyFirebaseUserSession(user, providerLabel, redirectIfNeeded=true){
+  if (!user) return;
+  state.auth.loggedIn = true;
+  state.auth.uid = user.uid;
+  state.auth.provider = providerLabel;
+  state.auth.email = user.email || state.auth.email || '';
+  state.auth.emailVerified = Boolean(user.emailVerified);
+  state.auth.username = (user.email ? user.email.split('@')[0] : state.auth.username || 'usuario').replace(/[^a-zA-Z0-9_]/g,'_');
+  if (!state.auth.passHash) state.auth.passHash = await sha256Hex('FB_UID_' + user.uid);
+  state.auth.rememberSession = true;
+  if (user.displayName && !state.profile.name) state.profile.name = user.displayName;
+  if (!state.profile.nickname) state.profile.nickname = state.auth.username.slice(0, 18);
+  if (user.photoURL && !state.profile.avatarImg) state.profile.avatarImg = user.photoURL;
+  sessionStorage.setItem(SESSION_KEY, '1');
+  saveState();
+  cloudUser = user;
+  await syncMyCloudProfile();
+  startCloudListeners(user.uid);
+  closeModal();
+  playFX('ok');
+  showToast('Conectado en la nube: ' + (user.email || state.profile.name));
+  if (redirectIfNeeded) go(state.onboarded ? 'home' : 'onboarding', null, false);
+}
+
+function buildFriendShareLink(){
+  const payload = { n: shortName(), u: state.profile.nickname || state.auth.username || 'BetaUser', xp: state.profile.xp, b: state.badges.length, pct: Math.round((state.progress.completedLessons.length / Math.max(1,getAllLessons().length)) * 100) };
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  return { code, url: `${APP_URL}?friend=${encodeURIComponent(code)}` };
 }
 
 function updateStreak(){
@@ -1653,10 +2138,12 @@ function evaluateBadges(){
 }
 
 function updateBadgesUI(){
-  const unreadNotif = state.notifications.filter(n => !n.read).length;
+  const unreadNotif = state.notifications.filter(n => !n.read).length + cloudPendingIn.length + cloudGifts.length;
   const nd = document.getElementById('notifDot');
   if (nd) { nd.textContent = unreadNotif; nd.style.display = unreadNotif ? 'grid' : 'none'; }
-  const unreadMsg = state.messages.filter(m => !m.read && m.from !== 'me').length;
+  const myUid = cloudUser?.uid;
+  const unreadCloudMsg = myUid ? cloudMsgsIn.filter(m => m.toUid === myUid && !m.read).length : 0;
+  const unreadMsg = unreadCloudMsg + state.messages.filter(m => !m.read && m.from !== 'me').length;
   const md = document.getElementById('msgDot');
   if (md) { md.textContent = unreadMsg; md.style.display = unreadMsg ? 'grid' : 'none'; }
   const ud = document.getElementById('updDot');
@@ -1673,6 +2160,8 @@ function pushHistoryTrap(){
 function lockSessionNow(){
   state.auth.loggedIn = false;
   sessionStorage.removeItem(SESSION_KEY);
+  try { if (fbAuth) fbAuth.signOut(); } catch(_){}
+  stopCloudListeners();
   saveState(); closeModal(); navStack = [];
   go('auth', null, false);
   showToast('Sesión bloqueada.');
@@ -1709,6 +2198,8 @@ function reopenApplication(){
 function lockAndExitApp(){
   state.auth.loggedIn = false;
   sessionStorage.removeItem(SESSION_KEY);
+  try { if (fbAuth) fbAuth.signOut(); } catch(_){}
+  stopCloudListeners();
   saveState();
   forceCloseApplication();
 }
@@ -1811,6 +2302,8 @@ async function applyAppUpdateFlow(){
   state.auth.loggedIn = false;
   state.pendingBetaWelcome = true;
   sessionStorage.removeItem(SESSION_KEY);
+  try { if (fbAuth) fbAuth.signOut(); } catch(_){}
+  stopCloudListeners();
   saveState();
   try {
     if ('serviceWorker' in navigator) {
@@ -2131,48 +2624,46 @@ function renderAuth(){
   return `
   <div style="padding:20px 16px 60px;">
     <div class="between" style="margin-bottom:14px;">
-      <div class="row">${getBrandLogoHTML(44)}<div><h2 style="font-size:1.15rem;">Acceso a tu Cuenta</h2><div class="muted" style="font-size:0.78rem;">Crea tu contraseña local o entra con Google</div></div></div>
+      <div class="row">${getBrandLogoHTML(44)}<div><h2 style="font-size:1.15rem;">Acceso en la Nube y Local</h2><div class="muted" style="font-size:0.78rem;">Google real (Firebase) · Correo verificado · Respaldo local</div></div></div>
       <button class="btn btn-secondary btn-sm" onclick="promptExitApp()">${ICONS.exit} Salir</button>
     </div>
 
     <div class="segment">
-      <button class="seg-btn ${authTab==='register'?'active':''}" onclick="authTab='register';render()">Crear Contraseña</button>
-      <button class="seg-btn ${authTab==='login'?'active':''}" onclick="authTab='login';render()">Ya tengo contraseña</button>
+      <button class="seg-btn ${authTab==='register'?'active':''}" onclick="authTab='register';render()">Crear Cuenta / Contraseña</button>
+      <button class="seg-btn ${authTab==='login'?'active':''}" onclick="authTab='login';render()">Ya tengo cuenta</button>
     </div>
 
     <div class="card">
-      <!-- Restored Working Google Account Connection -->
       <button type="button" class="btn btn-google" onclick="initiateRealGoogleSignIn()" style="margin-bottom:12px;">
         <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        <span>${state.auth.provider==='google' && state.auth.email ? 'Continuar con ' + esc(state.auth.email) : 'Continuar con cuenta de Google'}</span>
+        <span>${fbReady ? 'Continuar con Google (Nube en vivo)' : 'Continuar con cuenta de Google'}</span>
       </button>
 
-      <div style="text-align:center;font-size:0.74rem;color:var(--muted);margin-bottom:10px;">— O CREA / USA TU CONTRASEÑA LOCAL —</div>
+      <div style="text-align:center;font-size:0.74rem;color:var(--muted);margin-bottom:10px;">— O ACCEDE CON CORREO EN LA NUBE / TELÉFONO LOCAL —</div>
 
-      <!-- Local Email OR Phone Selector -->
       <div class="segment" style="margin-bottom:12px;">
-        <button class="seg-btn ${authChannel==='email'?'active':''}" onclick="authChannel='email';render()">Correo / @Usuario</button>
-        <button class="seg-btn ${authChannel==='phone'?'active':''}" onclick="authChannel='phone';render()">Número Telefónico</button>
+        <button class="seg-btn ${authChannel==='email'?'active':''}" onclick="authChannel='email';render()">Correo (Nube + Local)</button>
+        <button class="seg-btn ${authChannel==='phone'?'active':''}" onclick="authChannel='phone';render()">Teléfono (Local)</button>
       </div>
 
       ${authTab==='register' ? `
       <div class="alert-box info" style="font-size:0.78rem;margin-bottom:10px;">
-        <b>Crea tu contraseña local:</b> Si ya tenías avance o entrabas con Google, aquí creas tu contraseña nueva sin perder tus cursos, créditos ni compañero.
+        <b>Sincronización activa:</b> Al registrarte con <b>Google</b> o con tu <b>Correo real</b> se activan automáticamente las solicitudes de amistad, chat en vivo y regalos de la Tienda sin perder tu avance local.
       </div>
       <div class="grid-2">
         <div class="field"><label>Tu Nombre *</label><input class="input" id="authRegName" value="${esc(state.profile.name)}" placeholder="Ej. Rosalia"></div>
-        <div class="field"><label>@Usuario *</label><input class="input" id="authRegHandle" value="${esc(state.profile.nickname||state.auth.username)}" placeholder="Ej. rous_28"></div>
+        <div class="field"><label>@Academyname *</label><input class="input" id="authRegHandle" value="${esc(state.profile.nickname||state.auth.username)}" placeholder="Ej. rous_28"></div>
       </div>` : ''}
 
       ${authChannel==='email' ? `
       <div class="field">
-        <label>Correo Electrónico o @Usuario *</label>
-        <input class="input" id="authUser" value="${esc(savedUser)}" placeholder="correo@ejemplo.com o @usuario" />
+        <label>Correo Electrónico (recomendado) o @Usuario *</label>
+        <input class="input" id="authUser" type="email" value="${esc(savedUser)}" placeholder="correo@gmail.com" />
       </div>` : `
       <div class="field">
-        <label>Número Telefónico (10 dígitos, guardado local) *</label>
+        <label>Número Telefónico (10 dígitos, modo local) *</label>
         <input class="input" id="authPhone" type="tel" inputmode="numeric" value="${esc(savedPhone)}" placeholder="Ej. 9991234567" />
-        <div class="muted" style="font-size:0.72rem;margin-top:4px;">Modo local activo mientras conectamos SMS/WhatsApp en la nube.</div>
+        <div class="muted" style="font-size:0.72rem;margin-top:4px;">El código SMS/WhatsApp real estará disponible en una fase posterior; por ahora se guarda de forma local cifrada.</div>
       </div>`}
 
       <div class="field">
@@ -2209,13 +2700,13 @@ function renderAuth(){
 
       ${authTab==='login' ? `
       <button type="button" class="btn btn-secondary btn-sm" style="width:100%;margin-top:10px;" onclick="authTab='register';render();">
-        ¿No te deja entrar o entrabas con Google? Crear nueva contraseña
+        ¿Primera vez o entrabas con Google? Crear contraseña nueva
       </button>` : ''}
     </div>
 
     <div class="card" style="padding:12px 14px;">
       <div class="between" style="font-size:0.8rem;">
-        <span class="muted">Facebook y verificación por SMS real</span>
+        <span class="muted">Facebook y verificación por SMS/WhatsApp</span>
         <span class="beta-pill">Próximamente</span>
       </div>
     </div>
@@ -2255,6 +2746,7 @@ async function submitLocalAuth(){
     identifier = phDigits;
   }
 
+  const isRealEmail = authChannel === 'email' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
   const digestV35 = await sha256Hex(pw);
   const digestV34 = await sha256HexCustom('MR_V34_', pw);
 
@@ -2266,11 +2758,52 @@ async function submitLocalAuth(){
     if (rName) state.profile.name = rName;
     if (rHandle) state.profile.nickname = rHandle;
     state.auth.username = rHandle || (identifier.includes('@') ? identifier.split('@')[0] : identifier);
-    if (identifier.includes('@')) state.auth.email = identifier;
+    if (isRealEmail) state.auth.email = identifier.toLowerCase();
     if (authChannel === 'phone') state.auth.phone = identifier;
     state.auth.passHash = digestV35;
-    state.auth.provider = authChannel === 'email' ? 'Correo Local SHA-256' : 'Teléfono Local SHA-256';
+    state.auth.provider = isRealEmail ? 'Correo Nube + SHA-256' : (authChannel === 'phone' ? 'Teléfono Local SHA-256' : 'Usuario Local SHA-256');
+
+    // Sync with real Firebase Auth when online with a valid email
+    if (isRealEmail && fbReady && fbAuth && navigator.onLine) {
+      try {
+        showToast('Registrando cuenta en Firebase...');
+        const cred = await fbAuth.createUserWithEmailAndPassword(identifier.toLowerCase(), pw);
+        if (cred.user) {
+          try { await cred.user.updateProfile({ displayName: state.profile.name || state.auth.username }); } catch(_){}
+          try { await cred.user.sendEmailVerification(); showToast('Cuenta creada. Te enviamos un correo de verificación.'); } catch(_){}
+          await applyFirebaseUserSession(cred.user, 'Correo Firebase', true);
+          return;
+        }
+      } catch(e){
+        if (e.code === 'auth/email-already-in-use') {
+          try {
+            const cred2 = await fbAuth.signInWithEmailAndPassword(identifier.toLowerCase(), pw);
+            if (cred2.user) { await applyFirebaseUserSession(cred2.user, 'Correo Firebase', true); return; }
+          } catch(e2){
+            logAppError('fb_email_exists', e2.code || e2.message);
+            showToast('Ese correo ya existe en la nube con otra contraseña. Entrando en modo local.');
+          }
+        } else {
+          logAppError('fb_email_reg', e.code || e.message);
+        }
+      }
+    }
   } else {
+    // Login tab: try real Firebase Auth first if valid email & online
+    if (isRealEmail && fbReady && fbAuth && navigator.onLine) {
+      try {
+        const cred = await fbAuth.signInWithEmailAndPassword(identifier.toLowerCase(), pw);
+        if (cred.user) {
+          state.auth.passHash = digestV35;
+          await applyFirebaseUserSession(cred.user, 'Correo Firebase', true);
+          return;
+        }
+      } catch(e){
+        logAppError('fb_email_login', e.code || e.message);
+        // Fall through to local vault check
+      }
+    }
+
     if (state.auth.passHash) {
       const okUser = [state.auth.username, state.auth.email, state.auth.phone, state.profile.nickname]
         .filter(Boolean).some(v => v.toLowerCase() === identifier.toLowerCase());
@@ -2286,10 +2819,10 @@ async function submitLocalAuth(){
       state.auth.passHash = digestV35;
     } else {
       state.auth.username = identifier.includes('@') ? identifier.split('@')[0] : identifier;
-      if (identifier.includes('@')) state.auth.email = identifier;
+      if (isRealEmail) state.auth.email = identifier.toLowerCase();
       if (authChannel === 'phone') state.auth.phone = identifier;
       state.auth.passHash = digestV35;
-      state.auth.provider = authChannel === 'email' ? 'Correo Local SHA-256' : 'Teléfono Local SHA-256';
+      state.auth.provider = authChannel === 'phone' ? 'Teléfono Local SHA-256' : 'Correo Local SHA-256';
     }
   }
 
@@ -2297,7 +2830,7 @@ async function submitLocalAuth(){
   state.auth.rememberSession = rem;
   sessionStorage.setItem(SESSION_KEY, '1');
   saveState(); playFX('ok');
-  showToast('Acceso concedido. ¡Bienvenido de vuelta!');
+  showToast('Acceso concedido.');
   go(state.onboarded ? 'home' : 'onboarding', null, false);
 }
 
@@ -2310,7 +2843,7 @@ function showComingSoonModal(title, desc){
   openModal(`
     <div style="text-align:center;">
       <div style="color:var(--accent);margin-bottom:8px;">${ICONS.lock}</div>
-      <span class="beta-pill">Próximamente · Beta v4.0</span>
+      <span class="beta-pill">Próximamente · Beta</span>
       <h3 style="margin:8px 0 6px;">${esc(title)}</h3>
       <p class="muted" style="font-size:0.84rem;margin-bottom:16px;">${esc(desc)}</p>
       <button class="btn btn-primary" onclick="closeModal()">Entendido</button>
@@ -2318,77 +2851,78 @@ function showComingSoonModal(title, desc){
   `);
 }
 
-/* RESTORED GOOGLE ACCOUNT CONNECTION (WORKS IMMEDIATELY + OAUTH WHEN CONFIGURED) */
-function initiateRealGoogleSignIn(){
+/* REAL FIREBASE GOOGLE SIGN-IN (AUTO-CLOSING POPUP + REDIRECT FALLBACK + WEBVIEW GUARD) */
+async function initiateRealGoogleSignIn(){
   playFX('click');
-  const clientId = (state.security.googleClientId || '').trim();
   const isHttp = /^https?:$/i.test(window.location.protocol);
   const inWv = isAndroidWebView();
 
-  if (clientId && isHttp && !inWv && window.google?.accounts?.oauth2) {
+  if (fbReady && fbAuth && isHttp && navigator.onLine && !inWv) {
     try {
-      const tc = window.google.accounts.oauth2.initTokenClient({
-        client_id: clientId, scope: 'openid email profile', prompt: 'select_account',
-        callback: async (r) => {
-          if (r?.access_token) await finalizeRealGoogleToken(r.access_token);
-          else showRobotError('No se completó la autorización con Google.');
-        }
-      });
-      tc.requestAccessToken({ prompt: 'select_account' });
-      return;
-    } catch(e){ logAppError('google_oauth', e.message); }
+      showToast('Abriendo acceso oficial de Google...');
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const res = await fbAuth.signInWithPopup(provider);
+      if (res && res.user) {
+        await applyFirebaseUserSession(res.user, 'google', true);
+        return;
+      }
+    } catch(e){
+      logAppError('fb_google_popup', (e.code||'') + ' ' + (e.message||''));
+      if (e.code === 'auth/popup-blocked' || e.code === 'auth/cancelled-popup-request') {
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await fbAuth.signInWithRedirect(provider);
+          return;
+        } catch(e2){ logAppError('fb_google_redirect', e2.code || e2.message); }
+      }
+      if (e.code === 'auth/popup-closed-by-user') {
+        showToast('Ventana de Google cerrada. Puedes volver a intentarlo.');
+        return;
+      }
+      if (e.code === 'auth/unauthorized-domain') {
+        showRobotError('Falta autorizar el dominio ' + location.hostname + ' en Firebase Console → Authentication → Configuración → Dominios autorizados.');
+        return;
+      }
+      if (e.code === 'auth/operation-not-allowed') {
+        showRobotError('Activa el proveedor Google en Firebase Console → Authentication → Método de acceso → Google.');
+        return;
+      }
+    }
   }
 
+  // Fallback for Android WebView or offline mode (never leaves users locked out!)
   openModal(`
     <div class="row" style="margin-bottom:10px;">
       <svg width="26" height="26" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
       <div>
-        <h3 style="font-size:1.02rem;">Entrar con Cuenta de Google</h3>
-        <div class="muted" style="font-size:0.74rem;">Vincula tu correo de Google y entra de inmediato</div>
+        <h3 style="font-size:1.02rem;">Acceso con Cuenta de Google</h3>
+        <div class="muted" style="font-size:0.74rem;">${inWv ? 'WebView Android detectado: usa Chrome o Correo + Contraseña para nube en vivo.' : 'Modo sin conexión / respaldo local'}</div>
       </div>
     </div>
-    <div class="card-soft" style="margin-bottom:10px;font-size:0.78rem;">
-      <button type="button" class="btn btn-google btn-sm" style="width:100%;" onclick="window.open('https://accounts.google.com/AccountChooser','GoogleConnect','width=480,height=640')">Abrir selector de cuentas Google ↗ (Opcional)</button>
-    </div>
+    ${inWv ? `<div class="alert-box" style="font-size:0.78rem;">Para iniciar sesión real con Google dentro de un APK WebView, abre en Chrome o usa <b>Correo + Contraseña</b> (que sí se conecta directo a Firebase en vivo dentro del APK).<br><button type="button" class="btn btn-secondary btn-sm" style="margin-top:6px;width:100%;" onclick="window.open('${APP_URL}','_system')">Abrir en Chrome externo ↗</button></div>` : ''}
     <div class="field"><label>Tu correo de Google (@gmail.com) *</label><input class="input" id="gRealEmail" type="email" value="${esc(state.auth.email)}" placeholder="tu.cuenta@gmail.com" /></div>
     <div class="field"><label>Tu nombre *</label><input class="input" id="gRealName" value="${esc(state.profile.name)}" placeholder="Ej. Rosalia" /></div>
-    <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="verifyAndConnectGoogle()">Conectar y Entrar</button></div>
+    <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="verifyAndConnectGoogle()">Entrar Local</button></div>
   `);
-}
-
-async function finalizeRealGoogleToken(accessToken){
-  try {
-    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + accessToken } });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const info = await res.json();
-    state.auth.loggedIn = true; state.auth.provider = 'google'; state.auth.email = info.email || '';
-    state.auth.googleSub = info.sub || ''; state.auth.username = (info.email||'usuario').split('@')[0];
-    state.auth.passHash = state.auth.passHash || await sha256Hex('GOOGLE_SUB_' + (info.sub || info.email));
-    state.auth.rememberSession = true;
-    if (info.name) state.profile.name = info.name;
-    if (!state.profile.nickname) state.profile.nickname = state.auth.username.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,18);
-    if (info.picture) state.profile.avatarImg = info.picture;
-    sessionStorage.setItem(SESSION_KEY, '1'); saveState(); closeModal(); playFX('ok');
-    showToast('Cuenta Google conectada.'); go(state.onboarded ? 'home' : 'onboarding', null, false);
-  } catch(e){ showRobotError('No se pudo leer el perfil de Google. Revisa tu conexión.'); }
 }
 
 async function verifyAndConnectGoogle(){
   const em = (document.getElementById('gRealEmail')?.value || '').trim().toLowerCase();
   const nm = (document.getElementById('gRealName')?.value || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || nm.length < 2) { showRobotError('Ingresa un correo de Google válido y tu nombre para entrar.'); return; }
-  state.auth.loggedIn = true; state.auth.provider = 'google'; state.auth.email = em;
+  state.auth.loggedIn = true; state.auth.provider = 'google_local'; state.auth.email = em;
   state.auth.username = em.split('@')[0];
   state.auth.passHash = state.auth.passHash || await sha256Hex('GOOGLE_VERIFIED_' + em);
   state.auth.rememberSession = true; state.profile.name = nm;
   if (!state.profile.nickname) state.profile.nickname = state.auth.username.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,18);
   sessionStorage.setItem(SESSION_KEY, '1'); saveState(); closeModal(); playFX('ok');
-  showToast('Cuenta Google conectada: ' + em);
+  showToast('Sesión local iniciada: ' + em);
   go(state.onboarded ? 'home' : 'onboarding', null, false);
 }
 
 function initiateFacebookSignIn(){
-  showComingSoonModal('Vinculación con Facebook', 'Esta función se habilitará en la fase en la nube junto con la conexión oficial de Meta.');
+  showComingSoonModal('Vinculación con Facebook', 'Esta función se habilitará en una próxima actualización.');
 }
 
 /* 3. ONBOARDING */
@@ -2477,7 +3011,7 @@ function saveOnboarding(){
   state.profile.interests = ints; state.profile.project = proj;
   state.onboarded = true;
   if (age >= 60) { state.settings.fontSize = 'lg'; state.settings.voiceProfile = 'senior'; state.settings.voiceRate = 0.85; }
-  saveState(); evaluateBadges(); playFX('ok');
+  saveState(); syncMyCloudProfile(); evaluateBadges(); playFX('ok');
   go(state.egg.hatched ? 'home' : 'robot', null, false);
 }
 
@@ -2624,8 +3158,9 @@ function renderShop(){
     <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:rgba(245,158,11,0.16);color:var(--warn);font-weight:800;">
       ${ICONS.coin} Saldo actual: ${credits} Créditos
     </div>
-    <p class="muted" style="font-size:0.78rem;margin-top:6px;">Gana créditos aprobando lecciones (+100) y Exámenes Completos (+180).</p>
+    <p class="muted" style="font-size:0.78rem;margin-top:6px;">Gana créditos aprobando lecciones (+100) y Exámenes Completos (+180). También puedes regalar accesorios a tus amigos.</p>
   </div>
+  ${cloudGifts.length ? `<div class="card" style="border-color:var(--ok);background:rgba(16,185,129,0.12);"><div class="between"><div><b>¡Tienes ${cloudGifts.length} regalo(s) sin abrir!</b><div class="muted" style="font-size:0.78rem;">De @${esc(cloudGifts[0].fromHandle)}: ${esc(cloudGifts[0].itemName)}</div></div><button class="btn btn-ok btn-sm" onclick="openIncomingGiftModal(cloudGifts[0])">Abrir</button></div></div>` : ''}
 
   ${cats.map(cat => `
     <h3 style="font-size:0.96rem;margin:12px 0 8px;">${cat.title}</h3>
@@ -2640,10 +3175,11 @@ function renderShop(){
             <div style="font-weight:800;font-size:0.86rem;">${esc(it.name)}</div>
             <div class="muted" style="font-size:0.72rem;margin-top:2px;">${esc(it.desc)}</div>
           </div>
-          <div style="margin-top:8px;">
+          <div style="margin-top:8px;display:grid;gap:5px;">
             ${isOwned
               ? `<button class="btn ${isEq?'btn-secondary':'btn-ok'} btn-sm" style="width:100%;" onclick="toggleEquipItem('${it.id}','${it.cat}')">${isEq?'Quitar':'Equipar'}</button>`
               : `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="buyShopItem('${it.id}')">${ICONS.coin} ${it.price}</button>`}
+            <button class="btn btn-secondary btn-sm" style="width:100%;font-size:0.74rem;padding:6px;" onclick="openGiftItemModal('${it.id}')">${ICONS.heart} Regalar (${it.price})</button>
           </div>
         </div>`;
       }).join('')}
@@ -2661,13 +3197,13 @@ function buyShopItem(id){
   state.telemetry.creditsSpent = (state.telemetry.creditsSpent || 0) + item.price;
   if (!state.shop.owned.includes(id)) state.shop.owned.push(id);
   state.shop.equipped[item.cat] = id;
-  saveState(); playFX('badge'); evaluateBadges(); render();
+  saveState(); syncMyCloudProfile(); playFX('badge'); evaluateBadges(); render();
   showToast(`Comprado y equipado: ${item.name}`);
 }
 
 function toggleEquipItem(id, cat){
   state.shop.equipped[cat] = state.shop.equipped[cat] === id ? '' : id;
-  saveState(); playFX('click'); render();
+  saveState(); syncMyCloudProfile(); playFX('click'); render();
 }
 
 /* 6. HOME (COURSES + SVG LEVEL PICKER + DYNAMIC GENERATOR) */
@@ -2953,7 +3489,7 @@ const DEFAULT_HTML_CODE = `<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <h1>¡Mi App HTML v3.6.1!</h1>
+  <h1>¡Mi App HTML v3.7.0!</h1>
   <p>Edita este código y pruébalo al instante.</p>
   <button onclick="alert('Compilado con éxito')">Probar Botón</button>
 </body>
@@ -3152,25 +3688,120 @@ async function sendChat(){
 
 /* 10. SOCIAL HUB */
 function renderSocialHub(){
-  const share = buildFriendShareLink();
+  if (!isCloudConnected()) {
+    return `
+    <div class="coming-soon-card">
+      <div style="color:var(--accent);margin-bottom:8px;">${ICONS.wifi}</div>
+      <span class="beta-pill ok">Firebase Listo · Conecta tu Cuenta</span>
+      <h2 style="font-size:1.18rem;margin:10px 0 6px;">Activa @Red en Tiempo Real</h2>
+      <p class="muted" style="font-size:0.84rem;margin-bottom:14px;">Tu sesión actual es solo local. Conecta tu cuenta de <b>Google</b> o inicia con tu <b>Correo</b> en la nube para enviar solicitudes de amistad reales, chatear entre celulares y regalar accesorios sin perder tu avance.</p>
+      <div style="display:grid;gap:8px;">
+        <button class="btn btn-google" onclick="initiateRealGoogleSignIn()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Conectar Google ahora</span>
+        </button>
+        <button class="btn btn-secondary" onclick="lockSessionNow()">Cambiar a acceso con Correo en la nube</button>
+      </div>
+    </div>`;
+  }
+
   return `
-  <div class="coming-soon-card">
-    <div style="color:var(--accent);margin-bottom:8px;">${ICONS.lock}</div>
-    <span class="beta-pill warn">Próximamente · Beta en la Nube</span>
-    <h2 style="font-size:1.2rem;margin:10px 0 6px;">Red @Academyname y Mensajería en Vivo</h2>
-    <p class="muted" style="font-size:0.84rem;margin-bottom:14px;">Estamos conectando los servidores en la nube para que las solicitudes de amistad, notificaciones, mensajes directos y regalos de accesorios lleguen en tiempo real entre teléfonos distintos.</p>
-    <div class="card-soft" style="text-align:left;font-size:0.8rem;margin-bottom:14px;display:grid;gap:6px;">
-      <div class="between"><span>Solicitudes de amistad en tiempo real</span><span class="beta-pill">Próximamente</span></div>
-      <div class="between"><span>Chat directo entre Beta Testers</span><span class="beta-pill">Próximamente</span></div>
-      <div class="between"><span>Regalar accesorios de la Tienda a amigos</span><span class="beta-pill">Próximamente</span></div>
+  <div class="card">
+    <div class="between" style="margin-bottom:8px;">
+      <div>
+        <h3 style="font-size:1.02rem;">Red ${esc(academyHandle())}</h3>
+        <span class="beta-pill ok">Nube en Vivo · ${cloudFriends.length} aliado(s)</span>
+      </div>
+      <div class="row">
+        <button class="btn btn-secondary btn-sm" onclick="go('friends')">${ICONS.users} Buscar</button>
+        <button class="btn btn-primary btn-sm" onclick="go('inbox')">${ICONS.chat} Chat</button>
+      </div>
     </div>
-    <p class="muted" style="font-size:0.78rem;margin-bottom:8px;">Tu identificador ya está reservado localmente: <b style="color:var(--accent);">${esc(academyHandle())}</b></p>
-    <a class="btn btn-primary btn-sm" style="width:100%;text-decoration:none;" href="https://wa.me/?text=${encodeURIComponent('Estoy probando la Beta de Academia Maroh Rēsen (' + APP_URL + ') con mi usuario ' + academyHandle())}" target="_blank" rel="noopener">Invitar Beta Testers por WhatsApp ↗</a>
+
+    ${cloudGifts.length ? `
+    <div class="alert-box info" style="margin-bottom:10px;">
+      <div class="between">
+        <div><b>¡Regalo recibido!</b> @${esc(cloudGifts[0].fromHandle)} te envió <b>${esc(cloudGifts[0].itemName)}</b>.</div>
+        <button class="btn btn-ok btn-sm" onclick="openIncomingGiftModal(cloudGifts[0])">Abrir</button>
+      </div>
+    </div>` : ''}
+
+    ${cloudPendingIn.length ? `
+    <div style="margin-bottom:10px;">
+      <div style="font-size:0.78rem;font-weight:800;color:var(--warn);margin-bottom:6px;">SOLICITUDES RECIBIDAS (${cloudPendingIn.length})</div>
+      ${cloudPendingIn.map(r => `
+        <div class="card-soft between" style="margin-bottom:6px;border-color:var(--warn);">
+          <div><b>@${esc(r.fromHandle)}</b><div class="muted" style="font-size:0.74rem;">${esc(r.fromName||'Beta Tester')} quiere agregarte</div></div>
+          <div class="row">
+            <button class="btn btn-ok btn-sm" onclick="respondFriendRequestCloud('${esc(r.id)}',true)">Aceptar</button>
+            <button class="btn btn-secondary btn-sm" onclick="respondFriendRequestCloud('${esc(r.id)}',false)">✕</button>
+          </div>
+        </div>`).join('')}
+    </div>` : ''}
+
+    <div style="margin-bottom:8px;">
+      <div class="row">
+        <input class="input" id="socialSearchInp" value="${esc(cloudSearchQuery)}" placeholder="Buscar Beta Tester por @usuario o nombre..." oninput="loadCloudDirectory(this.value)" />
+        <button class="btn btn-secondary btn-sm" onclick="loadCloudDirectory(document.getElementById('socialSearchInp')?.value||'')">${ICONS.refresh}</button>
+      </div>
+    </div>
+
+    ${cloudFriends.length ? `
+    <div style="margin-bottom:10px;">
+      <div class="muted" style="font-size:0.74rem;font-weight:800;margin-bottom:5px;">TUS ALIADOS CONECTADOS</div>
+      ${cloudFriends.map(f => {
+        const unread = cloudMsgsIn.filter(m => m.fromUid === f.uid && !m.read).length;
+        return `<div class="card-soft between" style="margin-bottom:6px;padding:9px 12px;">
+          <div><b>@${esc(f.handle)}</b> <span class="muted" style="font-size:0.76rem;">(${esc(f.name)})</span> ${unread ? `<span class="beta-pill err">${unread} nuevo(s)</span>` : ''}</div>
+          <div class="row">
+            <button class="btn btn-secondary btn-sm" onclick="go('shop')" title="Regalar accesorio">${ICONS.store}</button>
+            <button class="btn btn-primary btn-sm" onclick="activeFriendChat='${esc(f.uid)}';go('inbox')">Chat</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>` : '<div class="muted" style="font-size:0.8rem;margin-bottom:10px;">Aún no tienes aliados aceptados. Envía una solicitud desde el directorio de abajo.</div>'}
+
+    <div>
+      <div class="muted" style="font-size:0.74rem;font-weight:800;margin-bottom:5px;">BETA TESTERS EN LA NUBE (${cloudDirectory.length})</div>
+      ${cloudDirectory.length ? cloudDirectory.slice(0,6).map(u => {
+        const isFr = cloudFriends.some(f => f.uid === u.uid);
+        const isOut = cloudPendingOut.some(r => r.toUid === u.uid);
+        return `<div class="card-soft between" style="margin-bottom:6px;padding:8px 12px;">
+          <div><b>@${esc(u.handle)}</b> <span class="muted" style="font-size:0.74rem;">${esc(u.name||'')} · ${u.xp||0} XP</span></div>
+          ${isFr
+            ? `<button class="btn btn-ok btn-sm" onclick="activeFriendChat='${esc(u.uid)}';go('inbox')">Chatear</button>`
+            : isOut
+            ? `<span class="beta-pill">Enviada</span>`
+            : `<button class="btn btn-primary btn-sm" onclick="sendFriendRequestCloud('${esc(u.uid)}','${esc(u.handle)}','${esc(u.name||u.handle)}')">+ Agregar</button>`}
+        </div>`;
+      }).join('') : '<div class="muted" style="font-size:0.78rem;">No se encontraron otros usuarios aún. Pide a tu amigo que entre con Google o Correo.</div>'}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:0.95rem;margin-bottom:8px;">Muro Comunitario en Vivo</h3>
+    <div class="row" style="margin-bottom:8px;">
+      <div class="row" style="gap:6px;">
+        <button type="button" class="chip ${selectedPostType==='Logro'?'selected':''}" onclick="selectedPostType='Logro';render();playFX('click')">${ICONS.trophy} Logro</button>
+        <button type="button" class="chip ${selectedPostType==='Duda'?'selected':''}" onclick="selectedPostType='Duda';render();playFX('click')">${ICONS.info} Duda</button>
+      </div>
+      <input class="input" id="postTextInp" placeholder="Comparte un logro o duda en vivo..." />
+    </div>
+    <button class="btn btn-primary btn-sm" style="width:100%;" onclick="publishCloudPost()">Publicar en Vivo (+25 Créditos)</button>
+  </div>
+
+  <div>
+    ${cloudPosts.length ? cloudPosts.map(p => `
+      <div class="card">
+        <div class="between" style="margin-bottom:6px;">
+          <div class="row"><b>${esc(p.author)}</b><span class="beta-pill ${p.type==='Logro'?'warn':''}">${esc(p.type)}</span></div>
+          <span class="muted" style="font-size:0.74rem;">${esc(p.timeStr||'Reciente')}</span>
+        </div>
+        <p style="font-size:0.88rem;margin-bottom:8px;">${esc(p.text)}</p>
+        <button class="btn btn-secondary btn-sm" onclick="likeCloudPost('${esc(p.id)}')">Impulsar (${p.likes||0})</button>
+      </div>`).join('') : '<div class="card muted" style="text-align:center;">Sé el primero en publicar un logro en vivo.</div>'}
   </div>`;
 }
-function filterSocialFriends(){}
-function publishSocialPost(){}
-function likeSocialPost(){}
 
 function renderProfile(){
   const p = state.profile;
@@ -3308,10 +3939,91 @@ function saveCropped(){
   saveState(); closeModal(); render(); playFX('ok'); showToast('Foto procesada en versión estilizada y guardada.');
 }
 
-function renderFriends(){ return renderSocialHub(); }
-function addFriendFromInput(){}
-function renderInbox(){ return renderSocialHub(); }
-function sendFriendMessage(){}
+function renderFriends(){
+  if (!isCloudConnected()) return renderSocialHub();
+  const share = buildFriendShareLink();
+  return `
+  <div class="card">
+    <h3 style="margin-bottom:6px;">Tu @Academyname en la Nube: ${esc(academyHandle())}</h3>
+    <p class="muted" style="font-size:0.8rem;margin-bottom:10px;">Comparte tu enlace para invitar amigos; en cuanto inicien sesión con Google o Correo aparecerán aquí al instante.</p>
+    <div class="grid-2">
+      <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="navigator.clipboard?.writeText('${esc(share.url)}');playFX('ok');showToast('Enlace copiado.');">Copiar Link</button>
+      <a class="btn btn-primary btn-sm" style="width:100%;text-decoration:none;" href="https://wa.me/?text=${encodeURIComponent('Únete a Academia Maroh Rēsen (' + APP_URL + ') y búscame como ' + academyHandle())}" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:8px;">Directorio de Beta Testers en Vivo</h3>
+    <div class="row" style="margin-bottom:10px;">
+      <input class="input" id="dirSearchInp" value="${esc(cloudSearchQuery)}" placeholder="Buscar @usuario o nombre..." oninput="loadCloudDirectory(this.value)" />
+      <button class="btn btn-primary btn-sm" onclick="loadCloudDirectory(document.getElementById('dirSearchInp')?.value||'')">Buscar</button>
+    </div>
+    ${cloudDirectory.length ? cloudDirectory.map(u => {
+      const isFr = cloudFriends.some(f => f.uid === u.uid);
+      const isOut = cloudPendingOut.some(r => r.toUid === u.uid);
+      return `<div class="card-soft between" style="margin-bottom:6px;">
+        <div><b>@${esc(u.handle)}</b><div class="muted" style="font-size:0.75rem;">${esc(u.name||'')} · ${u.xp||0} XP · ${esc(u.zodiac||'')}</div></div>
+        ${isFr
+          ? `<button class="btn btn-ok btn-sm" onclick="activeFriendChat='${esc(u.uid)}';go('inbox')">Chat</button>`
+          : isOut
+          ? `<span class="beta-pill">Pendiente</span>`
+          : `<button class="btn btn-primary btn-sm" onclick="sendFriendRequestCloud('${esc(u.uid)}','${esc(u.handle)}','${esc(u.name||u.handle)}')">Enviar Solicitud</button>`}
+      </div>`;
+    }).join('') : '<div class="muted">Sin otros usuarios en la nube todavía.</div>'}
+  </div>`;
+}
+
+function renderInbox(){
+  if (!isCloudConnected()) return renderSocialHub();
+  if (!cloudFriends.length) {
+    return `<div class="card" style="text-align:center;">
+      <h3>Bandeja de Mensajes en Vivo</h3>
+      <p class="muted" style="margin:8px 0 14px;">Acepta o envía una solicitud de amistad en <b>@Red</b> para comenzar a chatear en tiempo real entre celulares.</p>
+      <button class="btn btn-primary" onclick="go('friends')">Buscar y Agregar Aliados</button>
+    </div>`;
+  }
+  if (!activeFriendChat || !cloudFriends.some(f => f.uid === activeFriendChat)) {
+    activeFriendChat = cloudFriends[0].uid;
+  }
+  const curFriend = cloudFriends.find(f => f.uid === activeFriendChat);
+  const myUid = cloudUser.uid;
+  const thread = cloudMessages.filter(m =>
+    (m.fromUid === curFriend.uid && m.toUid === myUid) ||
+    (m.fromUid === myUid && m.toUid === curFriend.uid)
+  );
+  setTimeout(() => {
+    markChatRead(curFriend.uid);
+    const cb = document.getElementById('liveInboxScroll');
+    if (cb) cb.scrollTop = cb.scrollHeight;
+  }, 60);
+
+  return `
+  <div class="chip-wrap" style="margin-bottom:10px;">
+    ${cloudFriends.map(f => {
+      const unr = cloudMsgsIn.filter(m => m.fromUid === f.uid && !m.read).length;
+      return `<button class="chip ${f.uid===activeFriendChat?'selected':''}" onclick="activeFriendChat='${esc(f.uid)}';render()">@${esc(f.handle)}${unr ? ' ('+unr+')' : ''}</button>`;
+    }).join('')}
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;height:60dvh;">
+    <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px;">
+      <div><b>@${esc(curFriend.handle)}</b> <span class="muted" style="font-size:0.76rem;">(${esc(curFriend.name)})</span></div>
+      <div class="row">
+        <button class="btn btn-secondary btn-sm" onclick="go('shop')" title="Enviar regalo">${ICONS.store} Regalar</button>
+        <span class="beta-pill ok">En Vivo</span>
+      </div>
+    </div>
+    <div class="chat-box chat-surface-${esc(state.settings.chatBg||'default')}" id="liveInboxScroll">
+      ${thread.length ? thread.map(m => `
+        <div class="bubble ${m.fromUid===myUid?'user':'ai'}">
+          <div>${esc(m.text)}</div>
+          <div style="font-size:0.68rem;opacity:0.72;margin-top:3px;text-align:right;">${esc(m.timeStr||'')}${m.fromUid===myUid ? (m.read ? ' ✓✓' : ' ✓') : ''}</div>
+        </div>`).join('') : '<div class="muted" style="text-align:center;margin:auto;">Envía el primer mensaje en tiempo real a @' + esc(curFriend.handle) + '.</div>'}
+    </div>
+    <form class="row" onsubmit="event.preventDefault();sendCloudMessage();" style="margin-top:8px;">
+      <input class="input" id="friendMsgInp" placeholder="Escribe un mensaje en vivo..." autocomplete="off">
+      <button class="btn btn-primary btn-sm" type="submit">Enviar</button>
+    </form>
+  </div>`;
+}
 
 /* 12. AUDIT, BADGES, SETTINGS, HISTORY, ABOUT, DONATIONS, PRIVACY & CLICKMASTER */
 function renderAudit(){
@@ -3736,7 +4448,7 @@ function openClickMasterPanel(){
     <h3 style="margin-bottom:8px;">ClickMaster · Panel de Control</h3>
     <div class="card-soft" style="font-size:0.78rem;margin-bottom:10px;">
       <b>1. Resumen de Auditorías</b>
-      <div>Versión: v${APP_VERSION} · Almacenamiento: ${rep.auditSummary.storageUsedKB} KB</div>
+      <div>Versión: v${APP_VERSION} · Almacenamiento: ${rep.auditSummary.storageUsedKB} KB</div><div>Firebase: <b>${fbReady?"SDK Activo":"Offline"}</b> · Cloud UID: <code>${esc(cloudUser?.uid?.slice(0,10)||"No conectado")}</code></div>
       <div>Lecciones: ${rep.auditSummary.completedLessonsCount}/${rep.auditSummary.totalLessonsAvailable} · Promedio: ${rep.auditSummary.averageScorePct}% · Medallas: ${rep.auditSummary.badgesUnlocked}</div>
     </div>
     <div class="card-soft" style="font-size:0.78rem;margin-bottom:10px;">
@@ -3828,6 +4540,7 @@ document.addEventListener('touchmove', e => {
   } else {
     currentView = { view: 'welcome', param: null };
   }
+  initFirebaseEngine();
   render();
   initParticles();
   pushHistoryTrap();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maroh-resen-v3.6.1';
+const CACHE_NAME = 'maroh-resen-v3.7.0';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {

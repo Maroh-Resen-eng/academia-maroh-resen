@@ -1,11 +1,12 @@
 {
-  "webVersion": "3.6.1",
-  "apkVersion": "1.4.0",
+  "webVersion": "3.7.0",
+  "apkVersion": "1.5.0",
   "releaseDate": "2026-12-02",
   "apkUrl": "",
   "notes": [
-    "Parche urgente de acceso: reactivada la entrada con Cuenta de Google",
-    "Pantalla de acceso directa para Crear Contraseña con Correo/@Usuario o Número Telefónico local sin perder tu progreso",
-    "Compatibilidad con contraseñas de versiones anteriores y recuperación en un toque"
+    "Firebase conectado en vivo: acceso real con Google (cierre automático) y verificación real por correo",
+    "Red @Academyname en tiempo real: directorio de Beta Testers, solicitudes de amistad y notificaciones",
+    "Chat directo en tiempo real entre celulares distintos con confirmaciones de lectura",
+    "Regalos en la Tienda: envía accesorios a tus amigos para que los equipen en su compañero IA"
   ]
 }
