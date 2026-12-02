@@ -1,13 +1,13 @@
 {
-  "webVersion": "3.2.0",
-  "apkVersion": "1.1.0",
-  "apkUrl": "",
+  "webVersion": "3.5.0",
+  "apkVersion": "1.3.0",
   "releaseDate": "2026-12-02",
+  "apkUrl": "",
   "notes": [
-    "Parche de seguridad v3.2.0: inicio de sesión blindado y cuenta Google.",
-    "Click Master protegido con PIN maestro.",
-    "Ruta Online con generador dinámico de cursos al instante.",
-    "Taller del Robotito IA con animación de nacimiento y sonidos por evento.",
-    "Bandeja de mensajes entre Amigos Beta."
+    "Fondo de galaxia fluido y constelación zodiacal con efecto cristal transparente",
+    "12 diseños animados únicos para el compañero IA (uno por cada signo zodiacal)",
+    "Tienda de accesorios con créditos ganados en cursos + filtros visuales en foto de perfil",
+    "Cursos ampliados a 10 preguntas reales + Examen Completo + chat IA empático",
+    "Botón Atrás corregido (aviso con Bloquear y Salir), historial de actualizaciones y ClickMaster con auditorías y reporte anónimo JSON"
   ]
 }
