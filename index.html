@@ -297,6 +297,32 @@
     .lv-basico { background: rgba(16,185,129,0.16); color: var(--ok); }
     .lv-intermedio { background: rgba(245,158,11,0.16); color: var(--warn); }
     .lv-avanzado { background: rgba(139,92,246,0.18); color: var(--accent-2); }
+  
+    .top-ai-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 2px solid var(--accent); background: var(--card);
+      display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+      padding: 0; overflow: hidden;
+    }
+    .top-ai-btn:active { transform: scale(0.92); }
+    .btn-fb { background: #1877f2; color: #ffffff; width: 100%; border: none; box-shadow: 0 3px 10px rgba(24,119,242,0.28); }
+    .zodiac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .z-chip {
+      border: 1.5px solid var(--border); background: var(--bg-2); color: var(--text);
+      border-radius: 12px; padding: 8px 6px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: inherit; transition: 0.15s;
+    }
+    .z-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .z-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .chat-surface-default { background: transparent; }
+    .chat-surface-nebula { background: radial-gradient(circle at 20% 20%, rgba(139,92,246,0.18), rgba(6,182,212,0.10) 70%); border-radius: 14px; padding: 8px; }
+    .chat-surface-emerald { background: linear-gradient(160deg, rgba(16,185,129,0.14), rgba(14,165,233,0.08)); border-radius: 14px; padding: 8px; }
+    .chat-surface-midnight { background: #070b14; border-radius: 14px; padding: 8px; border: 1px solid rgba(56,189,248,0.22); }
+    .chat-surface-warm { background: linear-gradient(160deg, rgba(245,158,11,0.12), rgba(244,63,94,0.08)); border-radius: 14px; padding: 8px; }
+    .storage-bar { width: 100%; height: 10px; border-radius: 99px; background: var(--bg-2); overflow: hidden; display: flex; }
+
   </style>
 </head>
 <body>
@@ -308,6 +334,9 @@
   <header class="topbar" id="topBar" style="display:none;">
     <div class="brand-mini" id="topBarLeft"></div>
     <div class="top-actions">
+      <button class="top-ai-btn" id="topNexoBtn" onclick="openNexoOverlay()" title="Hablar con tu Compañero IA" aria-label="Abrir asistente IA">
+        <span id="fabAvatar"></span>
+      </button>
       <button class="icon-btn" onclick="go('shop')" title="Tienda del Compañero" aria-label="Tienda">
         <svg class="svg-ico" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       </button>
@@ -328,9 +357,7 @@
 
   <main id="viewRoot"></main>
 
-  <button class="fab-nexo" id="fabNexo" style="display:none;" onclick="openNexoOverlay()" aria-label="Abrir asistente IA">
-    <span id="fabAvatar"></span>
-  </button>
+
 
   <nav class="bottom-nav" id="bottomNav" style="display:none;">
     <button class="nav-item" data-tab="home" onclick="goTab('home')">
@@ -565,21 +592,29 @@ const BASE_COURSES = {
     id:'facebook', name:'Facebook Business', ico:'users', color:'#3b82f6',
     desc:'Páginas profesionales, grupos, citas, Meta Business Suite y campañas.',
     lessons:[
-      { id:'fb_1', level:'basico', title:'¿Qué es Facebook? Historia, Comunidad y Citas', summary:'Pilares comerciales, alcance local y reservas desde tu Fanpage.', content:'<p><b>Facebook (Meta)</b> es el ecosistema de comercio local más activo en Latinoamérica. Sus 4 palancas orgánicas clave son: <b>Página comercial (Fanpage)</b>, <b>Grupos locales</b>, <b>Marketplace</b> y la función de <b>Citas</b> para que clientes agenden horarios sin fricción.</p>', tip:'Combina 70% contenido útil o cercano con 30% oferta directa para no quemar a tu audiencia.', ref:{ label:'Meta Business Help', url:'https://www.facebook.com/business/help' }, quiz:[
+      { id:'fb_1', level:'basico', title:'¿Qué es Facebook? Historia, Comunidad y Citas', summary:'Pilares comerciales, alcance local y reservas desde tu Fanpage.', content:'<p><b>Facebook (Meta)</b> es el ecosistema de comercio local más activo en México y Latinoamérica. Sus 4 palancas orgánicas clave son: <b>Página comercial (Fanpage)</b>, <b>Grupos locales</b>, <b>Marketplace</b> y la función de <b>Citas</b> para que clientes agenden horarios sin fricción.</p>', tip:'Combina 70% contenido útil o cercano con 30% oferta directa para no quemar a tu audiencia.', ref:{ label:'Meta Business Help', url:'https://www.facebook.com/business/help' }, quiz:[
         { q:'¿Para qué sirve la herramienta "Citas" en una Página de Facebook?', opts:['Permite que clientes agenden horarios de servicio directamente','Cambia la contraseña de la página','Elimina comentarios antiguos','Bloquea anuncios de la competencia'], a:0 },
-        { q:'¿Qué pilar genera recomendaciones locales sin pagar pauta al inicio?', opts:['Grupos locales y comunidad activa','Enviar solicitudes de amistad masivas','Publicar 20 enlaces rotos al día','Crear perfiles duplicados'], a:0 },
+        { q:'¿Qué pilar genera recomendaciones locales en tu municipio sin pagar pauta al inicio?', opts:['Grupos locales y comunidad activa','Enviar solicitudes de amistad masivas','Publicar 20 enlaces rotos al día','Crear perfiles duplicados'], a:0 },
         { q:'¿Qué señal prioriza el algoritmo para ampliar tu alcance orgánico?', opts:['Comentarios reales, guardados y compartidos','Escribir todo en mayúsculas','Pegar 50 hashtags sin relación','Cambiar la foto cada hora'], a:0 },
-        { q:'¿Qué balance de publicaciones evita aburrir a tus seguidores?', opts:['Mayoría de contenido útil/cercano y un porcentaje claro de oferta','100% listas de precios repetidas','Solo memes ajenos sin decir qué vendes','Publicar una vez al año'], a:0 }
+        { q:'¿Qué balance de publicaciones evita fatigar a tus seguidores?', opts:['Mayoría de contenido útil/cercano y un porcentaje claro de oferta','100% listas de precios repetidas','Solo memes ajenos sin decir qué vendes','Publicar una vez al año'], a:0 },
+        { q:'¿Qué ventaja ofrece Facebook Marketplace a un negocio local en México?', opts:['Conecta con compradores cercanos listos para consultar precio y ubicación','Cobra suscripción mensual obligatoria','Solo funciona para grandes cadenas','Oculta tus fotos al público'], a:0 },
+        { q:'Al recibir un comentario preguntando detalles en tu Fanpage, ¿qué conviene hacer?', opts:['Responder amablemente en público y ofrecer seguimiento por mensaje','Borrar el comentario para que nadie lea','Dejarlo sin respuesta varios días','Contestar con reproches'], a:0 }
       ]},
       { id:'fb_2', level:'intermedio', title:'Fanpage, WhatsApp Business y Meta Business Suite', summary:'Diferencia con perfil personal y bandeja unificada.', content:'<p>Un perfil personal tiene límite de 5,000 amigos y no da métricas ni anuncios. Una <b>Fanpage</b> admite seguidores ilimitados, estadísticas, catálogo, botón directo a <b>WhatsApp Business</b> y gestión centralizada con Instagram desde <b>Meta Business Suite</b>.</p>', tip:'Verifica siempre tu foto de portada desde un celular: los bordes laterales se recortan en móvil.', ref:{ label:'Meta Business Suite', url:'https://www.facebook.com/business/tools/meta-business-suite' }, quiz:[
         { q:'¿Cuál es una ventaja exclusiva de una Fanpage frente a un perfil personal?', opts:['Estadísticas reales, botón de WhatsApp y acceso a Meta Ads','Límite estricto de 500 amigos','No permite subir fotografías','Solo funciona en computadora'], a:0 },
         { q:'¿Qué riesgo corres al usar un perfil personal con nombre comercial?', opts:['Restricción de la cuenta y pérdida de herramientas comerciales','Recibir verificación azul automática','Duplicar ventas sin esfuerzo','Ninguno, son idénticos'], a:0 },
-        { q:'¿Qué herramienta unifica mensajes de Facebook e Instagram en una bandeja?', opts:['Meta Business Suite','El bloc de notas','Bluetooth','Un perfil secundario'], a:0 }
+        { q:'¿Qué herramienta unifica mensajes de Facebook e Instagram en una bandeja?', opts:['Meta Business Suite','El bloc de notas','Bluetooth','Un perfil secundario'], a:0 },
+        { q:'¿Qué error visual debes evitar al diseñar la portada de tu Fanpage?', opts:['Poner texto importante en esquinas que el celular recorta','Usar contraste legible','Mostrar tu producto real','Incluir horario de servicio'], a:0 },
+        { q:'¿Por qué conviene elegir con precisión la categoría comercial de tu Página?', opts:['Activa funciones acordes a tu giro y mejora búsquedas locales','Cambia el color del ícono de Facebook','Te regala saldo publicitario','No tiene ningún efecto'], a:0 },
+        { q:'¿Qué botón de acción principal suele convertir más rápido en negocios locales?', opts:['Enviar mensaje de WhatsApp o Reservar','Solo Seguir','Correo postal','Ocultar el botón'], a:0 }
       ]},
       { id:'fb_3', level:'avanzado', title:'Meta Ads, Segmentación Local y Métricas CTR', summary:'Administrador de Anuncios, radio en km y tasa de cierre.', content:'<p>El <b>Administrador de Anuncios</b> supera al botón rápido "Promocionar" porque controla objetivo de Mensajes, radio en kilómetros alrededor de tu negocio y pruebas A/B. Mide <b>CTR</b> (clics sobre impresiones), <b>Costo por conversación</b> y <b>Tasa de cierre</b>.</p>', tip:'Si tu CTR es menor a 1%, cambia la foto/video y los primeros 3 segundos antes de subir presupuesto.', ref:{ label:'Meta Ads Manager', url:'https://www.facebook.com/business/tools/ads-manager' }, quiz:[
         { q:'¿Por qué conviene usar el Administrador de Anuncios en lugar de solo "Promocionar"?', opts:['Da control exacto de objetivo, radio geográfico y pruebas de anuncios','Solo cambia el color del botón','No requiere cuenta publicitaria','Garantiza ventas aunque no contestes'], a:0 },
         { q:'Si tu anuncio tiene un CTR menor a 1%, ¿qué debes ajustar primero?', opts:['El creativo visual (foto/video) y el gancho inicial','Triplicar el presupuesto sin cambios','Cerrar la página','Desactivar mensajes'], a:0 },
-        { q:'Si recibes 20 conversaciones y cierras 5 ventas, ¿cuál es tu tasa de cierre?', opts:['25%','5%','50%','10%'], a:0 }
+        { q:'Si recibes 20 conversaciones y cierras 5 ventas, ¿cuál es tu tasa de cierre?', opts:['25%','5%','50%','10%'], a:0 },
+        { q:'¿Cuándo tiene más sentido invertir presupuesto en publicidad pagada?', opts:['Cuando ya validaste buenas fotos, oferta clara y atención rápida','Con la página vacía y sin catálogo','Solo cuando no tienes tiempo de contestar','Nunca, en ningún negocio'], a:0 },
+        { q:'Si llegan muchos mensajes del anuncio pero casi nadie compra, ¿qué revisas primero?', opts:['Tiempo de respuesta, claridad del precio y seguimiento','El modelo de tu celular','El color de fondo de Facebook','Duplicar el gasto sin analizar'], a:0 },
+        { q:'¿Para qué sirve segmentar por radio geográfico en kilómetros?', opts:['Mostrar anuncios solo en tu zona real de cobertura o entrega','Enviar mensajes masivos sin permiso','Traducir automáticamente tus publicaciones','Bloquear cuentas rivales'], a:0 }
       ]}
     ]
   },
@@ -590,18 +625,26 @@ const BASE_COURSES = {
       { id:'wa_1', level:'basico', title:'Perfil Comercial y Catálogo Profesional', summary:'Convierte tu chat en vitrina clara lista 24/7.', content:'<p>Configura logo limpio, dirección en mapa, horario real y un <b>Catálogo</b> con fotos bien iluminadas, nombre corto y precio visible. Coloca tus productos más vendidos al inicio para reducir fricción.</p>', tip:'Un catálogo ordenado ahorra 5 mensajes repetitivos por cada cliente nuevo.', ref:{ label:'WhatsApp Business FAQ', url:'https://faq.whatsapp.com/' }, quiz:[
         { q:'¿Cuál es el mayor beneficio de mostrar precios claros en el Catálogo?', opts:['Acelera la decisión de compra y evita preguntas repetitivas','Obliga a pagar por adelantado','Bloquea chats fuera de horario','Consume menos batería'], a:0 },
         { q:'¿Qué artículos conviene colocar primero en tu catálogo?', opts:['Tus productos o servicios más vendidos y claros','Artículos agotados','Fotos sin descripción','Avisos legales largos'], a:0 },
-        { q:'¿Qué datos generan confianza inmediata al abrir tu perfil comercial?', opts:['Horario real, ubicación verificada y logo nítido','Un apodo sin foto','Dejar campos en blanco','Estado "No molestar"'], a:0 }
+        { q:'¿Qué datos generan confianza inmediata al abrir tu perfil comercial?', opts:['Horario real, ubicación verificada y logo nítido','Un apodo sin foto','Dejar campos en blanco','Estado "No molestar"'], a:0 },
+        { q:'¿WhatsApp Business permite enlazar tu dirección en mapa directamente?', opts:['Sí, dentro del perfil de empresa','No, solo enviando texto manual','Solo con plan corporativo de pago','Únicamente en computadoras'], a:0 },
+        { q:'¿Por qué separar WhatsApp Business de tu WhatsApp personal?', opts:['Evita mezclar pedidos con chats familiares y activa herramientas comerciales','Porque el personal no envía fotos','Para ocultar tus horarios','No aporta ninguna ventaja'], a:0 },
+        { q:'¿Qué tipo de fotografía convierte mejor dentro del Catálogo?', opts:['Foto real, nítida, bien iluminada y con el producto centrado','Imagen borrosa con texto encimado','Captura pequeña de internet','Un fondo negro sin producto'], a:0 }
       ]},
       { id:'wa_2', level:'intermedio', title:'Etiquetas, Respuestas Rápidas (/) y Mensajes Automáticos', summary:'Orden operativo para no perder ningún pedido.', content:'<p>Clasifica cada chat con <b>Etiquetas</b> (<i>Nuevo, Cotizado, Confirmado, Pagado, Frecuente</i>). Crea <b>Respuestas Rápidas</b> con el atajo <b>/</b> (ej. <code>/menu</code>, <code>/pago</code>, <code>/envio</code>) y configura un mensaje de ausencia amable con tu horario real.</p>', tip:'Las respuestas rápidas evitan errores de dedo al enviar precios o cuentas bancarias.', ref:{ label:'Herramientas WhatsApp', url:'https://business.whatsapp.com/products/business-app' }, quiz:[
         { q:'¿Con qué símbolo activas tus Respuestas Rápidas dentro de un chat?', opts:['Diagonal (/)','Arroba (@)','Signo de pesos ($)','Asterisco (*)'], a:0 },
         { q:'¿Cómo ubicas en segundos a los clientes que cotizaron ayer y no cerraron?', opts:['Filtrando la etiqueta "Cotizado"','Buscando de memoria entre todos los chats','Bloqueando chats viejos','Borrando el historial'], a:0 },
         { q:'¿Qué debe incluir un buen mensaje de ausencia?', opts:['Saludo breve, horario de regreso y enlace al catálogo','Un regaño por escribir tarde','Solo la palabra "Cerrado"','Diez párrafos de historia'], a:0 },
-        { q:'¿Por qué las respuestas rápidas mejoran la calidad de atención?', opts:['Mantienen datos exactos y reducen el tiempo de espera','Responden sin que leas nunca','Ocultan tu foto de perfil','Eliminan las etiquetas'], a:0 }
+        { q:'¿Por qué las respuestas rápidas mejoran la calidad de atención?', opts:['Mantienen datos exactos y reducen el tiempo de espera','Responden sin que leas nunca','Ocultan tu foto de perfil','Eliminan las etiquetas'], a:0 },
+        { q:'¿Qué utilidad tiene el Mensaje de Bienvenida automático?', opts:['Saluda de inmediato a clientes nuevos y les guía al catálogo o menú','Cobra automáticamente con tarjeta','Borra mensajes antiguos','Desactiva las notificaciones'], a:0 },
+        { q:'¿Cómo conviene estructurar tus etiquetas para llevar control real?', opts:['Por etapas del pedido: Nuevo, Cotizado, Confirmado, Pagado y Frecuente','Con nombres al azar sin orden','Usando una sola etiqueta para todo','No etiquetando ningún chat'], a:0 }
       ]},
       { id:'wa_3', level:'avanzado', title:'Cierre Limpio, Estados y Prevención de Bloqueos', summary:'Seguimiento respetuoso y reglas anti-spam.', content:'<p>Nunca envíes mensajes masivos a personas que no guardaron tu contacto: los reportes provocan suspensión. Usa seguimiento breve a las 24 horas y sube 2–3 <b>Estados</b> diarios con entregas reales o testimonios.</p>', tip:'Cierra con 2 opciones claras ("¿Para entrega a domicilio o pasas a recoger?") para facilitar el sí.', ref:{ label:'Política de comercio WhatsApp', url:'https://www.whatsapp.com/legal/commerce-policy' }, quiz:[
         { q:'¿Qué práctica puede provocar que WhatsApp suspenda tu número comercial?', opts:['Enviar mensajes masivos no solicitados a desconocidos','Usar etiquetas de color','Mantener el catálogo al día','Subir 2 estados diarios'], a:0 },
         { q:'¿Qué requisito exige una Lista de Difusión para que el mensaje llegue?', opts:['Que el destinatario tenga tu número guardado en sus contactos','Pagar suscripción mensual','Tener red 5G','Enviarla de madrugada'], a:0 },
-        { q:'¿Cuál es un seguimiento respetuoso después de cotizar?', opts:['Un mensaje corto preguntando si quedó alguna duda','Mandar 8 mensajes seguidos con "???"','Llamar 5 veces sin aviso','Bajar el precio al minuto por desesperación'], a:0 }
+        { q:'¿Cuál es un seguimiento respetuoso después de cotizar?', opts:['Un mensaje corto preguntando si quedó alguna duda','Mandar 8 mensajes seguidos con "???"','Llamar 5 veces sin aviso','Bajar el precio al minuto por desesperación'], a:0 },
+        { q:'¿Qué contenido genera mayor interés y confianza en Estados de WhatsApp?', opts:['Pedidos reales, proceso de preparación y testimonios cortos','30 imágenes idénticas seguidas','Cadenas reenviadas sin relación','Capturas borrosas'], a:0 },
+        { q:'¿Qué técnica facilita cerrar un pedido sin presionar al cliente?', opts:['Ofrecer dos opciones claras de entrega o pago para elegir','Hacer 12 preguntas largas seguidas','Mandar un audio de 6 minutos','Dejar sin confirmar el total'], a:0 },
+        { q:'¿Por qué conviene enviar un resumen breve antes de despachar un pedido?', opts:['Confirma producto, total y dirección evitando errores de entrega','Para retrasar el envío','Para confundir al cliente','No tiene utilidad práctica'], a:0 }
       ]}
     ]
   },
@@ -612,18 +655,26 @@ const BASE_COURSES = {
       { id:'ht_1', level:'basico', title:'Historia y 3 Capas de toda App Web (HTML, CSS, JS)', summary:'Qué hace cada tecnología desde 1991 hasta hoy.', content:'<p>Tim Berners-Lee creó <b>HTML</b> en 1991. Hoy toda app web une 3 capas: <b>HTML</b> (estructura: textos, botones), <b>CSS</b> (colores, tamaños, tema claro/oscuro) y <b>JavaScript</b> (lógica, cálculos y guardado local).</p>', tip:'HTML son los muros de una casa, CSS la pintura/acabados y JavaScript la instalación eléctrica.', ref:{ label:'MDN Web Docs — HTML', url:'https://developer.mozilla.org/es/docs/Learn/HTML' }, quiz:[
         { q:'¿Qué función cumple CSS dentro de una aplicación web?', opts:['Define colores, tipografías, bordes y acomodo visual','Guarda contraseñas en la nube','Enciende el Wi-Fi','Renombra archivos del sistema'], a:0 },
         { q:'¿Quién creó el lenguaje HTML en 1991?', opts:['Tim Berners-Lee','Mark Zuckerberg','Elon Musk','Bill Gates'], a:0 },
-        { q:'¿Qué tecnología hace que un botón ejecute una acción al tocarlo?', opts:['JavaScript','Solo HTML puro','Una imagen JPG','El brillo de pantalla'], a:0 }
+        { q:'¿Qué tecnología hace que un botón ejecute una acción al tocarlo?', opts:['JavaScript','Solo HTML puro','Una imagen JPG','El brillo de pantalla'], a:0 },
+        { q:'¿Qué significan las siglas HTML?', opts:['Lenguaje de Marcado de Hipertexto','Herramienta Técnica de Memoria Local','Hoja Total de Modelos Libres','Hardware Terminal de Mensajes'], a:0 },
+        { q:'¿Dentro de qué etiqueta principal se coloca el contenido visible de una página?', opts:['<body>','<meta>','<title>','<link>'], a:0 },
+        { q:'¿Cuál de estas etiquetas representa un título principal en HTML?', opts:['<h1>','<br>','<style>','<meta>'], a:0 }
       ]},
       { id:'ht_2', level:'intermedio', title:'Anatomía de Signos y Colores Hexadecimales (#RRGGBB)', summary:'Etiquetas, cierres, punto y coma y mezcla RGB.', content:'<p><code>&lt; &gt;</code> abren etiquetas, <code>/</code> cierra (<code>&lt;/p&gt;</code>), <code>.clase</code> y <code>#id</code> seleccionan en CSS, y <code>;</code> separa reglas. En colores <b>#RRGGBB</b>, los 6 dígitos mezclan luz Roja, Verde y Azul de <b>0</b> (apagado) a <b>F</b> (brillo máximo): <code>#FFFFFF</code> es blanco y <code>#000000</code> negro.</p>', tip:'Cuando algo falle revisa en orden: etiqueta sin cerrar, comilla abierta o punto y coma faltante.', ref:{ label:'MDN — Colores Hex', url:'https://developer.mozilla.org/es/docs/Web/CSS/hex-color' }, quiz:[
         { q:'¿Por qué el código #FFFFFF representa el color blanco puro?', opts:['Porque F es brillo máximo en Rojo, Verde y Azul al mismo tiempo','Porque la F significa Fondo','Por estética aleatoria','Porque apaga todos los píxeles'], a:0 },
         { q:'¿Qué orden siguen los tres canales en #RRGGBB?', opts:['Rojo, Verde, Azul','Rosa, Gris, Blanco','Amarillo, Rojo, Azul','Verde, Azul, Negro'], a:0 },
         { q:'¿Qué pasa si abres <p> y olvidas la etiqueta de cierre </p>?', opts:['El bloque queda abierto y puede desordenar los estilos siguientes','El celular se apaga','Se borra el archivo','El texto cambia solo a rojo'], a:0 },
-        { q:'¿Qué signo separa cada propiedad CSS dentro de las llaves { }?', opts:['Punto y coma (;)','Signo de interrogación (?)','Guion bajo (_)','Diagonal (/)'], a:0 }
+        { q:'¿Qué signo separa cada propiedad CSS dentro de las llaves { }?', opts:['Punto y coma (;)','Signo de interrogación (?)','Guion bajo (_)','Diagonal (/)'], a:0 },
+        { q:'En CSS, ¿para qué sirve el punto antes de un nombre (por ejemplo .tarjeta)?', opts:['Aplica el estilo a todos los elementos con class="tarjeta"','Termina el archivo','Crea un enlace web','Borra el texto'], a:0 },
+        { q:'¿Qué color genera el código hexadecimal #000000?', opts:['Negro puro (sin luz en ningún canal)','Blanco brillante','Cian neón','Gris claro'], a:0 }
       ]},
       { id:'ht_3', level:'avanzado', title:'Viewport Móvil, localStorage y Respaldos JSON', summary:'Escala real en celular y persistencia offline segura.', content:'<p>Sin <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> dentro de <code>&lt;head&gt;</code>, el teléfono encoge la página como monitor de escritorio. Para guardar datos locales usa <code>localStorage</code> con <code>JSON.stringify()</code> y <code>JSON.parse()</code>.</p>', tip:'Comprime imágenes antes de guardarlas en localStorage (~5 MB) y ofrece siempre exportar respaldo JSON.', ref:{ label:'MDN — Viewport y localStorage', url:'https://developer.mozilla.org/es/docs/Web/HTML/Viewport_meta_tag' }, quiz:[
         { q:'¿Qué ocurre al abrir en celular un archivo HTML sin meta viewport?', opts:['Se ve diminuto como página de escritorio encogida','No abre el archivo','Se borra el CSS','Cambia el idioma a inglés'], a:0 },
         { q:'¿Qué función de JavaScript convierte un objeto en texto para localStorage?', opts:['JSON.stringify()','JSON.color()','HTML.save()','window.alert()'], a:0 },
-        { q:'¿Qué función recupera el texto guardado en localStorage y lo vuelve objeto?', opts:['JSON.parse()','JSON.delete()','CSS.load()','Math.round()'], a:0 }
+        { q:'¿Qué función recupera el texto guardado en localStorage y lo vuelve objeto?', opts:['JSON.parse()','JSON.delete()','CSS.load()','Math.round()'], a:0 },
+        { q:'¿Dentro de qué sección HTML debe ir la etiqueta <meta name="viewport">?', opts:['Dentro de <head>','Después de </html>','Dentro de un <button>','En el nombre del archivo'], a:0 },
+        { q:'¿Por qué conviene comprimir fotos antes de guardarlas en localStorage?', opts:['Porque el espacio local del navegador ronda los 5 MB','Porque es infinito','Porque solo guarda 10 bytes','Porque se borra cada 5 segundos'], a:0 },
+        { q:'¿Qué buena práctica complementa el guardado en localStorage en una app offline?', opts:['Permitir exportar e importar copias de seguridad en JSON','No actualizar jamás','Guardar claves sin cifrar en público','Quitar validaciones'], a:0 }
       ]}
     ]
   },
@@ -634,18 +685,26 @@ const BASE_COURSES = {
       { id:'vn_1', level:'basico', title:'Propuesta de Valor y Diagnóstico del Cliente', summary:'Vender resultados claros en lugar de solo características.', content:'<p>Resume tu oferta en una frase concreta: <i>Ayudo a [cliente] a lograr [resultado] sin [fricción principal]</i>. Antes de lanzar un precio en servicios a medida, haz 1 o 2 preguntas breves para diagnosticar la necesidad real.</p>', tip:'Cuanto menos esfuerzo mental requiera entenderte, más rápido confían en ti.', ref:{ label:'Google Skillshop', url:'https://skillshop.withgoogle.com/' }, quiz:[
         { q:'¿Qué impulsa con más fuerza la decisión de compra de un cliente?', opts:['El resultado concreto y el problema que le resuelves','Una lista interminable de tecnicismos sin contexto','Presión agresiva para pagar ya','Ocultar información básica'], a:0 },
         { q:'Antes de cotizar un servicio personalizado, ¿qué paso profesional conviene hacer?', opts:['Hacer 1 o 2 preguntas breves para diagnosticar su necesidad','Enviar 15 audios largos','Bajar el precio antes de que lo pida','Ignorar su consulta'], a:0 },
-        { q:'¿Qué factor genera mayor desconfianza en ventas digitales?', opts:['Precios ocultos, fotos falsas y respuestas tardías','Mostrar fotos reales y garantía','Explicar tiempos de entrega','Aceptar retroalimentación'], a:0 }
+        { q:'¿Qué factor genera mayor desconfianza en ventas digitales?', opts:['Precios ocultos, fotos falsas y respuestas tardías','Mostrar fotos reales y garantía','Explicar tiempos de entrega','Aceptar retroalimentación'], a:0 },
+        { q:'¿Qué logra una propuesta de valor clara en una sola frase?', opts:['Reduce confusión y diferencia tu oferta de la competencia','Confunde para parecer más caro','Evita que pregunten nada','Sirve solo para bancos'], a:0 },
+        { q:'En ventas locales en México, ¿qué suele acelerar más la confianza inicial?', opts:['Claridad en tiempos de entrega, ubicación real y prueba social','Responder cada dos días','Usar fotos sacadas de internet','Cambiar el precio según el humor'], a:0 },
+        { q:'¿Cuál es el error más común al presentar un producto nuevo?', opts:['Hablar solo de características técnicas sin explicar el beneficio real','Escuchar primero al cliente','Dar garantía clara','Mostrar el precio con transparencia'], a:0 }
       ]},
       { id:'vn_2', level:'intermedio', title:'Manejo de Objeciones con el Método V-A-C', summary:'Respuestas firmes ante "está caro" o "lo voy a pensar".', content:'<p>Una objeción suele ser una duda sin aclarar. Aplica <b>V-A-C</b>: 1) <b>Valida</b> con calma sin discutir; 2) <b>Aclara</b> valor, calidad o garantía incluida; 3) <b>Cierra suave</b> ofreciendo una opción ajustada en alcance si bajas precio, protegiendo tu margen.</p>', tip:'Nunca regales tu margen por impulso: si bajas precio, ajusta el paquete.', ref:{ label:'HBR — Sales & Negotiation', url:'https://hbr.org/topic/subject/sales' }, quiz:[
         { q:'Un cliente dice "está muy caro". ¿Cuál es la respuesta más profesional?', opts:['Validar su presupuesto y explicar el valor o garantía incluida','Decirle que compre algo barato y malo','Bajar el precio 50% al instante','Dejarlo en visto'], a:0 },
         { q:'Si decides ofrecer un precio menor a un cliente, ¿cómo proteges tu negocio?', opts:['Ajustando el alcance del paquete acorde al nuevo precio','Dando exactamente lo mismo con pérdida','Agregando cargos ocultos al final','Cobrándole doble al siguiente cliente'], a:0 },
         { q:'¿Qué suele significar realmente "lo voy a pensar"?', opts:['Que aún falta claridad sobre el valor, tiempo o confianza','Que odia tu marca','Que comprará seguro en 1 minuto','Que no leyó nada'], a:0 },
-        { q:'¿Con qué paso inicia el método V-A-C ante una objeción?', opts:['Validar con calma sin ponerse a la defensiva','Discutir con tono agresivo','Enviar 5 promociones seguidas','Cerrar el chat'], a:0 }
+        { q:'¿Con qué paso inicia el método V-A-C ante una objeción?', opts:['Validar con calma sin ponerse a la defensiva','Discutir con tono agresivo','Enviar 5 promociones seguidas','Cerrar el chat'], a:0 },
+        { q:'¿Qué es realmente una objeción durante una negociación sana?', opts:['Una duda pendiente de resolver antes de comprometer dinero','Un insulto personal','El fin definitivo de la venta siempre','Una señal para rendirse al instante'], a:0 },
+        { q:'¿Qué pasa si cedes con descuentos automáticos cada vez que piden rebaja?', opts:['Erosionas tu margen y acostumbras al mercado a no respetar tus precios','Duplicas tus utilidades netas','Aumentas el prestigio de la marca','Eliminas tus costos fijos'], a:0 }
       ]},
       { id:'vn_3', level:'avanzado', title:'Cierre Consultivo, Cross-Sell Honesto y Postventa', summary:'Fidelización y prueba social que reducen tu costo de venta.', content:'<p>La venta continúa tras el pago: confirma entrega, escribe 24 h después preguntando si todo salió bien y pide permiso para compartir un testimonio real. Ofrece adicionales solo cuando mejoren genuinamente su compra.</p>', tip:'Un seguimiento postventa genuino te distingue del 90% de la competencia sin gastar un peso extra.', ref:{ label:'SBA — Retención de clientes', url:'https://www.sba.gov/' }, quiz:[
         { q:'¿Por qué la postventa es una de las palancas más rentables?', opts:['Fideliza clientes existentes y genera recomendaciones gratuitas','Aumenta los gastos fijos','Hace que el cliente te olvide','Solo aplica a bancos'], a:0 },
         { q:'¿Qué es un complemento honesto (cross-sell)?', opts:['Sugerir un adicional que mejora realmente lo que ya compró','Meter productos sin permiso en su cuenta','Subir el precio al entregar','Ocultar el total a pagar'], a:0 },
-        { q:'¿Para qué sirve recopilar testimonios reales con permiso?', opts:['Brindan prueba social que da confianza a nuevos compradores','Para ocupar espacio en memoria','No influyen en la compra','Solo sirven de adorno'], a:0 }
+        { q:'¿Para qué sirve recopilar testimonios reales con permiso?', opts:['Brindan prueba social que da confianza a nuevos compradores','Para ocupar espacio en memoria','No influyen en la compra','Solo sirven de adorno'], a:0 },
+        { q:'¿Cuándo conviene enviar un breve mensaje de verificación postventa?', opts:['Tras confirmar que recibió o probó el producto/servicio','Un año después sin contexto','Antes de que siquiera pague','A las 3 de la mañana'], a:0 },
+        { q:'¿Qué indicador mide cuánto gasta en promedio cada cliente por compra?', opts:['Ticket promedio','Alcance orgánico','Tasa de rebote','Ancho de banda'], a:0 },
+        { q:'Si un cliente reporta un fallo real en su pedido, ¿qué acción salva la relación?', opts:['Escuchar sin excusas, resolver rápido y verificar que quedó satisfecho','Culpar al cliente','Bloquear su número','Ignorar el reclamo'], a:0 }
       ]}
     ]
   },
@@ -656,18 +715,26 @@ const BASE_COURSES = {
       { id:'ps_1', level:'basico', title:'Hechos vs. Pensamientos Automáticos (TCC)', summary:'Base científica para frenar reacciones impulsivas.', content:'<p>En la <b>Terapia Cognitivo-Conductual (TCC)</b>, entre un hecho y tu emoción media tu <b>interpretación automática</b>. Distinguir qué ocurrió objetivamente frente a la historia que asumes evita decisiones impulsivas y desgaste mental.</p>', tip:'Cuando sientas frustración intensa, escribe en 2 líneas: hecho verificable vs. interpretación.', ref:{ label:'APA — Cognitive Behavioral Therapy', url:'https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral' }, quiz:[
         { q:'Según la TCC, ¿qué conecta un hecho externo con nuestra reacción emocional?', opts:['La interpretación o pensamiento automático que hacemos','El azar del día','Únicamente el clima','El color de la ropa'], a:0 },
         { q:'Si un cliente te deja en visto, ¿qué lectura se basa en evidencia?', opts:['Puede estar ocupado; daré un seguimiento breve después','Seguro odia mi trabajo y debo rendirme','Nadie volverá a comprarme nunca','Lo hizo para ofenderme'], a:0 },
-        { q:'¿Las emociones incómodas como tristeza o enojo son "malas"?', opts:['No, son señales informativas; lo clave es cómo regulas tu conducta','Sí, deben reprimirse todas','Solo la alegría sirve','No tienen relación con tus decisiones'], a:0 }
+        { q:'¿Las emociones incómodas como tristeza o enojo son "malas"?', opts:['No, son señales informativas; lo clave es cómo regulas tu conducta','Sí, deben reprimirse todas','Solo la alegría sirve','No tienen relación con tus decisiones'], a:0 },
+        { q:'¿Qué habilidad te ayuda a frenar una respuesta impulsiva en un conflicto?', opts:['Separar el hecho verificable de la suposición personal','Contestar en menos de 2 segundos con enojo','Ignorar siempre cómo te sientes','Culpar a otros de inmediato'], a:0 },
+        { q:'¿Qué es una distorsión cognitiva de "catastrofización"?', opts:['Asumir el peor escenario posible sin evidencia real que lo respalde','Planear con datos verificables','Evaluar riesgos con calma','Pedir una segunda opinión'], a:0 },
+        { q:'¿Para qué sirve anotar en dos líneas hecho vs. pensamiento automático?', opts:['Baja la intensidad emocional y devuelve claridad para decidir','Aumenta la ansiedad','Sirve solo para escritores','Borra los hechos ocurridos'], a:0 }
       ]},
       { id:'ps_2', level:'intermedio', title:'Dopamina, Sueño y Recuperación Activa', summary:'Cómo aprender mejor sin agotarte ni procrastinar.', content:'<p>La <b>dopamina</b> impulsa la motivación y anticipación. El scroll infinito satura esa señal con recompensas vacías. Mejora tu aprendizaje estudiando en bloques de <b>20–25 min</b>, practicando <b>recuperación activa</b> (explicar sin ver apuntes) y protegiendo <b>7–8 horas de sueño</b> para consolidar memoria.</p>', tip:'Comprométete solo a los primeros 5 minutos para vencer la fricción inicial.', ref:{ label:'PubMed — Sleep & Memory', url:'https://pubmed.ncbi.nlm.nih.gov/' }, quiz:[
         { q:'¿Qué papel principal cumple la dopamina en hábitos y estudio?', opts:['Impulsa la motivación, búsqueda y anticipación de metas','Sirve únicamente para dormir','Borra recuerdos antiguos','Solo se produce con azúcar'], a:0 },
         { q:'¿Qué técnica fortalece más la memoria a largo plazo?', opts:['Recuperación activa: explicar o responder sin ver apuntes','Releer pasivamente 10 veces','Estudiar con notificaciones constantes','Desvelarse toda la noche'], a:0 },
         { q:'¿Qué efecto tiene dormir menos de 6 horas en el rendimiento cognitivo?', opts:['Reduce la consolidación de memoria y el control ejecutivo','Duplica tu velocidad mental','No produce ningún cambio','Elimina el estrés'], a:0 },
-        { q:'¿Cómo destrabar una tarea grande que estás postergando?', opts:['Dividirla en un primer paso concreto de 5 minutos sin distracciones','Esperar inspiración repentina','Hacer 5 cosas a la vez','Autocastigarte mentalmente'], a:0 }
+        { q:'¿Cómo destrabar una tarea grande que estás postergando?', opts:['Dividirla en un primer paso concreto de 5 minutos sin distracciones','Esperar inspiración repentina','Hacer 5 cosas a la vez','Autocastigarte mentalmente'], a:0 },
+        { q:'¿Por qué el scroll infinito dificulta concentrarse después en un curso?', opts:['Aumenta el contraste entre recompensa instantánea y esfuerzo sostenido','Mejora el foco profundo','Regenera la memoria','No tiene relación con la atención'], a:0 },
+        { q:'¿Qué logra espaciar el repaso en varios días en lugar de estudiar todo en una noche?', opts:['Multiplica la retención real al consolidar las conexiones sinápticas','Hace que olvides todo más rápido','Aumenta el cansancio sin beneficio','Solo funciona en niños'], a:0 }
       ]},
       { id:'ps_3', level:'avanzado', title:'Regulación Emocional, Límites y Apoyo Humano', summary:'Ciclo de 4 pasos, asertividad y cuándo pedir ayuda profesional.', content:'<p>Aplica 4 pasos: <b>Identificar</b> la emoción exacta → <b>Seleccionar</b> una respuesta útil → <b>Implementar</b> tras una pausa breve → <b>Monitorear</b> el resultado. Sostener límites claros y pedir apoyo profesional cuando el peso emocional persiste son actos de responsabilidad, no de debilidad.</p>', tip:'Un límite sano es breve y respetuoso: "Hoy no puedo apoyarte con esto, puedo revisarlo el lunes".', ref:{ label:'MedlinePlus — Estrés y salud mental', url:'https://medlineplus.gov/spanish/stress.html' }, quiz:[
         { q:'¿Cuál es el primer paso del ciclo práctico de regulación emocional?', opts:['Identificar con precisión qué emoción estás sintiendo','Actuar por impulso para desahogarte','Negar lo que sientes','Escribir un reclamo inmediato'], a:0 },
         { q:'¿Cómo se expresa un límite asertivo saludable?', opts:['Claro, respetuoso, breve y sin culpas ni agresividad','Con insultos para imponerte','Diciendo sí a todo aunque te agotes','Inventando excusas complejas'], a:0 },
-        { q:'¿Empatía significa aceptar cualquier exigencia aunque te perjudique?', opts:['No, puedes comprender a alguien y aun así sostener un límite firme','Sí, decir no siempre es egoísmo','Solo aplica en el trabajo','Significa resolverle la vida a todos'], a:0 }
+        { q:'¿Empatía significa aceptar cualquier exigencia aunque te perjudique?', opts:['No, puedes comprender a alguien y aun así sostener un límite firme','Sí, decir no siempre es egoísmo','Solo aplica en el trabajo','Significa resolverle la vida a todos'], a:0 },
+        { q:'¿Qué técnica fisiológica ayuda a reducir activación de estrés en menos de un minuto?', opts:['Respiración pausada con exhalación más larga que la inhalación (ej. 4-7-8)','Respirar muy rápido por la boca','Revisar noticias alarmantes','Tomar decisiones impulsivas'], a:0 },
+        { q:'En México, ¿qué línea gratuita 24/7 ofrece apoyo psicológico e intervención en crisis?', opts:['Línea de la Vida: 800-911-2000','Solo consultorios privados de pago','Un número de ventas','No existe línea gratuita'], a:0 },
+        { q:'¿Cuándo conviene buscar apoyo de un profesional de la salud mental?', opts:['Cuando el malestar, tristeza o ansiedad persisten o afectan tu vida diaria','Nunca, debes resolver todo aislado','Solo después de 10 años','Únicamente si alguien más te obliga'], a:0 }
       ]}
     ]
   }
@@ -708,7 +775,7 @@ function defaultState(){
       loggedIn: false, rememberSession: true, provider: 'local',
       username: '', email: '', phone: '', passHash: '', googleSub: ''
     },
-    security: { googleClientId: '' },
+    security: { googleClientId: '', facebookAppId: '', securityNotif: true },
     profile: {
       name: '', nickname: '', age: '', ageGroup: 'adulto',
       guardianName: '', guardianContact: '', guardianConsent: false,
@@ -745,14 +812,14 @@ function defaultState(){
       theme: 'dark', accent: 'cyan', fontSize: 'md', fontFamily: 'sans',
       highContrast: false, eyeShield: false, reduceMotion: false,
       fxEnabled: true, voiceProfile: 'femenina', voiceName: '', voiceRate: 1.0, voicePitch: 1.1,
-      privacy: { showLastSeen: true, showPhoto: true, showStatus: true, readReceipts: true },
+      privacy: { showLastSeen: true, showPhoto: true, showInfo: true, showLinksSeen: true, showStatus: true, readReceipts: true },
       chatBg: 'default'
     },
     donation: {
       url: '',
       accountInfo: 'Tu apoyo voluntario ayuda directamente a cubrir los costos de lanzamiento oficial en tiendas de aplicaciones (Google Play / App Store), servidores en la nube y la creación de más cursos gratuitos.'
     },
-    progress: { completedLessons: [], quizScores: {}, courseExams: {}, compilerUsed: false, courseLevel: {} },
+    progress: { completedLessons: [], quizScores: {}, courseExams: {}, compilerUsed: false, courseLevel: {}, courseDiagDone: {} },
     badges: [],
     notifications: [],
     xpHistory: [{ label:'Inicio', xp:0 }],
@@ -774,6 +841,7 @@ let authChannel = 'email';
 let generatedOtp = null;
 let activeFriendChat = 'NovaSync';
 let selectedGenLevel = 'basico';
+let selectedPostType = 'Logro';
 let appTerminated = false;
 
 function logAppError(source, detail){
@@ -1223,7 +1291,7 @@ function forceCloseApplication(){
   try { window.open('', '_self'); window.close(); } catch(e){}
   document.getElementById('topBar').style.display = 'none';
   document.getElementById('bottomNav').style.display = 'none';
-  document.getElementById('fabNexo').style.display = 'none';
+  
   document.getElementById('viewRoot').style.padding = '0';
   document.getElementById('viewRoot').innerHTML = `
     <div class="welcome-wrap" style="justify-content:center;gap:18px;">
@@ -1241,18 +1309,23 @@ function reopenApplication(){
   render();
 }
 
+function lockAndExitApp(){
+  state.auth.loggedIn = false;
+  sessionStorage.removeItem(SESSION_KEY);
+  saveState();
+  forceCloseApplication();
+}
+
 function promptExitApp(){
   openModal(`
     <div style="text-align:center;">
       <div style="margin-bottom:8px;">${getTutorSVG(64)}</div>
       <h3 style="margin-bottom:6px;">¿Deseas cerrar la aplicación?</h3>
-      <p class="muted" style="font-size:0.84rem;margin-bottom:16px;">Tu progreso local está guardado. Elige si quieres bloquear tu sesión o salir.</p>
+      <p class="muted" style="font-size:0.84rem;margin-bottom:16px;">Tu progreso local está respaldado. Selecciona cómo deseas continuar:</p>
       <div style="display:grid;gap:8px;">
-        <button class="btn btn-secondary" onclick="closeModal()">Seguir aquí</button>
-        <div class="grid-2">
-          <button class="btn btn-primary" onclick="lockSessionNow()">${ICONS.lock} Bloquear</button>
-          <button class="btn btn-danger" onclick="forceCloseApplication()">${ICONS.exit} Salir</button>
-        </div>
+        <button class="btn btn-primary" onclick="lockAndExitApp()">${ICONS.lock} Bloquear y salir</button>
+        <button class="btn btn-danger" onclick="forceCloseApplication()">${ICONS.exit} Salir</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
       </div>
     </div>
   `);
@@ -1406,11 +1479,11 @@ function render(){
   }
   const v = currentView.view;
   const fullScreen = ['welcome','auth','onboarding'].includes(v);
-  const hideFabViews = ['welcome','auth','onboarding','compiler','robot','shop','settings','screen_cfg','voice','update','privacy','about','donations'];
+  const hideFabViews = ['welcome','auth','onboarding','compiler','robot','shop','settings','account_cfg','privacy_cfg','chat_cfg','storage_cfg','screen_cfg','voice','update','privacy','about','donations'];
   document.getElementById('topBar').style.display = fullScreen ? 'none' : 'flex';
   document.getElementById('bottomNav').style.display = fullScreen ? 'none' : 'grid';
-  document.getElementById('fabNexo').style.display = hideFabViews.includes(v) ? 'none' : 'grid';
-  document.getElementById('fabAvatar').innerHTML = getTutorSVG(40);
+  const tnb = document.getElementById('topNexoBtn'); if (tnb) tnb.style.display = hideFabViews.includes(v) ? 'none' : 'grid';
+  const fa = document.getElementById('fabAvatar'); if (fa) fa.innerHTML = getTutorSVG(32);
 
   if (!fullScreen) {
     renderTopBar();
@@ -1419,7 +1492,7 @@ function render(){
       explore:'explore', compiler:'explore', robot:'explore', shop:'explore', hex:'explore', prompts:'explore', glossary:'explore', funnel:'explore',
       neuro:'neuro',
       social:'social', friends:'social', inbox:'social',
-      profile:'profile', audit:'profile', badges:'profile', settings:'profile', screen_cfg:'profile', voice:'profile', update:'profile', privacy:'profile', about:'profile', donations:'profile'
+      profile:'profile', audit:'profile', badges:'profile', settings:'profile', account_cfg:'profile', privacy_cfg:'profile', chat_cfg:'profile', storage_cfg:'profile', screen_cfg:'profile', voice:'profile', update:'profile', privacy:'profile', about:'profile', donations:'profile'
     };
     const activeTab = tabMap[v] || 'home';
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
@@ -1436,18 +1509,25 @@ function render(){
     funnel: renderFunnelCalc, neuro: renderNeuroHub, social: renderSocialHub,
     profile: renderProfile, friends: renderFriends, inbox: renderInbox,
     audit: renderAudit, badges: renderBadges, settings: renderSettings,
-    screen_cfg: renderScreenSettings, voice: renderVoiceSettings,
+    account_cfg: renderAccountSettings, privacy_cfg: renderPrivacySettings, chat_cfg: renderChatSettings, storage_cfg: renderStorageSettings, screen_cfg: renderScreenSettings, voice: renderVoiceSettings,
     update: renderUpdateSettings, privacy: renderPrivacy, about: renderAbout, donations: renderDonations
   };
   root.innerHTML = `<div class="view-anim">${(views[v] || renderHome)()}</div>`;
   if (v === 'welcome') initWelcomeConstellation();
   else if (welcomeAnimId) { cancelAnimationFrame(welcomeAnimId); welcomeAnimId = null; }
+  if (v === 'course' && currentView.param && !state.progress.courseDiagDone?.[currentView.param]) {
+    const cidDiag = currentView.param;
+    state.progress.courseDiagDone = state.progress.courseDiagDone || {};
+    state.progress.courseDiagDone[cidDiag] = true;
+    saveState();
+    setTimeout(() => offerCourseDiagnostic(cidDiag), 260);
+  }
   if (v === 'funnel') calcFunnel();
   if (v === 'compiler') { const fr = document.getElementById('compFrame'); if (fr) fr.srcdoc = document.getElementById('compCode').value; }
 }
 
 function renderTopBar(){
-  const subViews = ['course','lesson','compiler','robot','shop','hex','prompts','glossary','funnel','friends','inbox','audit','badges','settings','screen_cfg','voice','update','privacy','about','donations'];
+  const subViews = ['course','lesson','compiler','robot','shop','hex','prompts','glossary','funnel','friends','inbox','audit','badges','settings','account_cfg','privacy_cfg','chat_cfg','storage_cfg','screen_cfg','voice','update','privacy','about','donations'];
   const left = document.getElementById('topBarLeft');
   if (subViews.includes(currentView.view)) {
     const titles = {
@@ -1456,7 +1536,7 @@ function renderTopBar(){
       hex:'Laboratorio Hex', prompts:'Generador de Prompts', glossary:'Glosario Técnico',
       funnel:'Calculadora de Embudo', friends:'Aliados @Academyname', inbox:'Bandeja de Mensajes',
       audit:'Auditoría y Gráficas', badges:'Vitrina de Medallas', settings:'Ajustes',
-      screen_cfg:'Pantalla y Accesibilidad', voice:'Sonidos FX y Voz', update:'Actualizaciones e Historial',
+      account_cfg:'Cuenta y Seguridad', privacy_cfg:'Privacidad', chat_cfg:'Ajustes de Chat', storage_cfg:'Almacenamiento y Datos', screen_cfg:'Pantalla y Accesibilidad', voice:'Sonidos FX y Voz', update:'Actualizaciones e Historial',
       privacy:'Aviso de Privacidad', about:'Acerca del Proyecto', donations:'Apoyar el Proyecto'
     };
     left.innerHTML = `<button class="icon-btn" onclick="goBack()" aria-label="Atrás">${ICONS.back}</button><div class="brand-title">${esc(titles[currentView.view]||'Volver')}</div>`;
@@ -1663,10 +1743,16 @@ function renderAuth(){
     </div>
 
     <div class="card">
-      <button type="button" class="btn btn-google" onclick="initiateRealGoogleSignIn()" style="margin-bottom:12px;">
-        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        <span>${state.auth.provider==='google' && state.auth.email ? 'Conectar con ' + esc(state.auth.email) : 'Continuar con Google'}</span>
-      </button>
+      <div style="display:grid;gap:8px;margin-bottom:12px;">
+        <button type="button" class="btn btn-google" onclick="initiateRealGoogleSignIn()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>${state.auth.provider==='google' && state.auth.email ? 'Conectar Google: ' + esc(state.auth.email) : 'Continuar con Google'}</span>
+        </button>
+        <button type="button" class="btn btn-fb" onclick="initiateFacebookSignIn()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z"/></svg>
+          <span>${state.auth.provider==='facebook' && state.auth.email ? 'Conectar Facebook: ' + esc(state.auth.email) : 'Continuar con Facebook'}</span>
+        </button>
+      </div>
 
       <div style="text-align:center;font-size:0.74rem;color:var(--muted);margin-bottom:10px;">— O ACCESO CON BÓVEDA LOCAL —</div>
 
@@ -1787,11 +1873,17 @@ async function submitLocalAuth(){
   go(state.onboarded ? 'home' : 'onboarding', null, false);
 }
 
+function isAndroidWebView(){
+  return /; wv\)|\bWebView\b/i.test(navigator.userAgent || '') || Boolean(window.Android);
+}
+
 function initiateRealGoogleSignIn(){
   playFX('click');
   const clientId = (state.security.googleClientId || '').trim();
   const isHttp = /^https?:$/i.test(window.location.protocol);
-  if (clientId && isHttp && window.google?.accounts?.oauth2) {
+  const inWv = isAndroidWebView();
+
+  if (clientId && isHttp && !inWv && window.google?.accounts?.oauth2) {
     try {
       const tc = window.google.accounts.oauth2.initTokenClient({
         client_id: clientId, scope: 'openid email profile', prompt: 'select_account',
@@ -1801,13 +1893,13 @@ function initiateRealGoogleSignIn(){
       return;
     } catch(e){ logAppError('google_oauth', e.message); }
   }
+
   openModal(`
-    <h3 style="margin-bottom:6px;">Conectar Cuenta de Google</h3>
-    <p class="muted" style="font-size:0.8rem;margin-bottom:10px;">Abre el selector oficial de Google para verificar tu cuenta y vincula tu correo aquí.</p>
-    <button type="button" class="btn btn-google btn-sm" style="width:100%;margin-bottom:12px;" onclick="window.open('https://accounts.google.com/AccountChooser','GoogleAuth','width=480,height=640')">Abrir accounts.google.com ↗</button>
+    <h3 style="margin-bottom:6px;">Vincular Cuenta de Google</h3>
+    ${inWv ? `<div class="alert-box" style="font-size:0.78rem;"><b>Entorno Android WebView detectado:</b> Google bloquea OAuth directo dentro de WebViews embebidos (<code>403 disallowed_useragent</code>). Puedes abrir en Chrome externo o vincular de forma guiada sin salir de la app.<br><button type="button" class="btn btn-secondary btn-sm" style="margin-top:6px;width:100%;" onclick="window.open('${APP_URL}','_system')">Abrir en Chrome / Custom Tabs ↗</button></div>` : `<p class="muted" style="font-size:0.8rem;margin-bottom:10px;">Vincula tu cuenta de Google sin salir de la app (si tienes OAuth Client ID configurado en ClickMaster en HTTPS, usará el selector oficial automático).</p>`}
     <div class="field"><label>Correo de Google (@gmail.com) *</label><input class="input" id="gRealEmail" type="email" value="${esc(state.auth.email)}" placeholder="tu.cuenta@gmail.com" /></div>
-    <div class="field"><label>Nombre de perfil *</label><input class="input" id="gRealName" value="${esc(state.profile.name)}" placeholder="Tu nombre" /></div>
-    <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="verifyAndConnectGoogle()">Vincular</button></div>
+    <div class="field"><label>Nombre de tu perfil Google *</label><input class="input" id="gRealName" value="${esc(state.profile.name)}" placeholder="Ej. Marco Novelo" /></div>
+    <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="verifyAndConnectGoogle()">Vincular Google</button></div>
   `);
 }
 
@@ -1840,7 +1932,46 @@ async function verifyAndConnectGoogle(){
   showToast('Cuenta Google vinculada.'); go(state.onboarded ? 'home' : 'onboarding', null, false);
 }
 
+function initiateFacebookSignIn(){
+  playFX('click');
+  const fbAppId = (state.security.facebookAppId || '').trim();
+  const isHttp = /^https?:$/i.test(window.location.protocol);
+  openModal(`
+    <h3 style="margin-bottom:6px;">Vincular Cuenta de Facebook</h3>
+    <div class="alert-box info" style="font-size:0.78rem;">
+      <b>Seguridad Meta OAuth:</b> Facebook Login requiere dominio HTTPS con URI de redirección autorizada y nunca expone el App Secret en el cliente. ${fbAppId && isHttp ? `App ID activo: <code>${esc(fbAppId)}</code>.` : 'En modo local/Beta puedes vincular tus datos de perfil de forma guiada y cifrada con SHA-256.'}
+    </div>
+    <div class="field"><label>Nombre de perfil en Facebook *</label><input class="input" id="fbRealName" value="${esc(state.profile.name)}" placeholder="Ej. Marco Novelo" /></div>
+    <div class="field"><label>Correo o usuario asociado a Facebook *</label><input class="input" id="fbRealEmail" type="email" value="${esc(state.auth.email)}" placeholder="correo@ejemplo.com" /></div>
+    <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-fb" onclick="verifyAndConnectFacebook()">Vincular Facebook</button></div>
+  `);
+}
+
+async function verifyAndConnectFacebook(){
+  const nm = (document.getElementById('fbRealName')?.value || '').trim();
+  const em = (document.getElementById('fbRealEmail')?.value || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || nm.length < 2) { showRobotError('Ingresa tu nombre y correo válido de Facebook.'); return; }
+  state.auth.loggedIn = true; state.auth.provider = 'facebook'; state.auth.email = em;
+  state.auth.username = em.split('@')[0]; state.auth.passHash = await sha256Hex('FB_VERIFIED_' + em);
+  state.auth.rememberSession = true; state.profile.name = nm;
+  if (!state.profile.nickname) state.profile.nickname = state.auth.username.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,18);
+  sessionStorage.setItem(SESSION_KEY, '1'); saveState(); closeModal(); playFX('ok');
+  showToast('Cuenta Facebook vinculada.'); go(state.onboarded ? 'home' : 'onboarding', null, false);
+}
+
 /* 3. ONBOARDING */
+
+function renderZodiacGrid(selectedId, handlerName){
+  return `<div class="zodiac-grid">${ZODIAC_CONSTELLATIONS.map(c => `
+    <button type="button" class="z-chip ${selectedId===c.id?'active':''}" onclick="${handlerName}('${c.id}')">
+      <span class="z-dot" style="background:${c.color};"></span>
+      <span>${esc(c.name)}</span>
+    </button>`).join('')}</div>`;
+}
+function pickObZodiac(id){ state.profile.constellation = id; saveState(); playFX('click'); render(); }
+function pickWorkshopZodiac(id){ state.profile.constellation = id; saveState(); playFX('click'); render(); }
+function pickHoroscopeZodiac(id){ state.profile.constellation = id; saveState(); playFX('click'); render(); }
+
 function renderOnboarding(){
   const p = state.profile;
   return `
@@ -1857,14 +1988,12 @@ function renderOnboarding(){
       <div class="grid-2">
         <div class="field"><label>Edad (10–99) *</label><input class="input" id="obAge" type="number" min="10" max="99" value="${esc(p.age)}" placeholder="Ej. 32" oninput="checkAgeAdapt()"></div>
         <div class="field">
-          <label>Signo Zodiacal</label>
-          <div class="select-wrap">
-            <select class="select" id="obConst">${ZODIAC_CONSTELLATIONS.map(c=>`<option value="${c.id}" ${p.constellation===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
-            <span class="select-arrow">${ICONS.chevronDown}</span>
-          </div>
+          <label>Signo Actual</label>
+          <div class="card-soft" style="padding:10px;text-align:center;font-weight:800;color:var(--accent);">${esc((ZODIAC_CONSTELLATIONS.find(x=>x.id===p.constellation)||ZODIAC_CONSTELLATIONS[6]).name)}</div>
         </div>
       </div>
 
+      <div class="field"><label>Elige tu Signo Zodiacal (define tu compañero y constelación)</label>${renderZodiacGrid(p.constellation, "pickObZodiac")}</div>
       <div id="minorBox" class="alert-box" style="display:${p.age && Number(p.age)<18?'block':'none'};">
         <b>Protección para menores de 18 años (LFPDPPP):</b> Requiere autorización del padre, madre o tutor legal.
         <input class="input" id="obGuard" value="${esc(p.guardianName||'')}" placeholder="Nombre completo del tutor legal" style="margin-top:6px;">
@@ -1912,7 +2041,7 @@ function saveOnboarding(){
   }
   state.profile.name = name; state.profile.nickname = nick; state.profile.age = age;
   state.profile.ageGroup = age < 18 ? 'menor' : age >= 60 ? 'senior' : 'adulto';
-  state.profile.constellation = document.getElementById('obConst').value;
+  // constellation already updated live via pickObZodiac
   state.profile.interests = ints; state.profile.project = proj;
   state.onboarded = true;
   if (age >= 60) { state.settings.fontSize = 'lg'; state.settings.voiceProfile = 'senior'; state.settings.voiceRate = 0.85; }
@@ -1966,12 +2095,7 @@ function renderRobotWorkshop(){
 
     <div class="field">
       <label>Diseño Zodiacal (12 modelos animados)</label>
-      <div class="select-wrap">
-        <select class="select" onchange="state.profile.constellation=this.value;saveState();render();playFX('click');">
-          ${ZODIAC_CONSTELLATIONS.map(c=>`<option value="${c.id}" ${state.profile.constellation===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
-        </select>
-        <span class="select-arrow">${ICONS.chevronDown}</span>
-      </div>
+      ${renderZodiacGrid(state.profile.constellation, 'pickWorkshopZodiac')}
     </div>
 
     <div class="field">
@@ -1979,41 +2103,29 @@ function renderRobotWorkshop(){
       <div class="chip-wrap">${colors.map(c=>`<button type="button" class="chip ${t.color===c?'selected':''}" onclick="state.tutor.color='${c}';saveState();render();playFX('click')"><span style="width:14px;height:14px;border-radius:50%;background:${c};display:inline-block;"></span>${c}</button>`).join('')}</div>
     </div>
 
-    <div class="grid-2">
-      <div class="field">
-        <label>Estilo de Ojos</label>
-        <div class="select-wrap">
-          <select class="select" onchange="state.egg.eyeStyle=this.value;saveState();render();">
-            <option value="bright" ${state.egg.eyeStyle==='bright'?'selected':''}>Brillantes</option>
-            <option value="visor" ${state.egg.eyeStyle==='visor'?'selected':''}>Visor Cyber</option>
-            <option value="star" ${state.egg.eyeStyle==='star'?'selected':''}>Estrellas</option>
-          </select>
-          <span class="select-arrow">${ICONS.chevronDown}</span>
-        </div>
-      </div>
-      <div class="field">
-        <label>Acabado del Cuerpo</label>
-        <div class="select-wrap">
-          <select class="select" onchange="state.egg.finish=this.value;saveState();render();">
-            <option value="neon" ${state.egg.finish==='neon'?'selected':''}>Neón Clásico</option>
-            <option value="crystal" ${state.egg.finish==='crystal'?'selected':''}>Cristal Azul</option>
-            <option value="obsidian" ${state.egg.finish==='obsidian'?'selected':''}>Obsidiana</option>
-          </select>
-          <span class="select-arrow">${ICONS.chevronDown}</span>
-        </div>
+    <div class="field">
+      <label>Estilo de Ojos</label>
+      <div class="grid-3">
+        ${[['bright','Brillantes'],['visor','Visor Cyber'],['star','Estrellas']].map(([k,lbl])=>`<button type="button" class="level-opt ${state.egg.eyeStyle===k?'active':''}" onclick="state.egg.eyeStyle='${k}';saveState();render();playFX('click')">${ICONS.eye}<span>${lbl}</span></button>`).join('')}
       </div>
     </div>
 
     <div class="field">
-      <label>Modo de Conversación de la IA</label>
-      <div class="select-wrap">
-        <select class="select" id="rbStyle">
-          <option value="normal" ${t.style==='normal'?'selected':''}>Normal (Aliento y feedback sin adulación)</option>
-          <option value="estricto" ${t.style==='estricto'?'selected':''}>Profesional Estricto (Directo y exigente)</option>
-          <option value="chismoso" ${t.style==='chismoso'?'selected':''}>Chismoso / Chistes Blancos (Ameno y ligero)</option>
-          <option value="reto" ${t.style==='reto'?'selected':''}>Modo Reto (Competitivo para exigirte más)</option>
-        </select>
-        <span class="select-arrow">${ICONS.chevronDown}</span>
+      <label>Acabado del Cuerpo</label>
+      <div class="grid-3">
+        ${[['neon','Neón'],['crystal','Cristal'],['obsidian','Obsidiana']].map(([k,lbl])=>`<button type="button" class="level-opt ${state.egg.finish===k?'active':''}" onclick="state.egg.finish='${k}';saveState();render();playFX('click')">${ICONS.spark}<span>${lbl}</span></button>`).join('')}
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Modo Ancla de Personalidad de la IA</label>
+      <div class="grid-2">
+        ${[
+          ['normal','Modo Normal','Aliento respetuoso sin adulación'],
+          ['estricto','Profesional','Estricto, técnico y directo'],
+          ['chismoso','Chismoso','Cercano con chistes blancos'],
+          ['reto','Modo Reto','Carrilla fuerte (se apaga ante crisis)']
+        ].map(([k,title,sub])=>`<button type="button" class="z-chip ${t.style===k?'active':''}" style="align-items:flex-start;text-align:left;padding:10px;" onclick="state.tutor.style='${k}';saveState();render();playFX('click')"><b>${title}</b><span class="muted" style="font-size:0.7rem;font-weight:500;">${sub}</span></button>`).join('')}
       </div>
     </div>
 
@@ -2049,7 +2161,7 @@ function pulseIaEgg(){
 }
 function birthRobot(){
   state.tutor.name = document.getElementById('rbName').value.trim() || 'Rēsen';
-  state.tutor.style = document.getElementById('rbStyle').value;
+  // style already saved live via chips
   state.tutor.customized = true; state.egg.hatched = true;
   state.tutor.chat = [{ role:'ai', text: `¡Hola ${shortName()}! Soy ${state.tutor.name}, ya configuré mi diseño zodiacal y modo "${state.tutor.style}". ¿En qué curso o tema empezamos?` }];
   saveState(); playFX('robot'); evaluateBadges(); render();
@@ -2302,9 +2414,25 @@ function speakLesson(cid, lid){
 }
 function shuffle(arr){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+function offerCourseDiagnostic(cid){
+  const c = allCoursesMap()[cid]; if (!c) return;
+  openModal(`
+    <div style="text-align:center;">
+      <div style="margin-bottom:8px;">${getTutorSVG(68)}</div>
+      <span class="beta-pill">Diagnóstico Inicial · ${esc(c.name)}</span>
+      <h3 style="margin:8px 0 6px;">Test Rápido de Nivel (4 preguntas)</h3>
+      <p class="muted" style="font-size:0.83rem;margin-bottom:14px;">Antes de empezar, evaluemos en 1 minuto si te conviene iniciar en <b>Básico</b>, <b>Medio</b> o <b>Avanzado</b> según tus conocimientos actuales.</p>
+      <div class="grid-2">
+        <button class="btn btn-secondary" onclick="closeModal()">Ver lecciones</button>
+        <button class="btn btn-primary" onclick="closeModal();startLevelDiag('${cid}')">Hacer Test (4 preg.)</button>
+      </div>
+    </div>
+  `);
+}
+
 function startLevelDiag(cid){
   const c = allCoursesMap()[cid]; if (!c) return;
-  const pool = shuffle(c.lessons.flatMap(l => l.quiz || [])).slice(0, 3);
+  const pool = shuffle(c.lessons.flatMap(l => l.quiz || [])).slice(0, 4);
   const qs = pool.map(q => ({ q: q.q, opts: shuffle(q.opts.map((t, i) => ({ t, ok: i === q.a }))) }));
   activeQuiz = { mode:'diag', cid, lid:null, qs, idx:0, hits:0, locked:false };
   renderQuizModal();
@@ -2447,14 +2575,10 @@ function renderNeuroHub(){
 
   <div class="card">
     <div class="between" style="margin-bottom:8px;">
-      <h3 style="font-size:0.98rem;">Horóscopo Táctico</h3>
-      <div class="select-wrap" style="width:150px;">
-        <select class="select" style="padding:6px 30px 6px 10px;font-size:0.82rem;" onchange="state.profile.constellation=this.value;saveState();render();">
-          ${Object.keys(HOROSCOPES).map(k=>`<option value="${k}" ${signKey===k?'selected':''}>${esc(HOROSCOPES[k].name)}</option>`).join('')}
-        </select>
-        <span class="select-arrow">${ICONS.chevronDown}</span>
-      </div>
+      <h3 style="font-size:0.98rem;">Horóscopo Táctico · ${esc(hData.name)}</h3>
+      <span class="beta-pill">${esc(hData.element)}</span>
     </div>
+    <div style="margin-bottom:10px;">${renderZodiacGrid(signKey, 'pickHoroscopeZodiac')}</div>
     <div class="row" style="margin-bottom:8px;flex-wrap:wrap;">
       <span class="beta-pill">${esc(hData.element)}</span>
       <span class="beta-pill warn">${esc(hData.lucky)}</span>
@@ -2502,7 +2626,7 @@ function renderNexoSheet(thinking=false){
         <button class="icon-btn" style="width:34px;height:34px;" onclick="closeNexoOverlay()">✕</button>
       </div>
     </div>
-    <div class="chat-box" id="sheetChatBox">
+    <div class="chat-box chat-surface-${esc(state.settings.chatBg||'default')}" id="sheetChatBox">
       ${state.tutor.chat.map((m,i)=>`<div class="bubble ${m.role}"><div>${esc(m.text)}</div>${m.role==='ai'?`<div style="margin-top:6px;text-align:right;"><button class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:0.72rem;" onclick="speakText(state.tutor.chat[${i}].text)">${ICONS.volume}</button></div>`:''}</div>`).join('')}
       ${thinking ? `<div class="bubble ai"><div class="thinking-dots"><span></span><span></span><span></span></div></div>` : ''}
     </div>
@@ -2607,9 +2731,9 @@ function renderSocialHub(){
   <div class="card">
     <h3 style="font-size:0.95rem;margin-bottom:8px;">Publicar Logro o Duda</h3>
     <div class="row" style="margin-bottom:8px;">
-      <div class="select-wrap" style="width:120px;">
-        <select class="select" id="postTypeSel" style="padding:10px 28px 10px 10px;"><option value="Logro">Logro</option><option value="Duda">Duda</option></select>
-        <span class="select-arrow">${ICONS.chevronDown}</span>
+      <div class="row" style="gap:6px;">
+        <button type="button" class="chip ${selectedPostType==='Logro'?'selected':''}" onclick="selectedPostType='Logro';render();playFX('click')">${ICONS.trophy} Logro</button>
+        <button type="button" class="chip ${selectedPostType==='Duda'?'selected':''}" onclick="selectedPostType='Duda';render();playFX('click')">${ICONS.info} Duda</button>
       </div>
       <input class="input" id="postTextInp" placeholder="Comparte tu avance o duda..." />
     </div>
@@ -2624,7 +2748,7 @@ function filterSocialFriends(q){
 }
 function publishSocialPost(){
   const inp = document.getElementById('postTextInp'), txt = inp?.value.trim(); if (!txt) return;
-  state.posts.unshift({ id:Date.now(), author:academyHandle(), type:document.getElementById('postTypeSel')?.value||'Logro', text:txt, likes:1, time:'Ahora' });
+  state.posts.unshift({ id:Date.now(), author:academyHandle(), type:selectedPostType||'Logro', text:txt, likes:1, time:'Ahora' });
   awardCredits(25, 35); playFX('ok'); showToast('Publicado (+25 Créditos)'); render();
 }
 function likeSocialPost(id){ const p = state.posts.find(x => x.id === id); if (p) { p.likes += 1; saveState(); playFX('click'); render(); } }
@@ -2712,6 +2836,31 @@ function openCropper(mode, img){
   st.onpointerup = () => { cropCtx.dragging=false; };
   drawCrop();
 }
+function applyCanvasStylize(ctx, w, h, filterId){
+  if (filterId !== 'anime' && filterId !== 'cyber') return;
+  try {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const step = filterId === 'anime' ? 48 : 36;
+    for (let i = 0; i < d.length; i += 4) {
+      let r = Math.round(d[i] / step) * step;
+      let g = Math.round(d[i+1] / step) * step;
+      let b = Math.round(d[i+2] / step) * step;
+      if (filterId === 'cyber') {
+        r = Math.min(255, r * 0.92 + 12);
+        g = Math.min(255, g * 1.08 + 18);
+        b = Math.min(255, b * 1.22 + 24);
+      } else {
+        r = Math.min(255, r * 1.08);
+        g = Math.min(255, g * 1.04);
+        b = Math.min(255, b * 1.1);
+      }
+      d[i] = r; d[i+1] = g; d[i+2] = b;
+    }
+    ctx.putImageData(imgData, 0, 0);
+  } catch(_){}
+}
+
 function drawCrop(){
   const c = document.getElementById('cropCanvas'); if(!c) return;
   const ctx = c.getContext('2d'), { img, x, y, scale, mode, filter } = cropCtx;
@@ -2722,8 +2871,10 @@ function drawCrop(){
   try { ctx.filter = fObj.css; } catch(_){}
   ctx.drawImage(img, (c.width-img.width*bs*scale)/2+x, (c.height-img.height*bs*scale)/2+y, img.width*bs*scale, img.height*bs*scale);
   ctx.restore();
+  applyCanvasStylize(ctx, c.width, c.height, filter);
   if (fObj.overlay) { ctx.fillStyle = fObj.overlay; ctx.fillRect(0,0,c.width,c.height); }
 }
+
 function saveCropped(){
   const { img, x, y, scale, mode, filter } = cropCtx;
   const fObj = PHOTO_FILTERS.find(f => f.id === filter) || PHOTO_FILTERS[0];
@@ -2734,10 +2885,11 @@ function saveCropped(){
   try { ctx.filter = fObj.css; } catch(_){}
   ctx.drawImage(img, (ow-img.width*bs*scale*ratio)/2+x*ratio, (oh-img.height*bs*scale*ratio)/2+y*ratio, img.width*bs*scale*ratio, img.height*bs*scale*ratio);
   ctx.restore();
+  applyCanvasStylize(ctx, ow, oh, filter);
   if (fObj.overlay) { ctx.fillStyle = fObj.overlay; ctx.fillRect(0,0,ow,oh); }
   if (mode==='avatar') { state.profile.avatarImg = out.toDataURL('image/jpeg', 0.85); state.profile.avatarFilter = filter; }
   else state.profile.bannerImg = out.toDataURL('image/jpeg', 0.85);
-  saveState(); closeModal(); render(); playFX('ok'); showToast('Imagen estilizada y guardada.');
+  saveState(); closeModal(); render(); playFX('ok'); showToast('Foto procesada en versión estilizada y guardada.');
 }
 
 function renderFriends(){
@@ -2771,7 +2923,7 @@ function renderInbox(){
   return `<div class="chip-wrap" style="margin-bottom:10px;">${state.friends.map(f=>`<button class="chip ${f.u===activeFriendChat?'selected':''}" onclick="activeFriendChat='${esc(f.u)}';render()">@${esc(f.u)}</button>`).join('')}</div>
   <div class="card" style="display:flex;flex-direction:column;height:56dvh;">
     <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px;"><b>@${esc(activeFriendChat)}</b><span class="beta-pill ok">Conectado</span></div>
-    <div class="chat-box">${thread.map(m=>`<div class="bubble ${m.from==='me'?'user':'ai'}"><div>${esc(m.text)}</div><div style="font-size:0.68rem;opacity:0.7;margin-top:3px;text-align:right;">${esc(m.time)}</div></div>`).join('')}</div>
+    <div class="chat-box chat-surface-${esc(state.settings.chatBg||'default')}">${thread.map(m=>`<div class="bubble ${m.from==='me'?'user':'ai'}"><div>${esc(m.text)}</div><div style="font-size:0.68rem;opacity:0.7;margin-top:3px;text-align:right;">${esc(m.time)}</div></div>`).join('')}</div>
     <form class="row" onsubmit="event.preventDefault();sendFriendMessage();" style="margin-top:8px;"><input class="input" id="friendMsgInp" placeholder="Escribe un mensaje..." autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Enviar</button></form>
   </div>`;
 }
@@ -2793,35 +2945,206 @@ function renderBadges(){
 }
 
 function renderSettings(){
+  return `
+  <div class="ui-group">
+    <button class="ui-item" onclick="go('onboarding')"><div class="ui-ico">${ICONS.users}</div><div class="ui-text"><div class="ui-title">Perfil y Nombre</div><div class="ui-sub">${esc(state.profile.name||shortName())} (${esc(academyHandle())})</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="promptExitApp()"><div class="ui-ico" style="background:rgba(244,63,94,0.16);color:var(--err);">${ICONS.exit}</div><div class="ui-text"><div class="ui-title" style="color:var(--err);">Botón de Apagado (Bloquear y salir)</div><div class="ui-sub">Bloquear bóveda SHA-256 o salir con confirmación</div></div><span>${ICONS.chevronRight}</span></button>
+    <div class="ui-item"><div class="ui-ico">${ICONS.spark}</div><div class="ui-text"><div class="ui-title">Suscripción</div><div class="ui-sub">Gratis durante Beta Tester</div></div><span class="beta-pill">Próximamente</span></div>
+  </div>
+
+  <div class="ui-group">
+    <button class="ui-item" onclick="go('account_cfg')"><div class="ui-ico">${ICONS.lock}</div><div class="ui-text"><div class="ui-title">Cuenta</div><div class="ui-sub">Contraseña, correo, número, Google, Facebook y solicitar info</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('privacy_cfg')"><div class="ui-ico">${ICONS.shield}</div><div class="ui-text"><div class="ui-title">Privacidad</div><div class="ui-sub">Última conexión, foto, estado, lectura, Grupos y Aviso LFPDPPP</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('chat_cfg')"><div class="ui-ico">${ICONS.chat}</div><div class="ui-text"><div class="ui-title">Chat</div><div class="ui-sub">Fondo, letras, tamaño de fuente, copia y descarga de chats</div></div><span>${ICONS.chevronRight}</span></button>
+  </div>
+
+  <div class="ui-group">
+    <button class="ui-item" onclick="go('screen_cfg')"><div class="ui-ico">${ICONS.palette}</div><div class="ui-text"><div class="ui-title">Pantalla y Accesibilidad</div><div class="ui-sub">Tema Claro/Oscuro, paletas, contraste y protector visual</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('voice')"><div class="ui-ico">${ICONS.volume}</div><div class="ui-text"><div class="ui-title">Notificaciones y Sonido</div><div class="ui-sub">Sonidos FX, perfiles de voz y tono</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('storage_cfg')"><div class="ui-ico">${ICONS.chart}</div><div class="ui-text"><div class="ui-title">Almacenamiento y Datos</div><div class="ui-sub">${(JSON.stringify(state).length/1024).toFixed(1)} KB ocupados · Borrado selectivo y respaldos</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="openApiConfig()"><div class="ui-ico">${ICONS.bolt}</div><div class="ui-text"><div class="ui-title">Conexión IA Online (Gemini API)</div><div class="ui-sub">${state.tutor.apiKey?'Clave configurada':'Opcional para respuestas generativas'}</div></div><span>${ICONS.chevronRight}</span></button>
+  </div>
+
+  <div class="ui-group">
+    <button class="ui-item" onclick="go('friends')"><div class="ui-ico">${ICONS.users}</div><div class="ui-text"><div class="ui-title">Invitar Amigos</div><div class="ui-sub">Comparte tu enlace y código @Academyname</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('update')"><div class="ui-ico">${ICONS.history}</div><div class="ui-text"><div class="ui-title">Actualización de la App e Historial ${state.updateInfo.hasUpdate?'<span class="beta-pill ok">Nueva</span>':''}</div><div class="ui-sub">Versión instalada: v${APP_VERSION}</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('about')"><div class="ui-ico">${ICONS.info}</div><div class="ui-text"><div class="ui-title">Acerca del Proyecto</div><div class="ui-sub">Historia, creador, próximos cursos y compilación</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('donations')"><div class="ui-ico">${ICONS.heart}</div><div class="ui-text"><div class="ui-title">Donaciones</div><div class="ui-sub">Apoyo para tiendas oficiales, servidores y más cursos</div></div><span>${ICONS.chevronRight}</span></button>
+  </div>`;
+}
+
+/* Submenu: Cuenta */
+function renderAccountSettings(){
+  return `
+  <div class="card">
+    <h3 style="font-size:0.98rem;margin-bottom:10px;">Datos de tu Cuenta Local</h3>
+    <div class="field"><label>@Usuario (Academyname)</label><input class="input" id="accUser" value="${esc(state.profile.nickname||state.auth.username)}"></div>
+    <div class="field"><label>Dirección de Correo</label><input class="input" id="accEmail" type="email" value="${esc(state.auth.email)}" placeholder="correo@ejemplo.com"></div>
+    <div class="field"><label>Número de Teléfono</label><input class="input" id="accPhone" type="tel" value="${esc(state.auth.phone)}" placeholder="9991234567"></div>
+    <button class="btn btn-primary btn-sm" style="width:100%;" onclick="saveAccountBasics()">Guardar Datos de Cuenta</button>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:0.98rem;margin-bottom:8px;">Cambiar Contraseña (SHA-256)</h3>
+    <div class="field">
+      <label>Nueva Contraseña (8–12 caracteres, Mayúscula, Número y Símbolo)</label>
+      <div class="pass-wrap"><input class="input" id="accNewPw" type="password" maxlength="12" placeholder="Ej. Resen2026!"><button type="button" class="pass-eye" onclick="togglePassEye('accNewPw',this)">${ICONS.eye}</button></div>
+    </div>
+    <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="updateAccountPassword()">Actualizar Contraseña Cifrada</button>
+  </div>
+
+  <div class="ui-group">
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Notificaciones de seguridad</div><div class="ui-sub">Avisar en accesos, actualizaciones y cambios de bóveda</div></div><label class="switch"><input type="checkbox" ${state.security.securityNotif!==false?'checked':''} onchange="state.security.securityNotif=this.checked;saveState();"><span class="slider"></span></label></div>
+    <button class="ui-item" onclick="initiateRealGoogleSignIn()"><div class="ui-ico">${ICONS.shield}</div><div class="ui-text"><div class="ui-title">Vincular Cuenta Google</div><div class="ui-sub">${state.auth.provider==='google'?'Conectada: '+esc(state.auth.email):'Conectar cuenta real'}</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="initiateFacebookSignIn()"><div class="ui-ico">${ICONS.users}</div><div class="ui-text"><div class="ui-title">Vincular Cuenta Facebook</div><div class="ui-sub">${state.auth.provider==='facebook'?'Conectada: '+esc(state.auth.email):'Conectar cuenta Facebook'}</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="go('privacy')"><div class="ui-ico">${ICONS.lock}</div><div class="ui-text"><div class="ui-title">Datos y Privacidad (LFPDPPP 2025–2026)</div><div class="ui-sub">Consultar aviso legal y derechos ARCO</div></div><span>${ICONS.chevronRight}</span></button>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:0.96rem;margin-bottom:6px;">Solicitar info de mi cuenta</h3>
+    <p class="muted" style="font-size:0.8rem;margin-bottom:10px;">Descarga un reporte completo de todos los datos personales y avance guardados en tu dispositivo.</p>
+    <div class="grid-2">
+      <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="downloadAccountInfo('txt')">${ICONS.download} Descargar TXT</button>
+      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="downloadAccountInfo('json')">${ICONS.download} Descargar JSON</button>
+    </div>
+  </div>`;
+}
+
+function saveAccountBasics(){
+  const u = (document.getElementById('accUser')?.value||'').trim().replace(/^@/,'').replace(/[^a-zA-Z0-9_]/g,'');
+  const em = (document.getElementById('accEmail')?.value||'').trim();
+  const ph = (document.getElementById('accPhone')?.value||'').trim();
+  if (u.length >= 3) { state.profile.nickname = u; state.auth.username = u; }
+  state.auth.email = em; state.auth.phone = ph;
+  saveState(); playFX('ok'); showToast('Datos de cuenta actualizados.'); render();
+}
+
+async function updateAccountPassword(){
+  const pw = document.getElementById('accNewPw')?.value || '';
+  if (!checkPwLive(pw)) { showRobotError('La contraseña debe tener 8 a 12 caracteres con mayúscula, número y símbolo.'); return; }
+  state.auth.passHash = await sha256Hex(pw);
+  saveState(); playFX('ok');
+  if (state.security.securityNotif !== false) addNotification('Seguridad de cuenta', 'Tu contraseña cifrada SHA-256 fue actualizada.', { view:'account_cfg' });
+  showToast('Contraseña actualizada con hash SHA-256.');
+  render();
+}
+
+function downloadAccountInfo(fmt){
+  const summary = {
+    app: 'Academia Maroh Rēsen v' + APP_VERSION,
+    exportedAt: new Date().toISOString(),
+    account: { username: academyHandle(), email: state.auth.email, phone: state.auth.phone, provider: state.auth.provider, passHashPrefix: (state.auth.passHash||'').slice(0,12)+'...' },
+    profile: { name: state.profile.name, age: state.profile.age, ageGroup: state.profile.ageGroup, zodiac: state.profile.constellation, credits: state.profile.credits, xp: state.profile.xp, goals: state.profile.goals },
+    progress: { completedLessons: state.progress.completedLessons, quizScores: state.progress.quizScores, badges: state.badges }
+  };
+  let content = '', mime = 'application/json', ext = 'json';
+  if (fmt === 'txt') {
+    mime = 'text/plain;charset=utf-8'; ext = 'txt';
+    content = `=== SOLICITUD DE INFO DE CUENTA · ACADEMIA MAROH RESEN v${APP_VERSION} ===\nFecha: ${summary.exportedAt}\nNombre: ${summary.profile.name}\nUsuario: ${summary.account.username}\nCorreo: ${summary.account.email || 'No registrado'}\nTeléfono: ${summary.account.phone || 'No registrado'}\nProveedor: ${summary.account.provider}\nEdad / Grupo: ${summary.profile.age} (${summary.profile.ageGroup})\nSigno: ${summary.profile.zodiac}\nXP: ${summary.profile.xp} | Créditos: ${summary.profile.credits}\nLecciones aprobadas: ${summary.progress.completedLessons.length}\nInsignias: ${summary.progress.badges.length}\n`;
+  } else {
+    content = JSON.stringify(summary, null, 2);
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = `Info_Cuenta_Maroh_Resen.${ext}`;
+  a.click(); playFX('ok'); showToast('Información de cuenta descargada (' + ext.toUpperCase() + ').');
+}
+
+/* Submenu: Privacidad */
+function renderPrivacySettings(){
   const pr = state.settings.privacy || {};
   return `
   <div class="ui-group">
-    <button class="ui-item" onclick="go('screen_cfg')"><div class="ui-ico">${ICONS.palette}</div><div class="ui-text"><div class="ui-title">Pantalla y Accesibilidad</div><div class="ui-sub">Tema Claro/Oscuro, paletas, fuente y protector visual</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="go('voice')"><div class="ui-ico">${ICONS.volume}</div><div class="ui-text"><div class="ui-title">Notificaciones, Sonidos FX y Voz</div><div class="ui-sub">Voces del sistema, tono y alertas de audio</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="initiateRealGoogleSignIn()"><div class="ui-ico">${ICONS.shield}</div><div class="ui-text"><div class="ui-title">Cuenta y Vinculación Google</div><div class="ui-sub">${state.auth.provider==='google'?'Conectada: '+esc(state.auth.email):'Conectar cuenta real de Google'}</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="openApiConfig()"><div class="ui-ico">${ICONS.bolt}</div><div class="ui-text"><div class="ui-title">Conexión IA Online (Gemini API)</div><div class="ui-sub">${state.tutor.apiKey?'Clave configurada':'Opcional para respuestas generativas'}</div></div><span>${ICONS.chevronRight}</span></button>
-    <div class="ui-item"><div class="ui-ico">${ICONS.spark}</div><div class="ui-text"><div class="ui-title">Suscripción Pro</div><div class="ui-sub">Próximamente — Actualmente gratis en Beta Tester</div></div><span class="beta-pill">Pronto</span></div>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Hora y última conexión</div><div class="ui-sub">Mostrar fecha de actividad en @Red</div></div><label class="switch"><input type="checkbox" ${pr.showLastSeen!==false?'checked':''} onchange="state.settings.privacy.showLastSeen=this.checked;saveState();"><span class="slider"></span></label></div>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Foto de perfil</div><div class="ui-sub">Mostrar tu avatar estilizado a aliados</div></div><label class="switch"><input type="checkbox" ${pr.showPhoto!==false?'checked':''} onchange="state.settings.privacy.showPhoto=this.checked;saveState();"><span class="slider"></span></label></div>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Info para mostrar</div><div class="ui-sub">Mostrar habilidades y pasatiempos en perfil</div></div><label class="switch"><input type="checkbox" ${pr.showInfo!==false?'checked':''} onchange="state.settings.privacy.showInfo=this.checked;saveState();"><span class="slider"></span></label></div>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Enlaces vistos</div><div class="ui-sub">Registrar enlaces de fuentes consultadas</div></div><label class="switch"><input type="checkbox" ${pr.showLinksSeen!==false?'checked':''} onchange="state.settings.privacy.showLinksSeen=this.checked;saveState();"><span class="slider"></span></label></div>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Estado</div><div class="ui-sub">Mostrar tu frase o estado táctico</div></div><label class="switch"><input type="checkbox" ${pr.showStatus!==false?'checked':''} onchange="state.settings.privacy.showStatus=this.checked;saveState();"><span class="slider"></span></label></div>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Confirmar lectura</div><div class="ui-sub">Indicador de visto / entregado en mensajes</div></div><label class="switch"><input type="checkbox" ${pr.readReceipts!==false?'checked':''} onchange="state.settings.privacy.readReceipts=this.checked;saveState();"><span class="slider"></span></label></div>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Grupos</div><div class="ui-sub">Salas grupales en tiempo real</div></div><span class="beta-pill">Próximamente</span></div>
+  </div>
+  <button class="btn btn-primary" onclick="go('privacy')">${ICONS.shield} Leer Aviso de Privacidad Integral (LFPDPPP 2025–2026)</button>`;
+}
+
+/* Submenu: Chat */
+function renderChatSettings(){
+  const s = state.settings;
+  const bgs = [
+    ['default','Transparente'],
+    ['nebula','Nebulosa'],
+    ['emerald','Esmeralda'],
+    ['midnight','Medianoche'],
+    ['warm','Cálido']
+  ];
+  return `
+  <div class="card">
+    <h3 style="font-size:0.96rem;margin-bottom:8px;">Fondo del Chat</h3>
+    <div class="chip-wrap" style="margin-bottom:12px;">
+      ${bgs.map(([k,lbl])=>`<button type="button" class="chip ${(s.chatBg||'default')===k?'selected':''}" onclick="setSetting('chatBg','${k}')">${lbl}</button>`).join('')}
+    </div>
+    <div class="field"><label>Tamaño de fuente del Chat</label><div class="grid-2">${[['sm','Chico'],['md','Normal'],['lg','Grande'],['xl','Extra']].map(([k,l])=>`<button type="button" class="chip ${s.fontSize===k?'selected':''}" style="justify-content:center;" onclick="setSetting('fontSize','${k}')">${l}</button>`).join('')}</div></div>
+    <div class="field" style="margin-bottom:0;"><label>Estilo de letra</label><div class="grid-3">${[['sans','Moderna'],['rounded','Suave'],['legible','Legible']].map(([k,l])=>`<button type="button" class="level-opt ${s.fontFamily===k?'active':''}" onclick="setSetting('fontFamily','${k}')"><span>Aa</span><span>${l}</span></button>`).join('')}</div></div>
   </div>
 
   <div class="ui-group">
-    <div class="ui-item"><div class="ui-text"><div class="ui-title">Mostrar última conexión</div><div class="ui-sub">Preferencia de privacidad en @Red</div></div><label class="switch"><input type="checkbox" ${pr.showLastSeen?'checked':''} onchange="state.settings.privacy.showLastSeen=this.checked;saveState();"><span class="slider"></span></label></div>
-    <div class="ui-item"><div class="ui-text"><div class="ui-title">Mostrar foto de perfil</div><div class="ui-sub">Visible para aliados conectados</div></div><label class="switch"><input type="checkbox" ${pr.showPhoto?'checked':''} onchange="state.settings.privacy.showPhoto=this.checked;saveState();"><span class="slider"></span></label></div>
-    <div class="ui-item"><div class="ui-text"><div class="ui-title">Confirmación de lectura</div><div class="ui-sub">Indicador de visto en mensajes</div></div><label class="switch"><input type="checkbox" ${pr.readReceipts?'checked':''} onchange="state.settings.privacy.readReceipts=this.checked;saveState();"><span class="slider"></span></label></div>
-    <button class="ui-item" onclick="go('privacy')"><div class="ui-ico">${ICONS.lock}</div><div class="ui-text"><div class="ui-title">Aviso de Privacidad y Menores</div><div class="ui-sub">Recolección de datos, LFPDPPP y derechos ARCO</div></div><span>${ICONS.chevronRight}</span></button>
+    <div class="ui-item"><div class="ui-text"><div class="ui-title">Visto / Entregado</div><div class="ui-sub">Mostrar confirmaciones de lectura en bandeja</div></div><label class="switch"><input type="checkbox" ${s.privacy?.readReceipts!==false?'checked':''} onchange="state.settings.privacy.readReceipts=this.checked;saveState();"><span class="slider"></span></label></div>
+    <button class="ui-item" onclick="exportBackup()"><div class="ui-ico">${ICONS.download}</div><div class="ui-text"><div class="ui-title">Copia de Seguridad Completa</div><div class="ui-sub">Respaldo JSON de chats y cursos</div></div><span>${ICONS.chevronRight}</span></button>
   </div>
 
-  <div class="ui-group">
-    <button class="ui-item" onclick="exportBackup()"><div class="ui-ico">${ICONS.download}</div><div class="ui-text"><div class="ui-title">Exportar Copia de Seguridad (.json)</div><div class="ui-sub">Respaldo completo de tu progreso local</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="triggerImport()"><div class="ui-ico">${ICONS.upload}</div><div class="ui-text"><div class="ui-title">Restaurar Copia (.json)</div><div class="ui-sub">Cargar respaldo previo</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="go('friends')"><div class="ui-ico">${ICONS.users}</div><div class="ui-text"><div class="ui-title">Invitar Amigos</div><div class="ui-sub">Comparte tu código y enlace directo</div></div><span>${ICONS.chevronRight}</span></button>
-  </div>
+  <div class="card">
+    <h3 style="font-size:0.96rem;margin-bottom:6px;">Descargar Historial de Chats</h3>
+    <p class="muted" style="font-size:0.8rem;margin-bottom:10px;">Exporta tus conversaciones con ${esc(state.tutor.name)} y tus mensajes de @Red.</p>
+    <div class="grid-2">
+      <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="downloadChats('txt')">${ICONS.download} Chats TXT</button>
+      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="downloadChats('json')">${ICONS.download} Chats JSON</button>
+    </div>
+  </div>`;
+}
 
+function downloadChats(fmt){
+  const data = { exportedAt: new Date().toISOString(), aiTutorChat: state.tutor.chat || [], socialMessages: state.messages || [] };
+  let out = '', mime = 'application/json', ext = 'json';
+  if (fmt === 'txt') {
+    mime = 'text/plain;charset=utf-8'; ext = 'txt';
+    out = `=== CHATS DE ACADEMIA MAROH RESEN v${APP_VERSION} ===\n\n--- CHAT CON ${state.tutor.name.toUpperCase()} ---\n` +
+      (data.aiTutorChat.map(m => `[${m.role.toUpperCase()}] ${m.text}`).join('\n') || 'Sin mensajes') +
+      `\n\n--- MENSAJES @RED ---\n` +
+      (data.socialMessages.map(m => `[${m.time}] ${m.from} -> ${m.to}: ${m.text}`).join('\n') || 'Sin mensajes');
+  } else {
+    out = JSON.stringify(data, null, 2);
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], { type: mime }));
+  a.download = `Chats_Maroh_Resen.${ext}`;
+  a.click(); playFX('ok'); showToast('Chats descargados en ' + ext.toUpperCase() + '.');
+}
+
+/* Submenu: Almacenamiento y Datos */
+function renderStorageSettings(){
+  const kb = obj => Number((JSON.stringify(obj||'').length / 1024).toFixed(1));
+  const totalKB = kb(state);
+  const mediaKB = kb(state.profile.avatarImg) + kb(state.profile.bannerImg);
+  const chatKB = kb(state.tutor.chat) + kb(state.messages);
+  const coursesKB = kb(state.customCourses) + kb(state.progress);
+  const pctQuota = Math.min(100, Math.round((totalKB / 5120) * 100));
+  return `
+  <div class="card">
+    <div class="between" style="margin-bottom:6px;"><h3>Uso de Almacenamiento Local</h3><span class="beta-pill">${totalKB} KB / 5,120 KB (${pctQuota}%)</span></div>
+    <div class="storage-bar" style="margin:8px 0 12px;">
+      <div style="width:${Math.max(4, pctQuota)}%;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></div>
+    </div>
+    <div class="card-soft" style="font-size:0.82rem;display:grid;gap:4px;">
+      <div class="between"><span>Fotos estilizadas (Avatar/Portada)</span><b>${mediaKB.toFixed(1)} KB</b></div>
+      <div class="between"><span>Cursos personalizados y progreso</span><b>${coursesKB.toFixed(1)} KB</b></div>
+      <div class="between"><span>Historial de chats IA y @Red</span><b>${chatKB.toFixed(1)} KB</b></div>
+      <div class="between"><span>Registro de errores (${(state.errorLog||[]).length})</span><b>${kb(state.errorLog)} KB</b></div>
+    </div>
+  </div>
   <div class="ui-group">
-    <button class="ui-item" onclick="go('update')"><div class="ui-ico">${ICONS.history}</div><div class="ui-text"><div class="ui-title">Actualizaciones e Historial ${state.updateInfo.hasUpdate?'<span class="beta-pill ok">Disponible</span>':''}</div><div class="ui-sub">Versión instalada: v${APP_VERSION}</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="go('donations')"><div class="ui-ico">${ICONS.heart}</div><div class="ui-text"><div class="ui-title">Donaciones y Apoyo</div><div class="ui-sub">Ayuda a lanzar la app en tiendas y sumar cursos</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="go('about')"><div class="ui-ico">${ICONS.info}</div><div class="ui-text"><div class="ui-title">Acerca del Proyecto</div><div class="ui-sub">Misión, créditos y compilación</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="lockSessionNow()"><div class="ui-ico" style="background:rgba(245,158,11,0.16);color:var(--warn);">${ICONS.lock}</div><div class="ui-text"><div class="ui-title" style="color:var(--warn);">Bloquear Sesión</div><div class="ui-sub">Pedir contraseña o Google al volver</div></div><span>${ICONS.chevronRight}</span></button>
-    <button class="ui-item" onclick="promptExitApp()"><div class="ui-ico" style="background:rgba(244,63,94,0.16);color:var(--err);">${ICONS.exit}</div><div class="ui-text"><div class="ui-title" style="color:var(--err);">Salir de la Aplicación</div><div class="ui-sub">Confirmar salida segura</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="exportBackup()"><div class="ui-ico">${ICONS.download}</div><div class="ui-text"><div class="ui-title">Exportar Respaldo Completo (.json)</div><div class="ui-sub">Guarda una copia antes de limpiar</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="triggerImport()"><div class="ui-ico">${ICONS.upload}</div><div class="ui-text"><div class="ui-title">Restaurar Respaldo (.json)</div><div class="ui-sub">Recupera tu información guardada</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="clearOptionalHistory();render();"><div class="ui-ico">${ICONS.refresh}</div><div class="ui-text"><div class="ui-title">Limpiar historial temporal y caché</div><div class="ui-sub">Conserva tus cursos aprobados, créditos e insignias</div></div><span>${ICONS.chevronRight}</span></button>
+    <button class="ui-item" onclick="askConfirm('Reiniciar todo de fábrica','Se borrarán todos los datos locales, cursos, fotos y cuenta. ¿Seguro?',()=>{localStorage.removeItem(STORAGE_KEY);state=defaultState();saveState();navStack=[];go('welcome',null,false);showToast('Datos borrados.');},'Borrar todo',true)"><div class="ui-ico" style="background:rgba(244,63,94,0.16);color:var(--err);">${ICONS.exit}</div><div class="ui-text"><div class="ui-title" style="color:var(--err);">Borrar todos los datos locales</div><div class="ui-sub">Reinicio completo de fábrica</div></div><span>${ICONS.chevronRight}</span></button>
   </div>`;
 }
 
@@ -2831,7 +3154,7 @@ function renderScreenSettings(){
   return `<div class="card"><div style="font-weight:800;margin-bottom:10px;">Tema Visual</div><div class="grid-2"><div class="theme-preview ${s.theme==='dark'?'active':''}" onclick="setSetting('theme','dark')"><b>Oscuro Galaxia</b></div><div class="theme-preview ${s.theme==='light'?'active':''}" onclick="setSetting('theme','light')"><b>Claro Cristal</b></div></div></div>
   <div class="card"><div style="font-weight:800;margin-bottom:10px;">Color de Acento</div><div class="chip-wrap">${accents.map(([k,hex])=>`<button class="chip ${s.accent===k?'selected':''}" onclick="setSetting('accent','${k}')"><span style="width:12px;height:12px;border-radius:50%;background:${hex};display:inline-block;"></span>${k.toUpperCase()}</button>`).join('')}</div></div>
   <div class="card"><div class="field"><label>Tamaño de Letra</label><div class="grid-2">${[['sm','Chico'],['md','Normal'],['lg','Grande (Senior)'],['xl','Extra']].map(([k,l])=>`<button class="chip ${s.fontSize===k?'selected':''}" style="justify-content:center;" onclick="setSetting('fontSize','${k}')">${l}</button>`).join('')}</div></div>
-  <div class="field" style="margin-bottom:0;"><label>Tipografía</label><div class="select-wrap"><select class="select" onchange="setSetting('fontFamily',this.value)"><option value="sans" ${s.fontFamily==='sans'?'selected':''}>Moderna Limpia</option><option value="rounded" ${s.fontFamily==='rounded'?'selected':''}>Redondeada</option><option value="legible" ${s.fontFamily==='legible'?'selected':''}>Alta Legibilidad (Verdana)</option></select><span class="select-arrow">${ICONS.chevronDown}</span></div></div></div>
+  <div class="field" style="margin-bottom:0;"><label>Tipografía</label><div class="grid-3">${[['sans','Moderna'],['rounded','Redondeada'],['legible','Alta Legibilidad']].map(([k,lbl])=>`<button type="button" class="level-opt ${s.fontFamily===k?'active':''}" onclick="setSetting('fontFamily','${k}')"><span>Aa</span><span>${lbl}</span></button>`).join('')}</div></div></div>
   <div class="ui-group">
     <div class="ui-item"><div class="ui-text"><div class="ui-title">Alto Contraste</div></div><label class="switch"><input type="checkbox" ${s.highContrast?'checked':''} onchange="setSetting('highContrast',this.checked)"><span class="slider"></span></label></div>
     <div class="ui-item"><div class="ui-text"><div class="ui-title">Protector de la Vista</div></div><label class="switch"><input type="checkbox" ${s.eyeShield?'checked':''} onchange="setSetting('eyeShield',this.checked)"><span class="slider"></span></label></div>
@@ -2867,7 +3190,7 @@ function renderUpdateSettings(){
     <p class="muted" style="margin-top:4px;">Instalada: <b>v${APP_VERSION}</b> · Última en servidor: <b>v${esc(u.latestWeb)}</b></p>
     <div style="display:grid;gap:8px;margin-top:12px;">
       <button class="btn btn-primary" onclick="checkUpdates(true)">${ICONS.refresh} Buscar Actualizaciones</button>
-      ${u.hasUpdate ? `<button class="btn btn-ok" onclick="applyAppUpdateFlow()">Actualizar Ahora (Cierra sesión limpia)</button>` : `<button class="btn btn-secondary btn-sm" style="width:100%;" onclick="applyAppUpdateFlow()">Forzar recarga limpia y volver al inicio</button>`}
+      ${u.hasUpdate ? `<button class="btn btn-ok" onclick="applyAppUpdateFlow()">Actualizar Ahora (Cierra sesión limpia)</button>` : `<button class="btn btn-secondary btn-sm" style="width:100%;" onclick="applyAppUpdateFlow()">Recargar versión limpia y volver al inicio</button>`}
     </div>
   </div>
   <h3 style="font-size:1rem;margin:10px 0 8px;">Historial de Actualizaciones</h3>
@@ -2891,9 +3214,9 @@ function renderDonations(){
   <div class="card">
     <h3 style="font-size:0.95rem;margin-bottom:8px;">¿En qué se usa tu donación?</h3>
     <ul style="padding-left:18px;display:grid;gap:6px;font-size:0.85rem;">
-      <li>Costos de registro y publicación oficial en Google Play y App Store.</li>
-      <li>Servidores en la nube para sincronizar cuentas y funciones sociales en tiempo real.</li>
-      <li>Producción de nuevos cursos gratuitos, evaluaciones ampliadas y herramientas prácticas.</li>
+      <li>Costos oficiales de publicación y mantenimiento en Google Play y App Store.</li>
+      <li>Servidores en la nube y consumo de APIs para funciones en vivo.</li>
+      <li>Desarrollo de nuevos cursos gratuitos, evaluaciones ampliadas y herramientas prácticas.</li>
     </ul>
     ${u ? `<a class="btn btn-primary" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;margin-top:14px;">Ir al enlace de donación ↗</a>` : `<div class="alert-box" style="margin-top:12px;margin-bottom:0;">Enlace de pago voluntario pendiente de configurar en ClickMaster.</div>`}
   </div>`;
@@ -2902,15 +3225,16 @@ function renderDonations(){
 function renderPrivacy(){
   return `
   <div class="card">
-    <h2 style="font-size:1.15rem;margin-bottom:8px;">Aviso de Privacidad Integral</h2>
-    <p class="muted" style="margin-bottom:10px;">En cumplimiento con la <b>LFPDPPP</b> (México) y buenas prácticas de confidencialidad:</p>
-    <ul style="padding-left:18px;display:grid;gap:9px;font-size:0.85rem;">
-      <li><b>1. Recolección y almacenamiento local:</b> Los datos que ingresas voluntariamente (nombre, @Academyname, edad, intereses, metas, foto y progreso) se almacenan exclusivamente en tu dispositivo mediante <code>localStorage</code>. Academia Maroh Rēsen no vende, alquila ni transfiere tu información a terceros.</li>
-      <li><b>2. Seguridad criptográfica:</b> Tu contraseña se transforma mediante hash local SHA-256 antes de guardarse.</li>
-      <li><b>3. Protección estricta a menores de edad (&lt;18 años):</b> Si un usuario declara ser menor de 18 años, el sistema exige obligatoriamente el nombre, contacto y confirmación de autorización expresa de su padre, madre o tutor legal antes de permitir el uso educativo.</li>
-      <li><b>4. Telemetría anónima:</b> Los resúmenes de actividad y errores en ClickMaster son 100% locales y anónimos (no incluyen nombre, correo, teléfono ni credenciales).</li>
-      <li><b>5. Uso responsable de la IA:</b> El asistente es educativo y de acompañamiento básico; ante depresión o crisis emocional siempre orienta hacia apoyo humano y profesional (Línea de la Vida 800 911 2000 en México).</li>
-      <li><b>6. Derechos ARCO inmediatos:</b> Puedes consultar, corregir, exportar en JSON o eliminar permanentemente tus datos desde Ajustes en cualquier momento.</li>
+    <h2 style="font-size:1.12rem;margin-bottom:8px;">Aviso de Privacidad Integral (LFPDPPP 2025–2026)</h2>
+    <p class="muted" style="margin-bottom:10px;font-size:0.82rem;">Emitido en cumplimiento con la <b>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, publicada el 20 de marzo de 2025)</b> y los estándares reforzados de protección a menores en entornos digitales (2026).</p>
+    <ul style="padding-left:18px;display:grid;gap:9px;font-size:0.84rem;">
+      <li><b>1. Identidad y domicilio del responsable (Art. 15):</b> System Maroh Rēsen, proyecto educativo independiente con domicilio operativo en Hunucmá, Yucatán, México.</li>
+      <li><b>2. Datos personales y datos sensibles tratados (Art. 8):</b> Nombre o alias, @Academyname, edad, correo o teléfono opcional, intereses educativos, fotografía procesada localmente y progreso de aprendizaje. No solicitamos datos financieros ni biométricos. Cualquier mención emocional en el chat IA es procesada localmente sin perfilamiento y exige consentimiento expreso.</li>
+      <li><b>3. Finalidades del tratamiento:</b> Exclusivamente primarias: adaptar el nivel pedagógico y legibilidad (modo Senior 60+), guardar tu avance académico en el dispositivo y personalizar tu compañero educativo. No existen finalidades secundarias publicitarias ni venta o transferencia de datos a terceros.</li>
+      <li><b>4. Protección estricta a menores de edad (&lt;18 años):</b> Se aplica minimización estricta de datos, consentimiento expreso y verificable de padre, madre o tutor legal obligatorio en el registro, y <b>prohibición absoluta de perfilamiento comercial o publicidad dirigida a menores</b>.</li>
+      <li><b>5. Seguridad y mecanismos para limitar divulgación:</b> Tu contraseña se cifra localmente mediante hash unidireccional SHA-256. Desde <i>Ajustes → Privacidad</i> puedes controlar la visibilidad local de cada elemento.</li>
+      <li><b>6. Derechos ARCO y autoridad garante vigente:</b> Puedes ejercer Acceso, Rectificación, Cancelación y Oposición de forma inmediata desde <i>Ajustes → Cuenta (Solicitar info de mi cuenta)</i> y <i>Almacenamiento y datos</i>. La autoridad garante competente en México es la <b>Secretaría Anticorrupción y Buen Gobierno</b>.</li>
+      <li><b>7. Cambios al aviso:</b> Cualquier modificación a este Aviso se notificará directamente en la pantalla de bienvenida y en el Historial de Actualizaciones de la aplicación.</li>
     </ul>
   </div>`;
 }
@@ -2982,7 +3306,42 @@ function exportAnonymousReport(){
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 2)], { type:'application/json' }));
   a.download = `ClickMaster_Reporte_Anonimo_v${APP_VERSION}_${new Date().toISOString().slice(0,10)}.json`;
-  a.click(); playFX('ok'); showToast('Reporte anónimo exportado.');
+  a.click(); playFX('ok'); showToast('Reporte anónimo JSON exportado.');
+}
+
+function exportAnonymousReportCSV(){
+  const rep = buildAnonymousReport();
+  const rows = [
+    ['Seccion', 'Metrica', 'Valor'],
+    ['Auditoria', 'Version', rep.appVersion],
+    ['Auditoria', 'DatosPersonalesIncluidos', 'NO'],
+    ['Auditoria', 'LeccionesCompletadas', rep.auditSummary.completedLessonsCount],
+    ['Auditoria', 'TotalLecciones', rep.auditSummary.totalLessonsAvailable],
+    ['Auditoria', 'PromedioGeneralPct', rep.auditSummary.averageScorePct],
+    ['Auditoria', 'Insignias', rep.auditSummary.badgesUnlocked],
+    ['Auditoria', 'AlmacenamientoKB', rep.auditSummary.storageUsedKB],
+    ['UsoAnonimo', 'Sesiones', rep.usageSummaryAnonymous.sessionsCount],
+    ['UsoAnonimo', 'ExamenesRealizados', rep.usageSummaryAnonymous.quizzesTaken],
+    ['UsoAnonimo', 'CreditosGanados', rep.usageSummaryAnonymous.creditsEarned],
+    ['UsoAnonimo', 'CreditosGastados', rep.usageSummaryAnonymous.creditsSpent],
+    ['UsoAnonimo', 'AccesoriosTienda', rep.usageSummaryAnonymous.shopItemsOwned],
+    ['UsoAnonimo', 'Tema', rep.usageSummaryAnonymous.themePreference],
+    ['UsoAnonimo', 'ModoIA', rep.usageSummaryAnonymous.aiModePreference]
+  ];
+  rep.auditSummary.courseBreakdown.forEach(c => {
+    rows.push(['Curso', c.name, `${c.completionPct}% (Examen: ${c.examBest ?? 'N/A'})`]);
+  });
+  Object.entries(rep.usageSummaryAnonymous.topScreens || {}).forEach(([scr, cnt]) => {
+    rows.push(['Pantalla', scr, cnt]);
+  });
+  (rep.errorLog || []).forEach(e => {
+    rows.push(['Error', e.source, `${e.time} - ${String(e.detail||'').replace(/[\r\n,]+/g,' ')}`]);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type:'text/csv;charset=utf-8' }));
+  a.download = `ClickMaster_Reporte_Anonimo_v${APP_VERSION}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); playFX('ok'); showToast('Reporte anónimo CSV exportado.');
 }
 
 function verifyClickMasterPin(){
@@ -3002,20 +3361,24 @@ function openClickMasterPanel(){
       <div>Lecciones: ${rep.auditSummary.completedLessonsCount}/${rep.auditSummary.totalLessonsAvailable} · Promedio: ${rep.auditSummary.averageScorePct}% · Medallas: ${rep.auditSummary.badgesUnlocked}</div>
     </div>
     <div class="card-soft" style="font-size:0.78rem;margin-bottom:10px;">
-      <b>2. Resumen de Uso (Anónimo, sin datos personales)</b>
+      <b>2. Registros de Uso Anonimizados (Cero PII)</b>
       <div>Sesiones: ${rep.usageSummaryAnonymous.sessionsCount} · Exámenes: ${rep.usageSummaryAnonymous.quizzesTaken}</div>
       <div>Créditos ganados: ${rep.usageSummaryAnonymous.creditsEarned} · Gastados: ${rep.usageSummaryAnonymous.creditsSpent} · Tienda: ${rep.usageSummaryAnonymous.shopItemsOwned} ítems</div>
     </div>
     <div class="card-soft" style="font-size:0.76rem;margin-bottom:10px;max-height:110px;overflow-y:auto;">
-      <div class="between" style="margin-bottom:4px;"><b>3. Registro de Errores (${errs.length})</b><button class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:0.7rem;" onclick="state.errorLog=[];saveState();openClickMasterPanel();">Limpiar</button></div>
+      <div class="between" style="margin-bottom:4px;"><b>3. Resumen de Errores (${errs.length})</b><button class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:0.7rem;" onclick="state.errorLog=[];saveState();openClickMasterPanel();">Limpiar</button></div>
       ${errs.length ? errs.slice(0,8).map(e=>`<div style="border-top:1px solid var(--border);padding:3px 0;"><b>[${esc(e.source)}]</b> ${esc(e.detail)} <span class="muted">(${esc(e.time)})</span></div>`).join('') : '<div class="muted">Sin errores registrados.</div>'}
     </div>
     <div class="field"><label>Google OAuth Client ID (HTTPS)</label><input class="input" id="cmGid" value="${esc(state.security.googleClientId||'')}" placeholder="xxxx.apps.googleusercontent.com"></div>
+    <div class="field"><label>Facebook App ID (HTTPS Opcional)</label><input class="input" id="cmFbid" value="${esc(state.security.facebookAppId||'')}" placeholder="123456789012345"></div>
     <div class="field"><label>Enlace de Donaciones (https://...)</label><input class="input" id="cmDonUrl" value="${esc(state.donation.url)}" placeholder="https://..."></div>
-    <button class="btn btn-ok btn-sm" style="width:100%;margin-bottom:8px;" onclick="exportAnonymousReport()">${ICONS.download} Exportar Reporte Anónimo (JSON)</button>
+    <div class="grid-2" style="margin-bottom:8px;">
+      <button class="btn btn-ok btn-sm" style="width:100%;" onclick="exportAnonymousReport()">${ICONS.download} Reporte JSON</button>
+      <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="exportAnonymousReportCSV()">${ICONS.download} Reporte CSV</button>
+    </div>
     <div class="grid-2">
       <button class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
-      <button class="btn btn-primary" onclick="state.security.googleClientId=document.getElementById('cmGid').value.trim();state.donation.url=document.getElementById('cmDonUrl').value.trim();saveState();closeModal();showToast('ClickMaster guardado.');">Guardar</button>
+      <button class="btn btn-primary" onclick="state.security.googleClientId=document.getElementById('cmGid').value.trim();state.security.facebookAppId=document.getElementById('cmFbid').value.trim();state.donation.url=document.getElementById('cmDonUrl').value.trim();saveState();closeModal();showToast('ClickMaster guardado.');">Guardar</button>
     </div>
   `);
 }
