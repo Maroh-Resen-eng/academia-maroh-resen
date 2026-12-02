@@ -2,31 +2,40 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Academia Maroh Rēsen — v4.1.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef8f6" />
+  <title>Maroh Rēsen v3.5.5 · Kernel Control Adulto</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
     :root {
-      --bg-root: #060913;
-      --bg-card: #0d1424;
-      --bg-card-alt: #131d33;
-      --bg-input: #090f1d;
-      --border: #1e2d4a;
-      --border-glow: #38bdf8;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --cyan: #38bdf8;
-      --cyan-dark: #0284c7;
-      --emerald: #10b981;
-      --emerald-dark: #059669;
-      --violet: #8b5cf6;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --green-screen: #052e16;
-      --green-screen-border: #16a34a;
-      --green-screen-accent: #4ade80;
-      --radius: 14px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --bg-base: #eef8f6;
+      --bg-grad-1: #f4fbfa;
+      --bg-grad-2: #e7f5f2;
+      --bg-grad-3: #eff4fb;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-solid: #ffffff;
+      --card-border: rgba(16, 185, 129, 0.16);
+      --shadow-soft: 0 10px 28px -8px rgba(15, 42, 46, 0.08);
+      --shadow-float: 0 12px 26px rgba(15, 23, 42, 0.22);
+      --text-primary: #14212b;
+      --text-secondary: #5a6b78;
+      --text-muted: #8494a0;
+      --mint-50: #ecfdf5;
+      --mint-100: #d1fae5;
+      --mint-500: #10b981;
+      --mint-600: #059669;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --blue-600: #2563eb;
+      --amber-500: #f59e0b;
+      --rose-500: #f43f5e;
+      --dark-900: #111827;
+      --blur-val: 16px;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
     }
 
     * {
@@ -36,2110 +45,2097 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #111b36 0%, var(--bg-root) 55%);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.5;
-      padding-bottom: 90px;
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(165deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 960px;
+    /* Fondo cibernético animado */
+    #neuralCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 16px;
+      min-height: 100dvh;
+      padding-top: calc(74px + env(safe-area-inset-top));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-left: 14px;
+      padding-right: 14px;
     }
 
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .badge-cyan { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
-    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
-    .badge-rose { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
-    .badge-violet { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
-
-    /* Cards & Surfaces */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+    /* Top Header fijo */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(244, 251, 250, 0.84);
+      backdrop-filter: blur(var(--blur-val));
+      -webkit-backdrop-filter: blur(var(--blur-val));
+      border-bottom: 1px solid rgba(16, 185, 129, 0.14);
+      padding-top: env(safe-area-inset-top);
     }
 
-    .card-header {
+    .top-bar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      height: 66px;
+      padding: 0 14px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-cluster {
+      display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
     }
 
-    h1, h2, h3, h4 {
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    /* Buttons */
-    button, .btn {
-      display: inline-flex;
+    .header-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e6efee;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 0.9rem;
-      font-weight: 600;
+      overflow: hidden;
+      flex-shrink: 0;
       cursor: pointer;
-      transition: all 0.18s ease;
-      font-family: inherit;
-    }
-    button:active { transform: scale(0.98); }
-    button:disabled {
-      opacity: 0.52;
-      cursor: not-allowed;
-      transform: none;
+      position: relative;
     }
 
-    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--cyan-dark)); color: #04101d; }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
-    .btn-emerald { background: linear-gradient(135deg, var(--emerald), var(--emerald-dark)); color: #031911; }
-    .btn-violet { background: linear-gradient(135deg, var(--violet), #6d28d9); color: #fff; }
-    .btn-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
-    .btn-rose { background: rgba(244, 63, 94, 0.18); color: #fda4af; border-color: rgba(244, 63, 94, 0.45); }
-    .btn-ghost { background: var(--bg-card-alt); color: var(--text-main); border-color: var(--border); }
-    .btn-ghost:hover:not(:disabled) { border-color: var(--cyan); }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
-
-    /* Form Controls */
-    .form-group { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    input, select, textarea {
+    .header-avatar img {
       width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-      color: var(--text-main);
-      font-size: 0.92rem;
-      font-family: inherit;
-      transition: border-color 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--cyan);
+      height: 100%;
+      object-fit: cover;
     }
 
-    /* Top Bar */
-    .topbar {
-      background: rgba(13, 20, 36, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding: 12px 16px;
+    .brand-meta {
+      min-width: 0;
+      flex: 1;
     }
-    .topbar-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand {
+
+    .brand-title-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
     }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      color: #050811;
-      font-size: 1.1rem;
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
     }
-    .build-pill {
-      cursor: pointer;
-      user-select: none;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      padding: 3px 8px;
+
+    .ver-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--mint-100);
+      color: var(--teal-700);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .brand-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sha-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 1px 6px;
       border-radius: 6px;
-      border: 1px dashed transparent;
-      transition: all 0.15s;
-    }
-    .build-pill:active {
-      border-color: var(--cyan);
-      color: var(--cyan);
+      flex-shrink: 0;
     }
 
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
-    .nav-tab {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 8px;
+
+    .icon-btn {
+      position: relative;
+      width: 35px;
+      height: 35px;
       border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: -4px;
+      right: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .badge-green { background: var(--mint-500); }
+    .badge-amber { background: var(--amber-500); }
+
+    /* Cards & Secciones */
+    .view-section {
+      display: none;
       flex-direction: column;
-      gap: 4px;
-    }
-    .nav-tab.active {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: var(--cyan);
-      color: var(--text-main);
+      gap: 14px;
+      animation: fadeSlide 0.22s ease;
     }
 
-    /* Friction Alert Banner */
-    .friction-box {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(244, 63, 94, 0.14));
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
-      animation: slideDown 0.25s ease;
+    .view-section.active {
+      display: flex;
     }
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-6px); }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* AI Reaction Notification */
-    .ai-toast {
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 14px 0;
-      border-left: 4px solid var(--cyan);
-      background: var(--bg-card-alt);
-      animation: slideDown 0.22s ease;
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--blur-val));
+      -webkit-backdrop-filter: blur(var(--blur-val));
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      border-radius: var(--radius-xl);
+      padding: 16px;
     }
-    .ai-toast.success { border-left-color: var(--emerald); background: rgba(16, 185, 129, 0.11); }
-    .ai-toast.error { border-left-color: var(--rose); background: rgba(244, 63, 94, 0.12); }
 
-    /* Green Screen / Comunidad BETA */
-    .green-screen-panel {
-      background: linear-gradient(180deg, #042412 0%, #071912 100%);
-      border: 1px solid var(--green-screen-border);
-      border-radius: var(--radius);
-      padding: 18px;
+    .card-header-flex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .contact-item {
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .xp-badge {
+      background: var(--mint-100);
+      color: var(--teal-700);
+      font-weight: 800;
+      font-size: 12.5px;
+      font-family: ui-monospace, monospace;
+      padding: 5px 11px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* Cursos (v3.5.0 style) */
+    .course-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .module-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+    }
+
+    .icon-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+    .icon-teal { background: linear-gradient(135deg, #10b981, #0f766e); color: #fff; }
+    .icon-green { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .progress-pct {
+      color: var(--blue-600);
+      font-family: ui-monospace, monospace;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .fill-blue { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+    .fill-teal { background: linear-gradient(90deg, #10b981, #0d9488); }
+    .fill-green { background: linear-gradient(90deg, #22c55e, #16a34a); }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 11px 12px;
-      border-radius: 10px;
-      background: rgba(22, 163, 74, 0.12);
-      border: 1px solid rgba(74, 222, 128, 0.22);
+      border-radius: 13px;
+      border: 1px solid #e2e8f0;
+      background: rgba(248, 250, 252, 0.85);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lesson-item.done {
+      background: rgba(236, 253, 245, 0.9);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .lesson-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lesson-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: #64748b;
+    }
+
+    .lesson-item.done .lesson-check {
+      background: var(--mint-500);
+      color: #ffffff;
+    }
+
+    .lesson-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .lesson-item.done .lesson-name {
+      text-decoration: line-through;
+      color: #4b635e;
+    }
+
+    .lesson-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: ui-monospace, monospace;
+      white-space: nowrap;
+      color: var(--blue-600);
+    }
+
+    .lesson-item.done .lesson-tag {
+      color: var(--mint-600);
+    }
+
+    /* Explorar Herramientas Tácticas */
+    .tool-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tool-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tool-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--mint-50);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .chip-ready { background: var(--mint-100); color: var(--teal-700); }
+    .chip-beta { background: #fef3c7; color: #b45309; }
+
+    .btn-dark {
+      background: var(--dark-900);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-dark:active { transform: scale(0.95); }
+
+    /* Neuro / Zodiac Telemetría */
+    .score-square {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .telemetry-row {
+      margin-top: 16px;
+    }
+
+    .telemetry-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
       margin-bottom: 8px;
+    }
+
+    .telemetry-val {
+      color: var(--blue-600);
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+    }
+
+    input[type="range"].telemetry-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #ccebe5;
+      outline: none;
+    }
+
+    input[type="range"].telemetry-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal-600);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
       cursor: pointer;
     }
-    .contact-item.selected {
-      border-color: var(--green-screen-accent);
-      background: rgba(22, 163, 74, 0.24);
+
+    .synthesis-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-600);
+      margin-bottom: 6px;
+      font-family: ui-monospace, monospace;
     }
-    .status-dot {
-      width: 9px;
-      height: 9px;
+
+    .synthesis-body {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #2c3e4c;
+    }
+
+    /* @Red & Bandeja con Estados de Amigos */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-filter {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .pill-filter.active {
+      background: var(--teal-700);
+      color: #ffffff;
+      border-color: var(--teal-700);
+    }
+
+    .friend-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .friend-avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--green-screen-accent);
-      display: inline-block;
+      background: linear-gradient(135deg, #ccfbf1, #e0f2fe);
+      color: var(--teal-700);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    /* Course Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 14px;
+    .online-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
     }
-    .option-btn {
+
+    .dot-online { background: #10b981; }
+    .dot-focus { background: #f59e0b; }
+    .dot-shield { background: #6366f1; }
+
+    /* Perfil & Editor de Banner / Avatar / Estado */
+    .profile-hero-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .banner-box {
+      position: relative;
+      height: 148px;
       width: 100%;
-      text-align: left;
-      justify-content: flex-start;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      font-weight: 500;
+      background: linear-gradient(125deg, #0f766e 0%, #0d9488 45%, #2563eb 100%);
+      overflow: hidden;
     }
-    .option-btn:hover:not(:disabled) { border-color: var(--cyan); background: #0e172b; }
 
-    /* Floating Error Report Button & System Toast */
-    .fab-error {
+    .banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-edit-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .profile-body {
+      padding: 0 16px 18px;
+      position: relative;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -42px;
+      margin-bottom: 10px;
+    }
+
+    .profile-avatar-wrap {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: #e2eceb;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-edit-pill {
+      background: var(--mint-100);
+      color: var(--teal-700);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .status-option {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #dbe4ea;
+      background: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .status-option.selected {
+      background: var(--mint-100);
+      border-color: var(--mint-500);
+      color: var(--teal-700);
+    }
+
+    .input-clean {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .input-clean:focus {
+      border-color: var(--teal-600);
+    }
+
+    /* Botón Flotante Rēsen (exacto v3.5.0) */
+    .resen-fab {
       position: fixed;
       right: 16px;
-      bottom: 18px;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(244, 63, 94, 0.55);
-      color: #fda4af;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      backdrop-filter: blur(8px);
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 45;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #131c2e;
+      border: 3px solid #bdece2;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease;
     }
-    .fab-error:hover { background: rgba(244, 63, 94, 0.22); }
 
-    .system-banner-toast {
+    .resen-fab:active { transform: scale(0.92); }
+
+    /* Bottom Navigation Bar (5 Tabs v3.5.0) */
+    .bottom-nav {
       position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      width: min(92vw, 480px);
-      background: #131c31;
-      border: 1px solid var(--rose);
-      border-radius: 12px;
-      padding: 13px 15px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
-      display: none;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Modals */
+    .bottom-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      height: 68px;
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: #dcfce7;
+      color: var(--teal-700);
+    }
+
+    .nav-tab-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* Modals & Drawers */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.84);
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.52);
       backdrop-filter: blur(6px);
-      z-index: 100;
       display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #f8fcfb;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Studio Crop/Zoom/Rotate Canvas */
+    .crop-stage {
+      width: 100%;
+      background: #0f172a;
+      border-radius: 16px;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      overflow-y: auto;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: min(96vw, 760px);
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      margin: 10px 0;
+      touch-action: none;
     }
 
-    .star-btn {
-      font-size: 1.4rem;
-      background: transparent;
-      border: none;
-      padding: 4px;
-      color: var(--text-dim);
+    #cropCanvas {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 0 2px #10b981;
+      cursor: grab;
     }
-    .star-btn.active { color: #fbbf24; }
 
-    .log-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .btn-outline {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .btn-primary-full {
+      width: 100%;
       padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.84rem;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
     }
 
-    .hidden { display: none !important; }
+    /* Settings List */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .setting-row:last-child { border-bottom: none; }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider-round {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider-round:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider-round { background: var(--mint-500); }
+    .switch input:checked + .slider-round:before { transform: translateX(20px); }
+
+    .perm-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      cursor: pointer;
+    }
+
+    .perm-badge.granted {
+      background: var(--mint-100);
+      color: var(--teal-700);
+    }
   </style>
 </head>
 <body>
 
-  <!-- Global Error Notification Banner -->
-  <div id="autoErrorToast" class="system-banner-toast">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-      <div>
-        <div style="font-weight:700; color:#fda4af; font-size:0.88rem;">⚠️ Anomalía detectada en el sistema</div>
-        <div id="autoErrorMsg" style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">Un módulo presentó una interrupción inesperada.</div>
-      </div>
-      <button class="btn-rose btn-sm" onclick="openErrorReportModal(true)">Enviar informe de error</button>
-    </div>
-  </div>
+  <!-- Atmósfera Cibernética Animada (Partículas + Nodos + Destellos) -->
+  <canvas id="neuralCanvas"></canvas>
 
-  <!-- Topbar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo">Rē</div>
-        <div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-weight:800; font-size:1rem;">Academia Maroh Rēsen</span>
-            <span class="badge badge-cyan">v4.1.0</span>
+  <!-- Encabezado Superior v3.5.5 -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <div class="header-avatar" id="headerAvatarBtn" title="Editar perfil y foto">
+          <span style="font-weight:800;color:#475569;font-size:16px;">✕</span>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <span class="brand-title">Maroh Rēsen</span>
+            <span class="ver-pill">v3.5.5</span>
           </div>
-          <!-- 7 taps on build number opens ClickMaster -->
-          <div id="buildTrigger" class="build-pill" title="Versión de compilación">
-            Compilación 4.1.0-RESEN · Kernel Control Adulto
+          <div class="brand-sub-row">
+            <span class="sha-pill">SHA-256</span>
+            <span id="headerUserLine">Maro (@Mao_28) · 🔥 1d · Control Adulto</span>
           </div>
         </div>
       </div>
 
-      <div id="headerUserControls" class="hidden" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span class="badge badge-violet" id="headerCompanionBadge">♎ Libra · Chismoso</span>
-        <span class="badge badge-emerald" id="headerXpBadge">0 XP</span>
-        <button class="btn-ghost btn-sm" onclick="logoutUser()">Salir</button>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="openToolModal('resen')" title="Coprocesador Rēsen">🤖</button>
+        <button class="icon-btn" onclick="switchTab('red')" title="Bandeja @Red">
+          💬
+          <span class="badge-dot badge-green" id="chatBadge">1</span>
+        </button>
+        <button class="icon-btn" onclick="openNotificationsModal()" title="Telemetría y Alertas">
+          🔔
+          <span class="badge-dot badge-amber" id="notifBadge">3</span>
+        </button>
+        <button class="icon-btn" onclick="openSettingsModal()" title="Configuración del Sistema">⚙️</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Global Announcement Banner (Editable from ClickMaster) -->
-    <div id="globalAnnouncementBar" class="card" style="padding:12px 16px; border-color:rgba(56,189,248,0.35); background:rgba(56,189,248,0.07);">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <div style="font-size:0.84rem;">
-          <strong style="color:var(--cyan);">📡 Estado del Sistema:</strong>
-          <span id="globalAnnouncementText">La paz mental es absolutamente NO NEGOCIABLE. Bienvenido a la compilación v4.1.0.</span>
-        </div>
-        <span class="badge badge-emerald">LFPDPPP Activo</span>
-      </div>
-    </div>
+  <!-- Contenedor Principal -->
+  <main class="app-shell">
 
-    <!-- AUTH SCREEN -->
-    <section id="authSection">
-      <div class="card" style="max-width:480px; margin: 12px auto;">
-        <div class="card-header">
+    <!-- 1. PESTAÑA: CURSOS -->
+    <section id="view-cursos" class="view-section">
+      <div class="glass-card card-header-flex">
+        <div>
+          <div class="card-title">🎓 Ruta de Aprendizaje Modular</div>
+          <div class="card-subtitle">Completa lecciones para sumar +25 XP por módulo</div>
+        </div>
+        <div class="xp-badge" id="totalXpBadge">250 XP</div>
+      </div>
+
+      <div id="coursesContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+
+    <!-- 2. PESTAÑA: EXPLORAR -->
+    <section id="view-explorar" class="view-section">
+      <div class="glass-card">
+        <div class="card-title">🧭 Explorar Herramientas Tácticas</div>
+        <div class="card-subtitle">Módulos operativos y prototipos en desarrollo</div>
+      </div>
+
+      <div class="glass-card tool-card">
+        <div class="tool-left">
+          <div class="tool-badge-icon">🛡️</div>
           <div>
-            <h2 id="authTitle">Iniciar Sesión</h2>
-            <p style="font-size:0.84rem; color:var(--text-muted);">Consola de entrenamiento cognitivo y operativa</p>
-          </div>
-          <span class="badge badge-cyan">SHA-256 Local</span>
-        </div>
-
-        <!-- Login Form -->
-        <div id="loginView">
-          <div class="form-group">
-            <label for="loginUsername">Usuario</label>
-            <input type="text" id="loginUsername" placeholder="Ej. Mao" autocomplete="username" />
-          </div>
-          <div class="form-group">
-            <label for="loginPassword">Contraseña</label>
-            <input type="password" id="loginPassword" placeholder="Ingresa tu contraseña" autocomplete="current-password" />
-          </div>
-
-          <div id="loginFeedback" style="font-size:0.84rem; margin-bottom:10px; color:#fda4af;"></div>
-
-          <button class="btn-primary" style="width:100%;" onclick="handleLogin()">Entrar a la Academia</button>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn-ghost btn-sm" onclick="showForgotPasswordView()">🔑 ¿Olvidaste tu contraseña?</button>
-            <button type="button" class="btn-ghost btn-sm" onclick="toggleAuthMode('register')">Crear cuenta nueva</button>
-          </div>
-
-          <!-- Friction Alert (Triggers after N failed login attempts) -->
-          <div id="loginFrictionBox" class="friction-box hidden">
-            <div style="font-weight:700; color:#fcd34d; font-size:0.9rem;">
-              🛠️ Creo que tenemos un inconveniente, ¿se te está haciendo difícil?
+            <div class="card-title" style="font-size:15px;">
+              Protocolo Roca Gris <span class="status-chip chip-ready">LISTO</span>
             </div>
-            <p style="font-size:0.82rem; color:var(--text-main); margin:6px 0 10px;">
-              Detectamos varios intentos fallidos de acceso. Puedes enviar un informe directo a <strong>ClickMaster</strong> o restablecer tu contraseña al instante.
-            </p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-amber btn-sm" onclick="sendLoginFrictionReport()">📤 Enviar informe</button>
-              <button type="button" class="btn-ghost btn-sm" onclick="showForgotPasswordView()">Restablecer contraseña</button>
+            <div class="card-subtitle">Respuestas neutras, cortas y sin desgaste emocional ante entornos hostiles.</div>
+          </div>
+        </div>
+        <button class="btn-dark" onclick="openToolModal('rocagris')">Abrir</button>
+      </div>
+
+      <div class="glass-card tool-card">
+        <div class="tool-left">
+          <div class="tool-badge-icon">⚡</div>
+          <div>
+            <div class="card-title" style="font-size:15px;">
+              Gestión de Dopamina <span class="status-chip chip-ready">LISTO</span>
             </div>
-            <div id="loginFrictionSentMsg" style="font-size:0.78rem; color:var(--emerald); margin-top:6px;"></div>
+            <div class="card-subtitle">Bloques de 45 min sin estímulos dispersos para máxima retención prefrontal.</div>
           </div>
         </div>
+        <button class="btn-dark" onclick="openToolModal('dopamina')">Abrir</button>
+      </div>
 
-        <!-- Register Form -->
-        <div id="registerView" class="hidden">
-          <div class="form-group">
-            <label for="regUsername">Nombre de usuario / Alias</label>
-            <input type="text" id="regUsername" placeholder="Ej. Mao" />
-          </div>
-          <div class="form-group">
-            <label for="regPassword">Contraseña</label>
-            <input type="password" id="regPassword" placeholder="Mínimo 4 caracteres" />
-          </div>
-          <div class="form-group">
-            <label for="regPersonality">Personalidad inicial de tu IA</label>
-            <select id="regPersonality">
-              <option value="chismoso">Modo Chismoso (Viral Yucatán)</option>
-              <option value="profesional">Modo Profesional (Clínico / Rēsen)</option>
-              <option value="basico">Modo Básico (Amable y directo)</option>
-              <option value="chiste">Modo Chiste (Humor ligero)</option>
-              <option value="burlon">Modo Burlón (Irreverente y sarcástico)</option>
-            </select>
-          </div>
-          <div id="regFeedback" style="font-size:0.84rem; margin-bottom:10px; color:#fda4af;"></div>
-          <button class="btn-emerald" style="width:100%;" onclick="handleRegister()">Registrar y Entrar</button>
-          <div style="margin-top:12px; text-align:center;">
-            <button type="button" class="btn-ghost btn-sm" onclick="toggleAuthMode('login')">Ya tengo cuenta · Iniciar sesión</button>
+      <div class="glass-card tool-card">
+        <div class="tool-left">
+          <div class="tool-badge-icon">🧬</div>
+          <div>
+            <div class="card-title" style="font-size:15px;">
+              Arquitectura IA Local-First <span class="status-chip chip-ready">LISTO</span>
+            </div>
+            <div class="card-subtitle">Diseño de sistemas autónomos con almacenamiento cifrado en el dispositivo.</div>
           </div>
         </div>
+        <button class="btn-dark" onclick="openToolModal('localfirst')">Abrir</button>
+      </div>
 
-        <!-- Forgot Password View -->
-        <div id="forgotView" class="hidden">
-          <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:12px; margin-bottom:14px;">
-            <h4 style="color:var(--cyan); margin-bottom:4px;">🔑 Restablecimiento Rápido de Contraseña</h4>
-            <p style="font-size:0.82rem; color:var(--text-muted);">
-              Si no logras entrar a iniciar sesión, restablece tu acceso aquí. El sistema asignará la contraseña por default configurada en la compilación.
-            </p>
-          </div>
-          <div class="form-group">
-            <label for="resetUsername">Usuario a restablecer</label>
-            <input type="text" id="resetUsername" placeholder="Escribe tu usuario (ej. Mao)" />
-          </div>
-          <button type="button" class="btn-amber" style="width:100%;" onclick="handlePasswordReset()">Restablecer contraseña</button>
-
-          <div id="resetConfirmationBox" class="hidden" style="margin-top:12px; padding:12px; border-radius:10px; background:rgba(16,185,129,0.14); border:1px solid var(--emerald); font-size:0.86rem;">
-            <div style="font-weight:700; color:var(--emerald);">✅ Contraseña restablecida</div>
-            <div id="resetConfirmationText" style="margin-top:4px; color:var(--text-main);"></div>
-          </div>
-
-          <div style="margin-top:12px; text-align:center;">
-            <button type="button" class="btn-ghost btn-sm" onclick="toggleAuthMode('login')">← Volver a Iniciar Sesión</button>
+      <div class="glass-card tool-card">
+        <div class="tool-left">
+          <div class="tool-badge-icon">🎙️</div>
+          <div>
+            <div class="card-title" style="font-size:15px;">
+              Sintetizador de Voz Neuronal <span class="status-chip chip-beta">BETA</span>
+            </div>
+            <div class="card-subtitle">Lectura en voz alta de tus apuntes y capítulos de El Código de Error.</div>
           </div>
         </div>
+        <button class="btn-dark" onclick="openToolModal('tts')">Abrir</button>
+      </div>
+    </section>
 
-        <!-- Experimental OAuth Button marked BETA -->
-        <div style="border-top:1px solid var(--border); margin-top:16px; padding-top:14px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:0.78rem; color:var(--text-dim);">Sincronización Google Cloud</span>
-          <button type="button" class="btn-ghost btn-sm" disabled title="Aún no activado en compilación local">
-            Google OAuth <span class="badge badge-amber">BETA</span>
-          </button>
+    <!-- 3. PESTAÑA: NEURO / ZODIAC (Activa por defecto como en v3.5.0) -->
+    <section id="view-neuro" class="view-section active">
+      <div class="glass-card">
+        <div class="card-header-flex">
+          <div>
+            <div class="card-title">🧠 Neuro / Zodiac Telemetría</div>
+            <div class="card-subtitle">Arquetipo Libra · Año Maestro 11 · Sincronía Diaria</div>
+          </div>
+          <div class="score-square" id="compositeScore">85%</div>
+        </div>
+
+        <div class="telemetry-row">
+          <div class="telemetry-label-row">
+            <span>🎯 Enfoque Prefrontal</span>
+            <span class="telemetry-val" id="valPrefrontal">86%</span>
+          </div>
+          <input type="range" min="0" max="100" value="86" class="telemetry-slider" id="sliderPrefrontal" oninput="updateTelemetry()" />
+        </div>
+
+        <div class="telemetry-row">
+          <div class="telemetry-label-row">
+            <span>⚡ Nivel de Energía Física</span>
+            <span class="telemetry-val" id="valEnergy">78%</span>
+          </div>
+          <input type="range" min="0" max="100" value="78" class="telemetry-slider" id="sliderEnergy" oninput="updateTelemetry()" />
+        </div>
+
+        <div class="telemetry-row">
+          <div class="telemetry-label-row">
+            <span>🛡️ Equilibrio &amp; Calma (Roca Gris)</span>
+            <span class="telemetry-val" id="valCalm">91%</span>
+          </div>
+          <input type="range" min="0" max="100" value="91" class="telemetry-slider" id="sliderCalm" oninput="updateTelemetry()" />
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="synthesis-eyebrow">LECTURA DE SÍNTESIS · MÉRIDA, YUC.</div>
+        <p class="synthesis-body" id="synthesisText">
+          Con tu enfoque prefrontal al 86% y calma en 91%, el estado óptimo de hoy favorece bloques de escritura estructurada y arquitectura de código sin distracciones externas.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. PESTAÑA: @RED & BANDEJA CON ESTADOS -->
+    <section id="view-red" class="view-section">
+      <div class="glass-card">
+        <div class="card-title">🌐 @Red · Directorio y Estados en Vivo</div>
+        <div class="card-subtitle">Sincronización local de círculo cercano y estado operativo</div>
+        <div class="filter-row">
+          <button class="pill-filter active" onclick="filterFriends('all', this)">Todos (4)</button>
+          <button class="pill-filter" onclick="filterFriends('online', this)">🟢 En línea</button>
+          <button class="pill-filter" onclick="filterFriends('focus', this)">🟡 En enfoque</button>
+        </div>
+      </div>
+
+      <div id="friendsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <!-- 5. PESTAÑA: PERFIL (CON EDITOR DE FOTO, BANNER Y ESTADO) -->
+    <section id="view-perfil" class="view-section">
+      <div class="glass-card profile-hero-card">
+        <div class="banner-box" id="profileBannerBox">
+          <button class="banner-edit-btn" onclick="openImageEditor('banner')">📷 Editar Banner</button>
+        </div>
+
+        <div class="profile-body">
+          <div class="avatar-row">
+            <div class="profile-avatar-wrap" id="profileAvatarBox">
+              <span style="font-weight:800;font-size:28px;color:#475569;">✕</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="avatar-edit-pill" onclick="openImageEditor('avatar')">✂️ Ajustar Foto</button>
+              <button class="avatar-edit-pill" onclick="openSettingsModal()">⚙️</button>
+            </div>
+          </div>
+
+          <div class="card-title" style="font-size:19px;">
+            <span id="profileDisplayName">Maro</span>
+            <span class="ver-pill">@Mao_28</span>
+          </div>
+          <div class="card-subtitle" id="profileBioText">
+            Mérida, Yucatán · Kernel Control Adulto · La paz mental es absolutamente NO NEGOCIABLE.
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
+            <div style="font-size:12px;font-weight:800;color:var(--text-primary);">🟢 Estado Operativo Actual</div>
+            <div class="status-chips-grid" id="statusPresets">
+              <button class="status-option" onclick="selectStatus('Control Adulto')">🛡️ Control Adulto</button>
+              <button class="status-option" onclick="selectStatus('Modo Roca Gris')">🪨 Modo Roca Gris</button>
+              <button class="status-option" onclick="selectStatus('Escribiendo: El Código de Error')">✍️ El Código de Error</button>
+              <button class="status-option" onclick="selectStatus('Hipertrofia & Chasis')">💪 Hipertrofia</button>
+              <button class="status-option" onclick="selectStatus('Preparatoria Sabatina')">📚 Prepa Sabatina</button>
+            </div>
+            <input type="text" id="customStatusInput" class="input-clean" placeholder="Escribe un estado personalizado..." onchange="selectStatus(this.value)" />
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
+            <div style="font-size:12px;font-weight:800;color:var(--text-primary);">🪪 Identidad &amp; Bio Local</div>
+            <input type="text" id="editNameInput" class="input-clean" placeholder="Nombre visible (ej. Maro)" onchange="updateProfileMeta()" />
+            <input type="text" id="editBioInput" class="input-clean" placeholder="Biografía o lema operativo" onchange="updateProfileMeta()" />
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MAIN APP SHELL -->
-    <section id="appSection" class="hidden">
-      <!-- Navigation -->
-      <nav class="nav-tabs">
-        <button class="nav-tab active" data-tab="courses" onclick="switchTab('courses')">
-          <span>📚</span>
-          <span>Cursos</span>
-        </button>
-        <button class="nav-tab" data-tab="companion" onclick="switchTab('companion')">
-          <span>🤖</span>
-          <span>IA & Tienda</span>
-        </button>
-        <button class="nav-tab" data-tab="social" onclick="switchTab('social')">
-          <span>💬 <span class="badge badge-amber" style="font-size:0.6rem; padding:1px 5px;">BETA</span></span>
-          <span>Pantalla Verde</span>
-        </button>
-        <button class="nav-tab" data-tab="security" onclick="switchTab('security')">
-          <span>🛡️</span>
-          <span>Seguridad</span>
-        </button>
-      </nav>
-
-      <!-- TAB 1: COURSES -->
-      <div id="tab-courses">
-        <div id="courseListContainer">
-          <div class="card-header">
-            <div>
-              <h3>Módulos de Entrenamiento Activos</h3>
-              <p style="font-size:0.84rem; color:var(--text-muted);">Tu IA responderá según tu personalidad configurada (<strong id="activePersonalityLabel" style="color:var(--cyan);">Modo Chismoso</strong>).</p>
-            </div>
-            <select id="quickPersonalitySelect" style="width:auto; padding:7px 11px; font-size:0.82rem;" onchange="changePersonality(this.value)">
-              <option value="basico">IA: Modo Básico</option>
-              <option value="profesional">IA: Modo Profesional</option>
-              <option value="chiste">IA: Modo Chiste</option>
-              <option value="burlon">IA: Modo Burlón</option>
-              <option value="chismoso">IA: Modo Chismoso (Yucatán)</option>
-            </select>
-          </div>
-
-          <div id="coursesGrid" class="grid-2"></div>
-        </div>
-
-        <!-- Active Course Player -->
-        <div id="coursePlayerContainer" class="hidden">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <span class="badge badge-cyan" id="playerCourseCategory">Módulo</span>
-                <h3 id="playerCourseTitle" style="margin-top:6px;">Título del Curso</h3>
-              </div>
-              <button class="btn-ghost btn-sm" onclick="closeCoursePlayer()">← Volver a cursos</button>
-            </div>
-
-            <div id="playerQuestionArea">
-              <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:13px; margin-bottom:14px;">
-                <div style="font-size:0.78rem; color:var(--cyan); font-weight:700; margin-bottom:4px;" id="playerStepLabel">Pregunta 1 de 3</div>
-                <p id="playerLessonContext" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;"></p>
-                <h4 id="playerQuestionText" style="font-size:1rem;"></h4>
-              </div>
-
-              <div id="playerOptions"></div>
-
-              <!-- AI Dynamic Reaction Toast -->
-              <div id="aiReactionBox" class="ai-toast hidden">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                  <strong id="aiReactionHeader" style="font-size:0.85rem;">🤖 Rēsen IA</strong>
-                  <span class="badge badge-violet" id="aiReactionModeBadge">Modo</span>
-                </div>
-                <p id="aiReactionBody" style="font-size:0.9rem;"></p>
-              </div>
-
-              <!-- Friction detector inside course if stuck -->
-              <div id="courseFrictionBox" class="friction-box hidden">
-                <div style="font-weight:700; color:#fcd34d; font-size:0.88rem;">
-                  🛠️ Creo que tenemos un inconveniente, ¿se te está haciendo difícil?
-                </div>
-                <p style="font-size:0.8rem; margin:4px 0 8px;">Llevas varios intentos en este bloque. Si crees que la pregunta tiene un error o te trabaste, envíalo directo a ClickMaster.</p>
-                <button class="btn-amber btn-sm" onclick="sendCourseFrictionReport()">📤 Enviar informe</button>
-              </div>
-
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:8px;">
-                <button class="btn-rose btn-sm" onclick="openErrorReportModal(false, 'Curso: ' + currentCourse.title)">⚠️ Reportar fallo en este curso</button>
-                <button id="nextQuestionBtn" class="btn-primary hidden" onclick="nextCourseStep()">Continuar →</button>
-              </div>
-            </div>
-
-            <!-- Course Completion & Feedback Form -->
-            <div id="courseCompletionArea" class="hidden">
-              <div style="text-align:center; padding:12px 0 18px;">
-                <div style="font-size:2.4rem;">🏆</div>
-                <h3 style="margin-top:6px;">¡Curso Completado!</h3>
-                <p id="courseFinalSummary" style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;"></p>
-              </div>
-
-              <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:16px;">
-                <h4 style="color:var(--cyan); margin-bottom:4px;">💬 ¿Qué te pareció el curso?</h4>
-                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
-                  Tu opinión viaja directo a <strong>ClickMaster</strong>. Cuéntanos qué cosas faltaron, qué temas te gustaría profundizar o qué mejorarías.
-                </p>
-
-                <div class="form-group">
-                  <label>Calificación general</label>
-                  <div id="ratingStars" style="display:flex; gap:6px;">
-                    <button type="button" class="star-btn active" onclick="setCourseRating(1)">★</button>
-                    <button type="button" class="star-btn active" onclick="setCourseRating(2)">★</button>
-                    <button type="button" class="star-btn active" onclick="setCourseRating(3)">★</button>
-                    <button type="button" class="star-btn active" onclick="setCourseRating(4)">★</button>
-                    <button type="button" class="star-btn active" onclick="setCourseRating(5)">★</button>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label>¿Qué faltó o qué destacarías? (Opcional)</label>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-                    <button type="button" class="btn-ghost btn-sm" onclick="appendFeedbackTag('Faltaron ejemplos prácticos')">+ Faltaron ejemplos prácticos</button>
-                    <button type="button" class="btn-ghost btn-sm" onclick="appendFeedbackTag('Quiero más nivel avanzado')">+ Más nivel avanzado</button>
-                    <button type="button" class="btn-ghost btn-sm" onclick="appendFeedbackTag('Más casos reales de Mérida')">+ Casos reales Mérida</button>
-                    <button type="button" class="btn-ghost btn-sm" onclick="appendFeedbackTag('Todo claro y directo')">+ Todo claro</button>
-                  </div>
-                  <textarea id="courseFeedbackText" rows="3" placeholder="Escribe aquí qué te pareció el curso y qué cosas faltaron..."></textarea>
-                </div>
-
-                <button id="submitCourseFeedbackBtn" class="btn-emerald" style="width:100%;" onclick="submitCourseFeedback()">📨 Enviar comentarios</button>
-                <div id="courseFeedbackConfirmation" class="hidden" style="margin-top:10px; color:var(--emerald); font-size:0.85rem; font-weight:600; text-align:center;">
-                  ✅ ¡Comentarios enviados a ClickMaster! Gracias por ayudar a mejorar la Academia.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: COMPANION & STORE -->
-      <div id="tab-companion" class="hidden">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3>Configuración de Personalidad IA</h3>
-              <p style="font-size:0.84rem; color:var(--text-muted);">Define cómo te contesta la IA cuando aciertas o cuando te equivocas en los cursos.</p>
-            </div>
-            <span class="badge badge-violet">Motor Anti-Repetición</span>
-          </div>
-
-          <div class="grid-2" id="personalityCards"></div>
-
-          <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <span style="font-size:0.82rem; color:var(--text-muted);">Probar reacción de la personalidad elegida:</span>
-            <button class="btn-emerald btn-sm" onclick="previewPersonalityReaction('success')">Simular Acierto</button>
-            <button class="btn-rose btn-sm" onclick="previewPersonalityReaction('error')">Simular Error</button>
-          </div>
-          <div id="personalityPreviewBox" class="ai-toast hidden"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3>Compañeros Zodiacales & Tienda XP</h3>
-              <p style="font-size:0.84rem; color:var(--text-muted);">Elige tu arquetipo guía y equipa mejoras con tus XP ganados.</p>
-            </div>
-            <span class="badge badge-emerald" id="storeXpDisplay">0 XP disponibles</span>
-          </div>
-
-          <div class="form-group">
-            <label>Compañero Zodiacal Activo</label>
-            <select id="zodiacSelect" onchange="changeZodiac(this.value)"></select>
-          </div>
-
-          <h4 style="margin:14px 0 10px; font-size:0.92rem;">Accesorios de Consola</h4>
-          <div id="storeGrid" class="grid-2"></div>
-        </div>
-      </div>
-
-      <!-- TAB 3: PANTALLA VERDE / SOCIAL (BETA DISABLED) -->
-      <div id="tab-social" class="hidden">
-        <div class="green-screen-panel">
-          <div class="card-header">
-            <div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <h3 style="color:var(--green-screen-accent);">Pantalla Verde · Conexión Social</h3>
-                <span class="badge badge-amber">BETA · DESACTIVADO</span>
-              </div>
-              <p style="font-size:0.83rem; color:#bbf7d0; margin-top:4px;">
-                Vista previa de mensajería directa entre miembros de la Academia.
-              </p>
-            </div>
-            <button class="btn-rose btn-sm" onclick="openErrorReportModal(false, 'Pantalla Verde BETA')">⚠️ Enviar informe de error</button>
-          </div>
-
-          <!-- Transparent Beta Notice -->
-          <div style="background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.55); border-radius:10px; padding:12px; margin-bottom:14px; font-size:0.83rem; color:#fde68a;">
-            <strong>🚧 Función en modo BETA (No activada al 100%):</strong> En versiones anteriores el sistema generaba respuestas automáticas simuladas. Para evitar confusiones y garantizar conversaciones reales, <strong>el envío de mensajes está desactivado</strong> en esta compilación local. Puedes entrar y explorar la interfaz, pero los contactos aún no reciben ni contestan mensajes en vivo.
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <div style="font-size:0.78rem; font-weight:700; color:#86efac; margin-bottom:8px; text-transform:uppercase;">Contactos en Directorio (Vista Previa)</div>
-              <div id="betaContactsList"></div>
-            </div>
-
-            <div style="background:rgba(3,18,10,0.75); border:1px solid rgba(74,222,128,0.28); border-radius:12px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; min-height:240px;">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(74,222,128,0.2); padding-bottom:8px; margin-bottom:10px;">
-                  <strong id="selectedContactName" style="color:var(--green-screen-accent); font-size:0.9rem;">Dalmaj Blando</strong>
-                  <span class="badge badge-amber">Chat BETA Inactivo</span>
-                </div>
-                <div style="font-size:0.82rem; color:#a7f3d0; background:rgba(22,163,74,0.14); padding:10px; border-radius:8px; margin-bottom:8px;">
-                  🔒 Canal en espera de sincronización en servidor real. Respuestas automáticas eliminadas por seguridad y transparencia.
-                </div>
-              </div>
-
-              <div>
-                <div style="display:flex; gap:8px;">
-                  <input type="text" disabled placeholder="Mensajería desactivada (Modo BETA)..." style="opacity:0.55; cursor:not-allowed;" />
-                  <button class="btn-ghost" disabled>Enviar</button>
-                </div>
-                <div style="font-size:0.72rem; color:#86efac; margin-top:6px;">
-                  Estado del módulo: <code>BETA_LOCKED (Sin servidor P2P activo)</code>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: SECURITY & BACKUP -->
-      <div id="tab-security" class="hidden">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3>Seguridad, Privacidad y Respaldo</h3>
-              <p style="font-size:0.84rem; color:var(--text-muted);">Cumplimiento LFPDPPP 2025–2026 · Cifrado local SHA-256</p>
-            </div>
-            <span class="badge badge-emerald">Control Adulto</span>
-          </div>
-
-          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
-            Tus avances, XP, personalización de IA y registros se almacenan localmente en tu dispositivo. Puedes exportar un respaldo en formato JSON o reportar cualquier incidencia técnica.
-          </p>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn-primary" onclick="exportUserBackup()">💾 Exportar Respaldo JSON</button>
-            <button class="btn-rose" onclick="openErrorReportModal(false, 'Módulo Seguridad')">⚠️ Enviar informe de error</button>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- Floating Error Report Button -->
-  <button class="fab-error" onclick="openErrorReportModal(false)">
-    ⚠️ Enviar informe de error
+  <!-- Botón Flotante Rēsen (v3.5.0) -->
+  <button class="resen-fab" onclick="openToolModal('resen')" title="Abrir Coprocesador Rēsen">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="8" width="16" height="11" rx="3" stroke="#38bdf8"/>
+      <path d="M12 4v4" stroke="#f59e0b"/>
+      <circle cx="12" cy="3" r="1.5" fill="#f59e0b"/>
+      <circle cx="9" cy="13" r="1.2" fill="#38bdf8"/>
+      <circle cx="15" cy="13" r="1.2" fill="#38bdf8"/>
+      <path d="M9 16.5c1.5 1 4.5 1 6 0" stroke="#10b981"/>
+    </svg>
   </button>
 
-  <!-- MODAL: USER ERROR REPORT -->
-  <div id="errorReportModal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:480px;">
-      <div class="card-header">
-        <div>
-          <h3 style="color:#fda4af;">⚠️ Enviar Informe de Error</h3>
-          <p style="font-size:0.82rem; color:var(--text-muted);">El reporte se enviará directamente a la consola <strong>ClickMaster</strong>.</p>
+  <!-- Barra de Navegación Inferior (5 Pestañas exactas v3.5.0) -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-tab" data-tab="cursos" onclick="switchTab('cursos')">
+        <span class="nav-tab-icon">🎓</span>
+        <span>Cursos</span>
+      </button>
+      <button class="nav-tab" data-tab="explorar" onclick="switchTab('explorar')">
+        <span class="nav-tab-icon">🧭</span>
+        <span>Explorar</span>
+      </button>
+      <button class="nav-tab active" data-tab="neuro" onclick="switchTab('neuro')">
+        <span class="nav-tab-icon">🧠</span>
+        <span>Neuro/Zodiac</span>
+      </button>
+      <button class="nav-tab" data-tab="red" onclick="switchTab('red')">
+        <span class="nav-tab-icon">🌐</span>
+        <span>@Red</span>
+      </button>
+      <button class="nav-tab" data-tab="perfil" onclick="switchTab('perfil')">
+        <span class="nav-tab-icon">👤</span>
+        <span>Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL 1: EDITOR DE FOTO DE PERFIL Y BANNER (ENCUADRE, ZOOM Y ROTACIÓN) -->
+  <div class="modal-backdrop" id="imageEditorModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="card-title" id="editorModalTitle">✂️ Editor de Foto de Perfil</div>
+        <button class="close-btn" onclick="closeModal('imageEditorModal')">✕</button>
+      </div>
+
+      <input type="file" id="imageFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)" />
+      <button class="btn-outline" style="width:100%;" onclick="document.getElementById('imageFileInput').click()">
+        📁 Seleccionar Imagen de Galería
+      </button>
+
+      <div class="crop-stage">
+        <canvas id="cropCanvas" width="280" height="280"></canvas>
+      </div>
+
+      <div style="font-size:11.5px;color:var(--text-secondary);text-align:center;">
+        Arrastra la imagen con el dedo para encuadrar o usa los controles de precisión
+      </div>
+
+      <div class="telemetry-row" style="margin-top:10px;">
+        <div class="telemetry-label-row">
+          <span>🔍 Zoom</span>
+          <span class="telemetry-val" id="zoomValLabel">1.0x</span>
         </div>
-        <button class="btn-ghost btn-sm" onclick="closeModal('errorReportModal')">✕</button>
+        <input type="range" min="0.4" max="3.0" step="0.05" value="1" class="telemetry-slider" id="cropZoomSlider" oninput="updateCropTransform()" />
       </div>
 
-      <div class="form-group">
-        <label>Módulo donde ocurrió el fallo</label>
-        <input type="text" id="errModuleInput" readonly />
+      <div class="telemetry-row" style="margin-top:10px;">
+        <div class="telemetry-label-row">
+          <span>🔄 Rotación Fina</span>
+          <span class="telemetry-val" id="rotValLabel">0°</span>
+        </div>
+        <input type="range" min="-180" max="180" step="1" value="0" class="telemetry-slider" id="cropRotSlider" oninput="updateCropTransform()" />
       </div>
 
-      <div class="form-group">
-        <label>Tipo de inconveniente</label>
-        <select id="errTypeSelect">
-          <option value="Algo no funciona / Botón sin respuesta">Algo no funciona / Botón sin respuesta</option>
-          <option value="Error en curso o pregunta">Error en curso o pregunta</option>
-          <option value="Me trabé / Dificultad en pantalla">Me trabé / Dificultad en pantalla</option>
-          <option value="Fallo visual o de carga">Fallo visual o de carga</option>
-          <option value="Otro error técnico">Otro error técnico</option>
-        </select>
+      <div class="ctrl-grid">
+        <button class="btn-outline" onclick="rotateStep(-90)">↺ -90°</button>
+        <button class="btn-outline" onclick="resetCropTransform()">🎯 Centrar</button>
+        <button class="btn-outline" onclick="rotateStep(90)">↻ +90°</button>
       </div>
 
-      <div class="form-group">
-        <label>Detalles adicionales (Opcional)</label>
-        <textarea id="errDetailsInput" rows="3" placeholder="Describe brevemente qué estabas haciendo cuando falló..."></textarea>
+      <button class="btn-primary-full" onclick="saveCroppedImage()">💾 Guardar y Aplicar al Perfil</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PANEL DE CONFIGURACIÓN COMPLETA (⚙️) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="card-title">⚙️ Configuración del Sistema · Kernel v3.5.5</div>
+        <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
       </div>
 
-      <div id="errSubmitFeedback" style="font-size:0.84rem; color:var(--emerald); margin-bottom:10px;"></div>
+      <div class="glass-card" style="margin-bottom:12px;">
+        <div class="card-title" style="font-size:14.5px;margin-bottom:6px;">✨ Atmósfera Cibernética</div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">Partículas Neuronales</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Red animada en segundo plano</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="cfgParticles" checked onchange="toggleSetting('particles', this.checked)" />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">Destellos &amp; Pulsos Sinápticos</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Brillos dinámicos en nodos</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="cfgSparkles" checked onchange="toggleSetting('sparkles', this.checked)" />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+      </div>
 
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn-ghost" onclick="closeModal('errorReportModal')">Cancelar</button>
-        <button class="btn-rose" onclick="submitErrorReport()">📤 Enviar informe de error</button>
+      <div class="glass-card" style="margin-bottom:12px;">
+        <div class="card-title" style="font-size:14.5px;margin-bottom:6px;">🔒 Privacidad &amp; Firewall Local-First</div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">Modo Roca Gris Estricto</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Oculta ruido social y bloquea alertas no críticas</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="cfgGreyRock" checked onchange="toggleSetting('greyRock', this.checked)" />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">Almacenamiento 100% Local (LFPDPPP)</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Tus fotos, XP y notas nunca salen de tu dispositivo</div>
+          </div>
+          <span class="sha-pill">ACTIVO</span>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-bottom:12px;">
+        <div class="card-title" style="font-size:14.5px;margin-bottom:6px;">📱 Permisos del Navegador &amp; Hardware</div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">🎙️ Micrófono</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Notas de voz y comandos rápidos</div>
+          </div>
+          <button class="perm-badge" id="permMicBtn" onclick="requestHardwarePerm('microphone')">Verificar</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">📷 Cámara</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Captura directa de avatar o banner</div>
+          </div>
+          <button class="perm-badge" id="permCamBtn" onclick="requestHardwarePerm('camera')">Verificar</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">💾 Almacenamiento Persistente</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Evita que Android borre tu progreso local</div>
+          </div>
+          <button class="perm-badge" id="permStorageBtn" onclick="requestHardwarePerm('storage')">Activar</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">🔔 Notificaciones</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Alertas de bloques de enfoque</div>
+          </div>
+          <button class="perm-badge" id="permNotifBtn" onclick="requestHardwarePerm('notifications')">Activar</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-title" style="font-size:14.5px;margin-bottom:8px;">💾 Respaldo de Datos</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" style="flex:1;" onclick="exportBackup()">⬇️ Exportar JSON</button>
+          <button class="btn-outline" style="flex:1;" onclick="resetAllData()">♻️ Restaurar v3.5.5</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CLICKMASTER PIN ACCESS (0128) -->
-  <div id="clickMasterPinModal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:380px; text-align:center;">
-      <span class="badge badge-violet">Acceso Restringido · Nivel Root</span>
-      <h3 style="margin:10px 0 4px;">Consola ClickMaster</h3>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">Ingresa el código de autorización de administrador.</p>
-      <input type="password" id="cmPinInput" maxlength="8" placeholder="••••" style="text-align:center; font-size:1.3rem; letter-spacing:0.35em; margin-bottom:10px;" onkeyup="if(event.key==='Enter') verifyClickMasterPin()" />
-      <div id="cmPinError" style="font-size:0.8rem; color:var(--rose); margin-bottom:10px;"></div>
-      <div style="display:flex; gap:8px; justify-content:center;">
-        <button class="btn-ghost" onclick="closeModal('clickMasterPinModal')">Cancelar</button>
-        <button class="btn-violet" onclick="verifyClickMasterPin()">Desbloquear</button>
+  <!-- MODAL 3: HERRAMIENTAS TÁCTICAS / COPROCESADOR / NOTIFICACIONES -->
+  <div class="modal-backdrop" id="toolModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="card-title" id="toolModalTitle">Módulo Táctico</div>
+        <button class="close-btn" onclick="closeModal('toolModal')">✕</button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: CLICKMASTER ADMIN CONSOLE -->
-  <div id="clickMasterConsoleModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="card-header" style="border-bottom:1px solid var(--border); padding-bottom:12px;">
-        <div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <h2 style="color:#c4b5fd;">⚡ ClickMaster · Centro de Control</h2>
-            <span class="badge badge-cyan">v4.1.0 Admin</span>
-          </div>
-          <p style="font-size:0.8rem; color:var(--text-muted);">Telemetría en vivo, buzón de cursos y configuración dinámica de la compilación.</p>
-        </div>
-        <button class="btn-ghost btn-sm" onclick="closeModal('clickMasterConsoleModal')">Cerrar Consola</button>
-      </div>
-
-      <!-- ClickMaster Sub-tabs -->
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-        <button class="btn-violet btn-sm cm-tab-btn" data-cmtab="reports" onclick="switchCmTab('reports')">🚨 Informes y Errores (<span id="cmReportsCount">0</span>)</button>
-        <button class="btn-ghost btn-sm cm-tab-btn" data-cmtab="feedback" onclick="switchCmTab('feedback')">💬 Comentarios Cursos (<span id="cmFeedbackCount">0</span>)</button>
-        <button class="btn-ghost btn-sm cm-tab-btn" data-cmtab="config" onclick="switchCmTab('config')">⚙️ Configuración en Vivo</button>
-        <button class="btn-ghost btn-sm cm-tab-btn" data-cmtab="qa" onclick="switchCmTab('qa')">🧪 Laboratorio QA</button>
-      </div>
-
-      <!-- CM TAB 1: REPORTS -->
-      <div id="cm-tab-reports">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-          <select id="cmReportFilter" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="renderClickMasterData()">
-            <option value="ALL">Todos los registros</option>
-            <option value="ERROR">Informes de Error</option>
-            <option value="FRICTION">Fricción / Usuario trabado</option>
-            <option value="RESET">Restablecimiento de contraseña</option>
-          </select>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-ghost btn-sm" onclick="exportClickMasterLogs()">📥 Exportar JSON</button>
-            <button class="btn-rose btn-sm" onclick="clearClickMasterReports()">🗑️ Limpiar bandeja</button>
-          </div>
-        </div>
-        <div id="cmReportsList"></div>
-      </div>
-
-      <!-- CM TAB 2: COURSE FEEDBACK -->
-      <div id="cm-tab-feedback" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span style="font-size:0.83rem; color:var(--text-muted);">Comentarios enviados al finalizar cursos ("¿Qué te pareció el curso?")</span>
-          <button class="btn-rose btn-sm" onclick="clearClickMasterFeedback()">🗑️ Limpiar comentarios</button>
-        </div>
-        <div id="cmFeedbackList"></div>
-      </div>
-
-      <!-- CM TAB 3: LIVE CONFIG -->
-      <div id="cm-tab-config" class="hidden">
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Contraseña por default al restablecer</label>
-            <input type="text" id="cfgDefaultPass" />
-          </div>
-          <div class="form-group">
-            <label>Intentos fallidos para lanzar alerta "¿Se te está haciendo difícil?"</label>
-            <input type="number" id="cfgFrictionThreshold" min="1" max="10" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Aviso Global de la Academia (Banner superior)</label>
-          <input type="text" id="cfgAnnouncement" />
-        </div>
-
-        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
-          <h4 style="font-size:0.88rem; color:var(--cyan); margin-bottom:8px;">🧠 Expandir Diccionario de Respuestas IA (Memes / Frases Yucatán)</h4>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Personalidad destino</label>
-              <select id="cfgPhraseMode">
-                <option value="chismoso">Modo Chismoso (Viral Yucatán)</option>
-                <option value="burlon">Modo Burlón</option>
-                <option value="chiste">Modo Chiste</option>
-                <option value="profesional">Modo Profesional</option>
-                <option value="basico">Modo Básico</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Tipo de reacción</label>
-              <select id="cfgPhraseType">
-                <option value="error">Cuando se equivoca (Error)</option>
-                <option value="success">Cuando responde bien (Acierto)</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Nueva frase o expresión</label>
-            <input type="text" id="cfgNewPhrase" placeholder="Ej. ¡Uay! ¿Quién me jaló mi cabello para que pongas eso?..." />
-          </div>
-          <button class="btn-emerald btn-sm" onclick="addCustomAiPhrase()">+ Inyectar frase al motor IA</button>
-          <div id="cfgPhraseStatus" style="font-size:0.78rem; color:var(--emerald); margin-top:6px;"></div>
-        </div>
-
-        <button class="btn-primary" style="width:100%;" onclick="saveLiveConfig()">💾 Guardar Configuración en Vivo</button>
-        <div id="cfgSaveFeedback" style="font-size:0.82rem; color:var(--emerald); margin-top:8px; text-align:center;"></div>
-      </div>
-
-      <!-- CM TAB 4: QA LAB -->
-      <div id="cm-tab-qa" class="hidden">
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
-          Herramientas de verificación rápida para comprobar el flujo de telemetría y notificaciones de error.
-        </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn-rose btn-sm" onclick="triggerSimulatedError()">⚡ Simular Error de Código (Notificación Flotante)</button>
-          <button class="btn-amber btn-sm" onclick="simulateFrictionAlert()">🛠️ Simular Alerta de Fricción</button>
-        </div>
-      </div>
+      <div id="toolModalBody"></div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // ACADEMIA MAROH RĒSEN v4.1.0 — CORE ENGINE & TELEMETRY
-    // =========================================================================
-    const STORAGE_KEYS = {
-      USERS: 'amr_v41_users',
-      SESSION: 'amr_v41_session',
-      CONFIG: 'amr_v41_config',
-      REPORTS: 'amr_v41_reports',
-      FEEDBACK: 'amr_v41_feedback',
-      CUSTOM_PHRASES: 'amr_v41_custom_phrases'
-    };
+    // =========================================================
+    // 1. ESTADO PERSISTENTE LOCAL-FIRST (MAROH RĒSEN v3.5.5)
+    // =========================================================
+    const STORAGE_KEY = 'maroh_resen_v355_state';
 
-    const DEFAULT_CONFIG = {
-      defaultResetPassword: '12345678',
-      frictionThreshold: 3,
-      announcement: 'La paz mental es absolutamente NO NEGOCIABLE. Bienvenido a la compilación v4.1.0.',
-      betaSocialLocked: true
-    };
-
-    // Rich Non-Generic AI Personality Banks (Anti-Repetition Engine)
-    const BASE_AI_BANK = {
-      basico: {
-        label: 'Modo Básico',
-        desc: 'Claro, amable y directo al grano.',
-        success: [
-          '¡Excelente trabajo! Respuesta correcta, sigamos avanzando.',
-          '¡Muy bien! Has captado perfectamente la idea principal.',
-          '¡Correcto! Vas a muy buen ritmo en este módulo.',
-          '¡Acertaste! Se nota que estás poniendo atención a cada detalle.',
-          '¡Bien hecho! Sumas puntos y consolidamos este tema.',
-          '¡Exacto! Esa es la respuesta adecuada. Continuemos.'
-        ],
-        error: [
-          'Casi lo tienes. Revisa bien el enunciado e inténtalo de nuevo.',
-          'Esa opción no es la correcta, pero no pasa nada: vuelve a intentarlo con calma.',
-          'Ups, te falló por poco. Lee nuevamente el concepto clave arriba.',
-          'Respuesta incorrecta. Tómate un segundo para analizar las otras opciones.',
-          'No exactamente. Vuelve a revisar la premisa y elige otra alternativa.',
-          'Inténtalo otra vez; la clave está en el detalle práctico de la lección.'
-        ]
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Maro',
+        handle: '@Mao_28',
+        streak: '1d',
+        status: 'Control Adulto',
+        bio: 'Mérida, Yucatán · Kernel Control Adulto · La paz mental es absolutamente NO NEGOCIABLE.',
+        avatar: '',
+        banner: ''
       },
-      profesional: {
-        label: 'Modo Profesional',
-        desc: 'Clínico, neurocientífico y enfocado en rendimiento.',
-        success: [
-          'Ejecución precisa. Sinapsis consolidada y ancho de banda optimizado.',
-          'Validación exitosa. Tu corteza prefrontal procesó los datos sin interferencia emocional.',
-          'Respuesta óptima. Patrón de aprendizaje reforzado con alta eficiencia cognitiva.',
-          'Diagnóstico acertado. Mantienes el Control Adulto y la claridad operativa.',
-          'Correcto. Estás desfragmentando conceptos complejos con rigor técnico.',
-          'Precisión confirmada. El sistema registra avance limpio en tu arquitectura mental.'
-        ],
-        error: [
-          'Fallo de procesamiento detectado. Analiza la premisa lógica antes de reintentar.',
-          'Desviación cognitiva registrada. Reduce la velocidad de lectura y evalúa la evidencia.',
-          'Error de compilación conceptual. Revisa el fundamento técnico y recalibra tu respuesta.',
-          'Respuesta subóptima. Evita responder por impulso dopaminérgico; verifica los datos.',
-          'Inconsistencia detectada. Vuelve al bloque teórico y depura el criterio de selección.',
-          'No coincide con el protocolo esperado. Ejecuta un segundo análisis objetivo.'
-        ]
+      telemetry: {
+        prefrontal: 86,
+        energy: 78,
+        calm: 91
       },
-      chiste: {
-        label: 'Modo Chiste',
-        desc: 'Humor ligero y ocurrencias para quitar tensión.',
-        success: [
-          '¡Ese cerebro hoy trae turbo instalado! Punto directo para ti.',
-          '¡Boom! Le diste al blanco como francotirador con café doble.',
-          '¡Correcto! Hasta la tarjeta gráfica de la app se emocionó con esa respuesta.',
-          '¡Acertaste! Hoy sí desayunaste proteína y neuronas frescas.',
-          '¡Esooo! Si esto fuera examen final ya hasta te daban diploma con brillitos.',
-          '¡Pum! Respuesta correcta, ni Google lo hubiera contestado más rápido.'
-        ],
-        error: [
-          '¡Ups! Se nos cruzaron los cables, pero nada que no se arregle con otro intento.',
-          '¡Casi! Esa respuesta se fue de vacaciones sin avisar. Intenta de nuevo.',
-          '¡Ay nanita! Le picaste al botón con los ojos cerrados, ¿verdad? Va de nuevo.',
-          'Error 404: respuesta correcta no encontrada en ese clic. ¡Prueba otra!',
-          '¡Se resbaló la neurona! Respira hondo y dale otra oportunidad.',
-          '¡Falso alarma! Esa opción era una trampa ninja. Escoge la buena.'
-        ]
+      settings: {
+        particles: true,
+        sparkles: true,
+        greyRock: true
       },
-      burlon: {
-        label: 'Modo Burlón',
-        desc: 'Irreverente, sarcástico y directo al ego.',
-        success: [
-          '¡Milagro! Le atinaste sin romper nada. A ver si te dura la racha.',
-          'Vaya, vaya... parece que hoy sí prendiste el cerebro antes de entrar.',
-          '¡Por fin una buena! Ya iba a mandar pedir asistencia técnica para ti.',
-          'Correcto. No te emociones tanto tampoco, que apenas vas calentando.',
-          'Mira nada más, sí sabes leer cuando te lo propones. Punto válido.',
-          'Le diste al clavo. Hasta un reloj descompuesto da bien la hora dos veces al día.'
-        ],
-        error: [
-          '¡No mames! ¿En serio pusiste esa respuesta? Lee bien antes de picarle, crack.',
-          '¿Es neta? Ni adivinando al azar te salía tan lejos de la respuesta correcta.',
-          '¡No mames, concéntrate! Estás contestando como si estuvieras viendo TikTok al mismo tiempo.',
-          'Qué barbaridad... esa opción estaba ahí nomás de adorno y fuiste directo a abrazarla.',
-          'Error monumental. Tómate dos segundos para leer el texto, que no muerde.',
-          '¿Y esa joya de respuesta de dónde la sacaste? Regrésate a leer, por favor.'
-        ]
-      },
-      chismoso: {
-        label: 'Modo Chismoso (Yucatán)',
-        desc: 'Dramático, regional y conectado con tendencias virales de Yucatán.',
-        success: [
-          '¡Mare, qué bárbaro! Hasta pareces experto, ¡ni quién te pare hoy, hermanita!',
-          '¡Uay, qué nivel! Ya hasta en todo Ciudad Caucel se está corriendo el chisme de que eres un genio.',
-          '¡Eso, nené! Así se contesta, con categoría. ¡Que lo sepa toda Mérida!',
-          '¡Bomba! Le atinaste a la primera, ni los vecinos más chismosos tienen nada que criticarte hoy.',
-          '¡Ay, qué orgullo! Vas volando, ahorita mismo lo voy a contar en el grupo.',
-          '¡De lujo, compa! Esa respuesta estuvo más buena que panucho recién salido del comal.',
-          '¡Qué bárbaro, qué talento! Hoy andas filoso y nadie te mete el pie.'
-        ],
-        error: [
-          '¡Uay, hasta acá me dolió ese error! ¿Quién me jaló mi cabello? ¿Por qué me jaló mi cabello para que contestes eso? ¡Regrésate a leerlo bien!',
-          '¡Mare, qué hiciste! Ahorita mismo se va a enterar todo el vecindario de esa respuesta tan loca. ¡Corrige antes de que te vean!',
-          '¡Ay, no puede ser! ¿Quién me jaló mi cabello? ¿Por qué me jaló mi cabello? ¡Si la respuesta estaba regaladísima, hermanita!',
-          '¡Uay, nené! Te fuiste con la finta bien sabroso. Lee otra vez con calma antes de que empiece el mitote.',
-          '¡Qué bárbaro! Esa respuesta estuvo más perdida que turista sin GPS en el centro de Mérida. ¡Inténtalo de nuevo!',
-          '¡Ay, santo cielo! Me dejaste helada con ese clic. Vuelve a leer el texto porque hoy andas distraído en otro chisme.',
-          '¡Mare, no me hagas quedar mal! ¿Por qué me jaló mi cabello esa opción? Escoge la correcta y salvamos el día.'
-        ]
-      }
-    };
-
-    const COURSES_DATA = [
-      {
-        id: 'neuro-control',
-        category: 'Neurociencia Aplicada',
-        title: 'Control Adulto & Poda Sináptica',
-        xp: 120,
-        description: 'Detección de manipulación, regulación de cortisol/dopamina y aplicación clínica del Modo Roca Gris.',
-        questions: [
-          {
-            context: 'Cuando un entorno aplica "luz de gas" (gaslighting), el sistema nervioso dispara picos de cortisol que bloquean la corteza prefrontal.',
-            q: '¿Cuál es la respuesta operativa más efectiva desde el Control Adulto?',
-            options: [
-              'Entrar en discusiones largas para demostrar que tienes la razón',
-              'Activar el Modo Roca Gris: respuestas neutras, cero reacción emocional y proteger tu ancho de banda',
-              'Ceder tus límites para evitar incomodar a terceros'
-            ],
-            answer: 1
-          },
-          {
-            context: 'Según la neurobiología de la dopamina (Lembke / Huberman), el bombardeo de validación externa genera tolerancia y dependencia.',
-            q: '¿Qué principio fortalece la autonomía real?',
-            options: [
-              'Buscar aprobación constante antes de tomar decisiones',
-              'Vincular la recompensa al esfuerzo terminado y la fricción intencional',
-              'Evitar cualquier tarea difícil hasta sentir motivación'
-            ],
-            answer: 1
-          },
-          {
-            context: 'La poda sináptica emocional consiste en eliminar conexiones y hábitos que drenan energía vital sin retorno.',
-            q: '¿Cuál es la regla base del kernel Rēsen ante intentos de sabotaje?',
-            options: [
-              'La paz mental es absolutamente NO NEGOCIABLE',
-              'Analizar obsesivamente por qué la otra persona actúa así',
-              'Posponer tus proyectos personales hasta resolver conflictos ajenos'
-            ],
-            answer: 0
-          }
-        ]
-      },
-      {
-        id: 'meta-business',
-        category: 'Estrategia Comercial',
-        title: 'Meta Business Suite & Segmentación Local',
-        xp: 100,
-        description: 'Estructura de campañas, segmentación geográfica en Mérida y optimización de conversión sin desperdicio.',
-        questions: [
-          {
-            context: 'Al lanzar una campaña local en Mérida, Yucatán, definir un radio geográfico preciso evita impresiones fuera de tu zona de entrega.',
-            q: '¿Qué métrica indica si tu anuncio realmente despierta interés en la audiencia?',
-            options: [
-              'El tamaño del logotipo en la portada',
-              'El CTR (Porcentaje de clics en el enlace) y el costo por conversación iniciada',
-              'La cantidad de colores usados en el texto'
-            ],
-            answer: 1
-          },
-          {
-            context: 'Un buen anuncio sigue la estructura Gancho Visual + Propuesta de Valor Clara + Llamado a la Acción (CTA).',
-            q: '¿Qué debes hacer en los primeros 3 segundos de un reel o flyer promocional?',
-            options: [
-              'Mostrar una pantalla en negro con créditos largos',
-              'Presentar el beneficio directo o resolver una duda inmediata del cliente',
-              'Pedir que te sigan sin mostrar qué ofreces'
-            ],
-            answer: 1
-          },
-          {
-            context: 'Probar dos versiones de un mismo anuncio permite identificar qué mensaje convierte mejor.',
-            q: '¿Cómo se llama esta práctica en Meta Ads?',
-            options: [
-              'Prueba A/B (Split Testing)',
-              'Bloqueo de algoritmo',
-              'Desindexación orgánica'
-            ],
-            answer: 0
-          }
-        ]
-      },
-      {
-        id: 'whatsapp-pro',
-        category: 'Operaciones & Ventas',
-        title: 'WhatsApp Business Pro & Cierre Sin Fricción',
-        xp: 100,
-        description: 'Uso táctico de etiquetas, catálogos, respuestas rápidas y seguimiento limpio de prospectos.',
-        questions: [
-          {
-            context: 'Cuando un cliente pregunta por precio, responder solo con un número frío suele cortar la conversación.',
-            q: '¿Cuál es la estructura recomendada para responder una cotización?',
-            options: [
-              'Enviar un audio de 4 minutos sin contexto',
-              'Dar el precio claro + incluir el beneficio principal + cerrar con una pregunta breve de acción',
-              'Tardar 2 días para parecer ocupado'
-            ],
-            answer: 1
-          },
-          {
-            context: 'Las etiquetas de color en WhatsApp Business permiten visualizar el embudo de ventas en segundos.',
-            q: '¿Para qué sirve etiquetar chats como "Pendiente de pago" o "Cliente recurrente"?',
-            options: [
-              'Para decorar la bandeja de entrada',
-              'Para hacer seguimiento quirúrgico y enviar promociones segmentadas sin perder clientes',
-              'Para bloquear contactos automáticamente'
-            ],
-            answer: 1
-          },
-          {
-            context: 'El catálogo integrado reduce la fricción porque el cliente ve fotos, tallas/detalles y precios sin salir del chat.',
-            q: '¿Qué ventaja clave aporta tener el catálogo actualizado?',
-            options: [
-              'Acelera la decisión de compra y proyecta profesionalismo inmediato',
-              'Elimina la necesidad de tener inventario',
-              'Sustituye por completo la atención humana'
-            ],
-            answer: 0
-          }
-        ]
-      },
-      {
-        id: 'habitos-hipertrofia',
-        category: 'Alto Rendimiento',
-        title: 'Arquitectura de Hábitos & Fricción Intencional',
-        xp: 110,
-        description: 'Sistemas de James Clear y protocolos de enfoque para entrenamiento físico y estudio continuo.',
-        questions: [
-          {
-            context: 'James Clear demuestra que los hábitos sostenibles dependen del diseño del entorno más que de la fuerza de voluntad.',
-            q: '¿Cómo aplicas "reducir la fricción" para entrenar o estudiar?',
-            options: [
-              'Dejar tu equipo o cuaderno listo la noche anterior a la vista',
-              'Esperar a tener ganas después de una jornada agotadora',
-              'Planear sesiones de 4 horas desde el primer día'
-            ],
-            answer: 0
-          },
-          {
-            context: 'En hipertrofia y aprendizaje, la sobrecarga progresiva es el motor de adaptación.',
-            q: '¿Qué significa aplicar sobrecarga progresiva?',
-            options: [
-              'Cambiar de rutina todos los días sin registrar nada',
-              'Incrementar gradualmente la exigencia (peso, repeticiones o complejidad) manteniendo buena técnica',
-              'Entrenar hasta lesionarse sin descanso'
-            ],
-            answer: 1
-          },
-          {
-            context: 'La regla de los 2 minutos ayuda a vencer la procrastinación inicial.',
-            q: '¿En qué consiste esta regla?',
-            options: [
-              'Estudiar exactamente 2 minutos al mes',
-              'Reducir el inicio del hábito a una acción de 2 minutos para romper la inercia',
-              'Revisar el celular cada 2 minutos'
-            ],
-            answer: 1
-          }
-        ]
-      }
-    ];
-
-    const ZODIAC_COMPANIONS = [
-      { id: 'libra', name: '♎ Libra · Balanza Táctica' },
-      { id: 'escorpio', name: '♏ Escorpio · Núcleo Profundo' },
-      { id: 'aries', name: '♈ Aries · Impulso Alfa' },
-      { id: 'tauro', name: '♉ Tauro · Fortaleza Base' },
-      { id: 'geminis', name: '♊ Géminis · Sinapsis Dual' },
-      { id: 'cancer', name: '♋ Cáncer · Escudo Lunar' },
-      { id: 'leo', name: '♌ Leo · Reactor Solar' },
-      { id: 'virgo', name: '♍ Virgo · Precisión Analítica' },
-      { id: 'sagitario', name: '♐ Sagitario · Horizonte Expandido' },
-      { id: 'capricornio', name: '♑ Capricornio · Estructura Férrea' },
-      { id: 'acuario', name: '♒ Acuario · Código Futuro' },
-      { id: 'piscis', name: '♓ Piscis · Intuición Fluida' }
-    ];
-
-    const STORE_ITEMS = [
-      { id: 'visor_neural', name: 'Visor Neural Rēsen', cost: 80, desc: 'Mejora la interfaz óptica de tu Compañero IA.' },
-      { id: 'escudo_roca', name: 'Escudo Roca Gris v2', cost: 100, desc: 'Blindaje simbólico de paz mental no negociable.' },
-      { id: 'corona_losen', name: 'Corona Algoritmo Lösen', cost: 180, desc: 'Distintivo maestro de resolución estratégica.' },
-      { id: 'aura_caucel', name: 'Aura Viral Yucatán', cost: 120, desc: 'Potenciador estético para el Modo Chismoso.' }
-    ];
-
-    const BETA_CONTACTS = [
-      { name: 'Dalmaj Blando', role: 'Círculo Cercano · 12 años', status: 'BETA · Sin conexión en vivo' },
-      { name: 'Moni', role: 'Amistad · Gran Chapur', status: 'BETA · Sin conexión en vivo' },
-      { name: 'Jorge Jaramillo', role: 'Aliado · Mérida', status: 'BETA · Sin conexión en vivo' },
-      { name: 'Canal Academia Mérida', role: 'Comunidad General', status: 'BETA · Solo lectura' }
-    ];
-
-    // State
-    let currentUser = null;
-    let failedLoginAttempts = 0;
-    let currentCourse = null;
-    let currentQuestionIdx = 0;
-    let courseScore = 0;
-    let courseWrongStreak = 0;
-    let selectedRating = 5;
-    let lastShownPhrase = '';
-    let activeTabName = 'auth';
-    let lastCapturedError = null;
-
-    // ClickMaster secret trigger state (7 clicks on build version)
-    let buildTapCount = 0;
-    let buildTapTimer = null;
-
-    // =========================================================================
-    // INITIALIZATION & CRYPTO
-    // =========================================================================
-    async function sha256(text) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(text);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    function getConfig() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG) || 'null');
-      return { ...DEFAULT_CONFIG, ...(saved || {}) };
-    }
-
-    function getUsers() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '{}');
-    }
-
-    function saveUsers(users) {
-      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
-    }
-
-    function getReports() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.REPORTS) || '[]');
-    }
-
-    function addReport(category, moduleName, summary, details = '') {
-      const reports = getReports();
-      reports.unshift({
-        id: 'REP-' + Date.now().toString(36).toUpperCase(),
-        timestamp: new Date().toLocaleString('es-MX'),
-        category, // 'ERROR' | 'FRICTION' | 'RESET'
-        module: moduleName,
-        user: currentUser ? currentUser.username : (document.getElementById('loginUsername')?.value || 'Invitado / Login'),
-        summary,
-        details
-      });
-      localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(reports));
-    }
-
-    function getFeedbackList() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.FEEDBACK) || '[]');
-    }
-
-    function getFullAiBank() {
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PHRASES) || '{}');
-      const merged = JSON.parse(JSON.stringify(BASE_AI_BANK));
-      Object.keys(custom).forEach(mode => {
-        if (merged[mode]) {
-          if (custom[mode].success) merged[mode].success.push(...custom[mode].success);
-          if (custom[mode].error) merged[mode].error.push(...custom[mode].error);
+      xp: 250,
+      courses: [
+        {
+          id: 'inf',
+          title: 'Informática & Sistemas',
+          desc: 'Arquitectura limpia, desfragmentación y flujo Local-First',
+          icon: '💻',
+          colorClass: 'blue',
+          lessons: [
+            { id: 'inf1', name: 'Estructura de datos y caché local', done: true },
+            { id: 'inf2', name: 'Seguridad criptográfica SHA-256', done: true },
+            { id: 'inf3', name: 'Desfragmentación y optimización móvil', done: false }
+          ]
+        },
+        {
+          id: 'neuro',
+          title: 'Neurociencia Aplicada',
+          desc: 'Enfoque prefrontal, gestión de dopamina y hábitos de hierro',
+          icon: '🧠',
+          colorClass: 'teal',
+          lessons: [
+            { id: 'neu1', name: 'Circuitos de recompensa y foco profundo', done: true },
+            { id: 'neu2', name: 'Regulación emocional bajo presión', done: false },
+            { id: 'neu3', name: 'Consolidación de memoria nocturna', done: false }
+          ]
+        },
+        {
+          id: 'nat',
+          title: 'Mundo Natural & Biomecánica',
+          desc: 'Fisiología de hipertrofia, recuperación y bioenergética',
+          icon: '🌿',
+          colorClass: 'green',
+          lessons: [
+            { id: 'nat1', name: 'Síntesis proteica y tensión mecánica', done: true },
+            { id: 'nat2', name: 'Fricción intencional y protección lumbar', done: false },
+            { id: 'nat3', name: 'Bioenergética mitocondrial y sueño', done: false }
+          ]
         }
-      });
-      return merged;
-    }
+      ],
+      friends: [
+        { id: 'dalmaj', name: 'Dalmaj Blando', role: 'Círculo Cercano · 12 años', status: 'online', statusLabel: '🟢 En línea · Mérida', note: 'Canal sincronizado en modo seguro.' },
+        { id: 'moni', name: 'Moni', role: 'Amistad · Gran Chapur', status: 'focus', statusLabel: '🟡 En enfoque', note: 'Sin ruido externo · Paz mental activa.' },
+        { id: 'jorge', name: 'Jorge Jaramillo', role: 'Aliado · Mérida', status: 'online', statusLabel: '🟢 En línea', note: 'Listo para coordinación logística.' },
+        { id: 'canal', name: 'Canal Academia Mérida', role: 'Comunidad General', status: 'shield', statusLabel: '🛡️ Modo Roca Gris', note: 'Telemetría local verificada.' }
+      ]
+    };
 
-    function getDynamicReaction(mode, type) {
-      const bank = getFullAiBank();
-      const modeObj = bank[mode] || bank.basico;
-      const list = modeObj[type] || modeObj.success;
-      if (list.length === 1) return list[0];
-      let candidate = list[Math.floor(Math.random() * list.length)];
-      let guard = 0;
-      while (candidate === lastShownPhrase && guard < 10) {
-        candidate = list[Math.floor(Math.random() * list.length)];
-        guard++;
-      }
-      lastShownPhrase = candidate;
-      return candidate;
-    }
+    let state = loadState();
 
-    async function seedDefaultUserIfNeeded() {
-      const users = getUsers();
-      if (!users['mao']) {
-        const defaultHash = await sha256(getConfig().defaultResetPassword);
-        users['mao'] = {
-          username: 'Mao',
-          passwordHash: defaultHash,
-          xp: 120,
-          personality: 'chismoso',
-          zodiac: 'libra',
-          ownedItems: ['visor_neural'],
-          equippedItem: 'visor_neural',
-          completedCourses: []
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          telemetry: { ...DEFAULT_STATE.telemetry, ...(parsed.telemetry || {}) },
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
         };
-        saveUsers(users);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
 
-    // =========================================================================
-    // GLOBAL ERROR CAPTURE & TELEMETRY
-    // =========================================================================
-    window.onerror = function(message, source, lineno) {
-      lastCapturedError = `${message} (Línea ${lineno || '?'})`;
-      showAutoErrorToast(lastCapturedError);
-      return false;
-    };
-
-    window.onunhandledrejection = function(event) {
-      lastCapturedError = `Promesa rechazada: ${event.reason}`;
-      showAutoErrorToast(lastCapturedError);
-    };
-
-    function showAutoErrorToast(msg) {
-      const toast = document.getElementById('autoErrorToast');
-      document.getElementById('autoErrorMsg').textContent = msg;
-      toast.style.display = 'block';
-      setTimeout(() => {
-        toast.style.display = 'none';
-      }, 9000);
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert('⚠️ Memoria local llena. Usa una imagen más ligera o exporta respaldo.');
+      }
     }
 
-    function openErrorReportModal(fromAutoError = false, overrideModule = '') {
-      document.getElementById('autoErrorToast').style.display = 'none';
-      const mod = overrideModule || (currentUser ? `Pestaña: ${activeTabName.toUpperCase()}` : 'Pantalla de Acceso / Login');
-      document.getElementById('errModuleInput').value = mod;
-      document.getElementById('errDetailsInput').value = fromAutoError && lastCapturedError ? `Detalle automático: ${lastCapturedError}` : '';
-      document.getElementById('errSubmitFeedback').textContent = '';
-      document.getElementById('errorReportModal').classList.add('open');
+    // =========================================================
+    // 2. NAVEGACIÓN DE 5 PESTAÑAS & RENDERIZADO UI
+    // =========================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+      const targetView = document.getElementById('view-' + tabId);
+      const targetTab = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+      if (targetView) targetView.classList.add('active');
+      if (targetTab) targetTab.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function submitErrorReport() {
-      const mod = document.getElementById('errModuleInput').value;
-      const errType = document.getElementById('errTypeSelect').value;
-      const details = document.getElementById('errDetailsInput').value.trim();
+    function renderProfileUI() {
+      const p = state.profile;
+      document.getElementById('headerUserLine').textContent = `${p.name} (${p.handle}) · 🔥 ${p.streak} · ${p.status}`;
+      document.getElementById('profileDisplayName').textContent = p.name;
+      document.getElementById('profileBioText').textContent = p.bio;
+      document.getElementById('editNameInput').value = p.name;
+      document.getElementById('editBioInput').value = p.bio;
+      document.getElementById('customStatusInput').value = p.status;
 
-      addReport('ERROR', mod, errType, details || 'Reporte enviado manualmente por el usuario.');
-      document.getElementById('errSubmitFeedback').textContent = '✅ Informe de error enviado a ClickMaster.';
-      setTimeout(() => closeModal('errorReportModal'), 1000);
+      // Avatar en header y perfil
+      const headerAv = document.getElementById('headerAvatarBtn');
+      const profAv = document.getElementById('profileAvatarBox');
+      if (p.avatar) {
+        headerAv.innerHTML = `<img src="${p.avatar}" alt="Avatar" />`;
+        profAv.innerHTML = `<img src="${p.avatar}" alt="Avatar" />`;
+      } else {
+        headerAv.innerHTML = `<span style="font-weight:800;color:#475569;font-size:15px;">✕</span>`;
+        profAv.innerHTML = `<span style="font-weight:800;color:#475569;font-size:28px;">✕</span>`;
+      }
+
+      // Banner en perfil
+      const bannerBox = document.getElementById('profileBannerBox');
+      const existingImg = bannerBox.querySelector('img');
+      if (existingImg) existingImg.remove();
+      if (p.banner) {
+        const img = document.createElement('img');
+        img.src = p.banner;
+        bannerBox.prepend(img);
+      }
+
+      // Presets de estado
+      document.querySelectorAll('.status-option').forEach(btn => {
+        btn.classList.toggle('selected', btn.textContent.includes(p.status));
+      });
+    }
+
+    function selectStatus(newStatus) {
+      const clean = (newStatus || '').trim();
+      if (!clean) return;
+      state.profile.status = clean;
+      saveState();
+      renderProfileUI();
+    }
+
+    function updateProfileMeta() {
+      const n = document.getElementById('editNameInput').value.trim();
+      const b = document.getElementById('editBioInput').value.trim();
+      if (n) state.profile.name = n;
+      if (b) state.profile.bio = b;
+      saveState();
+      renderProfileUI();
+    }
+
+    // =========================================================
+    // 3. CURSOS MODULARES & XP
+    // =========================================================
+    function renderCourses() {
+      document.getElementById('totalXpBadge').textContent = `${state.xp} XP`;
+      const container = document.getElementById('coursesContainer');
+      container.innerHTML = '';
+
+      state.courses.forEach((course, cIdx) => {
+        const total = course.lessons.length;
+        const doneCount = course.lessons.filter(l => l.done).length;
+        const pct = Math.round((doneCount / total) * 100);
+
+        const card = document.createElement('div');
+        card.className = 'glass-card';
+        card.innerHTML = `
+          <div class="course-top">
+            <div class="module-icon-box icon-${course.colorClass}">${course.icon}</div>
+            <div>
+              <div class="card-title">${course.title}</div>
+              <div class="card-subtitle">${course.desc}</div>
+            </div>
+          </div>
+          <div class="progress-meta">
+            <span>${doneCount}/${total} módulos</span>
+            <span class="progress-pct">${pct}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-${course.colorClass}" style="width:${pct}%"></div>
+          </div>
+          <div class="lesson-list">
+            ${course.lessons.map((l, lIdx) => `
+              <div class="lesson-item ${l.done ? 'done' : ''}" onclick="toggleLesson(${cIdx}, ${lIdx})">
+                <div class="lesson-left">
+                  <span class="lesson-check">${l.done ? '✓' : '·'}</span>
+                  <span class="lesson-name">${l.name}</span>
+                </div>
+                <span class="lesson-tag">${l.done ? 'COMPLETADO' : '+25 XP'}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleLesson(cIdx, lIdx) {
+      const lesson = state.courses[cIdx].lessons[lIdx];
+      lesson.done = !lesson.done;
+      state.xp = Math.max(0, state.xp + (lesson.done ? 25 : -25));
+      saveState();
+      renderCourses();
+    }
+
+    // =========================================================
+    // 4. TELEMETRÍA NEURO / ZODIAC
+    // =========================================================
+    function updateTelemetry() {
+      const p = parseInt(document.getElementById('sliderPrefrontal').value, 10);
+      const e = parseInt(document.getElementById('sliderEnergy').value, 10);
+      const c = parseInt(document.getElementById('sliderCalm').value, 10);
+
+      state.telemetry = { prefrontal: p, energy: e, calm: c };
+      saveState();
+
+      document.getElementById('valPrefrontal').textContent = p + '%';
+      document.getElementById('valEnergy').textContent = e + '%';
+      document.getElementById('valCalm').textContent = c + '%';
+
+      const avg = Math.round((p + e + c) / 3);
+      document.getElementById('compositeScore').textContent = avg + '%';
+
+      let advice = `Con tu enfoque prefrontal al ${p}% y calma en ${c}%, el estado óptimo de hoy favorece bloques de escritura estructurada y arquitectura de código sin distracciones externas.`;
+      if (c < 60) {
+        advice = `Alerta de latencia emocional (Calma al ${c}%): activa el Protocolo Roca Gris, reduce estímulos externos y prioriza descanso antes de tomar decisiones críticas.`;
+      } else if (e < 55) {
+        advice = `Batería física moderada (${e}%): ejecuta tareas de baja fricción cognitiva, hidrátate y protege tus horas de consolidación nocturna.`;
+      }
+      document.getElementById('synthesisText').textContent = advice;
+    }
+
+    // =========================================================
+    // 5. @RED & BANDEJA CON ESTADOS DE AMIGOS
+    // =========================================================
+    function renderFriends(filter = 'all') {
+      const container = document.getElementById('friendsContainer');
+      container.innerHTML = '';
+      const list = state.friends.filter(f => filter === 'all' || f.status === filter);
+
+      list.forEach(f => {
+        const dotClass = f.status === 'online' ? 'dot-online' : (f.status === 'focus' ? 'dot-focus' : 'dot-shield');
+        const card = document.createElement('div');
+        card.className = 'glass-card friend-card';
+        card.onclick = () => openFriendThread(f);
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="friend-avatar-wrap">
+              ${f.name.charAt(0)}
+              <span class="online-dot ${dotClass}"></span>
+            </div>
+            <div style="min-width:0;">
+              <div class="card-title" style="font-size:14.5px;">${f.name}</div>
+              <div class="card-subtitle">${f.role}</div>
+              <div style="font-size:11px;font-weight:700;color:var(--teal-700);margin-top:3px;">${f.statusLabel}</div>
+            </div>
+          </div>
+          <span class="ver-pill">Abrir</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterFriends(type, btn) {
+      document.querySelectorAll('.pill-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFriends(type);
+    }
+
+    function openFriendThread(friend) {
+      document.getElementById('toolModalTitle').textContent = `💬 ${friend.name}`;
+      document.getElementById('toolModalBody').innerHTML = `
+        <div class="glass-card" style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:800;color:var(--teal-700);">${friend.statusLabel}</div>
+          <p class="card-subtitle" style="margin-top:6px;">${friend.note}</p>
+        </div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Bitácora rápida local (sin envío externo):</div>
+        <input type="text" id="localNoteInput" class="input-clean" placeholder="Guardar nota táctica sobre ${friend.name}..." />
+        <button class="btn-primary-full" onclick="saveFriendNote('${friend.id}')">Guardar Nota Local</button>
+      `;
+      document.getElementById('toolModal').classList.add('open');
+    }
+
+    function saveFriendNote(id) {
+      const val = document.getElementById('localNoteInput').value.trim();
+      if (!val) return;
+      const target = state.friends.find(f => f.id === id);
+      if (target) target.note = val;
+      saveState();
+      renderFriends();
+      closeModal('toolModal');
+    }
+
+    // =========================================================
+    // 6. EDITOR INTERACTIVO DE AVATAR Y BANNER (ZOOM + ROTAR + ENCUADRE)
+    // =========================================================
+    let editorMode = 'avatar'; // 'avatar' | 'banner'
+    let editorImg = null;
+    let cropState = { zoom: 1, rot: 0, offsetX: 0, offsetY: 0 };
+    let isDragging = false;
+    let dragStart = { x: 0, y: 0 };
+
+    function openImageEditor(mode) {
+      editorMode = mode;
+      const canvas = document.getElementById('cropCanvas');
+      if (mode === 'avatar') {
+        document.getElementById('editorModalTitle').textContent = '✂️ Ajustar Foto de Perfil (1:1)';
+        canvas.width = 260;
+        canvas.height = 260;
+        canvas.style.borderRadius = '50%';
+      } else {
+        document.getElementById('editorModalTitle').textContent = '🖼️ Encuadrar Banner de Portada';
+        canvas.width = 340;
+        canvas.height = 140;
+        canvas.style.borderRadius = '14px';
+      }
+
+      resetCropTransform(false);
+
+      const existingSrc = mode === 'avatar' ? state.profile.avatar : state.profile.banner;
+      if (existingSrc) {
+        const img = new Image();
+        img.onload = () => { editorImg = img; drawCropCanvas(); };
+        img.src = existingSrc;
+      } else {
+        editorImg = null;
+        drawCropCanvas();
+      }
+
+      document.getElementById('imageEditorModal').classList.add('open');
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          editorImg = img;
+          resetCropTransform(false);
+          drawCropCanvas();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateCropTransform() {
+      cropState.zoom = parseFloat(document.getElementById('cropZoomSlider').value);
+      cropState.rot = parseInt(document.getElementById('cropRotSlider').value, 10);
+      document.getElementById('zoomValLabel').textContent = cropState.zoom.toFixed(2) + 'x';
+      document.getElementById('rotValLabel').textContent = cropState.rot + '°';
+      drawCropCanvas();
+    }
+
+    function rotateStep(deg) {
+      let next = cropState.rot + deg;
+      if (next > 180) next -= 360;
+      if (next < -180) next += 360;
+      document.getElementById('cropRotSlider').value = next;
+      updateCropTransform();
+    }
+
+    function resetCropTransform(redraw = true) {
+      cropState = { zoom: 1, rot: 0, offsetX: 0, offsetY: 0 };
+      document.getElementById('cropZoomSlider').value = 1;
+      document.getElementById('cropRotSlider').value = 0;
+      document.getElementById('zoomValLabel').textContent = '1.00x';
+      document.getElementById('rotValLabel').textContent = '0°';
+      if (redraw) drawCropCanvas();
+    }
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById('cropCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (!editorImg) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Toca "Seleccionar Imagen de Galería"', canvas.width / 2, canvas.height / 2);
+        return;
+      }
+
+      ctx.save();
+      ctx.translate(canvas.width / 2 + cropState.offsetX, canvas.height / 2 + cropState.offsetY);
+      ctx.rotate((cropState.rot * Math.PI) / 180);
+
+      const baseScale = Math.max(canvas.width / editorImg.width, canvas.height / editorImg.height);
+      const scale = baseScale * cropState.zoom;
+      const w = editorImg.width * scale;
+      const h = editorImg.height * scale;
+
+      ctx.drawImage(editorImg, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    }
+
+    // Arrastre táctil y mouse para encuadre en canvas
+    const cropCanvasEl = document.getElementById('cropCanvas');
+    cropCanvasEl.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragStart = { x: e.clientX - cropState.offsetX, y: e.clientY - cropState.offsetY };
+      cropCanvasEl.setPointerCapture(e.pointerId);
+    });
+    cropCanvasEl.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      cropState.offsetX = e.clientX - dragStart.x;
+      cropState.offsetY = e.clientY - dragStart.y;
+      drawCropCanvas();
+    });
+    cropCanvasEl.addEventListener('pointerup', () => { isDragging = false; });
+
+    function saveCroppedImage() {
+      if (!editorImg) {
+        closeModal('imageEditorModal');
+        return;
+      }
+      const canvas = document.getElementById('cropCanvas');
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+      if (editorMode === 'avatar') {
+        state.profile.avatar = dataUrl;
+      } else {
+        state.profile.banner = dataUrl;
+      }
+      saveState();
+      renderProfileUI();
+      closeModal('imageEditorModal');
+    }
+
+    // =========================================================
+    // 7. CONFIGURACIÓN & PERMISOS DEL NAVEGADOR
+    // =========================================================
+    function openSettingsModal() {
+      document.getElementById('cfgParticles').checked = state.settings.particles;
+      document.getElementById('cfgSparkles').checked = state.settings.sparkles;
+      document.getElementById('cfgGreyRock').checked = state.settings.greyRock;
+      checkAllPermissions();
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function toggleSetting(key, val) {
+      state.settings[key] = val;
+      saveState();
+    }
+
+    async function checkAllPermissions() {
+      if (navigator.permissions) {
+        for (const [name, btnId] of [['microphone', 'permMicBtn'], ['camera', 'permCamBtn']]) {
+          try {
+            const res = await navigator.permissions.query({ name });
+            const btn = document.getElementById(btnId);
+            if (res.state === 'granted') {
+              btn.textContent = 'Concedido';
+              btn.classList.add('granted');
+            }
+          } catch (_) {}
+        }
+      }
+      if (navigator.storage && navigator.storage.persisted) {
+        const isPersisted = await navigator.storage.persisted();
+        if (isPersisted) {
+          const btn = document.getElementById('permStorageBtn');
+          btn.textContent = 'Activo';
+          btn.classList.add('granted');
+        }
+      }
+      if ('Notification' in window && Notification.permission === 'granted') {
+        const btn = document.getElementById('permNotifBtn');
+        btn.textContent = 'Activo';
+        btn.classList.add('granted');
+      }
+    }
+
+    async function requestHardwarePerm(type) {
+      try {
+        if (type === 'microphone') {
+          const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+          s.getTracks().forEach(t => t.stop());
+          const btn = document.getElementById('permMicBtn');
+          btn.textContent = 'Concedido';
+          btn.classList.add('granted');
+        } else if (type === 'camera') {
+          const s = await navigator.mediaDevices.getUserMedia({ video: true });
+          s.getTracks().forEach(t => t.stop());
+          const btn = document.getElementById('permCamBtn');
+          btn.textContent = 'Concedido';
+          btn.classList.add('granted');
+        } else if (type === 'storage' && navigator.storage && navigator.storage.persist) {
+          const ok = await navigator.storage.persist();
+          const btn = document.getElementById('permStorageBtn');
+          btn.textContent = ok ? 'Activo' : 'Local OK';
+          btn.classList.add('granted');
+        } else if (type === 'notifications' && 'Notification' in window) {
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            const btn = document.getElementById('permNotifBtn');
+            btn.textContent = 'Activo';
+            btn.classList.add('granted');
+          }
+        }
+      } catch (err) {
+        alert('Permiso bloqueado por el navegador. Puedes habilitarlo en Configuración del sitio (candado en la barra URL).');
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `maroh-resen-v355-backup.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllData() {
+      if (!confirm('¿Restaurar valores de fábrica v3.5.5?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      initAppUI();
+      closeModal('settingsModal');
+    }
+
+    // =========================================================
+    // 8. HERRAMIENTAS TÁCTICAS & MODALES
+    // =========================================================
+    let focusInterval = null;
+
+    function openToolModal(tool) {
+      const titleEl = document.getElementById('toolModalTitle');
+      const bodyEl = document.getElementById('toolModalBody');
+
+      if (tool === 'rocagris') {
+        titleEl.textContent = '🛡️ Protocolo Roca Gris';
+        bodyEl.innerHTML = `
+          <div class="glass-card" style="margin-bottom:10px;">
+            <div style="font-size:13px;font-weight:800;margin-bottom:6px;">Plantillas de Respuesta Neutra (Cero Fuga de RAM):</div>
+            <p class="card-subtitle" style="margin-bottom:8px;">• "Enterado. Lo reviso cuando tenga espacio."</p>
+            <p class="card-subtitle" style="margin-bottom:8px;">• "No tengo disponibilidad para ese tema hoy."</p>
+            <p class="card-subtitle">• "Gracias por avisar, así lo dejamos."</p>
+          </div>
+        `;
+      } else if (tool === 'dopamina') {
+        titleEl.textContent = '⚡ Bloque Prefrontal 45:00';
+        bodyEl.innerHTML = `
+          <div class="glass-card" style="text-align:center;">
+            <div id="timerDisplay" style="font-size:38px;font-weight:800;font-family:ui-monospace,monospace;color:var(--teal-700);">45:00</div>
+            <div class="card-subtitle" style="margin-bottom:14px;">Cero notificaciones · Foco profundo</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-primary-full" style="margin-top:0;" onclick="startFocusTimer()">Iniciar Bloque</button>
+              <button class="btn-outline" onclick="clearInterval(focusInterval)">Pausar</button>
+            </div>
+          </div>
+        `;
+      } else if (tool === 'localfirst') {
+        titleEl.textContent = '🧬 Hash Criptográfico SHA-256';
+        bodyEl.innerHTML = `
+          <div class="glass-card">
+            <div style="font-size:12.5px;font-weight:700;">Generador SHA-256 Local:</div>
+            <input type="text" id="shaInput" class="input-clean" placeholder="Texto o clave a cifrar..." oninput="computeSha(this.value)" />
+            <div id="shaOutput" style="margin-top:10px;font-size:11px;font-family:ui-monospace,monospace;word-break:break-all;background:#f1f5f9;padding:10px;border-radius:10px;">Esperando entrada...</div>
+          </div>
+        `;
+      } else if (tool === 'tts') {
+        titleEl.textContent = '🎙️ Sintetizador de Voz Neuronal';
+        bodyEl.innerHTML = `
+          <div class="glass-card">
+            <textarea id="ttsText" rows="4" class="input-clean" style="font-family:inherit;">Nadie entra a una jaula por voluntad propia si logra ver los barrotes. Hoy, el único administrador de este sistema soy yo.</textarea>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button class="btn-primary-full" style="margin-top:0;" onclick="speakText()">🔊 Reproducir</button>
+              <button class="btn-outline" onclick="window.speechSynthesis.cancel()">⏹ Detener</button>
+            </div>
+          </div>
+        `;
+      } else if (tool === 'resen') {
+        titleEl.textContent = '🤖 Kernel Rēsen · Estado Operativo';
+        bodyEl.innerHTML = `
+          <div class="glass-card">
+            <div style="font-size:13px;font-weight:800;color:var(--teal-700);margin-bottom:6px;">Compilación v3.5.5 · Sin latencia</div>
+            <p class="synthesis-body">Frentes activos priorizados: <b>1) El Código de Error</b>, <b>2) Hipertrofia &amp; Chasis</b>, <b>3) Preparatoria Sabatina</b>. Tu paz mental es absolutamente NO NEGOCIABLE.</p>
+          </div>
+        `;
+      }
+
+      document.getElementById('toolModal').classList.add('open');
+    }
+
+    function openNotificationsModal() {
+      document.getElementById('toolModalTitle').textContent = '🔔 Telemetría del Sistema (3)';
+      document.getElementById('toolModalBody').innerHTML = `
+        <div class="glass-card" style="margin-bottom:8px;"><b>✅ Kernel v3.5.5 Restaurado:</b> Interfaz glassmorphic y editor de perfil activos.</div>
+        <div class="glass-card" style="margin-bottom:8px;"><b>🛡️ Firewall Roca Gris:</b> Enfriamiento emocional operativo.</div>
+        <div class="glass-card"><b>🧠 Enfoque Prefrontal:</b> Calibrado al ${state.telemetry.prefrontal}%.</div>
+      `;
+      document.getElementById('toolModal').classList.add('open');
+    }
+
+    function startFocusTimer() {
+      clearInterval(focusInterval);
+      let secs = 45 * 60;
+      focusInterval = setInterval(() => {
+        secs--;
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        const el = document.getElementById('timerDisplay');
+        if (el) el.textContent = `${m}:${s}`;
+        if (secs <= 0) clearInterval(focusInterval);
+      }, 1000);
+    }
+
+    async function computeSha(text) {
+      const out = document.getElementById('shaOutput');
+      if (!text) { out.textContent = 'Esperando entrada...'; return; }
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      out.textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function speakText() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(document.getElementById('ttsText').value);
+      u.lang = 'es-MX';
+      window.speechSynthesis.speak(u);
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
 
-    // =========================================================================
-    // AUTHENTICATION, FRICTION DETECTOR & PASSWORD RESET (12345678)
-    // =========================================================================
-    function toggleAuthMode(mode) {
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('registerView').classList.add('hidden');
-      document.getElementById('forgotView').classList.add('hidden');
-      document.getElementById('loginFeedback').textContent = '';
-      document.getElementById('regFeedback').textContent = '';
+    // =========================================================
+    // 9. MOTOR DE PARTÍCULAS Y DESTELLOS EN SEGUNDO PLANO
+    // =========================================================
+    function initNeuralCanvas() {
+      const canvas = document.getElementById('neuralCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, nodes = [], sparkles = [];
 
-      if (mode === 'register') {
-        document.getElementById('authTitle').textContent = 'Crear Cuenta';
-        document.getElementById('registerView').classList.remove('hidden');
-      } else if (mode === 'forgot') {
-        document.getElementById('authTitle').textContent = 'Recuperar Acceso';
-        document.getElementById('forgotView').classList.remove('hidden');
-      } else {
-        document.getElementById('authTitle').textContent = 'Iniciar Sesión';
-        document.getElementById('loginView').classList.remove('hidden');
+      const colors = ['rgba(16, 185, 129, 0.55)', 'rgba(6, 182, 212, 0.5)', 'rgba(139, 92, 246, 0.45)'];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
       }
-    }
+      window.addEventListener('resize', resize);
+      resize();
 
-    function showForgotPasswordView() {
-      const typedUser = document.getElementById('loginUsername').value.trim();
-      if (typedUser) {
-        document.getElementById('resetUsername').value = typedUser;
-      }
-      document.getElementById('resetConfirmationBox').classList.add('hidden');
-      toggleAuthMode('forgot');
-    }
-
-    async function handleLogin() {
-      const usernameRaw = document.getElementById('loginUsername').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const feedback = document.getElementById('loginFeedback');
-
-      if (!usernameRaw || !password) {
-        feedback.textContent = 'Por favor escribe tu usuario y contraseña.';
-        return;
+      for (let i = 0; i < 42; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: 1.8 + Math.random() * 2.4,
+          color: colors[i % colors.length]
+        });
       }
 
-      const users = getUsers();
-      const key = usernameRaw.toLowerCase();
-      const user = users[key];
-      const passHash = await sha256(password);
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
 
-      if (!user || user.passwordHash !== passHash) {
-        failedLoginAttempts++;
-        const threshold = getConfig().frictionThreshold || 3;
-        feedback.textContent = `Contraseña o usuario incorrecto (Intento ${failedLoginAttempts}).`;
+        if (state.settings.particles) {
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > w) a.vx *= -1;
+            if (a.y < 0 || a.y > h) a.vy *= -1;
 
-        if (failedLoginAttempts >= threshold) {
-          document.getElementById('loginFrictionBox').classList.remove('hidden');
-          document.getElementById('loginFrictionSentMsg').textContent = '';
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 120) {
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(13, 148, 136, ${(1 - dist / 120) * 0.16})`;
+                ctx.lineWidth = 1;
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+
+            ctx.beginPath();
+            ctx.fillStyle = a.color;
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
-        return;
-      }
 
-      // Login success
-      failedLoginAttempts = 0;
-      document.getElementById('loginFrictionBox').classList.add('hidden');
-      feedback.textContent = '';
-      currentUser = user;
-      localStorage.setItem(STORAGE_KEYS.SESSION, key);
-      enterApp();
-    }
-
-    function sendLoginFrictionReport() {
-      const attemptedUser = document.getElementById('loginUsername').value.trim() || 'Sin especificar';
-      addReport(
-        'FRICTION',
-        'Autenticación / Login',
-        `Usuario trabado al iniciar sesión (${failedLoginAttempts} intentos fallidos)`,
-        `Se activó la alerta "¿Se te está haciendo difícil?" para el usuario: ${attemptedUser}`
-      );
-      document.getElementById('loginFrictionSentMsg').textContent = '✅ Informe enviado a ClickMaster. También puedes restablecer tu contraseña aquí mismo.';
-    }
-
-    async function handlePasswordReset() {
-      const usernameRaw = document.getElementById('resetUsername').value.trim();
-      const box = document.getElementById('resetConfirmationBox');
-      const textEl = document.getElementById('resetConfirmationText');
-
-      if (!usernameRaw) {
-        alert('Escribe el nombre de usuario para restablecer su contraseña.');
-        return;
-      }
-
-      const users = getUsers();
-      const key = usernameRaw.toLowerCase();
-      const defaultPass = getConfig().defaultResetPassword || '12345678';
-      const defaultHash = await sha256(defaultPass);
-
-      if (!users[key]) {
-        // Create or initialize user if not registered yet so user is never locked out
-        users[key] = {
-          username: usernameRaw,
-          passwordHash: defaultHash,
-          xp: 0,
-          personality: 'chismoso',
-          zodiac: 'libra',
-          ownedItems: [],
-          equippedItem: '',
-          completedCourses: []
-        };
-      } else {
-        users[key].passwordHash = defaultHash;
-      }
-
-      saveUsers(users);
-      failedLoginAttempts = 0;
-      document.getElementById('loginFrictionBox').classList.add('hidden');
-      document.getElementById('loginUsername').value = users[key].username;
-      document.getElementById('loginPassword').value = '';
-
-      addReport(
-        'RESET',
-        'Recuperación de Contraseña',
-        `Contraseña restablecida a valor por default (${defaultPass})`,
-        `Usuario restablecido: ${users[key].username}`
-      );
-
-      textEl.innerHTML = `Tu contraseña por default ahora es <strong style="color:#fbbf24; font-size:1rem;">${defaultPass}</strong>. Ya puedes volver e iniciar sesión.`;
-      box.classList.remove('hidden');
-    }
-
-    async function handleRegister() {
-      const usernameRaw = document.getElementById('regUsername').value.trim();
-      const password = document.getElementById('regPassword').value;
-      const personality = document.getElementById('regPersonality').value;
-      const feedback = document.getElementById('regFeedback');
-
-      if (usernameRaw.length < 2 || password.length < 4) {
-        feedback.textContent = 'El usuario debe tener al menos 2 letras y la contraseña 4 caracteres.';
-        return;
-      }
-
-      const users = getUsers();
-      const key = usernameRaw.toLowerCase();
-      if (users[key]) {
-        feedback.textContent = 'Ese usuario ya existe. Inicia sesión o usa "¿Olvidaste tu contraseña?".';
-        return;
-      }
-
-      users[key] = {
-        username: usernameRaw,
-        passwordHash: await sha256(password),
-        xp: 50,
-        personality,
-        zodiac: 'libra',
-        ownedItems: [],
-        equippedItem: '',
-        completedCourses: []
-      };
-      saveUsers(users);
-      currentUser = users[key];
-      localStorage.setItem(STORAGE_KEYS.SESSION, key);
-      enterApp();
-    }
-
-    function logoutUser() {
-      currentUser = null;
-      localStorage.removeItem(STORAGE_KEYS.SESSION);
-      document.getElementById('appSection').classList.add('hidden');
-      document.getElementById('headerUserControls').classList.add('hidden');
-      document.getElementById('authSection').classList.remove('hidden');
-      toggleAuthMode('login');
-      activeTabName = 'auth';
-    }
-
-    function syncCurrentUser() {
-      if (!currentUser) return;
-      const users = getUsers();
-      users[currentUser.username.toLowerCase()] = currentUser;
-      saveUsers(users);
-      updateHeaderUI();
-    }
-
-    // =========================================================================
-    // MAIN APP UI & TABS
-    // =========================================================================
-    function enterApp() {
-      document.getElementById('authSection').classList.add('hidden');
-      document.getElementById('appSection').classList.remove('hidden');
-      document.getElementById('headerUserControls').classList.remove('hidden');
-      updateHeaderUI();
-      renderCoursesGrid();
-      renderCompanionAndStore();
-      renderBetaSocial();
-      switchTab('courses');
-    }
-
-    function updateHeaderUI() {
-      if (!currentUser) return;
-      const bank = getFullAiBank();
-      const modeLabel = bank[currentUser.personality]?.label || 'Modo Básico';
-      const zodiacObj = ZODIAC_COMPANIONS.find(z => z.id === currentUser.zodiac) || ZODIAC_COMPANIONS[0];
-      document.getElementById('headerCompanionBadge').textContent = `${zodiacObj.name.split(' ')[0]} · ${modeLabel}`;
-      document.getElementById('headerXpBadge').textContent = `${currentUser.xp} XP`;
-      document.getElementById('activePersonalityLabel').textContent = modeLabel;
-      document.getElementById('quickPersonalitySelect').value = currentUser.personality;
-    }
-
-    function switchTab(tab) {
-      activeTabName = tab;
-      ['courses', 'companion', 'social', 'security'].forEach(t => {
-        document.getElementById('tab-' + t).classList.add('hidden');
-      });
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-    }
-
-    // =========================================================================
-    // COURSES & DYNAMIC AI REACTIONS + END FEEDBACK
-    // =========================================================================
-    function renderCoursesGrid() {
-      const grid = document.getElementById('coursesGrid');
-      grid.innerHTML = '';
-      COURSES_DATA.forEach(course => {
-        const isCompleted = currentUser.completedCourses.includes(course.id);
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.style.marginBottom = '0';
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="badge badge-cyan">${course.category}</span>
-            <span class="badge ${isCompleted ? 'badge-emerald' : 'badge-violet'}">${isCompleted ? '✅ Completado' : '+' + course.xp + ' XP'}</span>
-          </div>
-          <h4 style="margin-bottom:6px;">${course.title}</h4>
-          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">${course.description}</p>
-          <button class="btn-primary btn-sm" style="width:100%;" onclick="startCourse('${course.id}')">
-            ${isCompleted ? 'Repasar Módulo' : 'Iniciar Curso'}
-          </button>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function startCourse(courseId) {
-      currentCourse = COURSES_DATA.find(c => c.id === courseId);
-      currentQuestionIdx = 0;
-      courseScore = 0;
-      courseWrongStreak = 0;
-
-      document.getElementById('courseListContainer').classList.add('hidden');
-      document.getElementById('coursePlayerContainer').classList.remove('hidden');
-      document.getElementById('playerQuestionArea').classList.remove('hidden');
-      document.getElementById('courseCompletionArea').classList.add('hidden');
-
-      document.getElementById('playerCourseCategory').textContent = currentCourse.category;
-      document.getElementById('playerCourseTitle').textContent = currentCourse.title;
-      renderCourseQuestion();
-    }
-
-    function closeCoursePlayer() {
-      document.getElementById('coursePlayerContainer').classList.add('hidden');
-      document.getElementById('courseListContainer').classList.remove('hidden');
-      renderCoursesGrid();
-    }
-
-    function renderCourseQuestion() {
-      const qObj = currentCourse.questions[currentQuestionIdx];
-      document.getElementById('playerStepLabel').textContent = `Pregunta ${currentQuestionIdx + 1} de ${currentCourse.questions.length}`;
-      document.getElementById('playerLessonContext').textContent = qObj.context;
-      document.getElementById('playerQuestionText').textContent = qObj.q;
-
-      document.getElementById('aiReactionBox').classList.add('hidden');
-      document.getElementById('courseFrictionBox').classList.add('hidden');
-      document.getElementById('nextQuestionBtn').classList.add('hidden');
-
-      const optsDiv = document.getElementById('playerOptions');
-      optsDiv.innerHTML = '';
-      qObj.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
-        btn.onclick = () => evaluateAnswer(idx, btn);
-        optsDiv.appendChild(btn);
-      });
-    }
-
-    function evaluateAnswer(selectedIdx, btnEl) {
-      const qObj = currentCourse.questions[currentQuestionIdx];
-      const isCorrect = selectedIdx === qObj.answer;
-      const mode = currentUser.personality || 'basico';
-      const bank = getFullAiBank();
-
-      const reactionBox = document.getElementById('aiReactionBox');
-      const headerEl = document.getElementById('aiReactionHeader');
-      const badgeEl = document.getElementById('aiReactionModeBadge');
-      const bodyEl = document.getElementById('aiReactionBody');
-
-      badgeEl.textContent = bank[mode]?.label || 'Modo Básico';
-      reactionBox.classList.remove('hidden', 'success', 'error');
-
-      if (isCorrect) {
-        courseScore++;
-        courseWrongStreak = 0;
-        reactionBox.classList.add('success');
-        headerEl.textContent = '✅ ¡Respuesta Correcta!';
-        bodyEl.textContent = getDynamicReaction(mode, 'success');
-
-        document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
-        btnEl.style.borderColor = 'var(--emerald)';
-        btnEl.style.background = 'rgba(16,185,129,0.16)';
-        document.getElementById('nextQuestionBtn').classList.remove('hidden');
-        document.getElementById('courseFrictionBox').classList.add('hidden');
-      } else {
-        courseWrongStreak++;
-        reactionBox.classList.add('error');
-        headerEl.textContent = '❌ Respuesta Incorrecta';
-        bodyEl.textContent = getDynamicReaction(mode, 'error');
-        btnEl.style.borderColor = 'var(--rose)';
-        btnEl.style.background = 'rgba(244,63,94,0.15)';
-        btnEl.disabled = true;
-
-        if (courseWrongStreak >= 2) {
-          document.getElementById('courseFrictionBox').classList.remove('hidden');
+        // Destellos periódicos
+        if (state.settings.sparkles && Math.random() < 0.045) {
+          sparkles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            life: 1,
+            maxR: 8 + Math.random() * 10
+          });
         }
-      }
-    }
 
-    function sendCourseFrictionReport() {
-      addReport(
-        'FRICTION',
-        `Curso: ${currentCourse.title}`,
-        `Usuario trabado en pregunta ${currentQuestionIdx + 1}`,
-        `Activó "¿Se te está haciendo difícil?" tras ${courseWrongStreak} fallos consecutivos.`
-      );
-      alert('📤 Informe enviado directo a ClickMaster. Puedes continuar o cambiar de opción.');
-    }
-
-    function nextCourseStep() {
-      currentQuestionIdx++;
-      if (currentQuestionIdx < currentCourse.questions.length) {
-        renderCourseQuestion();
-      } else {
-        finishCourse();
-      }
-    }
-
-    function finishCourse() {
-      document.getElementById('playerQuestionArea').classList.add('hidden');
-      document.getElementById('courseCompletionArea').classList.remove('hidden');
-      document.getElementById('courseFeedbackText').value = '';
-      document.getElementById('courseFeedbackConfirmation').classList.add('hidden');
-      document.getElementById('submitCourseFeedbackBtn').disabled = false;
-      setCourseRating(5);
-
-      const firstTime = !currentUser.completedCourses.includes(currentCourse.id);
-      const earnedXp = firstTime ? currentCourse.xp : Math.round(currentCourse.xp * 0.3);
-      if (firstTime) currentUser.completedCourses.push(currentCourse.id);
-      currentUser.xp += earnedXp;
-      syncCurrentUser();
-
-      document.getElementById('courseFinalSummary').textContent =
-        `Aciertos: ${courseScore}/${currentCourse.questions.length} · Ganaste +${earnedXp} XP.`;
-    }
-
-    function setCourseRating(stars) {
-      selectedRating = stars;
-      document.querySelectorAll('#ratingStars .star-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx < stars);
-      });
-    }
-
-    function appendFeedbackTag(tagText) {
-      const area = document.getElementById('courseFeedbackText');
-      area.value = area.value ? `${area.value} | ${tagText}` : tagText;
-    }
-
-    function submitCourseFeedback() {
-      const comment = document.getElementById('courseFeedbackText').value.trim();
-      const list = getFeedbackList();
-      list.unshift({
-        id: 'FB-' + Date.now().toString(36).toUpperCase(),
-        timestamp: new Date().toLocaleString('es-MX'),
-        courseTitle: currentCourse.title,
-        user: currentUser.username,
-        rating: selectedRating,
-        comment: comment || '(Sin texto adicional — solo calificación)'
-      });
-      localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(list));
-
-      document.getElementById('submitCourseFeedbackBtn').disabled = true;
-      document.getElementById('courseFeedbackConfirmation').classList.remove('hidden');
-    }
-
-    // =========================================================================
-    // COMPANION, PERSONALITY PREVIEW & STORE
-    // =========================================================================
-    function changePersonality(newMode) {
-      currentUser.personality = newMode;
-      syncCurrentUser();
-      renderCompanionAndStore();
-    }
-
-    function changeZodiac(newZodiac) {
-      currentUser.zodiac = newZodiac;
-      syncCurrentUser();
-    }
-
-    function renderCompanionAndStore() {
-      const bank = getFullAiBank();
-      const container = document.getElementById('personalityCards');
-      container.innerHTML = '';
-
-      Object.keys(bank).forEach(key => {
-        const item = bank[key];
-        const active = currentUser.personality === key;
-        const div = document.createElement('div');
-        div.className = 'card';
-        div.style.marginBottom = '0';
-        div.style.borderColor = active ? 'var(--cyan)' : 'var(--border)';
-        div.style.background = active ? 'rgba(56,189,248,0.09)' : 'var(--bg-input)';
-        div.style.cursor = 'pointer';
-        div.onclick = () => changePersonality(key);
-        div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${item.label}</strong>
-            ${active ? '<span class="badge badge-cyan">Activo</span>' : ''}
-          </div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${item.desc}</p>
-        `;
-        container.appendChild(div);
-      });
-
-      const zSelect = document.getElementById('zodiacSelect');
-      zSelect.innerHTML = ZODIAC_COMPANIONS.map(z =>
-        `<option value="${z.id}" ${z.id === currentUser.zodiac ? 'selected' : ''}>${z.name}</option>`
-      ).join('');
-
-      document.getElementById('storeXpDisplay').textContent = `${currentUser.xp} XP disponibles`;
-      const storeGrid = document.getElementById('storeGrid');
-      storeGrid.innerHTML = '';
-      STORE_ITEMS.forEach(item => {
-        const owned = currentUser.ownedItems.includes(item.id);
-        const equipped = currentUser.equippedItem === item.id;
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.style.marginBottom = '0';
-        card.style.background = 'var(--bg-input)';
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <strong>${item.name}</strong>
-            <span class="badge badge-emerald">${owned ? 'Adquirido' : item.cost + ' XP'}</span>
-          </div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">${item.desc}</p>
-          <button class="btn-sm ${equipped ? 'btn-violet' : owned ? 'btn-ghost' : 'btn-primary'}" style="width:100%;" onclick="buyOrEquipItem('${item.id}')">
-            ${equipped ? '✨ Equipado' : owned ? 'Equipar' : 'Desbloquear'}
-          </button>
-        `;
-        storeGrid.appendChild(card);
-      });
-    }
-
-    function previewPersonalityReaction(type) {
-      const mode = currentUser.personality;
-      const bank = getFullAiBank();
-      const box = document.getElementById('personalityPreviewBox');
-      box.classList.remove('hidden', 'success', 'error');
-      box.classList.add(type);
-      box.innerHTML = `
-        <div style="font-size:0.78rem; font-weight:700; margin-bottom:3px;">
-          ${type === 'success' ? '✅ Vista previa Acierto' : '❌ Vista previa Error'} · ${bank[mode].label}
-        </div>
-        <div style="font-size:0.9rem;">${getDynamicReaction(mode, type)}</div>
-      `;
-    }
-
-    function buyOrEquipItem(itemId) {
-      const item = STORE_ITEMS.find(i => i.id === itemId);
-      if (!item) return;
-      if (!currentUser.ownedItems.includes(itemId)) {
-        if (currentUser.xp < item.cost) {
-          alert(`Necesitas ${item.cost} XP para desbloquear "${item.name}". Completa cursos para ganar más XP.`);
-          return;
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.life -= 0.025;
+          if (s.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          const r = (1 - s.life) * s.maxR;
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(16, 185, 129, ${s.life * 0.45})`;
+          ctx.lineWidth = 1.5;
+          ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+          ctx.stroke();
         }
-        currentUser.xp -= item.cost;
-        currentUser.ownedItems.push(itemId);
+
+        requestAnimationFrame(animate);
       }
-      currentUser.equippedItem = itemId;
-      syncCurrentUser();
-      renderCompanionAndStore();
+      animate();
     }
 
-    // =========================================================================
-    // PANTALLA VERDE (BETA SOCIAL LOCKED)
-    // =========================================================================
-    function renderBetaSocial() {
-      const list = document.getElementById('betaContactsList');
-      list.innerHTML = '';
-      BETA_CONTACTS.forEach((c, idx) => {
-        const div = document.createElement('div');
-        div.className = 'contact-item' + (idx === 0 ? ' selected' : '');
-        div.onclick = () => {
-          document.querySelectorAll('.contact-item').forEach(el => el.classList.remove('selected'));
-          div.classList.add('selected');
-          document.getElementById('selectedContactName').textContent = c.name;
-        };
-        div.innerHTML = `
-          <div>
-            <div style="font-weight:700; font-size:0.88rem; color:#ecfdf5;">
-              <span class="status-dot"></span> ${c.name}
-            </div>
-            <div style="font-size:0.75rem; color:#86efac;">${c.role}</div>
-          </div>
-          <span class="badge badge-amber" style="font-size:0.65rem;">BETA</span>
-        `;
-        list.appendChild(div);
-      });
-    }
+    // =========================================================
+    // 10. BOOTSTRAP INICIAL
+    // =========================================================
+    function initAppUI() {
+      document.getElementById('sliderPrefrontal').value = state.telemetry.prefrontal;
+      document.getElementById('sliderEnergy').value = state.telemetry.energy;
+      document.getElementById('sliderCalm').value = state.telemetry.calm;
 
-    // =========================================================================
-    // BACKUP EXPORT
-    // =========================================================================
-    function exportUserBackup() {
-      const payload = {
-        version: '4.1.0-RESEN',
-        exportedAt: new Date().toISOString(),
-        user: currentUser,
-        reports: getReports(),
-        feedback: getFeedbackList()
+      document.getElementById('headerAvatarBtn').onclick = () => {
+        switchTab('perfil');
+        openImageEditor('avatar');
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Academia_Maroh_Resen_v4.1_Backup.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+
+      renderProfileUI();
+      renderCourses();
+      updateTelemetry();
+      renderFriends();
     }
 
-    // =========================================================================
-    // CLICKMASTER SECRET CONSOLE (7 CLICKS ON BUILD + PIN 0128)
-    // =========================================================================
-    document.getElementById('buildTrigger').addEventListener('click', () => {
-      buildTapCount++;
-      clearTimeout(buildTapTimer);
-      buildTapTimer = setTimeout(() => { buildTapCount = 0; }, 3200);
-
-      if (buildTapCount >= 7) {
-        buildTapCount = 0;
-        document.getElementById('cmPinInput').value = '';
-        document.getElementById('cmPinError').textContent = '';
-        document.getElementById('clickMasterPinModal').classList.add('open');
-        setTimeout(() => document.getElementById('cmPinInput').focus(), 100);
-      }
-    });
-
-    function verifyClickMasterPin() {
-      const pin = document.getElementById('cmPinInput').value.trim();
-      if (pin === '0128') {
-        closeModal('clickMasterPinModal');
-        openClickMasterConsole();
-      } else {
-        document.getElementById('cmPinError').textContent = 'Código incorrecto. Acceso denegado.';
-      }
-    }
-
-    function openClickMasterConsole() {
-      const cfg = getConfig();
-      document.getElementById('cfgDefaultPass').value = cfg.defaultResetPassword;
-      document.getElementById('cfgFrictionThreshold').value = cfg.frictionThreshold;
-      document.getElementById('cfgAnnouncement').value = cfg.announcement;
-      document.getElementById('cfgSaveFeedback').textContent = '';
-      document.getElementById('cfgPhraseStatus').textContent = '';
-
-      renderClickMasterData();
-      switchCmTab('reports');
-      document.getElementById('clickMasterConsoleModal').classList.add('open');
-    }
-
-    function switchCmTab(tabName) {
-      ['reports', 'feedback', 'config', 'qa'].forEach(t => {
-        document.getElementById('cm-tab-' + t).classList.add('hidden');
-      });
-      document.getElementById('cm-tab-' + tabName).classList.remove('hidden');
-
-      document.querySelectorAll('.cm-tab-btn').forEach(btn => {
-        const isCurrent = btn.dataset.cmtab === tabName;
-        btn.className = `btn-sm cm-tab-btn ${isCurrent ? 'btn-violet' : 'btn-ghost'}`;
-      });
-    }
-
-    function renderClickMasterData() {
-      const reports = getReports();
-      const feedbacks = getFeedbackList();
-      const filter = document.getElementById('cmReportFilter').value;
-
-      document.getElementById('cmReportsCount').textContent = reports.length;
-      document.getElementById('cmFeedbackCount').textContent = feedbacks.length;
-
-      const filtered = filter === 'ALL' ? reports : reports.filter(r => r.category === filter);
-      const repContainer = document.getElementById('cmReportsList');
-      if (filtered.length === 0) {
-        repContainer.innerHTML = '<p style="font-size:0.84rem; color:var(--text-dim);">No hay informes registrados en esta categoría.</p>';
-      } else {
-        repContainer.innerHTML = filtered.map(r => {
-          const badgeClass = r.category === 'ERROR' ? 'badge-rose' : r.category === 'FRICTION' ? 'badge-amber' : 'badge-cyan';
-          return `
-            <div class="log-item">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-                <span class="badge ${badgeClass}">${r.category} · ${r.id}</span>
-                <span style="font-size:0.75rem; color:var(--text-dim);">${r.timestamp}</span>
-              </div>
-              <div style="font-weight:700; color:var(--text-main);">${r.summary}</div>
-              <div style="font-size:0.78rem; color:var(--cyan); margin-top:2px;">Módulo: ${r.module} · Usuario: ${r.user}</div>
-              <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${r.details}</div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const fbContainer = document.getElementById('cmFeedbackList');
-      if (feedbacks.length === 0) {
-        fbContainer.innerHTML = '<p style="font-size:0.84rem; color:var(--text-dim);">Aún no hay comentarios de cursos enviados.</p>';
-      } else {
-        fbContainer.innerHTML = feedbacks.map(f => `
-          <div class="log-item">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <strong style="color:var(--emerald);">${f.courseTitle}</strong>
-              <span style="color:#fbbf24;">${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)}</span>
-            </div>
-            <div style="font-size:0.76rem; color:var(--text-dim); margin-bottom:4px;">Alumno: ${f.user} · ${f.timestamp}</div>
-            <div style="font-size:0.84rem; color:var(--text-main);">"${f.comment}"</div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function saveLiveConfig() {
-      const cfg = getConfig();
-      const newPass = document.getElementById('cfgDefaultPass').value.trim();
-      const newThreshold = parseInt(document.getElementById('cfgFrictionThreshold').value, 10);
-      const newAnn = document.getElementById('cfgAnnouncement').value.trim();
-
-      if (newPass) cfg.defaultResetPassword = newPass;
-      if (newThreshold >= 1) cfg.frictionThreshold = newThreshold;
-      if (newAnn) cfg.announcement = newAnn;
-
-      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
-      document.getElementById('globalAnnouncementText').textContent = cfg.announcement;
-      document.getElementById('cfgSaveFeedback').textContent = '✅ Configuración aplicada en vivo en toda la app.';
-    }
-
-    function addCustomAiPhrase() {
-      const mode = document.getElementById('cfgPhraseMode').value;
-      const type = document.getElementById('cfgPhraseType').value;
-      const phrase = document.getElementById('cfgNewPhrase').value.trim();
-      if (!phrase) return;
-
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PHRASES) || '{}');
-      if (!custom[mode]) custom[mode] = { success: [], error: [] };
-      custom[mode][type].push(phrase);
-      localStorage.setItem(STORAGE_KEYS.CUSTOM_PHRASES, JSON.stringify(custom));
-
-      document.getElementById('cfgNewPhrase').value = '';
-      document.getElementById('cfgPhraseStatus').textContent = `✅ Frase inyectada en ${BASE_AI_BANK[mode].label} (${type === 'success' ? 'Acierto' : 'Error'}).`;
-    }
-
-    function clearClickMasterReports() {
-      localStorage.setItem(STORAGE_KEYS.REPORTS, '[]');
-      renderClickMasterData();
-    }
-
-    function clearClickMasterFeedback() {
-      localStorage.setItem(STORAGE_KEYS.FEEDBACK, '[]');
-      renderClickMasterData();
-    }
-
-    function exportClickMasterLogs() {
-      const data = {
-        exportedAt: new Date().toISOString(),
-        config: getConfig(),
-        reports: getReports(),
-        courseFeedback: getFeedbackList()
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ClickMaster_Telemetria_v4.1.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function triggerSimulatedError() {
-      closeModal('clickMasterConsoleModal');
-      lastCapturedError = 'Simulación QA: Fallo de lectura en componente experimental (Error 503-QA)';
-      showAutoErrorToast(lastCapturedError);
-    }
-
-    function simulateFrictionAlert() {
-      addReport('FRICTION', 'Laboratorio QA', 'Simulación de usuario trabado en flujo', 'Prueba disparada desde ClickMaster.');
-      renderClickMasterData();
-      alert('🛠️ Registro de fricción simulado y guardado en la bandeja de Informes.');
-    }
-
-    // =========================================================================
-    // BOOTSTRAP
-    // =========================================================================
-    (async function init() {
-      await seedDefaultUserIfNeeded();
-      const cfg = getConfig();
-      document.getElementById('globalAnnouncementText').textContent = cfg.announcement;
-
-      const savedSession = localStorage.getItem(STORAGE_KEYS.SESSION);
-      const users = getUsers();
-      if (savedSession && users[savedSession]) {
-        currentUser = users[savedSession];
-        enterApp();
-      }
-    })();
+    initAppUI();
+    initNeuralCanvas();
   </script>
 </body>
 </html>
