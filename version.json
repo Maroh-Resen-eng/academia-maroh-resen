@@ -1,12 +1,7 @@
 {
-  "webVersion": "3.7.0",
-  "apkVersion": "1.5.0",
+  "version": "3.8.0",
+  "apkVersion": "1.6.0",
+  "status": "BETA",
   "releaseDate": "2026-12-02",
-  "apkUrl": "",
-  "notes": [
-    "Firebase conectado en vivo: acceso real con Google (cierre automático) y verificación real por correo",
-    "Red @Academyname en tiempo real: directorio de Beta Testers, solicitudes de amistad y notificaciones",
-    "Chat directo en tiempo real entre celulares distintos con confirmaciones de lectura",
-    "Regalos en la Tienda: envía accesorios a tus amigos para que los equipen en su compañero IA"
-  ]
+  "notes": "Academia Maroh Rēsen v3.8.0 (BETA): aviso global BETA, parches de seguridad con acceso temporal 1234 y +500 monedas, notificaciones y tonos configurables, permisos del sistema, copia local automática, personalidad reactiva ante errores, núcleo neurocientífico, cursos reestructurados con contexto de Mérida y candados de nivel, y Auditoría QA en ClickMaster."
 }
