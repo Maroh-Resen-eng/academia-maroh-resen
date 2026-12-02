@@ -54,8 +54,8 @@ self.addEventListener('fetch', (event) => {
       cached ||
       fetch(req).then((res) => {
         if (res && res.status === 200 && url.origin === self.location.origin) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          const CACHE_NAME = 'maroh-resen-v3.4.0';
+          
         }
         return res;
       })
