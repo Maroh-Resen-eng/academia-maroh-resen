@@ -1,7 +1,37 @@
 {
-  "version": "3.8.0",
-  "apkVersion": "1.6.0",
-  "status": "BETA",
-  "releaseDate": "2026-12-02",
-  "notes": "Academia Maroh Rēsen v3.8.0 (BETA): aviso global BETA, parches de seguridad con acceso temporal 1234 y +500 monedas, notificaciones y tonos configurables, permisos del sistema, copia local automática, personalidad reactiva ante errores, núcleo neurocientífico, cursos reestructurados con contexto de Mérida y candados de nivel, y Auditoría QA en ClickMaster."
+  "name": "Academia Maroh Rēsen",
+  "short_name": "Maroh Rēsen",
+  "description": "Academia Maroh Rēsen v3.8.0 BETA - Plataforma educativa con núcleo neurocientífico, compañeros zodiacales y cursos inmersivos.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
