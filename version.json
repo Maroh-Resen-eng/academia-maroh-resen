@@ -1,12 +1,13 @@
 {
-  "webVersion": "3.1.0",
-  "apkVersion": "1.0.0",
-  "releaseDate": "2026-12-02",
+  "webVersion": "3.2.0",
+  "apkVersion": "1.1.0",
   "apkUrl": "",
+  "releaseDate": "2026-12-02",
   "notes": [
-    "Scroll desbloqueado en todas las pantallas y Ajustes",
-    "Animaciones restauradas y 12 constelaciones zodiacales en bienvenida",
-    "Adaptación automática por edad (aviso tutor <18 y Modo Senior 60+)",
-    "Asistente Nexo flotante sin salir de tu pantalla, Neurociencia sustentada, voces masculina/femenina, Amigos Beta y Donaciones"
+    "Parche de seguridad v3.2.0: inicio de sesión blindado y cuenta Google.",
+    "Click Master protegido con PIN maestro.",
+    "Ruta Online con generador dinámico de cursos al instante.",
+    "Taller del Robotito IA con animación de nacimiento y sonidos por evento.",
+    "Bandeja de mensajes entre Amigos Beta."
   ]
 }
