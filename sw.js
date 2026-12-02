@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maroh-resen-v3.0.0';
+const CACHE_NAME = 'maroh-resen-v3.4.0';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -54,8 +54,8 @@ self.addEventListener('fetch', (event) => {
       cached ||
       fetch(req).then((res) => {
         if (res && res.status === 200 && url.origin === self.location.origin) {
-          const CACHE_NAME = 'maroh-resen-v3.4.0';
-          
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
         return res;
       })
