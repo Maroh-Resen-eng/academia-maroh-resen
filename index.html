@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#090d16" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Academia Maroh Rēsen v3.5.0 - Plataforma educativa con 12 compañeros zodiacales animados, tienda de accesorios, cursos ampliados, IA empática y bóveda SHA-256." />
-  <title>Academia Maroh Rēsen v3.5.0</title>
+  <meta name="description" content="Academia Maroh Rēsen v3.6.0 - Plataforma educativa con 12 compañeros zodiacales animados, tienda de accesorios, cursos ampliados, IA empática y bóveda SHA-256." />
+  <title>Academia Maroh Rēsen v3.6.0</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.png" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -323,6 +323,22 @@
     .chat-surface-warm { background: linear-gradient(160deg, rgba(245,158,11,0.12), rgba(244,63,94,0.08)); border-radius: 14px; padding: 8px; }
     .storage-bar { width: 100%; height: 10px; border-radius: 99px; background: var(--bg-2); overflow: hidden; display: flex; }
 
+  
+    .brand-logo-badge {
+      width: 38px; height: 38px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
+      border: 1.5px solid var(--accent); background: #0f172a;
+      display: grid; place-items: center; box-shadow: 0 4px 12px rgba(6,182,212,0.22);
+    }
+    .brand-logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .coming-soon-card {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent-2) 10%, var(--card)), var(--card));
+      border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+      border-radius: var(--radius); padding: 20px 16px; text-align: center; margin-bottom: 14px;
+    }
+    .lesson-block { margin-top: 12px; padding: 12px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--border); }
+    .lesson-block h4 { font-size: 0.86rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .lesson-block ol, .lesson-block ul { padding-left: 18px; display: grid; gap: 6px; font-size: 0.89rem; }
+
   </style>
 </head>
 <body>
@@ -422,9 +438,9 @@
 <input type="file" id="importInput" accept="application/json" style="display:none;" />
 
 <script>
-const APP_VERSION = '3.5.0';
-const APK_VERSION = '1.3.0';
-const STORAGE_KEY = 'maroh_resen_v3_5_0_state';
+const APP_VERSION = '3.6.0';
+const APK_VERSION = '1.4.0';
+const STORAGE_KEY = 'maroh_resen_v3_6_0_state';
 const SESSION_KEY = 'maroh_resen_session_active';
 const APP_URL = 'https://maroh-resen-eng.github.io/academia-maroh-resen/';
 const MASTER_PIN = '0128';
@@ -536,6 +552,13 @@ const PHOTO_FILTERS = [
 ];
 
 const UPDATE_HISTORY = [
+  { ver:'3.6.0', date:'Dic 2026', items:[
+    'Nuevo ícono oficial fijo de Academia Maroh Rēsen en la barra superior (sin cuernos ni distorsiones).',
+    'Compañero IA sorpresa oculto dentro del Huevo hasta eclosionar + rediseño amigable con 5 acabados visibles (Perla, Cielo, Lavanda, Oro, Obsidiana).',
+    'Cursos ampliados a fondo con paso a paso, ejemplos reales en México, errores comunes y retos prácticos.',
+    'Funciones que requieren servidor (@Red en vivo, SMS/OTP, Facebook y Foto a Avatar IA 3D) marcadas honestamente como Próximamente (Beta).',
+    'Acceso local obligatorio primero (usuario y contraseña SHA-256) y corrección de Google para no dejar pestañas abiertas.'
+  ]},
   { ver:'3.5.0', date:'Dic 2026', items:[
     '12 diseños únicos y animados para el compañero IA (uno por cada signo zodiacal).',
     'Tienda con Créditos para comprar y equipar sombreros, máscaras, ropa y controles.',
@@ -590,152 +613,479 @@ const TOOLS_LIST = [
 const BASE_COURSES = {
   facebook: {
     id:'facebook', name:'Facebook Business', ico:'users', color:'#3b82f6',
-    desc:'Páginas profesionales, grupos, citas, Meta Business Suite y campañas.',
+    desc:'Guía completa: Fanpage profesional, grupos, citas, Meta Business Suite y campañas locales.',
     lessons:[
-      { id:'fb_1', level:'basico', title:'¿Qué es Facebook? Historia, Comunidad y Citas', summary:'Pilares comerciales, alcance local y reservas desde tu Fanpage.', content:'<p><b>Facebook (Meta)</b> es el ecosistema de comercio local más activo en México y Latinoamérica. Sus 4 palancas orgánicas clave son: <b>Página comercial (Fanpage)</b>, <b>Grupos locales</b>, <b>Marketplace</b> y la función de <b>Citas</b> para que clientes agenden horarios sin fricción.</p>', tip:'Combina 70% contenido útil o cercano con 30% oferta directa para no quemar a tu audiencia.', ref:{ label:'Meta Business Help', url:'https://www.facebook.com/business/help' }, quiz:[
-        { q:'¿Para qué sirve la herramienta "Citas" en una Página de Facebook?', opts:['Permite que clientes agenden horarios de servicio directamente','Cambia la contraseña de la página','Elimina comentarios antiguos','Bloquea anuncios de la competencia'], a:0 },
-        { q:'¿Qué pilar genera recomendaciones locales en tu municipio sin pagar pauta al inicio?', opts:['Grupos locales y comunidad activa','Enviar solicitudes de amistad masivas','Publicar 20 enlaces rotos al día','Crear perfiles duplicados'], a:0 },
-        { q:'¿Qué señal prioriza el algoritmo para ampliar tu alcance orgánico?', opts:['Comentarios reales, guardados y compartidos','Escribir todo en mayúsculas','Pegar 50 hashtags sin relación','Cambiar la foto cada hora'], a:0 },
-        { q:'¿Qué balance de publicaciones evita fatigar a tus seguidores?', opts:['Mayoría de contenido útil/cercano y un porcentaje claro de oferta','100% listas de precios repetidas','Solo memes ajenos sin decir qué vendes','Publicar una vez al año'], a:0 },
-        { q:'¿Qué ventaja ofrece Facebook Marketplace a un negocio local en México?', opts:['Conecta con compradores cercanos listos para consultar precio y ubicación','Cobra suscripción mensual obligatoria','Solo funciona para grandes cadenas','Oculta tus fotos al público'], a:0 },
-        { q:'Al recibir un comentario preguntando detalles en tu Fanpage, ¿qué conviene hacer?', opts:['Responder amablemente en público y ofrecer seguimiento por mensaje','Borrar el comentario para que nadie lea','Dejarlo sin respuesta varios días','Contestar con reproches'], a:0 }
-      ]},
-      { id:'fb_2', level:'intermedio', title:'Fanpage, WhatsApp Business y Meta Business Suite', summary:'Diferencia con perfil personal y bandeja unificada.', content:'<p>Un perfil personal tiene límite de 5,000 amigos y no da métricas ni anuncios. Una <b>Fanpage</b> admite seguidores ilimitados, estadísticas, catálogo, botón directo a <b>WhatsApp Business</b> y gestión centralizada con Instagram desde <b>Meta Business Suite</b>.</p>', tip:'Verifica siempre tu foto de portada desde un celular: los bordes laterales se recortan en móvil.', ref:{ label:'Meta Business Suite', url:'https://www.facebook.com/business/tools/meta-business-suite' }, quiz:[
-        { q:'¿Cuál es una ventaja exclusiva de una Fanpage frente a un perfil personal?', opts:['Estadísticas reales, botón de WhatsApp y acceso a Meta Ads','Límite estricto de 500 amigos','No permite subir fotografías','Solo funciona en computadora'], a:0 },
-        { q:'¿Qué riesgo corres al usar un perfil personal con nombre comercial?', opts:['Restricción de la cuenta y pérdida de herramientas comerciales','Recibir verificación azul automática','Duplicar ventas sin esfuerzo','Ninguno, son idénticos'], a:0 },
-        { q:'¿Qué herramienta unifica mensajes de Facebook e Instagram en una bandeja?', opts:['Meta Business Suite','El bloc de notas','Bluetooth','Un perfil secundario'], a:0 },
-        { q:'¿Qué error visual debes evitar al diseñar la portada de tu Fanpage?', opts:['Poner texto importante en esquinas que el celular recorta','Usar contraste legible','Mostrar tu producto real','Incluir horario de servicio'], a:0 },
-        { q:'¿Por qué conviene elegir con precisión la categoría comercial de tu Página?', opts:['Activa funciones acordes a tu giro y mejora búsquedas locales','Cambia el color del ícono de Facebook','Te regala saldo publicitario','No tiene ningún efecto'], a:0 },
-        { q:'¿Qué botón de acción principal suele convertir más rápido en negocios locales?', opts:['Enviar mensaje de WhatsApp o Reservar','Solo Seguir','Correo postal','Ocultar el botón'], a:0 }
-      ]},
-      { id:'fb_3', level:'avanzado', title:'Meta Ads, Segmentación Local y Métricas CTR', summary:'Administrador de Anuncios, radio en km y tasa de cierre.', content:'<p>El <b>Administrador de Anuncios</b> supera al botón rápido "Promocionar" porque controla objetivo de Mensajes, radio en kilómetros alrededor de tu negocio y pruebas A/B. Mide <b>CTR</b> (clics sobre impresiones), <b>Costo por conversación</b> y <b>Tasa de cierre</b>.</p>', tip:'Si tu CTR es menor a 1%, cambia la foto/video y los primeros 3 segundos antes de subir presupuesto.', ref:{ label:'Meta Ads Manager', url:'https://www.facebook.com/business/tools/ads-manager' }, quiz:[
-        { q:'¿Por qué conviene usar el Administrador de Anuncios en lugar de solo "Promocionar"?', opts:['Da control exacto de objetivo, radio geográfico y pruebas de anuncios','Solo cambia el color del botón','No requiere cuenta publicitaria','Garantiza ventas aunque no contestes'], a:0 },
-        { q:'Si tu anuncio tiene un CTR menor a 1%, ¿qué debes ajustar primero?', opts:['El creativo visual (foto/video) y el gancho inicial','Triplicar el presupuesto sin cambios','Cerrar la página','Desactivar mensajes'], a:0 },
-        { q:'Si recibes 20 conversaciones y cierras 5 ventas, ¿cuál es tu tasa de cierre?', opts:['25%','5%','50%','10%'], a:0 },
-        { q:'¿Cuándo tiene más sentido invertir presupuesto en publicidad pagada?', opts:['Cuando ya validaste buenas fotos, oferta clara y atención rápida','Con la página vacía y sin catálogo','Solo cuando no tienes tiempo de contestar','Nunca, en ningún negocio'], a:0 },
-        { q:'Si llegan muchos mensajes del anuncio pero casi nadie compra, ¿qué revisas primero?', opts:['Tiempo de respuesta, claridad del precio y seguimiento','El modelo de tu celular','El color de fondo de Facebook','Duplicar el gasto sin analizar'], a:0 },
-        { q:'¿Para qué sirve segmentar por radio geográfico en kilómetros?', opts:['Mostrar anuncios solo en tu zona real de cobertura o entrega','Enviar mensajes masivos sin permiso','Traducir automáticamente tus publicaciones','Bloquear cuentas rivales'], a:0 }
-      ]}
+      {
+        id:'fb_1', level:'basico', title:'Ecosistema Facebook: Fanpage, Grupos, Marketplace y Citas',
+        summary:'Cómo funciona el alcance orgánico en México y cómo atraer clientes locales sin pagar anuncios aún.',
+        content:`<p>En México y Latinoamérica, <b>Facebook (Meta)</b> sigue siendo el buscador local más consultado antes de comprar comida, servicios técnicos, ropa o agendar citas. Sin embargo, publicar como si fuera un volante repetitivo hace que el algoritmo oculte tu contenido.</p>
+        <div class="lesson-block">
+          <h4>Los 4 pilares orgánicos gratuitos</h4>
+          <ol>
+            <li><b>Página Comercial (Fanpage):</b> Tu vitrina oficial con dirección, horarios, botón directo a WhatsApp y estadísticas reales.</li>
+            <li><b>Grupos Locales:</b> Comunidades de tu municipio o colonia donde los vecinos piden recomendaciones activamente ("¿Quién recomienda un buen servicio hoy?").</li>
+            <li><b>Marketplace:</b> Catálogo con búsqueda por cercanía donde el cliente ya entra con intención de compra inmediata.</li>
+            <li><b>Citas (Reservas):</b> Función nativa gratuita de tu Fanpage para que tus clientes elijan día y hora sin intercambiar 15 mensajes.</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Regla práctica 70 / 30 (Ejemplo real)</h4>
+          <p style="font-size:0.88rem;">Si publicas 5 veces a la semana: <b>3 o 4 publicaciones</b> deben mostrar tu proceso real, detrás de cámaras, consejos útiles o entregas reales de clientes; solo <b>1 o 2 publicaciones</b> deben ser venta directa con precio y llamado a la acción ("Escríbenos por WhatsApp").</p>
+        </div>
+        <div class="lesson-block">
+          <h4>Errores comunes que frenan tus ventas</h4>
+          <ul>
+            <li>Subir únicamente imágenes saturadas de texto con precios todos los días.</li>
+            <li>No contestar comentarios públicos ("Info" o "Precio") o responder de forma seca.</li>
+            <li>Usar 30 hashtags sin relación que hacen ver tu página como spam.</li>
+          </ul>
+        </div>`,
+        tip:'Cuando alguien comente "¿Precio?" en público, responde con claridad o da un rango real ahí mismo y añade: "Te mando los detalles por mensaje para ayudarte rápido".',
+        ref:{ label:'Centro de ayuda oficial — Meta Business', url:'https://www.facebook.com/business/help' },
+        quiz:[
+          { q:'¿Para qué sirve la herramienta "Citas" en una Página de Facebook?', opts:['Permite que clientes agenden horarios de servicio directamente','Cambia la contraseña de la página','Elimina comentarios antiguos','Bloquea anuncios de la competencia'], a:0 },
+          { q:'¿Qué pilar genera recomendaciones locales en tu municipio sin pagar pauta al inicio?', opts:['Grupos locales y comunidad activa','Enviar solicitudes de amistad masivas','Publicar 20 enlaces rotos al día','Crear perfiles duplicados'], a:0 },
+          { q:'¿Qué señal prioriza el algoritmo para ampliar tu alcance orgánico?', opts:['Comentarios reales, guardados y compartidos','Escribir todo en mayúsculas','Pegar 50 hashtags sin relación','Cambiar la foto cada hora'], a:0 },
+          { q:'¿Qué balance de publicaciones evita fatigar a tus seguidores?', opts:['Mayoría de contenido útil/cercano y un porcentaje claro de oferta','100% listas de precios repetidas','Solo memes ajenos sin decir qué vendes','Publicar una vez al año'], a:0 },
+          { q:'¿Qué ventaja ofrece Facebook Marketplace a un negocio local en México?', opts:['Conecta con compradores cercanos listos para consultar precio y ubicación','Cobra suscripción mensual obligatoria','Solo funciona para grandes cadenas','Oculta tus fotos al público'], a:0 },
+          { q:'Al recibir un comentario preguntando detalles en tu Fanpage, ¿qué conviene hacer?', opts:['Responder amablemente en público y ofrecer seguimiento por mensaje','Borrar el comentario para que nadie lea','Dejarlo sin respuesta varios días','Contestar con reproches'], a:0 }
+        ]
+      },
+      {
+        id:'fb_2', level:'intermedio', title:'Configuración Profesional: Fanpage vs. Perfil y Meta Business Suite',
+        summary:'Paso a paso para blindar tu marca, enlazar WhatsApp Business y administrar desde un solo lugar.',
+        content:`<p>Uno de los errores más costosos al emprender es abrir un <b>Perfil Personal</b> con el nombre del negocio. Un perfil tiene un tope de 5,000 amigos, no permite ver estadísticas, no tiene botón de WhatsApp y Meta puede cerrarlo por infringir términos.</p>
+        <div class="lesson-block">
+          <h4>Lista de verificación de tu Fanpage</h4>
+          <ol>
+            <li><b>Nombre claro:</b> Marca + ciudad o especialidad (ejemplo: <i>Taller Eléctrico Norte — Mérida</i>).</li>
+            <li><b>Categoría exacta:</b> Define qué funciones y pestañas activa Facebook en tu página.</li>
+            <li><b>Foto de perfil y portada segura:</b> Tu logo centrado en círculo; en la portada deja el texto al centro porque los teléfonos recortan los bordes izquierdo y derecho.</li>
+            <li><b>Botón de acción principal:</b> Cámbialo de "Seguir" a <b>Enviar mensaje de WhatsApp</b> o <b>Reservar</b>.</li>
+            <li><b>Vincular cuentas:</b> En <i>Configuración → Cuentas vinculadas</i> conecta WhatsApp Business e Instagram con código de confirmación.</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Meta Business Suite: tu centro de control</h4>
+          <p style="font-size:0.88rem;">Es la app gratuita oficial de Meta que reúne en una sola bandeja los mensajes de Facebook, Messenger e Instagram, además de permitirte <b>programar publicaciones</b> para toda la semana en 20 minutos y revisar qué horario tiene más alcance.</p>
+        </div>`,
+        tip:'Revisa siempre cómo se ve tu Fanpage desde el celular de un amigo o familiar antes de compartirla; ahí detectarás si tu portada se corta o falta el horario.',
+        ref:{ label:'Guía oficial — Meta Business Suite', url:'https://www.facebook.com/business/tools/meta-business-suite' },
+        quiz:[
+          { q:'¿Cuál es una ventaja exclusiva de una Fanpage frente a un perfil personal?', opts:['Estadísticas reales, botón de WhatsApp y acceso a Meta Ads','Límite estricto de 500 amigos','No permite subir fotografías','Solo funciona en computadora'], a:0 },
+          { q:'¿Qué riesgo corres al usar un perfil personal con nombre comercial?', opts:['Restricción de la cuenta y pérdida de herramientas comerciales','Recibir verificación azul automática','Duplicar ventas sin esfuerzo','Ninguno, son idénticos'], a:0 },
+          { q:'¿Qué herramienta unifica mensajes de Facebook e Instagram en una bandeja?', opts:['Meta Business Suite','El bloc de notas','Bluetooth','Un perfil secundario'], a:0 },
+          { q:'¿Qué error visual debes evitar al diseñar la portada de tu Fanpage?', opts:['Poner texto importante en esquinas que el celular recorta','Usar contraste legible','Mostrar tu producto real','Incluir horario de servicio'], a:0 },
+          { q:'¿Por qué conviene elegir con precisión la categoría comercial de tu Página?', opts:['Activa funciones acordes a tu giro y mejora búsquedas locales','Cambia el color del ícono de Facebook','Te regala saldo publicitario','No tiene ningún efecto'], a:0 },
+          { q:'¿Qué botón de acción principal suele convertir más rápido en negocios locales?', opts:['Enviar mensaje de WhatsApp o Reservar','Solo Seguir','Correo postal','Ocultar el botón'], a:0 }
+        ]
+      },
+      {
+        id:'fb_3', level:'avanzado', title:'Meta Ads, Segmentación por Radio y Lectura de Métricas (CTR)',
+        summary:'Cuándo invertir dinero, cómo evitar el botón azul "Promocionar" y cómo calcular tu rentabilidad.',
+        content:`<p>Pagar publicidad en Facebook <b>acelera lo que ya funciona</b>, pero nunca rescata fotos oscuras ni respuestas que tardan 3 horas. Antes de meter dinero, asegúrate de contestar rápido y tener tu catálogo listo.</p>
+        <div class="lesson-block">
+          <h4>Administrador de Anuncios vs. Botón "Promocionar"</h4>
+          <ol>
+            <li><b>Objetivo correcto:</b> Elige <i>Interacción → Mensajes a WhatsApp</i> en lugar de "Me gusta", que solo traen curiosos.</li>
+            <li><b>Radio geográfico exacto:</b> Coloca un pin en tu ubicación real y define un radio (por ejemplo, 3 a 8 km en negocios con entrega local) para no gastar presupuesto en otras ciudades.</li>
+            <li><b>Prueba de 2 creativos:</b> Sube dos anuncios distintos (por ejemplo, 1 foto real + 1 video corto de 15 segundos) con el mismo presupuesto para detectar cuál trae mensajes más baratos.</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Las 3 métricas que sí importan cada semana</h4>
+          <ul>
+            <li><b>CTR (Porcentaje de clics):</b> Si es menor a 1%, la gente pasa de largo: cambia la imagen o los primeros 3 segundos del video.</li>
+            <li><b>Costo por conversación iniciada:</b> Cuánto te costó que alguien te escribiera (Inversión ÷ Mensajes recibidos).</li>
+            <li><b>Tasa de cierre:</b> Porcentaje de conversaciones que sí compraron (Ventas ÷ Mensajes × 100). Ejemplo: 5 ventas de 20 mensajes = 25% de cierre.</li>
+          </ul>
+        </div>`,
+        tip:'Si recibes muchos mensajes pero casi nadie cierra la compra, el problema no es el anuncio: revisa tu velocidad de respuesta, tu precio y cómo das seguimiento.',
+        ref:{ label:'Guía oficial — Meta Ads Manager', url:'https://www.facebook.com/business/tools/ads-manager' },
+        quiz:[
+          { q:'¿Por qué conviene usar el Administrador de Anuncios en lugar de solo "Promocionar"?', opts:['Da control exacto de objetivo, radio geográfico y pruebas de anuncios','Solo cambia el color del botón','No requiere cuenta publicitaria','Garantiza ventas aunque no contestes'], a:0 },
+          { q:'Si tu anuncio tiene un CTR menor a 1%, ¿qué debes ajustar primero?', opts:['El creativo visual (foto/video) y el gancho inicial','Triplicar el presupuesto sin cambios','Cerrar la página','Desactivar mensajes'], a:0 },
+          { q:'Si recibes 20 conversaciones y cierras 5 ventas, ¿cuál es tu tasa de cierre?', opts:['25%','5%','50%','10%'], a:0 },
+          { q:'¿Cuándo tiene más sentido invertir presupuesto en publicidad pagada?', opts:['Cuando ya validaste buenas fotos, oferta clara y atención rápida','Con la página vacía y sin catálogo','Solo cuando no tienes tiempo de contestar','Nunca, en ningún negocio'], a:0 },
+          { q:'Si llegan muchos mensajes del anuncio pero casi nadie compra, ¿qué revisas primero?', opts:['Tiempo de respuesta, claridad del precio y seguimiento','El modelo de tu celular','El color de fondo de Facebook','Duplicar el gasto sin analizar'], a:0 },
+          { q:'¿Para qué sirve segmentar por radio geográfico en kilómetros?', opts:['Mostrar anuncios solo en tu zona real de cobertura o entrega','Enviar mensajes masivos sin permiso','Traducir automáticamente tus publicaciones','Bloquear cuentas rivales'], a:0 }
+        ]
+      }
     ]
   },
   whatsapp: {
     id:'whatsapp', name:'WhatsApp Business', ico:'chat', color:'#10b981',
-    desc:'Catálogo vendedor, etiquetas, respuestas rápidas y cierres sin spam.',
+    desc:'Guía completa: perfil vendedor, catálogo, etiquetas, respuestas rápidas y cierres limpios.',
     lessons:[
-      { id:'wa_1', level:'basico', title:'Perfil Comercial y Catálogo Profesional', summary:'Convierte tu chat en vitrina clara lista 24/7.', content:'<p>Configura logo limpio, dirección en mapa, horario real y un <b>Catálogo</b> con fotos bien iluminadas, nombre corto y precio visible. Coloca tus productos más vendidos al inicio para reducir fricción.</p>', tip:'Un catálogo ordenado ahorra 5 mensajes repetitivos por cada cliente nuevo.', ref:{ label:'WhatsApp Business FAQ', url:'https://faq.whatsapp.com/' }, quiz:[
-        { q:'¿Cuál es el mayor beneficio de mostrar precios claros en el Catálogo?', opts:['Acelera la decisión de compra y evita preguntas repetitivas','Obliga a pagar por adelantado','Bloquea chats fuera de horario','Consume menos batería'], a:0 },
-        { q:'¿Qué artículos conviene colocar primero en tu catálogo?', opts:['Tus productos o servicios más vendidos y claros','Artículos agotados','Fotos sin descripción','Avisos legales largos'], a:0 },
-        { q:'¿Qué datos generan confianza inmediata al abrir tu perfil comercial?', opts:['Horario real, ubicación verificada y logo nítido','Un apodo sin foto','Dejar campos en blanco','Estado "No molestar"'], a:0 },
-        { q:'¿WhatsApp Business permite enlazar tu dirección en mapa directamente?', opts:['Sí, dentro del perfil de empresa','No, solo enviando texto manual','Solo con plan corporativo de pago','Únicamente en computadoras'], a:0 },
-        { q:'¿Por qué separar WhatsApp Business de tu WhatsApp personal?', opts:['Evita mezclar pedidos con chats familiares y activa herramientas comerciales','Porque el personal no envía fotos','Para ocultar tus horarios','No aporta ninguna ventaja'], a:0 },
-        { q:'¿Qué tipo de fotografía convierte mejor dentro del Catálogo?', opts:['Foto real, nítida, bien iluminada y con el producto centrado','Imagen borrosa con texto encimado','Captura pequeña de internet','Un fondo negro sin producto'], a:0 }
-      ]},
-      { id:'wa_2', level:'intermedio', title:'Etiquetas, Respuestas Rápidas (/) y Mensajes Automáticos', summary:'Orden operativo para no perder ningún pedido.', content:'<p>Clasifica cada chat con <b>Etiquetas</b> (<i>Nuevo, Cotizado, Confirmado, Pagado, Frecuente</i>). Crea <b>Respuestas Rápidas</b> con el atajo <b>/</b> (ej. <code>/menu</code>, <code>/pago</code>, <code>/envio</code>) y configura un mensaje de ausencia amable con tu horario real.</p>', tip:'Las respuestas rápidas evitan errores de dedo al enviar precios o cuentas bancarias.', ref:{ label:'Herramientas WhatsApp', url:'https://business.whatsapp.com/products/business-app' }, quiz:[
-        { q:'¿Con qué símbolo activas tus Respuestas Rápidas dentro de un chat?', opts:['Diagonal (/)','Arroba (@)','Signo de pesos ($)','Asterisco (*)'], a:0 },
-        { q:'¿Cómo ubicas en segundos a los clientes que cotizaron ayer y no cerraron?', opts:['Filtrando la etiqueta "Cotizado"','Buscando de memoria entre todos los chats','Bloqueando chats viejos','Borrando el historial'], a:0 },
-        { q:'¿Qué debe incluir un buen mensaje de ausencia?', opts:['Saludo breve, horario de regreso y enlace al catálogo','Un regaño por escribir tarde','Solo la palabra "Cerrado"','Diez párrafos de historia'], a:0 },
-        { q:'¿Por qué las respuestas rápidas mejoran la calidad de atención?', opts:['Mantienen datos exactos y reducen el tiempo de espera','Responden sin que leas nunca','Ocultan tu foto de perfil','Eliminan las etiquetas'], a:0 },
-        { q:'¿Qué utilidad tiene el Mensaje de Bienvenida automático?', opts:['Saluda de inmediato a clientes nuevos y les guía al catálogo o menú','Cobra automáticamente con tarjeta','Borra mensajes antiguos','Desactiva las notificaciones'], a:0 },
-        { q:'¿Cómo conviene estructurar tus etiquetas para llevar control real?', opts:['Por etapas del pedido: Nuevo, Cotizado, Confirmado, Pagado y Frecuente','Con nombres al azar sin orden','Usando una sola etiqueta para todo','No etiquetando ningún chat'], a:0 }
-      ]},
-      { id:'wa_3', level:'avanzado', title:'Cierre Limpio, Estados y Prevención de Bloqueos', summary:'Seguimiento respetuoso y reglas anti-spam.', content:'<p>Nunca envíes mensajes masivos a personas que no guardaron tu contacto: los reportes provocan suspensión. Usa seguimiento breve a las 24 horas y sube 2–3 <b>Estados</b> diarios con entregas reales o testimonios.</p>', tip:'Cierra con 2 opciones claras ("¿Para entrega a domicilio o pasas a recoger?") para facilitar el sí.', ref:{ label:'Política de comercio WhatsApp', url:'https://www.whatsapp.com/legal/commerce-policy' }, quiz:[
-        { q:'¿Qué práctica puede provocar que WhatsApp suspenda tu número comercial?', opts:['Enviar mensajes masivos no solicitados a desconocidos','Usar etiquetas de color','Mantener el catálogo al día','Subir 2 estados diarios'], a:0 },
-        { q:'¿Qué requisito exige una Lista de Difusión para que el mensaje llegue?', opts:['Que el destinatario tenga tu número guardado en sus contactos','Pagar suscripción mensual','Tener red 5G','Enviarla de madrugada'], a:0 },
-        { q:'¿Cuál es un seguimiento respetuoso después de cotizar?', opts:['Un mensaje corto preguntando si quedó alguna duda','Mandar 8 mensajes seguidos con "???"','Llamar 5 veces sin aviso','Bajar el precio al minuto por desesperación'], a:0 },
-        { q:'¿Qué contenido genera mayor interés y confianza en Estados de WhatsApp?', opts:['Pedidos reales, proceso de preparación y testimonios cortos','30 imágenes idénticas seguidas','Cadenas reenviadas sin relación','Capturas borrosas'], a:0 },
-        { q:'¿Qué técnica facilita cerrar un pedido sin presionar al cliente?', opts:['Ofrecer dos opciones claras de entrega o pago para elegir','Hacer 12 preguntas largas seguidas','Mandar un audio de 6 minutos','Dejar sin confirmar el total'], a:0 },
-        { q:'¿Por qué conviene enviar un resumen breve antes de despachar un pedido?', opts:['Confirma producto, total y dirección evitando errores de entrega','Para retrasar el envío','Para confundir al cliente','No tiene utilidad práctica'], a:0 }
-      ]}
+      {
+        id:'wa_1', level:'basico', title:'Perfil Comercial y Catálogo que Vende 24/7',
+        summary:'Cómo estructurar tu perfil y tus fichas de producto para ahorrar tiempo y transmitir confianza.',
+        content:`<p>En México, más del 80% de las ventas locales se cierran por WhatsApp. Separar tu número comercial en <b>WhatsApp Business</b> (gratuita) evita mezclar pedidos con chats familiares y convierte tu perfil en una tienda ordenada.</p>
+        <div class="lesson-block">
+          <h4>Configuración obligatoria del Perfil Comercial</h4>
+          <ol>
+            <li><b>Foto nítida:</b> Logo limpio y centrado (sin letras diminutas).</li>
+            <li><b>Descripción directa:</b> Qué vendes, en qué zona entregas y en qué horario atiendes.</li>
+            <li><b>Ubicación en mapa y horario real:</b> Reduce preguntas repetitivas de "¿A qué hora cierran?" o "¿Dónde están?".</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Cómo armar un Catálogo que convierta</h4>
+          <ul>
+            <li>Coloca tus <b>3 a 5 productos estrella arriba</b> con fotografías reales, buena luz natural y fondo limpio.</li>
+            <li>Incluye siempre <b>precio visible</b> y qué contiene exactamente cada opción o paquete.</li>
+            <li>Agrupa por colecciones (ej. <i>Combos, Individuales, Servicios, Extras</i>) para que el cliente elija en menos de 30 segundos.</li>
+          </ul>
+        </div>`,
+        tip:'Un catálogo claro con precios visibles ahorra hasta 5 mensajes repetitivos por cada cliente nuevo y filtra curiosos de compradores reales.',
+        ref:{ label:'Centro de ayuda — WhatsApp Business', url:'https://faq.whatsapp.com/' },
+        quiz:[
+          { q:'¿Cuál es el mayor beneficio de mostrar precios claros en el Catálogo?', opts:['Acelera la decisión de compra y evita preguntas repetitivas','Obliga a pagar por adelantado','Bloquea chats fuera de horario','Consume menos batería'], a:0 },
+          { q:'¿Qué artículos conviene colocar primero en tu catálogo?', opts:['Tus productos o servicios más vendidos y claros','Artículos agotados','Fotos sin descripción','Avisos legales largos'], a:0 },
+          { q:'¿Qué datos generan confianza inmediata al abrir tu perfil comercial?', opts:['Horario real, ubicación verificada y logo nítido','Un apodo sin foto','Dejar campos en blanco','Estado "No molestar"'], a:0 },
+          { q:'¿WhatsApp Business permite enlazar tu dirección en mapa directamente?', opts:['Sí, dentro del perfil de empresa','No, solo enviando texto manual','Solo con plan corporativo de pago','Únicamente en computadoras'], a:0 },
+          { q:'¿Por qué separar WhatsApp Business de tu WhatsApp personal?', opts:['Evita mezclar pedidos con chats familiares y activa herramientas comerciales','Porque el personal no envía fotos','Para ocultar tus horarios','No aporta ninguna ventaja'], a:0 },
+          { q:'¿Qué tipo de fotografía convierte mejor dentro del Catálogo?', opts:['Foto real, nítida, bien iluminada y con el producto centrado','Imagen borrosa con texto encimado','Captura pequeña de internet','Un fondo negro sin producto'], a:0 }
+        ]
+      },
+      {
+        id:'wa_2', level:'intermedio', title:'Etiquetas, Respuestas Rápidas (/) y Mensajes Automáticos',
+        summary:'Sistema de orden para atender en segundos sin olvidar ningún pedido ni cometer errores de precio.',
+        content:`<p>Cuando llegan 10 mensajes juntos en hora pico, depender de la memoria garantiza pedidos olvidados o precios mal escritos. WhatsApp Business trae 3 herramientas gratuitas que eliminan el caos:</p>
+        <div class="lesson-block">
+          <h4>1. Sistema de Etiquetas por Etapa</h4>
+          <ul>
+            <li><b>Azul — Nuevo:</b> Acaba de escribir por primera vez.</li>
+            <li><b>Amarillo — Cotizado:</b> Pidió precio pero aún no confirma (ideal para dar seguimiento al día siguiente).</li>
+            <li><b>Verde — Confirmado / En preparación:</b> Pedido activo en curso.</li>
+            <li><b>Morado — Pagado / Frecuente:</b> Cliente que ya compró y conviene cuidar.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>2. Respuestas Rápidas con Diagonal (/)</h4>
+          <p style="font-size:0.88rem;">Crea atajos en <i>Herramientas para la empresa → Respuestas rápidas</i>. Al escribir <code>/menu</code>, <code>/pago</code>, <code>/ubicacion</code> o <code>/envio</code> en cualquier chat, envías en 1 segundo textos exactos sin errores de CLABE ni faltas de ortografía.</p>
+        </div>
+        <div class="lesson-block">
+          <h4>3. Mensajes de Bienvenida y Ausencia</h4>
+          <p style="font-size:0.88rem;">Configura un saludo breve cuando alguien escribe por primera vez y un <b>mensaje de ausencia</b> amable fuera de horario indicando a qué hora regresas y dejando el enlace a tu catálogo.</p>
+        </div>`,
+        tip:'Al terminar cada jornada, revisa tu etiqueta "Cotizado" para detectar quién quedó pendiente de resolver una duda sencilla.',
+        ref:{ label:'Herramientas oficiales — WhatsApp Business', url:'https://business.whatsapp.com/products/business-app' },
+        quiz:[
+          { q:'¿Con qué símbolo activas tus Respuestas Rápidas dentro de un chat?', opts:['Diagonal (/)','Arroba (@)','Signo de pesos ($)','Asterisco (*)'], a:0 },
+          { q:'¿Cómo ubicas en segundos a los clientes que cotizaron ayer y no cerraron?', opts:['Filtrando la etiqueta "Cotizado"','Buscando de memoria entre todos los chats','Bloqueando chats viejos','Borrando el historial'], a:0 },
+          { q:'¿Qué debe incluir un buen mensaje de ausencia?', opts:['Saludo breve, horario de regreso y enlace al catálogo','Un regaño por escribir tarde','Solo la palabra "Cerrado"','Diez párrafos de historia'], a:0 },
+          { q:'¿Por qué las respuestas rápidas mejoran la calidad de atención?', opts:['Mantienen datos exactos y reducen el tiempo de espera','Responden sin que leas nunca','Ocultan tu foto de perfil','Eliminan las etiquetas'], a:0 },
+          { q:'¿Qué utilidad tiene el Mensaje de Bienvenida automático?', opts:['Saluda de inmediato a clientes nuevos y les guía al catálogo o menú','Cobra automáticamente con tarjeta','Borra mensajes antiguos','Desactiva las notificaciones'], a:0 },
+          { q:'¿Cómo conviene estructurar tus etiquetas para llevar control real?', opts:['Por etapas del pedido: Nuevo, Cotizado, Confirmado, Pagado y Frecuente','Con nombres al azar sin orden','Usando una sola etiqueta para todo','No etiquetando ningún chat'], a:0 }
+        ]
+      },
+      {
+        id:'wa_3', level:'avanzado', title:'Cierre Limpio, Estados Efectivos y Protección contra Bloqueos',
+        summary:'Cómo dar seguimiento sin ser invasivo, vender por Estados y proteger tu línea comercial.',
+        content:`<p>Perder tu número comercial por un bloqueo de WhatsApp frena tus ingresos de golpe. Conocer las reglas anti-spam y cómo cerrar pedidos con naturalidad protege tu negocio.</p>
+        <div class="lesson-block">
+          <h4>Reglas para evitar suspensión de cuenta</h4>
+          <ul>
+            <li>Nunca envíes promociones masivas a personas que <b>no te escribieron primero</b> ni guardaron tu número.</li>
+            <li>Recuerda: una <b>Lista de Difusión</b> solo le llega a quienes tienen tu número guardado en su agenda.</li>
+            <li>Evita reenviar cadenas o usar apps no oficiales modificadas (como WhatsApp Plus).</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>Guion práctico de cierre y seguimiento</h4>
+          <ol>
+            <li><b>Cierre con 2 opciones:</b> En lugar de preguntar "¿Lo va a querer?", pregunta: <i>"¿Lo prefieres para entrega a domicilio o pasas a recogerlo a las 7?"</i></li>
+            <li><b>Resumen antes de despachar:</b> Confirma en 3 renglones producto, dirección/referencia y total exacto (o cambio si paga en efectivo).</li>
+            <li><b>Seguimiento 24 h sin presión:</b> <i>"Hola [Nombre], solo paso a confirmar si te quedó alguna duda con la cotización de ayer. Quedo pendiente."</i></li>
+            <li><b>Estados diarios:</b> Sube 2 a 3 fotos/videos breves de entregas reales, preparación o testimonios en lugar de 25 imágenes seguidas.</li>
+          </ol>
+        </div>`,
+        tip:'Cerrar con dos opciones concretas reduce la indecisión del cliente y evita que la conversación muera en "al rato te aviso".',
+        ref:{ label:'Política de comercio oficial — WhatsApp', url:'https://www.whatsapp.com/legal/commerce-policy' },
+        quiz:[
+          { q:'¿Qué práctica puede provocar que WhatsApp suspenda tu número comercial?', opts:['Enviar mensajes masivos no solicitados a desconocidos','Usar etiquetas de color','Mantener el catálogo al día','Subir 2 estados diarios'], a:0 },
+          { q:'¿Qué requisito exige una Lista de Difusión para que el mensaje llegue?', opts:['Que el destinatario tenga tu número guardado en sus contactos','Pagar suscripción mensual','Tener red 5G','Enviarla de madrugada'], a:0 },
+          { q:'¿Cuál es un seguimiento respetuoso después de cotizar?', opts:['Un mensaje corto preguntando si quedó alguna duda','Mandar 8 mensajes seguidos con "???"','Llamar 5 veces sin aviso','Bajar el precio al minuto por desesperación'], a:0 },
+          { q:'¿Qué contenido genera mayor interés y confianza en Estados de WhatsApp?', opts:['Pedidos reales, proceso de preparación y testimonios cortos','30 imágenes idénticas seguidas','Cadenas reenviadas sin relación','Capturas borrosas'], a:0 },
+          { q:'¿Qué técnica facilita cerrar un pedido sin presionar al cliente?', opts:['Ofrecer dos opciones claras de entrega o pago para elegir','Hacer 12 preguntas largas seguidas','Mandar un audio de 6 minutos','Dejar sin confirmar el total'], a:0 },
+          { q:'¿Por qué conviene enviar un resumen breve antes de despachar un pedido?', opts:['Confirma producto, total y dirección evitando errores de entrega','Para retrasar el envío','Para confundir al cliente','No tiene utilidad práctica'], a:0 }
+        ]
+      }
     ]
   },
   html: {
     id:'html', name:'HTML & Compilación', ico:'code', color:'#06b6d4',
-    desc:'Historia web, signos exactos, colores Hex, viewport y localStorage.',
+    desc:'Guía completa: anatomía web, signos exactos, colores Hex, diseño móvil y apps offline.',
     lessons:[
-      { id:'ht_1', level:'basico', title:'Historia y 3 Capas de toda App Web (HTML, CSS, JS)', summary:'Qué hace cada tecnología desde 1991 hasta hoy.', content:'<p>Tim Berners-Lee creó <b>HTML</b> en 1991. Hoy toda app web une 3 capas: <b>HTML</b> (estructura: textos, botones), <b>CSS</b> (colores, tamaños, tema claro/oscuro) y <b>JavaScript</b> (lógica, cálculos y guardado local).</p>', tip:'HTML son los muros de una casa, CSS la pintura/acabados y JavaScript la instalación eléctrica.', ref:{ label:'MDN Web Docs — HTML', url:'https://developer.mozilla.org/es/docs/Learn/HTML' }, quiz:[
-        { q:'¿Qué función cumple CSS dentro de una aplicación web?', opts:['Define colores, tipografías, bordes y acomodo visual','Guarda contraseñas en la nube','Enciende el Wi-Fi','Renombra archivos del sistema'], a:0 },
-        { q:'¿Quién creó el lenguaje HTML en 1991?', opts:['Tim Berners-Lee','Mark Zuckerberg','Elon Musk','Bill Gates'], a:0 },
-        { q:'¿Qué tecnología hace que un botón ejecute una acción al tocarlo?', opts:['JavaScript','Solo HTML puro','Una imagen JPG','El brillo de pantalla'], a:0 },
-        { q:'¿Qué significan las siglas HTML?', opts:['Lenguaje de Marcado de Hipertexto','Herramienta Técnica de Memoria Local','Hoja Total de Modelos Libres','Hardware Terminal de Mensajes'], a:0 },
-        { q:'¿Dentro de qué etiqueta principal se coloca el contenido visible de una página?', opts:['<body>','<meta>','<title>','<link>'], a:0 },
-        { q:'¿Cuál de estas etiquetas representa un título principal en HTML?', opts:['<h1>','<br>','<style>','<meta>'], a:0 }
-      ]},
-      { id:'ht_2', level:'intermedio', title:'Anatomía de Signos y Colores Hexadecimales (#RRGGBB)', summary:'Etiquetas, cierres, punto y coma y mezcla RGB.', content:'<p><code>&lt; &gt;</code> abren etiquetas, <code>/</code> cierra (<code>&lt;/p&gt;</code>), <code>.clase</code> y <code>#id</code> seleccionan en CSS, y <code>;</code> separa reglas. En colores <b>#RRGGBB</b>, los 6 dígitos mezclan luz Roja, Verde y Azul de <b>0</b> (apagado) a <b>F</b> (brillo máximo): <code>#FFFFFF</code> es blanco y <code>#000000</code> negro.</p>', tip:'Cuando algo falle revisa en orden: etiqueta sin cerrar, comilla abierta o punto y coma faltante.', ref:{ label:'MDN — Colores Hex', url:'https://developer.mozilla.org/es/docs/Web/CSS/hex-color' }, quiz:[
-        { q:'¿Por qué el código #FFFFFF representa el color blanco puro?', opts:['Porque F es brillo máximo en Rojo, Verde y Azul al mismo tiempo','Porque la F significa Fondo','Por estética aleatoria','Porque apaga todos los píxeles'], a:0 },
-        { q:'¿Qué orden siguen los tres canales en #RRGGBB?', opts:['Rojo, Verde, Azul','Rosa, Gris, Blanco','Amarillo, Rojo, Azul','Verde, Azul, Negro'], a:0 },
-        { q:'¿Qué pasa si abres <p> y olvidas la etiqueta de cierre </p>?', opts:['El bloque queda abierto y puede desordenar los estilos siguientes','El celular se apaga','Se borra el archivo','El texto cambia solo a rojo'], a:0 },
-        { q:'¿Qué signo separa cada propiedad CSS dentro de las llaves { }?', opts:['Punto y coma (;)','Signo de interrogación (?)','Guion bajo (_)','Diagonal (/)'], a:0 },
-        { q:'En CSS, ¿para qué sirve el punto antes de un nombre (por ejemplo .tarjeta)?', opts:['Aplica el estilo a todos los elementos con class="tarjeta"','Termina el archivo','Crea un enlace web','Borra el texto'], a:0 },
-        { q:'¿Qué color genera el código hexadecimal #000000?', opts:['Negro puro (sin luz en ningún canal)','Blanco brillante','Cian neón','Gris claro'], a:0 }
-      ]},
-      { id:'ht_3', level:'avanzado', title:'Viewport Móvil, localStorage y Respaldos JSON', summary:'Escala real en celular y persistencia offline segura.', content:'<p>Sin <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> dentro de <code>&lt;head&gt;</code>, el teléfono encoge la página como monitor de escritorio. Para guardar datos locales usa <code>localStorage</code> con <code>JSON.stringify()</code> y <code>JSON.parse()</code>.</p>', tip:'Comprime imágenes antes de guardarlas en localStorage (~5 MB) y ofrece siempre exportar respaldo JSON.', ref:{ label:'MDN — Viewport y localStorage', url:'https://developer.mozilla.org/es/docs/Web/HTML/Viewport_meta_tag' }, quiz:[
-        { q:'¿Qué ocurre al abrir en celular un archivo HTML sin meta viewport?', opts:['Se ve diminuto como página de escritorio encogida','No abre el archivo','Se borra el CSS','Cambia el idioma a inglés'], a:0 },
-        { q:'¿Qué función de JavaScript convierte un objeto en texto para localStorage?', opts:['JSON.stringify()','JSON.color()','HTML.save()','window.alert()'], a:0 },
-        { q:'¿Qué función recupera el texto guardado en localStorage y lo vuelve objeto?', opts:['JSON.parse()','JSON.delete()','CSS.load()','Math.round()'], a:0 },
-        { q:'¿Dentro de qué sección HTML debe ir la etiqueta <meta name="viewport">?', opts:['Dentro de <head>','Después de </html>','Dentro de un <button>','En el nombre del archivo'], a:0 },
-        { q:'¿Por qué conviene comprimir fotos antes de guardarlas en localStorage?', opts:['Porque el espacio local del navegador ronda los 5 MB','Porque es infinito','Porque solo guarda 10 bytes','Porque se borra cada 5 segundos'], a:0 },
-        { q:'¿Qué buena práctica complementa el guardado en localStorage en una app offline?', opts:['Permitir exportar e importar copias de seguridad en JSON','No actualizar jamás','Guardar claves sin cifrar en público','Quitar validaciones'], a:0 }
-      ]}
+      {
+        id:'ht_1', level:'basico', title:'Historia y las 3 Capas de toda Aplicación Web',
+        summary:'Comprende desde cero cómo trabajan juntos HTML, CSS y JavaScript en cualquier navegador.',
+        content:`<p>En <b>1991</b>, Tim Berners-Lee creó <b>HTML</b> (<i>Lenguaje de Marcado de Hipertexto</i>) para enlazar documentos en el CERN. Hoy, esa misma base impulsa tanto páginas web como aplicaciones móviles instalables (PWA/TWA).</p>
+        <div class="lesson-block">
+          <h4>Las 3 capas explicadas con una casa</h4>
+          <ol>
+            <li><b>HTML (Los muros y cuartos):</b> Define qué elementos existen: títulos (<code>&lt;h1&gt;</code>), párrafos (<code>&lt;p&gt;</code>), imágenes (<code>&lt;img&gt;</code>) y botones (<code>&lt;button&gt;</code>). Todo lo visible vive dentro de <code>&lt;body&gt;...&lt;/body&gt;</code>.</li>
+            <li><b>CSS (La pintura, iluminación y muebles):</b> Controla colores, tamaños de letra, bordes redondeados, modo oscuro y cómo se acomodan las tarjetas en celular.</li>
+            <li><b>JavaScript (La instalación eléctrica):</b> Da vida a la app: calcula totales, valida contraseñas, responde al tocar un botón y guarda tu progreso.</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Estructura mínima de un archivo .html real</h4>
+          <pre class="selectable" style="overflow-x:auto;font-size:0.78rem;padding:8px;background:var(--bg);border-radius:10px;">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;&lt;title&gt;Mi App&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hola Mundo&lt;/h1&gt;
+    &lt;button onclick="alert('Funciona')"&gt;Tocar&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+        </div>`,
+        tip:'Abre el Mini Compilador en Explorar y cambia el texto dentro de <h1> para ver en vivo cómo responde el navegador.',
+        ref:{ label:'MDN Web Docs — Primeros pasos con HTML', url:'https://developer.mozilla.org/es/docs/Learn/HTML' },
+        quiz:[
+          { q:'¿Qué función cumple CSS dentro de una aplicación web?', opts:['Define colores, tipografías, bordes y acomodo visual','Guarda contraseñas en la nube','Enciende el Wi-Fi','Renombra archivos del sistema'], a:0 },
+          { q:'¿Quién creó el lenguaje HTML en 1991?', opts:['Tim Berners-Lee','Mark Zuckerberg','Elon Musk','Bill Gates'], a:0 },
+          { q:'¿Qué tecnología hace que un botón ejecute una acción al tocarlo?', opts:['JavaScript','Solo HTML puro','Una imagen JPG','El brillo de pantalla'], a:0 },
+          { q:'¿Qué significan las siglas HTML?', opts:['Lenguaje de Marcado de Hipertexto','Herramienta Técnica de Memoria Local','Hoja Total de Modelos Libres','Hardware Terminal de Mensajes'], a:0 },
+          { q:'¿Dentro de qué etiqueta principal se coloca el contenido visible de una página?', opts:['<body>','<meta>','<title>','<link>'], a:0 },
+          { q:'¿Cuál de estas etiquetas representa un título principal en HTML?', opts:['<h1>','<br>','<style>','<meta>'], a:0 }
+        ]
+      },
+      {
+        id:'ht_2', level:'intermedio', title:'Anatomía de Signos y Colores Hexadecimales (#RRGGBB)',
+        summary:'Por qué un solo símbolo rompe una página y cómo leer cualquier color hexadecimal sin adivinar.',
+        content:`<p>Una computadora no "adivina" tu intención: obedece cada carácter literalmente. Dominar los signos evita el 90% de los errores al programar.</p>
+        <div class="lesson-block">
+          <h4>Diccionario de signos críticos</h4>
+          <ul>
+            <li><code>&lt; &gt;</code> y <code>/</code>: Abren y cierran etiquetas (<code>&lt;p&gt;Texto&lt;/p&gt;</code>). Si olvidas <code>&lt;/p&gt;</code>, el bloque queda abierto y desordena los estilos siguientes.</li>
+            <li><code>.clase</code> y <code>#id</code> (en CSS): El punto (<code>.tarjeta</code>) estiliza a todos los elementos con <code>class="tarjeta"</code>; el gato (<code>#menu</code>) apunta a un ID único.</li>
+            <li><code>{ } : ;</code> (en CSS): Las llaves agrupan reglas; los dos puntos asignan el valor y el <b>punto y coma (;)</b> separa cada propiedad (<code>color: #06b6d4;</code>).</li>
+            <li><code>" "</code> (Comillas): Encierran valores de atributos. Dejar una comilla sin cerrar invalida todo el texto siguiente.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>Cómo funcionan los colores Hexadecimales (#RRGGBB)</h4>
+          <p style="font-size:0.88rem;">Cada código empieza con <code>#</code> seguido de 3 pares: <b>RR</b> (Rojo), <b>GG</b> (Verde) y <b>BB</b> (Azul). Cada dígito va de <b>0</b> (luz apagada) a <b>9</b> y de <b>A</b> (10) hasta <b>F</b> (15, brillo máximo):</p>
+          <ul style="margin-top:6px;">
+            <li><code>#000000</code> → Negro puro (los 3 canales apagados).</li>
+            <li><code>#FFFFFF</code> → Blanco puro (los 3 canales al máximo brillo).</li>
+            <li><code>#00F0FF</code> → Cian neón (sin rojo, verde alto y azul máximo).</li>
+          </ul>
+        </div>`,
+        tip:'Cuando una página se rompa, revisa siempre en este orden: 1) Etiqueta sin cerrar, 2) Comilla suelta, 3) Punto y coma faltante.',
+        ref:{ label:'MDN Web Docs — Colores Hexadecimales', url:'https://developer.mozilla.org/es/docs/Web/CSS/hex-color' },
+        quiz:[
+          { q:'¿Por qué el código #FFFFFF representa el color blanco puro?', opts:['Porque F es brillo máximo en Rojo, Verde y Azul al mismo tiempo','Porque la F significa Fondo','Por estética aleatoria','Porque apaga todos los píxeles'], a:0 },
+          { q:'¿Qué orden siguen los tres canales en #RRGGBB?', opts:['Rojo, Verde, Azul','Rosa, Gris, Blanco','Amarillo, Rojo, Azul','Verde, Azul, Negro'], a:0 },
+          { q:'¿Qué pasa si abres <p> y olvidas la etiqueta de cierre </p>?', opts:['El bloque queda abierto y puede desordenar los estilos siguientes','El celular se apaga','Se borra el archivo','El texto cambia solo a rojo'], a:0 },
+          { q:'¿Qué signo separa cada propiedad CSS dentro de las llaves { }?', opts:['Punto y coma (;)','Signo de interrogación (?)','Guion bajo (_)','Diagonal (/)'], a:0 },
+          { q:'En CSS, ¿para qué sirve el punto antes de un nombre (por ejemplo .tarjeta)?', opts:['Aplica el estilo a todos los elementos con class="tarjeta"','Termina el archivo','Crea un enlace web','Borra el texto'], a:0 },
+          { q:'¿Qué color genera el código hexadecimal #000000?', opts:['Negro puro (sin luz en ningún canal)','Blanco brillante','Cian neón','Gris claro'], a:0 }
+        ]
+      },
+      {
+        id:'ht_3', level:'avanzado', title:'Diseño Móvil (Viewport), localStorage y Respaldos JSON',
+        summary:'Cómo hacer que tus archivos HTML se vean como apps nativas y guarden datos sin internet.',
+        content:`<p>Crear una app web de un solo archivo que funcione en cualquier celular Android exige resolver dos pilares: la <b>escala de pantalla</b> y la <b>persistencia de datos</b>.</p>
+        <div class="lesson-block">
+          <h4>1. Etiqueta Viewport (obligatoria en &lt;head&gt;)</h4>
+          <p style="font-size:0.88rem;">Sin esta línea, Android interpreta que tu archivo es un sitio viejo de monitor grande y lo encoge diminuto:</p>
+          <pre class="selectable" style="overflow-x:auto;font-size:0.76rem;padding:8px;margin-top:6px;background:var(--bg);border-radius:10px;">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+        </div>
+        <div class="lesson-block">
+          <h4>2. Guardado Offline con localStorage + JSON</h4>
+          <ol>
+            <li><b>Guardar:</b> <code>localStorage.setItem('mi_app', JSON.stringify(datos))</code> convierte tu objeto de JavaScript en texto seguro.</li>
+            <li><b>Recuperar:</b> <code>JSON.parse(localStorage.getItem('mi_app'))</code> lo transforma de vuelta en objeto al abrir la app.</li>
+            <li><b>Límite y respaldo:</b> La memoria local ronda los <b>5 MB</b>; por eso debes comprimir imágenes antes de guardarlas y ofrecer siempre botones de <b>Exportar / Restaurar copia JSON</b>.</li>
+          </ol>
+        </div>`,
+        tip:'Nunca dependas solo de localStorage para información crítica de negocio: descarga un respaldo .json semanal.',
+        ref:{ label:'MDN — Viewport y Window.localStorage', url:'https://developer.mozilla.org/es/docs/Web/HTML/Viewport_meta_tag' },
+        quiz:[
+          { q:'¿Qué ocurre al abrir en celular un archivo HTML sin meta viewport?', opts:['Se ve diminuto como página de escritorio encogida','No abre el archivo','Se borra el CSS','Cambia el idioma a inglés'], a:0 },
+          { q:'¿Qué función de JavaScript convierte un objeto en texto para localStorage?', opts:['JSON.stringify()','JSON.color()','HTML.save()','window.alert()'], a:0 },
+          { q:'¿Qué función recupera el texto guardado en localStorage y lo vuelve objeto?', opts:['JSON.parse()','JSON.delete()','CSS.load()','Math.round()'], a:0 },
+          { q:'¿Dentro de qué sección HTML debe ir la etiqueta <meta name="viewport">?', opts:['Dentro de <head>','Después de </html>','Dentro de un <button>','En el nombre del archivo'], a:0 },
+          { q:'¿Por qué conviene comprimir fotos antes de guardarlas en localStorage?', opts:['Porque el espacio local del navegador ronda los 5 MB','Porque es infinito','Porque solo guarda 10 bytes','Porque se borra cada 5 segundos'], a:0 },
+          { q:'¿Qué buena práctica complementa el guardado en localStorage en una app offline?', opts:['Permitir exportar e importar copias de seguridad en JSON','No actualizar jamás','Guardar claves sin cifrar en público','Quitar validaciones'], a:0 }
+        ]
+      }
     ]
   },
   ventas: {
     id:'ventas', name:'Ventas & Estrategia', ico:'chart', color:'#f59e0b',
-    desc:'Propuesta de valor, objeciones V-A-C, ticket promedio y postventa.',
+    desc:'Guía completa: propuesta de valor, diagnóstico, método V-A-C, ticket promedio y postventa.',
     lessons:[
-      { id:'vn_1', level:'basico', title:'Propuesta de Valor y Diagnóstico del Cliente', summary:'Vender resultados claros en lugar de solo características.', content:'<p>Resume tu oferta en una frase concreta: <i>Ayudo a [cliente] a lograr [resultado] sin [fricción principal]</i>. Antes de lanzar un precio en servicios a medida, haz 1 o 2 preguntas breves para diagnosticar la necesidad real.</p>', tip:'Cuanto menos esfuerzo mental requiera entenderte, más rápido confían en ti.', ref:{ label:'Google Skillshop', url:'https://skillshop.withgoogle.com/' }, quiz:[
-        { q:'¿Qué impulsa con más fuerza la decisión de compra de un cliente?', opts:['El resultado concreto y el problema que le resuelves','Una lista interminable de tecnicismos sin contexto','Presión agresiva para pagar ya','Ocultar información básica'], a:0 },
-        { q:'Antes de cotizar un servicio personalizado, ¿qué paso profesional conviene hacer?', opts:['Hacer 1 o 2 preguntas breves para diagnosticar su necesidad','Enviar 15 audios largos','Bajar el precio antes de que lo pida','Ignorar su consulta'], a:0 },
-        { q:'¿Qué factor genera mayor desconfianza en ventas digitales?', opts:['Precios ocultos, fotos falsas y respuestas tardías','Mostrar fotos reales y garantía','Explicar tiempos de entrega','Aceptar retroalimentación'], a:0 },
-        { q:'¿Qué logra una propuesta de valor clara en una sola frase?', opts:['Reduce confusión y diferencia tu oferta de la competencia','Confunde para parecer más caro','Evita que pregunten nada','Sirve solo para bancos'], a:0 },
-        { q:'En ventas locales en México, ¿qué suele acelerar más la confianza inicial?', opts:['Claridad en tiempos de entrega, ubicación real y prueba social','Responder cada dos días','Usar fotos sacadas de internet','Cambiar el precio según el humor'], a:0 },
-        { q:'¿Cuál es el error más común al presentar un producto nuevo?', opts:['Hablar solo de características técnicas sin explicar el beneficio real','Escuchar primero al cliente','Dar garantía clara','Mostrar el precio con transparencia'], a:0 }
-      ]},
-      { id:'vn_2', level:'intermedio', title:'Manejo de Objeciones con el Método V-A-C', summary:'Respuestas firmes ante "está caro" o "lo voy a pensar".', content:'<p>Una objeción suele ser una duda sin aclarar. Aplica <b>V-A-C</b>: 1) <b>Valida</b> con calma sin discutir; 2) <b>Aclara</b> valor, calidad o garantía incluida; 3) <b>Cierra suave</b> ofreciendo una opción ajustada en alcance si bajas precio, protegiendo tu margen.</p>', tip:'Nunca regales tu margen por impulso: si bajas precio, ajusta el paquete.', ref:{ label:'HBR — Sales & Negotiation', url:'https://hbr.org/topic/subject/sales' }, quiz:[
-        { q:'Un cliente dice "está muy caro". ¿Cuál es la respuesta más profesional?', opts:['Validar su presupuesto y explicar el valor o garantía incluida','Decirle que compre algo barato y malo','Bajar el precio 50% al instante','Dejarlo en visto'], a:0 },
-        { q:'Si decides ofrecer un precio menor a un cliente, ¿cómo proteges tu negocio?', opts:['Ajustando el alcance del paquete acorde al nuevo precio','Dando exactamente lo mismo con pérdida','Agregando cargos ocultos al final','Cobrándole doble al siguiente cliente'], a:0 },
-        { q:'¿Qué suele significar realmente "lo voy a pensar"?', opts:['Que aún falta claridad sobre el valor, tiempo o confianza','Que odia tu marca','Que comprará seguro en 1 minuto','Que no leyó nada'], a:0 },
-        { q:'¿Con qué paso inicia el método V-A-C ante una objeción?', opts:['Validar con calma sin ponerse a la defensiva','Discutir con tono agresivo','Enviar 5 promociones seguidas','Cerrar el chat'], a:0 },
-        { q:'¿Qué es realmente una objeción durante una negociación sana?', opts:['Una duda pendiente de resolver antes de comprometer dinero','Un insulto personal','El fin definitivo de la venta siempre','Una señal para rendirse al instante'], a:0 },
-        { q:'¿Qué pasa si cedes con descuentos automáticos cada vez que piden rebaja?', opts:['Erosionas tu margen y acostumbras al mercado a no respetar tus precios','Duplicas tus utilidades netas','Aumentas el prestigio de la marca','Eliminas tus costos fijos'], a:0 }
-      ]},
-      { id:'vn_3', level:'avanzado', title:'Cierre Consultivo, Cross-Sell Honesto y Postventa', summary:'Fidelización y prueba social que reducen tu costo de venta.', content:'<p>La venta continúa tras el pago: confirma entrega, escribe 24 h después preguntando si todo salió bien y pide permiso para compartir un testimonio real. Ofrece adicionales solo cuando mejoren genuinamente su compra.</p>', tip:'Un seguimiento postventa genuino te distingue del 90% de la competencia sin gastar un peso extra.', ref:{ label:'SBA — Retención de clientes', url:'https://www.sba.gov/' }, quiz:[
-        { q:'¿Por qué la postventa es una de las palancas más rentables?', opts:['Fideliza clientes existentes y genera recomendaciones gratuitas','Aumenta los gastos fijos','Hace que el cliente te olvide','Solo aplica a bancos'], a:0 },
-        { q:'¿Qué es un complemento honesto (cross-sell)?', opts:['Sugerir un adicional que mejora realmente lo que ya compró','Meter productos sin permiso en su cuenta','Subir el precio al entregar','Ocultar el total a pagar'], a:0 },
-        { q:'¿Para qué sirve recopilar testimonios reales con permiso?', opts:['Brindan prueba social que da confianza a nuevos compradores','Para ocupar espacio en memoria','No influyen en la compra','Solo sirven de adorno'], a:0 },
-        { q:'¿Cuándo conviene enviar un breve mensaje de verificación postventa?', opts:['Tras confirmar que recibió o probó el producto/servicio','Un año después sin contexto','Antes de que siquiera pague','A las 3 de la mañana'], a:0 },
-        { q:'¿Qué indicador mide cuánto gasta en promedio cada cliente por compra?', opts:['Ticket promedio','Alcance orgánico','Tasa de rebote','Ancho de banda'], a:0 },
-        { q:'Si un cliente reporta un fallo real en su pedido, ¿qué acción salva la relación?', opts:['Escuchar sin excusas, resolver rápido y verificar que quedó satisfecho','Culpar al cliente','Bloquear su número','Ignorar el reclamo'], a:0 }
-      ]}
+      {
+        id:'vn_1', level:'basico', title:'Propuesta de Valor y Psicología del Diagnóstico',
+        summary:'Cómo presentar tu oferta en una frase irresistible y escuchar antes de cotizar.',
+        content:`<p>Los clientes rara vez compran "características técnicas": compran el <b>resultado concreto</b> y el alivio a un problema (ahorrar tiempo, comer rico sin cocinar, verse mejor o evitar fallas).</p>
+        <div class="lesson-block">
+          <h4>Fórmula de Propuesta de Valor en 1 frase</h4>
+          <p style="font-size:0.88rem;"><i>"Ayudo a <b>[tipo de cliente]</b> a lograr <b>[resultado concreto]</b> sin <b>[fricción principal]</b>."</i><br>Ejemplo local: <i>"Entregamos cenas recién salidas del horno en Hunucmá en menos de 35 minutos sin que tengas que salir de casa."</i></p>
+        </div>
+        <div class="lesson-block">
+          <h4>El paso previo que multiplica cierres: Diagnosticar</h4>
+          <ol>
+            <li>En productos o servicios a medida, haz <b>1 o 2 preguntas breves</b> antes de lanzar el precio ("¿Para cuántas personas es?" o "¿Qué problema principal quieres resolver?").</li>
+            <li>Muestra siempre transparencia: fotos reales, tiempos reales de entrega y garantía clara.</li>
+            <li>Elimina tecnicismos innecesarios: si el cliente se confunde, pospone la compra.</li>
+          </ol>
+        </div>`,
+        tip:'Una mente confundida siempre dice "lo voy a pensar". Claridad rápida = confianza rápida.',
+        ref:{ label:'Google Skillshop — Fundamentos comerciales', url:'https://skillshop.withgoogle.com/' },
+        quiz:[
+          { q:'¿Qué impulsa con más fuerza la decisión de compra de un cliente?', opts:['El resultado concreto y el problema que le resuelves','Una lista interminable de tecnicismos sin contexto','Presión agresiva para pagar ya','Ocultar información básica'], a:0 },
+          { q:'Antes de cotizar un servicio personalizado, ¿qué paso profesional conviene hacer?', opts:['Hacer 1 o 2 preguntas breves para diagnosticar su necesidad','Enviar 15 audios largos','Bajar el precio antes de que lo pida','Ignorar su consulta'], a:0 },
+          { q:'¿Qué factor genera mayor desconfianza en ventas digitales?', opts:['Precios ocultos, fotos falsas y respuestas tardías','Mostrar fotos reales y garantía','Explicar tiempos de entrega','Aceptar retroalimentación'], a:0 },
+          { q:'¿Qué logra una propuesta de valor clara en una sola frase?', opts:['Reduce confusión y diferencia tu oferta de la competencia','Confunde para parecer más caro','Evita que pregunten nada','Sirve solo para bancos'], a:0 },
+          { q:'En ventas locales en México, ¿qué suele acelerar más la confianza inicial?', opts:['Claridad en tiempos de entrega, ubicación real y prueba social','Responder cada dos días','Usar fotos sacadas de internet','Cambiar el precio según el humor'], a:0 },
+          { q:'¿Cuál es el error más común al presentar un producto nuevo?', opts:['Hablar solo de características técnicas sin explicar el beneficio real','Escuchar primero al cliente','Dar garantía clara','Mostrar el precio con transparencia'], a:0 }
+        ]
+      },
+      {
+        id:'vn_2', level:'intermedio', title:'Manejo Profesional de Objeciones (Método V-A-C)',
+        summary:'Guiones reales para responder "está muy caro" o "lo voy a pensar" sin regalar tu ganancia.',
+        content:`<p>Una objeción casi nunca es un rechazo personal: es una <b>duda sin resolver</b> sobre precio, tiempo o confianza. Ponerte a la defensiva o rebajar 40% al instante destruye tu margen y tu prestigio.</p>
+        <div class="lesson-block">
+          <h4>Método V-A-C en 3 pasos</h4>
+          <ol>
+            <li><b>V — Valida con calma:</b> Acepta su punto sin discutir (<i>"Entiendo totalmente que cuides tu presupuesto"</i>).</li>
+            <li><b>A — Aclara el valor real:</b> Explica brevemente qué incluye tu precio (calidad de insumos, garantía, tiempo ahorrado o soporte).</li>
+            <li><b>C — Cierra ajustando alcance (no margen):</b> Si necesita pagar menos, ofrece una versión más chica o con menos extras, nunca regales el mismo trabajo a pérdida.</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Ejemplo real ante "Está muy caro"</h4>
+          <p style="font-size:0.88rem;"><i>"Te entiendo perfecto. Este paquete incluye materiales de primera, entrega puntual y garantía directa. Si buscas algo más ligero en presupuesto, tengo la opción básica en $[X] que cubre lo esencial. ¿Cuál te funciona mejor hoy?"</i></p>
+        </div>`,
+        tip:'Si bajas el precio sin quitar nada del paquete, le enseñas al cliente que tu precio original estaba inflado.',
+        ref:{ label:'Harvard Business Review — Sales & Negotiation', url:'https://hbr.org/topic/subject/sales' },
+        quiz:[
+          { q:'Un cliente dice "está muy caro". ¿Cuál es la respuesta más profesional?', opts:['Validar su presupuesto y explicar el valor o garantía incluida','Decirle que compre algo barato y malo','Bajar el precio 50% al instante','Dejarlo en visto'], a:0 },
+          { q:'Si decides ofrecer un precio menor a un cliente, ¿cómo proteges tu negocio?', opts:['Ajustando el alcance del paquete acorde al nuevo precio','Dando exactamente lo mismo con pérdida','Agregando cargos ocultos al final','Cobrándole doble al siguiente cliente'], a:0 },
+          { q:'¿Qué suele significar realmente "lo voy a pensar"?', opts:['Que aún falta claridad sobre el valor, tiempo o confianza','Que odia tu marca','Que comprará seguro en 1 minuto','Que no leyó nada'], a:0 },
+          { q:'¿Con qué paso inicia el método V-A-C ante una objeción?', opts:['Validar con calma sin ponerse a la defensiva','Discutir con tono agresivo','Enviar 5 promociones seguidas','Cerrar el chat'], a:0 },
+          { q:'¿Qué es realmente una objeción durante una negociación sana?', opts:['Una duda pendiente de resolver antes de comprometer dinero','Un insulto personal','El fin definitivo de la venta siempre','Una señal para rendirse al instante'], a:0 },
+          { q:'¿Qué pasa si cedes con descuentos automáticos cada vez que piden rebaja?', opts:['Erosionas tu margen y acostumbras al mercado a no respetar tus precios','Duplicas tus utilidades netas','Aumentas el prestigio de la marca','Eliminas tus costos fijos'], a:0 }
+        ]
+      },
+      {
+        id:'vn_3', level:'avanzado', title:'Ticket Promedio, Cross-Sell Honesto y Sistema Postventa',
+        summary:'Cómo vender más a los mismos clientes y convertir compradores satisfechos en recomendadores.',
+        content:`<p>Conseguir un cliente nuevo cuesta entre 3 y 5 veces más esfuerzo que volver a venderle a alguien que ya confió en ti. La rentabilidad real vive en el <b>ticket promedio</b> y la <b>recompra</b>.</p>
+        <div class="lesson-block">
+          <h4>3 palancas de crecimiento sin gastar en anuncios</h4>
+          <ol>
+            <li><b>Cross-sell honesto:</b> Sugiere un complemento útil que mejore lo que ya pidió (ej. <i>"¿Le agregamos bebida fría o extra por $25?"</i>). Nunca metas cargos ocultos.</li>
+            <li><b>Seguimiento Postventa (24 horas):</b> Escribe un mensaje corto tras confirmar entrega: <i>"Hola [Nombre], ¿todo salió excelente con tu pedido/servicio?"</i>. Si hubo algún detalle, resolverlo rápido salva la relación para siempre.</li>
+            <li><b>Prueba Social con permiso:</b> Cuando alguien te felicite por WhatsApp, pide autorización para compartir la captura (tapando su número) en tus Estados y Fanpage.</li>
+          </ol>
+        </div>`,
+        tip:'Mide tu Ticket Promedio cada semana: Total vendido ÷ Número de clientes atendidos. Subirlo apenas $20 por cliente cambia todo tu mes.',
+        ref:{ label:'SBA — Retención y servicio al cliente', url:'https://www.sba.gov/' },
+        quiz:[
+          { q:'¿Por qué la postventa es una de las palancas más rentables?', opts:['Fideliza clientes existentes y genera recomendaciones gratuitas','Aumenta los gastos fijos','Hace que el cliente te olvide','Solo aplica a bancos'], a:0 },
+          { q:'¿Qué es un complemento honesto (cross-sell)?', opts:['Sugerir un adicional que mejora realmente lo que ya compró','Meter productos sin permiso en su cuenta','Subir el precio al entregar','Ocultar el total a pagar'], a:0 },
+          { q:'¿Para qué sirve recopilar testimonios reales con permiso?', opts:['Brindan prueba social que da confianza a nuevos compradores','Para ocupar espacio en memoria','No influyen en la compra','Solo sirven de adorno'], a:0 },
+          { q:'¿Cuándo conviene enviar un breve mensaje de verificación postventa?', opts:['Tras confirmar que recibió o probó el producto/servicio','Un año después sin contexto','Antes de que siquiera pague','A las 3 de la mañana'], a:0 },
+          { q:'¿Qué indicador mide cuánto gasta en promedio cada cliente por compra?', opts:['Ticket promedio','Alcance orgánico','Tasa de rebote','Ancho de banda'], a:0 },
+          { q:'Si un cliente reporta un fallo real en su pedido, ¿qué acción salva la relación?', opts:['Escuchar sin excusas, resolver rápido y verificar que quedó satisfecho','Culpar al cliente','Bloquear su número','Ignorar el reclamo'], a:0 }
+        ]
+      }
     ]
   },
   psicologia: {
     id:'psicologia', name:'Psicología & Neuro', ico:'heart', color:'#8b5cf6',
-    desc:'TCC práctica, memoria y sueño, dopamina, hábitos y límites sanos.',
+    desc:'Guía completa: TCC práctica, memoria y sueño, dopamina, hábitos y regulación emocional.',
     lessons:[
-      { id:'ps_1', level:'basico', title:'Hechos vs. Pensamientos Automáticos (TCC)', summary:'Base científica para frenar reacciones impulsivas.', content:'<p>En la <b>Terapia Cognitivo-Conductual (TCC)</b>, entre un hecho y tu emoción media tu <b>interpretación automática</b>. Distinguir qué ocurrió objetivamente frente a la historia que asumes evita decisiones impulsivas y desgaste mental.</p>', tip:'Cuando sientas frustración intensa, escribe en 2 líneas: hecho verificable vs. interpretación.', ref:{ label:'APA — Cognitive Behavioral Therapy', url:'https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral' }, quiz:[
-        { q:'Según la TCC, ¿qué conecta un hecho externo con nuestra reacción emocional?', opts:['La interpretación o pensamiento automático que hacemos','El azar del día','Únicamente el clima','El color de la ropa'], a:0 },
-        { q:'Si un cliente te deja en visto, ¿qué lectura se basa en evidencia?', opts:['Puede estar ocupado; daré un seguimiento breve después','Seguro odia mi trabajo y debo rendirme','Nadie volverá a comprarme nunca','Lo hizo para ofenderme'], a:0 },
-        { q:'¿Las emociones incómodas como tristeza o enojo son "malas"?', opts:['No, son señales informativas; lo clave es cómo regulas tu conducta','Sí, deben reprimirse todas','Solo la alegría sirve','No tienen relación con tus decisiones'], a:0 },
-        { q:'¿Qué habilidad te ayuda a frenar una respuesta impulsiva en un conflicto?', opts:['Separar el hecho verificable de la suposición personal','Contestar en menos de 2 segundos con enojo','Ignorar siempre cómo te sientes','Culpar a otros de inmediato'], a:0 },
-        { q:'¿Qué es una distorsión cognitiva de "catastrofización"?', opts:['Asumir el peor escenario posible sin evidencia real que lo respalde','Planear con datos verificables','Evaluar riesgos con calma','Pedir una segunda opinión'], a:0 },
-        { q:'¿Para qué sirve anotar en dos líneas hecho vs. pensamiento automático?', opts:['Baja la intensidad emocional y devuelve claridad para decidir','Aumenta la ansiedad','Sirve solo para escritores','Borra los hechos ocurridos'], a:0 }
-      ]},
-      { id:'ps_2', level:'intermedio', title:'Dopamina, Sueño y Recuperación Activa', summary:'Cómo aprender mejor sin agotarte ni procrastinar.', content:'<p>La <b>dopamina</b> impulsa la motivación y anticipación. El scroll infinito satura esa señal con recompensas vacías. Mejora tu aprendizaje estudiando en bloques de <b>20–25 min</b>, practicando <b>recuperación activa</b> (explicar sin ver apuntes) y protegiendo <b>7–8 horas de sueño</b> para consolidar memoria.</p>', tip:'Comprométete solo a los primeros 5 minutos para vencer la fricción inicial.', ref:{ label:'PubMed — Sleep & Memory', url:'https://pubmed.ncbi.nlm.nih.gov/' }, quiz:[
-        { q:'¿Qué papel principal cumple la dopamina en hábitos y estudio?', opts:['Impulsa la motivación, búsqueda y anticipación de metas','Sirve únicamente para dormir','Borra recuerdos antiguos','Solo se produce con azúcar'], a:0 },
-        { q:'¿Qué técnica fortalece más la memoria a largo plazo?', opts:['Recuperación activa: explicar o responder sin ver apuntes','Releer pasivamente 10 veces','Estudiar con notificaciones constantes','Desvelarse toda la noche'], a:0 },
-        { q:'¿Qué efecto tiene dormir menos de 6 horas en el rendimiento cognitivo?', opts:['Reduce la consolidación de memoria y el control ejecutivo','Duplica tu velocidad mental','No produce ningún cambio','Elimina el estrés'], a:0 },
-        { q:'¿Cómo destrabar una tarea grande que estás postergando?', opts:['Dividirla en un primer paso concreto de 5 minutos sin distracciones','Esperar inspiración repentina','Hacer 5 cosas a la vez','Autocastigarte mentalmente'], a:0 },
-        { q:'¿Por qué el scroll infinito dificulta concentrarse después en un curso?', opts:['Aumenta el contraste entre recompensa instantánea y esfuerzo sostenido','Mejora el foco profundo','Regenera la memoria','No tiene relación con la atención'], a:0 },
-        { q:'¿Qué logra espaciar el repaso en varios días en lugar de estudiar todo en una noche?', opts:['Multiplica la retención real al consolidar las conexiones sinápticas','Hace que olvides todo más rápido','Aumenta el cansancio sin beneficio','Solo funciona en niños'], a:0 }
-      ]},
-      { id:'ps_3', level:'avanzado', title:'Regulación Emocional, Límites y Apoyo Humano', summary:'Ciclo de 4 pasos, asertividad y cuándo pedir ayuda profesional.', content:'<p>Aplica 4 pasos: <b>Identificar</b> la emoción exacta → <b>Seleccionar</b> una respuesta útil → <b>Implementar</b> tras una pausa breve → <b>Monitorear</b> el resultado. Sostener límites claros y pedir apoyo profesional cuando el peso emocional persiste son actos de responsabilidad, no de debilidad.</p>', tip:'Un límite sano es breve y respetuoso: "Hoy no puedo apoyarte con esto, puedo revisarlo el lunes".', ref:{ label:'MedlinePlus — Estrés y salud mental', url:'https://medlineplus.gov/spanish/stress.html' }, quiz:[
-        { q:'¿Cuál es el primer paso del ciclo práctico de regulación emocional?', opts:['Identificar con precisión qué emoción estás sintiendo','Actuar por impulso para desahogarte','Negar lo que sientes','Escribir un reclamo inmediato'], a:0 },
-        { q:'¿Cómo se expresa un límite asertivo saludable?', opts:['Claro, respetuoso, breve y sin culpas ni agresividad','Con insultos para imponerte','Diciendo sí a todo aunque te agotes','Inventando excusas complejas'], a:0 },
-        { q:'¿Empatía significa aceptar cualquier exigencia aunque te perjudique?', opts:['No, puedes comprender a alguien y aun así sostener un límite firme','Sí, decir no siempre es egoísmo','Solo aplica en el trabajo','Significa resolverle la vida a todos'], a:0 },
-        { q:'¿Qué técnica fisiológica ayuda a reducir activación de estrés en menos de un minuto?', opts:['Respiración pausada con exhalación más larga que la inhalación (ej. 4-7-8)','Respirar muy rápido por la boca','Revisar noticias alarmantes','Tomar decisiones impulsivas'], a:0 },
-        { q:'En México, ¿qué línea gratuita 24/7 ofrece apoyo psicológico e intervención en crisis?', opts:['Línea de la Vida: 800-911-2000','Solo consultorios privados de pago','Un número de ventas','No existe línea gratuita'], a:0 },
-        { q:'¿Cuándo conviene buscar apoyo de un profesional de la salud mental?', opts:['Cuando el malestar, tristeza o ansiedad persisten o afectan tu vida diaria','Nunca, debes resolver todo aislado','Solo después de 10 años','Únicamente si alguien más te obliga'], a:0 }
-      ]}
+      {
+        id:'ps_1', level:'basico', title:'Hechos vs. Pensamientos Automáticos (TCC Aplicada)',
+        summary:'Herramienta clínica validada para reducir ansiedad y frenar reacciones impulsivas.',
+        content:`<p>La <b>Terapia Cognitivo-Conductual (TCC)</b> es uno de los modelos con mayor respaldo científico mundial. Su principio central es simple: <b>no reaccionamos solo a los hechos, sino a la interpretación automática que nuestra mente fabrica en milisegundos</b>.</p>
+        <div class="lesson-block">
+          <h4>El triángulo Situación → Pensamiento → Emoción</h4>
+          <p style="font-size:0.88rem;"><b>Hecho objetivo:</b> Un cliente o amigo leyó tu mensaje hace 2 horas y no respondió.<br>
+          <b>Interpretación catastrófica:</b> <i>"Seguro le caí mal o mi trabajo no sirve"</i> → dispara ansiedad o enojo.<br>
+          <b>Lectura basada en evidencia:</b> <i>"Puede estar manejando o en el trabajo; le escribo brevemente mañana"</i> → mantiene calma y criterio.</p>
+        </div>
+        <div class="lesson-block">
+          <h4>Ejercicio práctico de 2 minutos</h4>
+          <ol>
+            <li>Identifica la emoción exacta (frustración, miedo, cansancio, tristeza) sin juzgarla como "mala".</li>
+            <li>Escribe en 1 renglón el <b>hecho verificable</b> (como si lo grabara una cámara).</li>
+            <li>Escribe en otro renglón qué estás <b>suponiendo</b> y busca una explicación alternativa más realista.</li>
+          </ol>
+        </div>`,
+        tip:'Las emociones incómodas son señales útiles de alerta, no defectos; lo decisivo es pausar antes de actuar.',
+        ref:{ label:'APA — Cognitive Behavioral Therapy', url:'https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral' },
+        quiz:[
+          { q:'Según la TCC, ¿qué conecta un hecho externo con nuestra reacción emocional?', opts:['La interpretación o pensamiento automático que hacemos','El azar del día','Únicamente el clima','El color de la ropa'], a:0 },
+          { q:'Si un cliente te deja en visto, ¿qué lectura se basa en evidencia?', opts:['Puede estar ocupado; daré un seguimiento breve después','Seguro odia mi trabajo y debo rendirme','Nadie volverá a comprarme nunca','Lo hizo para ofenderme'], a:0 },
+          { q:'¿Las emociones incómodas como tristeza o enojo son "malas"?', opts:['No, son señales informativas; lo clave es cómo regulas tu conducta','Sí, deben reprimirse todas','Solo la alegría sirve','No tienen relación con tus decisiones'], a:0 },
+          { q:'¿Qué habilidad te ayuda a frenar una respuesta impulsiva en un conflicto?', opts:['Separar el hecho verificable de la suposición personal','Contestar en menos de 2 segundos con enojo','Ignorar siempre cómo te sientes','Culpar a otros de inmediato'], a:0 },
+          { q:'¿Qué es una distorsión cognitiva de "catastrofización"?', opts:['Asumir el peor escenario posible sin evidencia real que lo respalde','Planear con datos verificables','Evaluar riesgos con calma','Pedir una segunda opinión'], a:0 },
+          { q:'¿Para qué sirve anotar en dos líneas hecho vs. pensamiento automático?', opts:['Baja la intensidad emocional y devuelve claridad para decidir','Aumenta la ansiedad','Sirve solo para escritores','Borra los hechos ocurridos'], a:0 }
+        ]
+      },
+      {
+        id:'ps_2', level:'intermedio', title:'Neurociencia del Aprendizaje: Dopamina, Sueño y Recuperación Activa',
+        summary:'Cómo estudiar en menos tiempo con mayor retención y vencer la procrastinación sin fuerza bruta.',
+        content:`<p>Aprender más rápido no depende de leer 5 horas seguidas hasta la madrugada: la neurociencia demuestra que el cerebro necesita <b>esfuerzo activo corto</b> seguido de <b>consolidación durante el sueño</b>.</p>
+        <div class="lesson-block">
+          <h4>3 principios basados en evidencia (NIH / APA)</h4>
+          <ol>
+            <li><b>Recuperación Activa:</b> Releer apuntes engaña al cerebro por familiaridad. En cambio, cerrar la pantalla y obligarte a responder preguntas o explicar el tema en voz alta fortalece las conexiones neuronales reales.</li>
+            <li><b>Repaso Espaciado + Sueño Profundo:</b> Durante el sueño de ondas lentas, el hipocampo transfiere lo aprendido hacia la corteza cerebral. Dormir menos de 6 horas desploma la retención y el autocontrol.</li>
+            <li><b>Dopamina y Fricción:</b> La dopamina regula la <i>anticipación y motivación</i>. El scroll infinito acostumbra al cerebro a recompensa instantánea, haciendo que empezar una tarea seria se sienta pesado.</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Protocolo anti-procrastinación (Regla de 5 minutos)</h4>
+          <p style="font-size:0.88rem;">Deja el celular en silencio, elimina distracciones de la mesa y comprométete solo a <b>5 minutos reales</b> en una sola tarea. Una vez vencida la inercia inicial, el cerebro entra en flujo con mucha menos resistencia.</p>
+        </div>`,
+        tip:'Estudiar 20 minutos durante 4 días seguidos fija mucha más memoria que estudiar 2 horas de golpe una sola noche.',
+        ref:{ label:'PubMed / NIH — Sleep & Memory Consolidation', url:'https://pubmed.ncbi.nlm.nih.gov/' },
+        quiz:[
+          { q:'¿Qué papel principal cumple la dopamina en hábitos y estudio?', opts:['Impulsa la motivación, búsqueda y anticipación de metas','Sirve únicamente para dormir','Borra recuerdos antiguos','Solo se produce con azúcar'], a:0 },
+          { q:'¿Qué técnica fortalece más la memoria a largo plazo?', opts:['Recuperación activa: explicar o responder sin ver apuntes','Releer pasivamente 10 veces','Estudiar con notificaciones constantes','Desvelarse toda la noche'], a:0 },
+          { q:'¿Qué efecto tiene dormir menos de 6 horas en el rendimiento cognitivo?', opts:['Reduce la consolidación de memoria y el control ejecutivo','Duplica tu velocidad mental','No produce ningún cambio','Elimina el estrés'], a:0 },
+          { q:'¿Cómo destrabar una tarea grande que estás postergando?', opts:['Dividirla en un primer paso concreto de 5 minutos sin distracciones','Esperar inspiración repentina','Hacer 5 cosas a la vez','Autocastigarte mentalmente'], a:0 },
+          { q:'¿Por qué el scroll infinito dificulta concentrarse después en un curso?', opts:['Aumenta el contraste entre recompensa instantánea y esfuerzo sostenido','Mejora el foco profundo','Regenera la memoria','No tiene relación con la atención'], a:0 },
+          { q:'¿Qué logra espaciar el repaso en varios días en lugar de estudiar todo en una noche?', opts:['Multiplica la retención real al consolidar las conexiones sinápticas','Hace que olvides todo más rápido','Aumenta el cansancio sin beneficio','Solo funciona en niños'], a:0 }
+        ]
+      },
+      {
+        id:'ps_3', level:'avanzado', title:'Regulación Emocional, Límites Asertivos y Red de Apoyo',
+        summary:'Cómo decir "no" sin culpa, bajar estrés agudo en 60 segundos y cuándo pedir apoyo profesional.',
+        content:`<p>Cuidar tu salud mental no significa evitar problemas, sino responder con <b>regulación</b> y <b>límites claros</b> sin desgastarte intentando complacer a todo el mundo.</p>
+        <div class="lesson-block">
+          <h4>Ciclo de Regulación Emocional en 4 pasos</h4>
+          <ol>
+            <li><b>Identificar:</b> Ponle nombre exacto a lo que sientes (ej. saturación, tristeza, enojo).</li>
+            <li><b>Calmar el cuerpo primero:</b> Usa respiración con exhalación larga (como la <b>4-7-8</b> en la pestaña Neuro) para activar el sistema parasimpático.</li>
+            <li><b>Seleccionar e implementar:</b> Elige una acción útil (posponer una conversación difícil, poner un límite o descansar).</li>
+            <li><b>Monitorear:</b> Evalúa si esa respuesta te dio paz o si conviene ajustar el enfoque.</li>
+          </ol>
+        </div>
+        <div class="lesson-block">
+          <h4>Límites asertivos y apoyo profesional en México</h4>
+          <p style="font-size:0.88rem;">Comprender a otra persona <b>no te obliga</b> a aceptar tratos dañinos ni sobrecargas. Un límite sano es breve y respetuoso: <i>"Te escucho, pero hoy no puedo apoyarte con esto; lo revisamos el lunes"</i>. Y si la tristeza, ansiedad o agotamiento persisten por semanas, buscar ayuda médica o psicológica es un acto de cuidado responsable. En México, la <b>Línea de la Vida (800-911-2000)</b> brinda orientación gratuita y confidencial las 24 horas.</p>
+        </div>`,
+        tip:'Nunca tomes decisiones definitivas cuando estás en el pico de enojo o con menos de 6 horas de sueño.',
+        ref:{ label:'MedlinePlus / CONASAMA — Manejo del estrés', url:'https://medlineplus.gov/spanish/stress.html' },
+        quiz:[
+          { q:'¿Cuál es el primer paso del ciclo práctico de regulación emocional?', opts:['Identificar con precisión qué emoción estás sintiendo','Actuar por impulso para desahogarte','Negar lo que sientes','Escribir un reclamo inmediato'], a:0 },
+          { q:'¿Cómo se expresa un límite asertivo saludable?', opts:['Claro, respetuoso, breve y sin culpas ni agresividad','Con insultos para imponerte','Diciendo sí a todo aunque te agotes','Inventando excusas complejas'], a:0 },
+          { q:'¿Empatía significa aceptar cualquier exigencia aunque te perjudique?', opts:['No, puedes comprender a alguien y aun así sostener un límite firme','Sí, decir no siempre es egoísmo','Solo aplica en el trabajo','Significa resolverle la vida a todos'], a:0 },
+          { q:'¿Qué técnica fisiológica ayuda a reducir activación de estrés en menos de un minuto?', opts:['Respiración pausada con exhalación más larga que la inhalación (ej. 4-7-8)','Respirar muy rápido por la boca','Revisar noticias alarmantes','Tomar decisiones impulsivas'], a:0 },
+          { q:'En México, ¿qué línea gratuita 24/7 ofrece apoyo psicológico e intervención en crisis?', opts:['Línea de la Vida: 800-911-2000','Solo consultorios privados de pago','Un número de ventas','No existe línea gratuita'], a:0 },
+          { q:'¿Cuándo conviene buscar apoyo de un profesional de la salud mental?', opts:['Cuando el malestar, tristeza o ansiedad persisten o afectan tu vida diaria','Nunca, debes resolver todo aislado','Solo después de 10 años','Únicamente si alguien más te obliga'], a:0 }
+        ]
+      }
     ]
   }
 };
@@ -793,7 +1143,7 @@ function defaultState(){
       avatarImg: '', avatarFilter: 'clean', bannerImg: '', bannerPreset: 'neon',
       xp: 0, credits: 150, streak: 1, lastActiveDate: new Date().toISOString().slice(0,10)
     },
-    egg: { pulses: 0, hatched: false, eyeStyle: 'bright', finish: 'neon' },
+    egg: { pulses: 0, hatched: false, eyeStyle: 'bright', finish: 'pearl' },
     shop: { owned: [], equipped: { hat:'', mask:'', outfit:'', gear:'' } },
     friends: [
       { n:'Nova', u:'NovaSync', xp:1420, b:5, pct:78, zodiac:'acuario' },
@@ -803,9 +1153,7 @@ function defaultState(){
       { id:1, author:'@NovaSync', type:'Logro', text:'Completé el examen de 10 preguntas de Psicología con 90% y equipé la Corona Estelar.', likes:14, time:'Hace 18 min' },
       { id:2, author:'@VivyPulse', type:'Duda', text:'¿Alguien probó ya los 12 diseños zodiacales del compañero IA?', likes:9, time:'Hace 42 min' }
     ],
-    messages: [
-      { id:'m_init_1', from:'NovaSync', to:'me', text:'¡Bienvenido a Academia Maroh Rēsen v3.5.0! Tu canal @Academyname ya está listo.', time:'Ahora', read:false }
-    ],
+    messages: [],
     customCourses: {},
     tutor: { name: 'Rēsen', style: 'normal', color: '#06b6d4', customized: false, apiKey: '', chat: [] },
     settings: {
@@ -836,7 +1184,7 @@ let currentView = { view:'welcome', param:null };
 let availableVoices = [];
 let activeQuiz = null;
 let clickMasterTaps = 0;
-let authTab = 'login';
+let authTab = state.auth.passHash ? 'login' : 'register';
 let authChannel = 'email';
 let generatedOtp = null;
 let activeFriendChat = 'NovaSync';
@@ -879,7 +1227,7 @@ async function sha256Hex(str){
 
 function loadState(){
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('maroh_resen_v3_4_0_state') || localStorage.getItem('maroh_resen_v3_state');
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('maroh_resen_v3_5_0_state') || localStorage.getItem('maroh_resen_v3_4_0_state') || localStorage.getItem('maroh_resen_v3_state');
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     const def = defaultState();
@@ -939,91 +1287,134 @@ function awardCredits(amount, xpAmount=0, label=''){
   saveState();
 }
 
-/* 12 DISTINCT ANIMATED ZODIAC COMPANIONS + LIVE EQUIPPED SHOP ACCESSORIES */
-function getTutorSVG(size=58, signOverride=null, eqOverride=null){
+/* Official Fixed Brand Emblem (never changes to zodiac companion) */
+function getBrandLogoHTML(size=38){
+  return `<div class="brand-logo-badge" style="width:${size}px;height:${size}px;">
+    <img src="./icon-192.png" alt="Maroh Rēsen" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+    <svg style="display:none;width:72%;height:72%;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="mrLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+      <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#mrLg)" opacity="0.22"/>
+      <path d="M16 44 V20 L32 34 L48 20 V44" fill="none" stroke="url(#mrLg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="14" r="3.5" fill="#67e8f9"/>
+    </svg>
+  </div>`;
+}
+
+/* Mystery Egg SVG shown before hatching so the companion stays a genuine surprise */
+function getMysteryEggSVG(size=58){
+  const z = ZODIAC_CONSTELLATIONS.find(x => x.id === (state.profile.constellation || 'libra')) || ZODIAC_CONSTELLATIONS[6];
+  return `<span class="bot-live"><svg width="${size}" height="${size}" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="mEggG" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#a5f3fc"/><stop offset="48%" stop-color="${z.color}"/><stop offset="100%" stop-color="#1e1b4b"/></radialGradient></defs>
+    <path d="M40 8 C58 8 66 32 66 49 C66 65 55 74 40 74 C25 74 14 65 14 49 C14 32 22 8 40 8 Z" fill="url(#mEggG)" stroke="#67e8f9" stroke-width="2.4"/>
+    <path d="M27 36 L36 44 L33 55" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+    <text x="40" y="52" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900" font-family="system-ui,sans-serif">?</text>
+  </svg></span>`;
+}
+
+/* 12 FRIENDLY CHIBI ZODIAC COMPANIONS (NO HORNS!) + 5 CLEARLY DISTINCT FINISHES + SHOP GEAR */
+function getTutorSVG(size=58, signOverride=null, eqOverride=null, forceReveal=false){
+  if (!forceReveal && !state.egg?.hatched) {
+    return getMysteryEggSVG(size);
+  }
   const signId = signOverride || state.profile.constellation || 'libra';
   const z = ZODIAC_CONSTELLATIONS.find(x => x.id === signId) || ZODIAC_CONSTELLATIONS[6];
-  const color = state.tutor.color || z.color || '#06b6d4';
-  const accent2 = z.color || '#8b5cf6';
+  const core = state.tutor.color || z.color || '#06b6d4';
+  const zCol = z.color || '#8b5cf6';
   const eq = eqOverride || state.shop?.equipped || {};
   const eyeStyle = state.egg?.eyeStyle || 'bright';
-  const finish = state.egg?.finish || 'neon';
-  const bodyFill = finish === 'crystal' ? '#162447' : finish === 'obsidian' ? '#090d16' : '#0f172a';
+  const finish = state.egg?.finish || 'pearl';
 
-  // Unique zodiac silhouette features (12 distinct designs)
-  const zodiacShapes = {
-    aries: `<path d="M16 32 C6 22 10 10 22 16 C18 22 18 26 20 30" fill="none" stroke="${accent2}" stroke-width="3.4" stroke-linecap="round"/><path d="M64 32 C74 22 70 10 58 16 C62 22 62 26 60 30" fill="none" stroke="${accent2}" stroke-width="3.4" stroke-linecap="round"/><rect x="18" y="22" width="44" height="40" rx="16" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    tauro: `<path d="M22 24 C12 18 10 8 18 6" fill="none" stroke="${accent2}" stroke-width="4" stroke-linecap="round"/><path d="M58 24 C68 18 70 8 62 6" fill="none" stroke="${accent2}" stroke-width="4" stroke-linecap="round"/><rect x="16" y="22" width="48" height="40" rx="12" fill="${bodyFill}" stroke="${color}" stroke-width="3.2"/>`,
-    geminis: `<circle cx="13" cy="24" r="5" fill="${accent2}" opacity="0.85"><animate attributeName="cy" values="24;19;24" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="67" cy="24" r="5" fill="${color}" opacity="0.85"><animate attributeName="cy" values="19;24;19" dur="2.2s" repeatCount="indefinite"/></circle><rect x="18" y="22" width="44" height="40" rx="18" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    cancer: `<path d="M16 44 C6 42 4 30 12 26 C12 31 15 34 18 35" fill="none" stroke="${accent2}" stroke-width="3.2" stroke-linecap="round"/><path d="M64 44 C74 42 76 30 68 26 C68 31 65 34 62 35" fill="none" stroke="${accent2}" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="40" cy="42" rx="24" ry="20" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    leo: `<polygon points="40,10 47,18 58,15 58,26 68,32 62,42 66,54 55,58 50,67 40,62 30,67 25,58 14,54 18,42 12,32 22,26 22,15 33,18" fill="${accent2}33" stroke="${accent2}" stroke-width="2"/><circle cx="40" cy="42" r="20" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    virgo: `<path d="M18 36 C4 26 4 46 16 52" fill="${accent2}33" stroke="${accent2}" stroke-width="2.4"/><path d="M62 36 C76 26 76 46 64 52" fill="${accent2}33" stroke="${accent2}" stroke-width="2.4"/><polygon points="40,17 61,32 56,60 24,60 19,32" fill="${bodyFill}" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`,
-    libra: `<ellipse cx="40" cy="14" rx="18" ry="4.5" fill="none" stroke="${accent2}" stroke-width="2.4"><animate attributeName="ry" values="4.5;6;4.5" dur="2.5s" repeatCount="indefinite"/></ellipse><rect x="17" y="22" width="46" height="40" rx="15" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    escorpio: `<path d="M62 52 C74 50 76 34 68 24 L73 20" fill="none" stroke="${accent2}" stroke-width="3.2" stroke-linecap="round"/><polygon points="20,24 40,18 60,24 62,56 40,64 18,56" fill="${bodyFill}" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`,
-    sagitario: `<line x1="14" y1="58" x2="66" y2="14" stroke="${accent2}" stroke-width="2.4" opacity="0.8"/><polyline points="58,14 66,14 66,22" fill="none" stroke="${accent2}" stroke-width="2.4"/><rect x="18" y="22" width="44" height="40" rx="14" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    capricornio: `<path d="M26 22 L20 10 L31 18" fill="${accent2}"/><path d="M54 22 L60 10 L49 18" fill="${accent2}"/><path d="M18 28 L26 20 L54 20 L62 28 L60 56 L40 64 L20 56 Z" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    acuario: `<path d="M10 56 Q25 48 40 56 T70 56" fill="none" stroke="${accent2}" stroke-width="2.4" opacity="0.8"><animate attributeName="d" values="M10 56 Q25 48 40 56 T70 56;M10 56 Q25 63 40 56 T70 56;M10 56 Q25 48 40 56 T70 56" dur="2.6s" repeatCount="indefinite"/></path><circle cx="40" cy="40" r="21" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`,
-    piscis: `<path d="M18 32 Q6 40 16 54 L22 46 Z" fill="${accent2}55" stroke="${accent2}" stroke-width="2"/><path d="M62 32 Q74 40 64 54 L58 46 Z" fill="${accent2}55" stroke="${accent2}" stroke-width="2"/><ellipse cx="40" cy="42" rx="22" ry="20" fill="${bodyFill}" stroke="${color}" stroke-width="3"/>`
+  // 5 visibly distinct body palettes!
+  const finishes = {
+    pearl:    { shell:'#f8fafc', shade:'#cbd5e1', stroke:'#06b6d4', screen:'#0f172a', cheek:'#f472b6' },
+    sky:      { shell:'#38bdf8', shade:'#0284c7', stroke:'#bae6fd', screen:'#082f49', cheek:'#f9a8d4' },
+    lavender: { shell:'#c084fc', shade:'#7c3aed', stroke:'#f3e8ff', screen:'#1e1b4b', cheek:'#fbcfe8' },
+    gold:     { shell:'#fde047', shade:'#d97706', stroke:'#fef9c3', screen:'#1c1917', cheek:'#fb7185' },
+    obsidian: { shell:'#1e293b', shade:'#090d16', stroke:core,      screen:'#020617', cheek:'#f472b6' }
+  };
+  const pal = finishes[finish] || finishes.pearl;
+  const uid = 'f_' + signId + '_' + finish + '_' + Math.round(size);
+
+  // Friendly, charming zodiac halos/emblems (zero scary devil horns!)
+  const zodiacEmblems = {
+    aries:       `<polygon points="40,5 43,12 50,13 44,17 46,23 40,19 34,23 36,17 30,13 37,12" fill="${zCol}" stroke="#fff" stroke-width="1"/>`,
+    tauro:       `<circle cx="15" cy="40" r="6" fill="${zCol}" opacity="0.85"/><circle cx="65" cy="40" r="6" fill="${zCol}" opacity="0.85"/><circle cx="40" cy="14" r="4" fill="#10b981"/>`,
+    geminis:     `<circle cx="14" cy="22" r="4.5" fill="${zCol}"><animate attributeName="cy" values="22;17;22" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="66" cy="22" r="4.5" fill="${core}"><animate attributeName="cy" values="17;22;17" dur="2.2s" repeatCount="indefinite"/></circle>`,
+    cancer:      `<path d="M35 8 A7 7 0 1 0 46 15 A5.5 5.5 0 1 1 35 8 Z" fill="#67e8f9" stroke="#ffffff" stroke-width="0.9"/><circle cx="16" cy="24" r="3" fill="#38bdf8" opacity="0.8"/><circle cx="64" cy="26" r="2.6" fill="#a5f3fc" opacity="0.8"/>`,
+    leo:         `<circle cx="40" cy="41" r="29" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.85"><animateTransform attributeName="transform" type="rotate" from="0 40 41" to="360 40 41" dur="18s" repeatCount="indefinite"/></circle><circle cx="40" cy="11" r="4.2" fill="#fde047"/>`,
+    virgo:       `<path d="M16 42 Q6 34 12 24 Q17 30 19 36" fill="${zCol}55" stroke="${zCol}" stroke-width="1.8"/><path d="M64 42 Q74 34 68 24 Q63 30 61 36" fill="${zCol}55" stroke="${zCol}" stroke-width="1.8"/>`,
+    libra:       `<ellipse cx="40" cy="13" rx="18" ry="4" fill="none" stroke="${zCol}" stroke-width="2.4"><animate attributeName="ry" values="4;5.5;4" dur="2.4s" repeatCount="indefinite"/></ellipse>`,
+    escorpio:    `<polygon points="40,7 46,15 40,21 34,15" fill="${zCol}" stroke="#f3e8ff" stroke-width="1.2"/><circle cx="15" cy="41" r="3.5" fill="${zCol}"/><circle cx="65" cy="41" r="3.5" fill="${zCol}"/>`,
+    sagitario:   `<circle cx="40" cy="13" r="6" fill="none" stroke="${zCol}" stroke-width="2"/><circle cx="40" cy="13" r="2.2" fill="#67e8f9"/>`,
+    capricornio: `<polygon points="30,17 40,7 50,17" fill="${zCol}" stroke="#e2e8f0" stroke-width="1.2"/>`,
+    acuario:     `<path d="M18 15 Q29 9 40 15 T62 15" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>`,
+    piscis:      `<circle cx="15" cy="36" r="4" fill="#f472b6" opacity="0.7"/><circle cx="65" cy="36" r="4" fill="#38bdf8" opacity="0.7"/><circle cx="40" cy="12" r="3.8" fill="#f472b6"/>`
   };
 
-  // Outfit (behind/over chest)
+  // Outfit behind/below head
   const outfitSvg = eq.outfit === 'outfit_cape'
-    ? `<path d="M20 54 L10 74 Q40 68 70 74 L60 54 Z" fill="${accent2}88" stroke="${accent2}" stroke-width="1.8"/>`
+    ? `<path d="M22 57 L11 76 Q40 70 69 76 L58 57 Z" fill="${zCol}bb" stroke="${zCol}" stroke-width="1.8"/>`
     : eq.outfit === 'outfit_scarf'
-    ? `<rect x="20" y="56" width="40" height="8" rx="4" fill="#f43f5e"/><path d="M48 60 L56 74 L46 74 Z" fill="#f43f5e"/>`
+    ? `<rect x="21" y="58" width="38" height="8" rx="4" fill="#f43f5e"/><path d="M47 62 L55 76 L45 76 Z" fill="#f43f5e"/>`
     : eq.outfit === 'outfit_armor'
-    ? `<path d="M22 57 L58 57 L52 72 L40 76 L28 72 Z" fill="#334155" stroke="${color}" stroke-width="2"/><circle cx="40" cy="65" r="3.5" fill="${color}"/>`
-    : '';
+    ? `<path d="M22 58 L58 58 L52 74 L40 77 L28 74 Z" fill="#334155" stroke="${core}" stroke-width="2"/><circle cx="40" cy="66" r="3.5" fill="${core}"/>`
+    : `<rect x="28" y="61" width="24" height="10" rx="5" fill="${pal.shade}" stroke="${pal.stroke}" stroke-width="1.5"/>`;
 
-  // Eyes
+  // Eyes (cute & glowing inside face screen)
   const eyesSvg = eyeStyle === 'visor'
-    ? `<rect x="23" y="34" width="34" height="10" rx="5" fill="${color}33" stroke="${color}" stroke-width="2"/><circle cx="31" cy="39" r="2.3" fill="#fff"/><circle cx="49" cy="39" r="2.3" fill="#fff"/>`
+    ? `<rect x="24" y="34" width="32" height="10" rx="5" fill="${core}33" stroke="${core}" stroke-width="2"/><circle cx="32" cy="39" r="2.4" fill="#fff"/><circle cx="48" cy="39" r="2.4" fill="#fff"/>`
     : eyeStyle === 'star'
-    ? `<polygon points="30,34 32,38 36,39 32,40 30,44 28,40 24,39 28,38" fill="${color}"/><polygon points="50,34 52,38 56,39 52,40 50,44 48,40 44,39 48,38" fill="${color}"/>`
-    : `<circle cx="30" cy="39" r="4.2" fill="${color}"><animate attributeName="ry" values="4.2;4.2;0.5;4.2" dur="4s" repeatCount="indefinite"/></circle><circle cx="50" cy="39" r="4.2" fill="${color}"/><circle cx="31.2" cy="37.8" r="1.4" fill="#fff"/><circle cx="51.2" cy="37.8" r="1.4" fill="#fff"/>`;
+    ? `<polygon points="31,34 33,37.5 36.5,39 33,40.5 31,44 29,40.5 25.5,39 29,37.5" fill="${core}"/><polygon points="49,34 51,37.5 54.5,39 51,40.5 49,44 47,40.5 43.5,39 47,37.5" fill="${core}"/>`
+    : `<circle cx="31" cy="39" r="4.3" fill="${core}"/><circle cx="49" cy="39" r="4.3" fill="${core}"/><circle cx="32.3" cy="37.5" r="1.5" fill="#fff"/><circle cx="50.3" cy="37.5" r="1.5" fill="#fff"/>`;
 
-  // Mouth
+  // Always friendly expressions (even Modo Reto is a playful smirk, never an ugly frown!)
   const mouthSvg = state.tutor.style === 'estricto'
-    ? `<line x1="31" y1="51" x2="49" y2="51" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>`
+    ? `<line x1="34" y1="49" x2="46" y2="49" stroke="${core}" stroke-width="2.5" stroke-linecap="round"/>`
     : state.tutor.style === 'reto'
-    ? `<path d="M30 51 Q40 46 50 51" stroke="${color}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
-    : `<path d="M29 48 Q40 57 51 48" stroke="${color}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+    ? `<path d="M33 49 Q41 53 48 47" stroke="${core}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`
+    : `<path d="M32 47 Q40 54 48 47" stroke="${core}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
 
-  // Masks / Glasses
   const maskSvg = eq.mask === 'mask_visor'
-    ? `<rect x="21" y="32" width="38" height="13" rx="6" fill="rgba(6,182,212,0.38)" stroke="#67e8f9" stroke-width="2.2"/>`
+    ? `<rect x="22" y="32" width="36" height="13" rx="6" fill="rgba(6,182,212,0.4)" stroke="#67e8f9" stroke-width="2"/>`
     : eq.mask === 'mask_hero'
-    ? `<path d="M20 35 Q40 31 60 35 L57 45 Q40 41 23 45 Z" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.8"/><circle cx="31" cy="39" r="2.2" fill="#fff"/><circle cx="49" cy="39" r="2.2" fill="#fff"/>`
+    ? `<path d="M21 35 Q40 31 59 35 L56 45 Q40 41 24 45 Z" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.8"/><circle cx="31" cy="39" r="2.2" fill="#fff"/><circle cx="49" cy="39" r="2.2" fill="#fff"/>`
     : eq.mask === 'mask_glasses'
-    ? `<rect x="23" y="34" width="14" height="10" rx="3" fill="rgba(255,255,255,0.12)" stroke="#e2e8f0" stroke-width="2"/><rect x="43" y="34" width="14" height="10" rx="3" fill="rgba(255,255,255,0.12)" stroke="#e2e8f0" stroke-width="2"/><line x1="37" y1="39" x2="43" y2="39" stroke="#e2e8f0" stroke-width="2"/>`
+    ? `<rect x="23" y="34" width="14" height="10" rx="3.5" fill="rgba(255,255,255,0.14)" stroke="#e2e8f0" stroke-width="2"/><rect x="43" y="34" width="14" height="10" rx="3.5" fill="rgba(255,255,255,0.14)" stroke="#e2e8f0" stroke-width="2"/><line x1="37" y1="39" x2="43" y2="39" stroke="#e2e8f0" stroke-width="2"/>`
     : '';
 
-  // Hats
   const hatSvg = eq.hat === 'hat_crown'
-    ? `<polygon points="24,22 28,9 35,17 40,7 45,17 52,9 56,22" fill="#f59e0b" stroke="#fde047" stroke-width="1.6"/>`
+    ? `<polygon points="25,22 29,9 35,17 40,7 45,17 51,9 55,22" fill="#f59e0b" stroke="#fde047" stroke-width="1.6"/>`
     : eq.hat === 'hat_cap'
-    ? `<path d="M21 23 C22 11 58 11 59 23 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.6"/><path d="M18 23 L66 23" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>`
+    ? `<path d="M22 23 C23 11 57 11 58 23 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.6"/><path d="M18 23 L65 23" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round"/>`
     : eq.hat === 'hat_wizard'
-    ? `<polygon points="22,23 40,2 58,23" fill="#6d28d9" stroke="#c4b5fd" stroke-width="1.6"/><ellipse cx="40" cy="23" rx="22" ry="4" fill="#5b21b6"/><circle cx="40" cy="14" r="2.5" fill="#fde047"/>`
+    ? `<polygon points="22,23 40,2 58,23" fill="#6d28d9" stroke="#c4b5fd" stroke-width="1.6"/><ellipse cx="40" cy="23" rx="22" ry="4" fill="#5b21b6"/><circle cx="40" cy="14" r="2.4" fill="#fde047"/>`
     : '';
 
-  // Gear
   const gearSvg = eq.gear === 'gear_pad'
-    ? `<g transform="translate(54,54)"><rect x="0" y="2" width="22" height="14" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="1.8"/><line x1="6" y1="7" x2="6" y2="11" stroke="#fff" stroke-width="1.6"/><line x1="4" y1="9" x2="8" y2="9" stroke="#fff" stroke-width="1.6"/><circle cx="16" cy="8" r="1.4" fill="#f43f5e"/><circle cx="18" cy="10" r="1.4" fill="#10b981"/></g>`
+    ? `<g transform="translate(54,55)"><rect x="0" y="2" width="22" height="14" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="1.8"/><line x1="6" y1="7" x2="6" y2="11" stroke="#fff" stroke-width="1.6"/><line x1="4" y1="9" x2="8" y2="9" stroke="#fff" stroke-width="1.6"/><circle cx="16" cy="8" r="1.4" fill="#f43f5e"/><circle cx="18" cy="10" r="1.4" fill="#10b981"/></g>`
     : eq.gear === 'gear_phones'
-    ? `<rect x="11" y="30" width="6" height="18" rx="3" fill="#ec4899"/><rect x="63" y="30" width="6" height="18" rx="3" fill="#ec4899"/><path d="M14 31 Q40 4 66 31" fill="none" stroke="#ec4899" stroke-width="2.6"/>`
+    ? `<rect x="11" y="31" width="6" height="18" rx="3" fill="#ec4899"/><rect x="63" y="31" width="6" height="18" rx="3" fill="#ec4899"/><path d="M14 32 Q40 5 66 32" fill="none" stroke="#ec4899" stroke-width="2.5"/>`
     : eq.gear === 'gear_orb'
-    ? `<circle cx="69" cy="18" r="5" fill="#22d3ee" stroke="#fff" stroke-width="1.4"><animate attributeName="cy" values="18;12;18" dur="2s" repeatCount="indefinite"/></circle>`
+    ? `<circle cx="69" cy="19" r="5" fill="#22d3ee" stroke="#fff" stroke-width="1.4"><animate attributeName="cy" values="19;13;19" dur="2s" repeatCount="indefinite"/></circle>`
     : '';
 
   return `<span class="bot-live"><svg width="${size}" height="${size}" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${pal.shell}"/>
+        <stop offset="100%" stop-color="${pal.shade}"/>
+      </linearGradient>
+    </defs>
     ${outfitSvg}
-    ${zodiacShapes[signId] || zodiacShapes.libra}
+    ${zodiacEmblems[signId] || zodiacEmblems.libra}
+    <rect x="16" y="20" width="48" height="42" rx="19" fill="url(#${uid})" stroke="${pal.stroke}" stroke-width="2.4"/>
+    <rect x="22" y="28" width="36" height="27" rx="12" fill="${pal.screen}"/>
+    <circle cx="26" cy="48" r="2.2" fill="${pal.cheek}" opacity="0.55"/>
+    <circle cx="54" cy="48" r="2.2" fill="${pal.cheek}" opacity="0.55"/>
     ${eyesSvg}${mouthSvg}${maskSvg}${hatSvg}${gearSvg}
   </svg></span>`;
 }
 
-/* Animated Zodiac SVG Frame around User Photo Avatar */
 function getZodiacAvatarFrame(){
   const z = ZODIAC_CONSTELLATIONS.find(x => x.id === state.profile.constellation) || ZODIAC_CONSTELLATIONS[6];
   return `<svg class="avatar-frame-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -1434,7 +1825,7 @@ function showBetaTesterUpdateWelcome(){
   playFX('update');
   openModal(`
     <div style="text-align:center;">
-      <svg width="96" height="96" viewBox="0 0 130 130" style="margin-bottom:4px;">
+      <svg width="92" height="92" viewBox="0 0 130 130" style="margin-bottom:4px;">
         <line x1="65" y1="12" x2="65" y2="28" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
         <circle class="robot-antenna" cx="65" cy="10" r="6" fill="#06b6d4" />
         <rect x="26" y="28" width="78" height="72" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
@@ -1445,15 +1836,15 @@ function showBetaTesterUpdateWelcome(){
         <circle class="tear-drop" cx="46" cy="60" r="3.2" fill="#38bdf8" />
         <circle class="tear-drop delay" cx="84" cy="60" r="3.2" fill="#38bdf8" />
       </svg>
-      <span class="beta-pill ok">Bienvenido a la Beta Tester • v${APP_VERSION}</span>
+      <span class="beta-pill ok">Bienvenido a la Beta Tester · v${APP_VERSION}</span>
       <h3 style="margin:8px 0 6px;">Lo sentimos, cerramos tu sesión por actualización</h3>
-      <p class="muted" style="font-size:0.82rem;margin-bottom:10px;">Estrenas 12 compañeros zodiacales, tienda de accesorios, 10 preguntas por curso y diseño cristalino. Inicia sesión de nuevo para continuar.</p>
+      <p class="muted" style="font-size:0.83rem;margin-bottom:10px;">Sabemos que por el momento es un poco molesto cerrar tu sesión, pero lo hacemos cada vez que lanzamos actualizaciones para aplicar parches de seguridad y mejoras limpias. Por favor crea o ingresa tu usuario y contraseña local para continuar.</p>
       <div class="alert-box info" style="text-align:left;font-size:0.78rem;">
-        <b>Recomendación opcional:</b> Si deseas estrenar esta versión sin caché ni historial de chats antiguos, puedes limpiar solo el historial temporal sin borrar tus cursos aprobados.
+        <b>Novedades v${APP_VERSION}:</b> Nuevo ícono oficial, compañero zodiacal rediseñado (sorpresa al eclosionar), cursos completos a fondo y aviso transparente de funciones en desarrollo.
       </div>
       <div style="display:grid;gap:8px;">
         <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="clearOptionalHistory()">Limpiar historial temporal (Opcional)</button>
-        <button class="btn btn-primary" onclick="closeModal()">Continuar a la Pantalla de Inicio</button>
+        <button class="btn btn-primary" onclick="closeModal();go('auth',null,false);">Crear / Ingresar Usuario y Contraseña Local</button>
       </div>
     </div>
   `);
@@ -1541,7 +1932,7 @@ function renderTopBar(){
     };
     left.innerHTML = `<button class="icon-btn" onclick="goBack()" aria-label="Atrás">${ICONS.back}</button><div class="brand-title">${esc(titles[currentView.view]||'Volver')}</div>`;
   } else {
-    left.innerHTML = `${getTutorSVG(38)}<div style="min-width:0;">
+    left.innerHTML = `${getBrandLogoHTML(38)}<div style="min-width:0;">
       <div class="brand-title">Maroh Rēsen <span class="beta-pill">v${APP_VERSION}</span> <span class="beta-pill warn">${ICONS.coin} ${state.profile.credits||0}</span></div>
       <div class="brand-sub">${esc(shortName())} (${esc(academyHandle())}) · ${state.profile.xp} XP</div>
     </div>`;
@@ -1701,7 +2092,7 @@ function renderWelcome(){
       <div class="welcome-hero-orbit">
         <div class="welcome-orbit-glow"></div>
         <div class="welcome-orbit-ring"></div>
-        <div class="float-anim" style="position:relative;z-index:2;">${getTutorSVG(94)}</div>
+        <div class="float-anim" style="position:relative;z-index:2;">${state.egg.hatched ? getTutorSVG(94) : getBrandLogoHTML(84)}</div>
       </div>
       <div class="constellation-box">
         <div class="between" style="position:relative;z-index:2;margin-bottom:2px;">
@@ -1730,54 +2121,30 @@ function renderWelcome(){
 /* 2. AUTH (SHA-256 + GOOGLE OAUTH + OTP) */
 function renderAuth(){
   const savedUser = state.auth.username || state.profile.nickname || '';
+  const hasGoogleOAuth = Boolean((state.security.googleClientId || '').trim() && /^https?:$/i.test(window.location.protocol) && !isAndroidWebView());
   return `
   <div style="padding:20px 16px 60px;">
     <div class="between" style="margin-bottom:14px;">
-      <div class="row">${getTutorSVG(48)}<div><h2 style="font-size:1.15rem;">Acceso Blindado</h2><div class="muted" style="font-size:0.78rem;">SHA-256 Local · Google OAuth · LFPDPPP</div></div></div>
+      <div class="row">${getBrandLogoHTML(44)}<div><h2 style="font-size:1.15rem;">Acceso Local Seguro</h2><div class="muted" style="font-size:0.78rem;">Primero crea o ingresa tu usuario y contraseña (SHA-256)</div></div></div>
       <button class="btn btn-secondary btn-sm" onclick="promptExitApp()">${ICONS.exit} Salir</button>
     </div>
 
     <div class="segment">
-      <button class="seg-btn ${authTab==='login'?'active':''}" onclick="authTab='login';render()">Iniciar Sesión</button>
-      <button class="seg-btn ${authTab==='register'?'active':''}" onclick="authTab='register';render()">Crear Cuenta</button>
+      <button class="seg-btn ${authTab==='register'?'active':''}" onclick="authTab='register';render()">Crear Usuario Local</button>
+      <button class="seg-btn ${authTab==='login'?'active':''}" onclick="authTab='login';render()">Ya tengo cuenta</button>
     </div>
 
     <div class="card">
-      <div style="display:grid;gap:8px;margin-bottom:12px;">
-        <button type="button" class="btn btn-google" onclick="initiateRealGoogleSignIn()">
-          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-          <span>${state.auth.provider==='google' && state.auth.email ? 'Conectar Google: ' + esc(state.auth.email) : 'Continuar con Google'}</span>
-        </button>
-        <button type="button" class="btn btn-fb" onclick="initiateFacebookSignIn()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z"/></svg>
-          <span>${state.auth.provider==='facebook' && state.auth.email ? 'Conectar Facebook: ' + esc(state.auth.email) : 'Continuar con Facebook'}</span>
-        </button>
-      </div>
-
-      <div style="text-align:center;font-size:0.74rem;color:var(--muted);margin-bottom:10px;">— O ACCESO CON BÓVEDA LOCAL —</div>
-
-      <div class="segment" style="margin-bottom:12px;">
-        <button class="seg-btn ${authChannel==='email'?'active':''}" onclick="authChannel='email';render()">Correo / Usuario</button>
-        <button class="seg-btn ${authChannel==='phone'?'active':''}" onclick="authChannel='phone';render()">Teléfono + OTP</button>
-      </div>
-
       ${authTab==='register' ? `
       <div class="grid-2">
-        <div class="field"><label>Nombre o Alias *</label><input class="input" id="authRegName" value="${esc(state.profile.name)}" placeholder="Ej. Marco"></div>
-        <div class="field"><label>@Academyname *</label><input class="input" id="authRegHandle" value="${esc(state.profile.nickname)}" placeholder="@usuario_beta"></div>
+        <div class="field"><label>Tu Nombre *</label><input class="input" id="authRegName" value="${esc(state.profile.name)}" placeholder="Ej. Marco"></div>
+        <div class="field"><label>@Usuario local *</label><input class="input" id="authRegHandle" value="${esc(state.profile.nickname)}" placeholder="Ej. mao_beta"></div>
       </div>` : ''}
 
-      ${authChannel==='email' ? `
-      <div class="field"><label>Correo Electrónico o @Usuario *</label><input class="input" id="authUser" value="${esc(savedUser)}" placeholder="correo@ejemplo.com o @usuario" /></div>` : `
       <div class="field">
-        <label>Número de Teléfono (10 dígitos) *</label>
-        <div class="row">
-          <input class="input" id="authPhone" type="tel" value="${esc(state.auth.phone)}" placeholder="9991234567" />
-          <button type="button" class="btn btn-primary btn-sm" onclick="sendLocalOtp()">Código OTP</button>
-        </div>
-        <div class="alert-box info" style="display:${generatedOtp?'block':'none'};margin-top:8px;">Código OTP generado: <b>${esc(generatedOtp||'')}</b></div>
-        <div style="margin-top:8px;"><label>Código OTP (6 dígitos) *</label><input class="input" id="authOtpInp" maxlength="6" inputmode="numeric" placeholder="000000" /></div>
-      </div>`}
+        <label>Correo o @Usuario local *</label>
+        <input class="input" id="authUser" value="${esc(savedUser)}" placeholder="correo@ejemplo.com o @usuario" />
+      </div>
 
       <div class="field">
         <label>Contraseña Segura (8 a 12 caracteres) *</label>
@@ -1804,12 +2171,35 @@ function renderAuth(){
 
       <label class="row" style="font-size:0.82rem;margin-bottom:14px;cursor:pointer;">
         <input type="checkbox" id="authRemember" ${state.auth.rememberSession?'checked':''} style="width:18px;height:18px;accent-color:var(--accent);" />
-        <span>Mantener sesión cifrada activa en este equipo</span>
+        <span>Mantener sesión activa en este dispositivo</span>
       </label>
 
       <button class="btn btn-primary" onclick="submitLocalAuth()">
-        ${authTab==='login' ? 'Desbloquear Sesión SHA-256' : 'Registrar y Cifrar Bóveda Local'} ${ICONS.chevronRight}
+        ${authTab==='login' ? 'Entrar con Usuario Local' : 'Crear Contraseña y Entrar'} ${ICONS.chevronRight}
       </button>
+    </div>
+
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <b style="font-size:0.88rem;">Conexión con Cuentas Externas</b>
+        <span class="beta-pill">Fase Nube</span>
+      </div>
+      <div style="display:grid;gap:8px;">
+        ${hasGoogleOAuth ? `
+          <button type="button" class="btn btn-google" onclick="initiateRealGoogleSignIn()">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Vincular con Google (Cierre automático OAuth)</span>
+          </button>` : `
+          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;justify-content:space-between;opacity:0.85;" onclick="initiateRealGoogleSignIn()">
+            <span>Vincular cuenta de Google</span><span class="beta-pill">Próximamente</span>
+          </button>`}
+        <button type="button" class="btn btn-secondary btn-sm" style="width:100%;justify-content:space-between;opacity:0.75;" onclick="showComingSoonModal('Verificación real por SMS / WhatsApp','El envío real de códigos OTP por mensaje de texto o WhatsApp se activará en la fase en la nube (Firebase). Por ahora usa tu usuario y contraseña local SHA-256.')">
+          <span>Teléfono + Código SMS / WhatsApp</span><span class="beta-pill">Próximamente</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:100%;justify-content:space-between;opacity:0.75;" onclick="showComingSoonModal('Inicio con Facebook','La vinculación automática con Facebook se habilitará junto con el servidor en la nube.')">
+          <span>Continuar con Facebook</span><span class="beta-pill">Próximamente</span>
+        </button>
+      </div>
     </div>
   </div>`;
 }
@@ -1877,30 +2267,44 @@ function isAndroidWebView(){
   return /; wv\)|\bWebView\b/i.test(navigator.userAgent || '') || Boolean(window.Android);
 }
 
+function showComingSoonModal(title, desc){
+  playFX('click');
+  openModal(`
+    <div style="text-align:center;">
+      <div style="color:var(--accent);margin-bottom:8px;">${ICONS.lock}</div>
+      <span class="beta-pill">Próximamente · Beta v4.0</span>
+      <h3 style="margin:8px 0 6px;">${esc(title)}</h3>
+      <p class="muted" style="font-size:0.84rem;margin-bottom:16px;">${esc(desc)}</p>
+      <button class="btn btn-primary" onclick="closeModal()">Entendido</button>
+    </div>
+  `);
+}
+
 function initiateRealGoogleSignIn(){
   playFX('click');
   const clientId = (state.security.googleClientId || '').trim();
   const isHttp = /^https?:$/i.test(window.location.protocol);
   const inWv = isAndroidWebView();
 
+  // Only launch real Google OAuth popup when Client ID + HTTPS exist (auto-closes cleanly after selecting account!)
   if (clientId && isHttp && !inWv && window.google?.accounts?.oauth2) {
     try {
       const tc = window.google.accounts.oauth2.initTokenClient({
         client_id: clientId, scope: 'openid email profile', prompt: 'select_account',
-        callback: async (r) => { if (r?.access_token) await finalizeRealGoogleToken(r.access_token); else showRobotError('No se completó el acceso con Google.'); }
+        callback: async (r) => {
+          if (r?.access_token) await finalizeRealGoogleToken(r.access_token);
+          else showRobotError('No se completó la autorización con Google.');
+        }
       });
       tc.requestAccessToken({ prompt: 'select_account' });
       return;
     } catch(e){ logAppError('google_oauth', e.message); }
   }
 
-  openModal(`
-    <h3 style="margin-bottom:6px;">Vincular Cuenta de Google</h3>
-    ${inWv ? `<div class="alert-box" style="font-size:0.78rem;"><b>Entorno Android WebView detectado:</b> Google bloquea OAuth directo dentro de WebViews embebidos (<code>403 disallowed_useragent</code>). Puedes abrir en Chrome externo o vincular de forma guiada sin salir de la app.<br><button type="button" class="btn btn-secondary btn-sm" style="margin-top:6px;width:100%;" onclick="window.open('${APP_URL}','_system')">Abrir en Chrome / Custom Tabs ↗</button></div>` : `<p class="muted" style="font-size:0.8rem;margin-bottom:10px;">Vincula tu cuenta de Google sin salir de la app (si tienes OAuth Client ID configurado en ClickMaster en HTTPS, usará el selector oficial automático).</p>`}
-    <div class="field"><label>Correo de Google (@gmail.com) *</label><input class="input" id="gRealEmail" type="email" value="${esc(state.auth.email)}" placeholder="tu.cuenta@gmail.com" /></div>
-    <div class="field"><label>Nombre de tu perfil Google *</label><input class="input" id="gRealName" value="${esc(state.profile.name)}" placeholder="Ej. Marco Novelo" /></div>
-    <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="verifyAndConnectGoogle()">Vincular Google</button></div>
-  `);
+  showComingSoonModal(
+    'Vinculación Automática con Google',
+    'Para que la ventana de Google se cierre sola y sincronice tu cuenta automáticamente, primero conectaremos Firebase / Google OAuth Client ID (en ClickMaster). Mientras tanto, tu acceso local con usuario y contraseña funciona al 100%.'
+  );
 }
 
 async function finalizeRealGoogleToken(accessToken){
@@ -1910,53 +2314,18 @@ async function finalizeRealGoogleToken(accessToken){
     const info = await res.json();
     state.auth.loggedIn = true; state.auth.provider = 'google'; state.auth.email = info.email || '';
     state.auth.googleSub = info.sub || ''; state.auth.username = (info.email||'usuario').split('@')[0];
-    state.auth.passHash = await sha256Hex('GOOGLE_SUB_' + (info.sub || info.email));
+    state.auth.passHash = state.auth.passHash || await sha256Hex('GOOGLE_SUB_' + (info.sub || info.email));
     state.auth.rememberSession = true;
     if (info.name) state.profile.name = info.name;
     if (!state.profile.nickname) state.profile.nickname = state.auth.username.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,18);
     if (info.picture) state.profile.avatarImg = info.picture;
     sessionStorage.setItem(SESSION_KEY, '1'); saveState(); closeModal(); playFX('ok');
-    showToast('Cuenta Google conectada.'); go(state.onboarded ? 'home' : 'onboarding', null, false);
+    showToast('Cuenta Google conectada automáticamente.'); go(state.onboarded ? 'home' : 'onboarding', null, false);
   } catch(e){ showRobotError('No se pudo leer el perfil de Google. Revisa tu conexión.'); }
 }
 
-async function verifyAndConnectGoogle(){
-  const em = (document.getElementById('gRealEmail')?.value || '').trim().toLowerCase();
-  const nm = (document.getElementById('gRealName')?.value || '').trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || nm.length < 2) { showRobotError('Ingresa un correo válido y tu nombre.'); return; }
-  state.auth.loggedIn = true; state.auth.provider = 'google'; state.auth.email = em;
-  state.auth.username = em.split('@')[0]; state.auth.passHash = await sha256Hex('GOOGLE_VERIFIED_' + em);
-  state.auth.rememberSession = true; state.profile.name = nm;
-  if (!state.profile.nickname) state.profile.nickname = state.auth.username.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,18);
-  sessionStorage.setItem(SESSION_KEY, '1'); saveState(); closeModal(); playFX('ok');
-  showToast('Cuenta Google vinculada.'); go(state.onboarded ? 'home' : 'onboarding', null, false);
-}
-
 function initiateFacebookSignIn(){
-  playFX('click');
-  const fbAppId = (state.security.facebookAppId || '').trim();
-  const isHttp = /^https?:$/i.test(window.location.protocol);
-  openModal(`
-    <h3 style="margin-bottom:6px;">Vincular Cuenta de Facebook</h3>
-    <div class="alert-box info" style="font-size:0.78rem;">
-      <b>Seguridad Meta OAuth:</b> Facebook Login requiere dominio HTTPS con URI de redirección autorizada y nunca expone el App Secret en el cliente. ${fbAppId && isHttp ? `App ID activo: <code>${esc(fbAppId)}</code>.` : 'En modo local/Beta puedes vincular tus datos de perfil de forma guiada y cifrada con SHA-256.'}
-    </div>
-    <div class="field"><label>Nombre de perfil en Facebook *</label><input class="input" id="fbRealName" value="${esc(state.profile.name)}" placeholder="Ej. Marco Novelo" /></div>
-    <div class="field"><label>Correo o usuario asociado a Facebook *</label><input class="input" id="fbRealEmail" type="email" value="${esc(state.auth.email)}" placeholder="correo@ejemplo.com" /></div>
-    <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-fb" onclick="verifyAndConnectFacebook()">Vincular Facebook</button></div>
-  `);
-}
-
-async function verifyAndConnectFacebook(){
-  const nm = (document.getElementById('fbRealName')?.value || '').trim();
-  const em = (document.getElementById('fbRealEmail')?.value || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || nm.length < 2) { showRobotError('Ingresa tu nombre y correo válido de Facebook.'); return; }
-  state.auth.loggedIn = true; state.auth.provider = 'facebook'; state.auth.email = em;
-  state.auth.username = em.split('@')[0]; state.auth.passHash = await sha256Hex('FB_VERIFIED_' + em);
-  state.auth.rememberSession = true; state.profile.name = nm;
-  if (!state.profile.nickname) state.profile.nickname = state.auth.username.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,18);
-  sessionStorage.setItem(SESSION_KEY, '1'); saveState(); closeModal(); playFX('ok');
-  showToast('Cuenta Facebook vinculada.'); go(state.onboarded ? 'home' : 'onboarding', null, false);
+  showComingSoonModal('Vinculación con Facebook', 'Esta función se habilitará en la fase en la nube junto con la conexión oficial de Meta.');
 }
 
 /* 3. ONBOARDING */
@@ -2081,7 +2450,7 @@ function renderRobotWorkshop(){
       ` : `
         <div style="position:relative;width:126px;height:126px;margin:4px auto 8px;display:grid;place-items:center;z-index:2;">
           <div class="birth-ring" style="border-color:${t.color};"></div>
-          <div class="birth-anim">${getTutorSVG(106)}</div>
+          <div class="birth-anim">${getTutorSVG(106, null, null, true)}</div>
         </div>
         <h2 style="position:relative;z-index:2;color:#67e8f9;">${esc(t.name)}</h2>
         <div style="font-size:0.78rem;color:#cbd5e1;position:relative;z-index:2;">Diseño Zodiacal ${esc(z.name)} · Modo ${esc(t.style)}</div>
@@ -2111,9 +2480,15 @@ function renderRobotWorkshop(){
     </div>
 
     <div class="field">
-      <label>Acabado del Cuerpo</label>
-      <div class="grid-3">
-        ${[['neon','Neón'],['crystal','Cristal'],['obsidian','Obsidiana']].map(([k,lbl])=>`<button type="button" class="level-opt ${state.egg.finish===k?'active':''}" onclick="state.egg.finish='${k}';saveState();render();playFX('click')">${ICONS.spark}<span>${lbl}</span></button>`).join('')}
+      <label>Acabado del Cuerpo (Cambia el diseño completo)</label>
+      <div class="chip-wrap">
+        ${[
+          ['pearl','Blanco Perla','#f8fafc'],
+          ['sky','Cielo Ciber','#38bdf8'],
+          ['lavender','Lavanda','#c084fc'],
+          ['gold','Oro Solar','#fde047'],
+          ['obsidian','Obsidiana','#1e293b']
+        ].map(([k,lbl,sw])=>`<button type="button" class="chip ${state.egg.finish===k?'selected':''}" onclick="state.egg.finish='${k}';saveState();render();playFX('click')"><span style="width:13px;height:13px;border-radius:50%;background:${sw};border:1px solid var(--border);display:inline-block;"></span>${lbl}</button>`).join('')}
       </div>
     </div>
 
@@ -2181,7 +2556,7 @@ function renderShop(){
   ];
   return `
   <div class="card" style="text-align:center;">
-    <div style="margin:4px auto 8px;">${getTutorSVG(108)}</div>
+    <div style="margin:4px auto 8px;">${getTutorSVG(108, null, null, true)}</div>
     <h3>${esc(state.tutor.name)} · Vista Previa</h3>
     <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:rgba(245,158,11,0.16);color:var(--warn);font-weight:800;">
       ${ICONS.coin} Saldo actual: ${credits} Créditos
@@ -2198,7 +2573,7 @@ function renderShop(){
         return `
         <div class="shop-card ${isEq?'equipped':''}">
           <div>
-            <div style="margin:2px auto 6px;">${getTutorSVG(60, null, { ...eq, [it.cat]: it.id })}</div>
+            <div style="margin:2px auto 6px;">${getTutorSVG(60, null, { ...eq, [it.cat]: it.id }, true)}</div>
             <div style="font-weight:800;font-size:0.86rem;">${esc(it.name)}</div>
             <div class="muted" style="font-size:0.72rem;margin-top:2px;">${esc(it.desc)}</div>
           </div>
@@ -2515,7 +2890,7 @@ const DEFAULT_HTML_CODE = `<!DOCTYPE html>
   </style>
 </head>
 <body>
-  <h1>¡Mi App HTML v3.5.0!</h1>
+  <h1>¡Mi App HTML v3.6.0!</h1>
   <p>Edita este código y pruébalo al instante.</p>
   <button onclick="alert('Compilado con éxito')">Probar Botón</button>
 </body>
@@ -2714,51 +3089,25 @@ async function sendChat(){
 
 /* 10. SOCIAL HUB */
 function renderSocialHub(){
+  const share = buildFriendShareLink();
   return `
-  <div class="card">
-    <div class="between" style="margin-bottom:8px;">
-      <h3 style="font-size:1.02rem;">Red ${esc(academyHandle())}</h3>
-      <div class="row">
-        <button class="btn btn-secondary btn-sm" onclick="go('friends')">${ICONS.users} Aliados (${state.friends.length})</button>
-        <button class="btn btn-primary btn-sm" onclick="go('inbox')">${ICONS.chat} Chat</button>
-      </div>
+  <div class="coming-soon-card">
+    <div style="color:var(--accent);margin-bottom:8px;">${ICONS.lock}</div>
+    <span class="beta-pill warn">Próximamente · Beta en la Nube</span>
+    <h2 style="font-size:1.2rem;margin:10px 0 6px;">Red @Academyname y Mensajería en Vivo</h2>
+    <p class="muted" style="font-size:0.84rem;margin-bottom:14px;">Estamos conectando los servidores en la nube para que las solicitudes de amistad, notificaciones, mensajes directos y regalos de accesorios lleguen en tiempo real entre teléfonos distintos.</p>
+    <div class="card-soft" style="text-align:left;font-size:0.8rem;margin-bottom:14px;display:grid;gap:6px;">
+      <div class="between"><span>Solicitudes de amistad en tiempo real</span><span class="beta-pill">Próximamente</span></div>
+      <div class="between"><span>Chat directo entre Beta Testers</span><span class="beta-pill">Próximamente</span></div>
+      <div class="between"><span>Regalar accesorios de la Tienda a amigos</span><span class="beta-pill">Próximamente</span></div>
     </div>
-    <div class="field" style="margin-bottom:8px;"><input class="input" id="socialSearchInp" placeholder="Buscar aliados por @Academyname..." oninput="filterSocialFriends(this.value)" /></div>
-    <div id="socialQuickFriends">
-      ${state.friends.slice(0,3).map(f=>`<div class="card-soft between" style="margin-bottom:6px;padding:8px 12px;"><div><b>@${esc(f.u)}</b> <span class="muted" style="font-size:0.76rem;">(${esc(f.n)} · ${f.xp||0} XP)</span></div><button class="btn btn-primary btn-sm" onclick="activeFriendChat='${esc(f.u)}';go('inbox')">Mensaje</button></div>`).join('')}
-    </div>
-  </div>
-  <div class="card">
-    <h3 style="font-size:0.95rem;margin-bottom:8px;">Publicar Logro o Duda</h3>
-    <div class="row" style="margin-bottom:8px;">
-      <div class="row" style="gap:6px;">
-        <button type="button" class="chip ${selectedPostType==='Logro'?'selected':''}" onclick="selectedPostType='Logro';render();playFX('click')">${ICONS.trophy} Logro</button>
-        <button type="button" class="chip ${selectedPostType==='Duda'?'selected':''}" onclick="selectedPostType='Duda';render();playFX('click')">${ICONS.info} Duda</button>
-      </div>
-      <input class="input" id="postTextInp" placeholder="Comparte tu avance o duda..." />
-    </div>
-    <button class="btn btn-primary btn-sm" style="width:100%;" onclick="publishSocialPost()">Publicar (+25 Créditos)</button>
-  </div>
-  <div>${state.posts.map(p=>`<div class="card"><div class="between" style="margin-bottom:6px;"><div class="row"><b>${esc(p.author)}</b><span class="beta-pill ${p.type==='Logro'?'warn':''}">${esc(p.type)}</span></div><span class="muted" style="font-size:0.74rem;">${esc(p.time)}</span></div><p style="font-size:0.88rem;margin-bottom:8px;">${esc(p.text)}</p><button class="btn btn-secondary btn-sm" onclick="likeSocialPost(${p.id})">Impulsar (${p.likes})</button></div>`).join('')}</div>`;
+    <p class="muted" style="font-size:0.78rem;margin-bottom:8px;">Tu identificador ya está reservado localmente: <b style="color:var(--accent);">${esc(academyHandle())}</b></p>
+    <a class="btn btn-primary btn-sm" style="width:100%;text-decoration:none;" href="https://wa.me/?text=${encodeURIComponent('Estoy probando la Beta de Academia Maroh Rēsen (' + APP_URL + ') con mi usuario ' + academyHandle())}" target="_blank" rel="noopener">Invitar Beta Testers por WhatsApp ↗</a>
+  </div>`;
 }
-function filterSocialFriends(q){
-  const term = q.toLowerCase().trim(), box = document.getElementById('socialQuickFriends'); if (!box) return;
-  const list = state.friends.filter(f => f.u.toLowerCase().includes(term) || f.n.toLowerCase().includes(term));
-  box.innerHTML = list.length ? list.map(f=>`<div class="card-soft between" style="margin-bottom:6px;padding:8px 12px;"><div><b>@${esc(f.u)}</b></div><button class="btn btn-primary btn-sm" onclick="activeFriendChat='${esc(f.u)}';go('inbox')">Mensaje</button></div>`).join('') : '<div class="muted">Sin coincidencias.</div>';
-}
-function publishSocialPost(){
-  const inp = document.getElementById('postTextInp'), txt = inp?.value.trim(); if (!txt) return;
-  state.posts.unshift({ id:Date.now(), author:academyHandle(), type:selectedPostType||'Logro', text:txt, likes:1, time:'Ahora' });
-  awardCredits(25, 35); playFX('ok'); showToast('Publicado (+25 Créditos)'); render();
-}
-function likeSocialPost(id){ const p = state.posts.find(x => x.id === id); if (p) { p.likes += 1; saveState(); playFX('click'); render(); } }
-
-/* 11. PROFILE (TRANSPARENT PENCIL + ZODIAC FRAME + AI-STYLE PHOTO FILTERS) */
-function buildFriendShareLink(){
-  const payload = { n: shortName(), u: state.profile.nickname || state.auth.username || 'BetaUser', xp: state.profile.xp, b: state.badges.length, pct: Math.round((state.progress.completedLessons.length / Math.max(1,getAllLessons().length)) * 100) };
-  const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-  return { code, url: `${APP_URL}?friend=${encodeURIComponent(code)}` };
-}
+function filterSocialFriends(){}
+function publishSocialPost(){}
+function likeSocialPost(){}
 
 function renderProfile(){
   const p = state.profile;
@@ -2825,8 +3174,12 @@ function openCropper(mode, img){
     <p class="muted" style="font-size:0.76rem;">Arrastra tu foto, ajusta zoom y elige el filtro visual integrado.</p>
     <div class="crop-stage" id="cropStage"><canvas id="cropCanvas" width="320" height="220"></canvas><div class="${mode==='avatar'?'crop-mask-circle':'crop-mask-banner'}"></div></div>
     <div class="field"><label>Zoom</label><input type="range" min="1" max="3" step="0.05" value="1" style="width:100%;" oninput="cropCtx.scale=+this.value;drawCrop()"></div>
-    <div class="field"><label>Estilo Visual (Filtro sobre tu foto)</label>
+    <div class="field"><label>Estilo Visual (Filtro local)</label>
       <div class="chip-wrap">${PHOTO_FILTERS.map(f=>`<button type="button" class="chip ${cropCtx.filter===f.id?'selected':''}" onclick="cropCtx.filter='${f.id}';document.querySelectorAll('#modalBox .chip').forEach(b=>b.classList.remove('selected'));this.classList.add('selected');drawCrop();">${esc(f.name)}</button>`).join('')}</div>
+    </div>
+    <div class="card-soft between" style="margin-bottom:12px;padding:9px 12px;font-size:0.78rem;">
+      <span><b>Avatar 3D IA desde tu foto</b><div class="muted" style="font-size:0.72rem;">Requiere servidor generativo en la nube</div></span>
+      <span class="beta-pill">Próximamente</span>
     </div>
     <div class="grid-2"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveCropped()">Aplicar y Guardar</button></div>
   `);
@@ -2892,47 +3245,10 @@ function saveCropped(){
   saveState(); closeModal(); render(); playFX('ok'); showToast('Foto procesada en versión estilizada y guardada.');
 }
 
-function renderFriends(){
-  const share = buildFriendShareLink();
-  return `
-  <div class="card">
-    <h3 style="margin-bottom:6px;">Tu Código @Academyname: ${esc(academyHandle())}</h3>
-    <div class="card-soft selectable" style="font-family:monospace;font-size:0.72rem;word-break:break-all;margin-bottom:10px;">${esc(share.code)}</div>
-    <div class="grid-2">
-      <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="navigator.clipboard?.writeText('${esc(share.url)}');playFX('ok');showToast('Enlace copiado.');">Copiar Link</button>
-      <a class="btn btn-primary btn-sm" style="width:100%;text-decoration:none;" href="https://wa.me/?text=${encodeURIComponent('Únete a Academia Maroh Rēsen: '+share.url)}" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-  </div>
-  <div class="card"><h3 style="margin-bottom:6px;">Agregar Aliado</h3><div class="row"><input class="input" id="friendCodeInp" placeholder="@Academyname o código"><button class="btn btn-primary btn-sm" onclick="addFriendFromInput()">Agregar</button></div></div>
-  <div class="ui-group">${state.friends.map((f,i)=>`<div class="ui-item"><div class="ui-ico" style="border-radius:50%;font-weight:800;">${esc((f.n||'A').slice(0,2).toUpperCase())}</div><div class="ui-text"><div class="ui-title">${esc(f.n)} <span class="muted">@${esc(f.u)}</span></div><div class="ui-sub">Avance: ${f.pct||0}% · ${f.xp||0} XP</div></div><button class="btn btn-primary btn-sm" onclick="activeFriendChat='${esc(f.u)}';go('inbox')">Chat</button><button class="icon-btn" style="width:32px;height:32px;" onclick="state.friends.splice(${i},1);saveState();render();">✕</button></div>`).join('')}</div>`;
-}
-function addFriendFromInput(){
-  const raw = document.getElementById('friendCodeInp')?.value.trim(); if (!raw) return;
-  let f = null;
-  try { let code = raw; const m = code.match(/friend=([^&]+)/); if (m) code = decodeURIComponent(m[1]); const obj = JSON.parse(decodeURIComponent(escape(atob(code)))); if (obj?.u) f = obj; } catch(e){}
-  if (!f) { const cl = raw.replace(/^@/,'').replace(/[^a-zA-Z0-9_]/g,''); if (cl.length >= 3) f = { n:cl, u:cl, xp:100, b:1, pct:20 }; }
-  if (!f) { showRobotError('Código o @Academyname no válido.'); return; }
-  if (state.friends.some(x => x.u.toLowerCase() === f.u.toLowerCase())) { showToast('@'+f.u+' ya está conectado.'); return; }
-  state.friends.unshift(f); saveState(); playFX('msg'); showToast('@'+f.u+' agregado.'); render();
-}
-function renderInbox(){
-  state.messages.forEach(m => { if (m.from !== 'me') m.read = true; }); saveState(); updateBadgesUI();
-  if (!state.friends.length) return `<div class="card" style="text-align:center;"><h3>Bandeja Vacía</h3><p class="muted" style="margin:8px 0;">Agrega un aliado primero.</p><button class="btn btn-primary" onclick="go('friends')">Agregar Aliado</button></div>`;
-  if (!activeFriendChat || !state.friends.some(f => f.u === activeFriendChat)) activeFriendChat = state.friends[0].u;
-  const thread = state.messages.filter(m => (m.from === activeFriendChat && m.to === 'me') || (m.from === 'me' && m.to === activeFriendChat));
-  return `<div class="chip-wrap" style="margin-bottom:10px;">${state.friends.map(f=>`<button class="chip ${f.u===activeFriendChat?'selected':''}" onclick="activeFriendChat='${esc(f.u)}';render()">@${esc(f.u)}</button>`).join('')}</div>
-  <div class="card" style="display:flex;flex-direction:column;height:56dvh;">
-    <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px;"><b>@${esc(activeFriendChat)}</b><span class="beta-pill ok">Conectado</span></div>
-    <div class="chat-box chat-surface-${esc(state.settings.chatBg||'default')}">${thread.map(m=>`<div class="bubble ${m.from==='me'?'user':'ai'}"><div>${esc(m.text)}</div><div style="font-size:0.68rem;opacity:0.7;margin-top:3px;text-align:right;">${esc(m.time)}</div></div>`).join('')}</div>
-    <form class="row" onsubmit="event.preventDefault();sendFriendMessage();" style="margin-top:8px;"><input class="input" id="friendMsgInp" placeholder="Escribe un mensaje..." autocomplete="off"><button class="btn btn-primary btn-sm" type="submit">Enviar</button></form>
-  </div>`;
-}
-function sendFriendMessage(){
-  const inp = document.getElementById('friendMsgInp'), txt = inp?.value.trim(); if (!txt || !activeFriendChat) return;
-  inp.value = '';
-  state.messages.push({ id:'m_'+Date.now(), from:'me', to:activeFriendChat, text:txt, time:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}), read:true });
-  playFX('msg'); saveState(); render();
-}
+function renderFriends(){ return renderSocialHub(); }
+function addFriendFromInput(){}
+function renderInbox(){ return renderSocialHub(); }
+function sendFriendMessage(){}
 
 /* 12. AUDIT, BADGES, SETTINGS, HISTORY, ABOUT, DONATIONS, PRIVACY & CLICKMASTER */
 function renderAudit(){

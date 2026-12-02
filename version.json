@@ -1,13 +1,12 @@
 {
-  "webVersion": "3.5.0",
-  "apkVersion": "1.3.0",
+  "webVersion": "3.6.0",
+  "apkVersion": "1.4.0",
   "releaseDate": "2026-12-02",
   "apkUrl": "",
   "notes": [
-    "Fondo de galaxia fluido y constelación zodiacal con efecto cristal transparente",
-    "12 diseños animados únicos para el compañero IA (uno por cada signo zodiacal)",
-    "Tienda de accesorios con créditos ganados en cursos + filtros visuales en foto de perfil",
-    "Cursos ampliados a 10 preguntas reales + Examen Completo + chat IA empático",
-    "Botón Atrás corregido (aviso con Bloquear y Salir), historial de actualizaciones y ClickMaster con auditorías y reporte anónimo JSON"
+    "Ícono oficial fijo de Academia Maroh Rēsen + rediseño amigable del Compañero IA sin cuernos y con 5 acabados visibles",
+    "Compañero IA sorpresa oculto dentro del Huevo hasta eclosionar",
+    "Cursos completos ampliados con guías paso a paso, ejemplos reales en México y 6 preguntas por lección",
+    "Acceso local primero (usuario y contraseña SHA-256), cierre de sesión con aviso transparente y funciones de nube marcadas como Próximamente"
   ]
 }
