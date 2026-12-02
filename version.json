@@ -1,0 +1,12 @@
+{
+  "webVersion": "3.0.0",
+  "apkVersion": "1.0.0",
+  "releaseDate": "2026-12-02",
+  "apkUrl": "",
+  "notes": [
+    "Nueva interfaz v3.0 con Modo Claro/Oscuro y Ajustes completos",
+    "Recortador con zoom para foto de perfil y banner",
+    "Cursos en 3 niveles (Facebook, WhatsApp, HTML, Ventas y Psicología) con exámenes rotativos",
+    "Tutor Nexo contextual, gráficas SVG, medallas reales y bloqueo de zoom accidental"
+  ]
+}
