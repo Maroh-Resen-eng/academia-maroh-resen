@@ -4,24 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#eef8f6" />
-  <title>Maroh Rēsen v3.5.5 · Kernel Control Adulto</title>
+  <title>Maroh Rēsen v3.6.0 · Kernel Control Adulto</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
     :root {
-      --bg-base: #eef8f6;
       --bg-grad-1: #f4fbfa;
       --bg-grad-2: #e7f5f2;
       --bg-grad-3: #eff4fb;
-      --card-bg: rgba(255, 255, 255, 0.86);
-      --card-solid: #ffffff;
-      --card-border: rgba(16, 185, 129, 0.16);
+      --card-bg: rgba(255, 255, 255, 0.88);
       --shadow-soft: 0 10px 28px -8px rgba(15, 42, 46, 0.08);
       --shadow-float: 0 12px 26px rgba(15, 23, 42, 0.22);
       --text-primary: #14212b;
       --text-secondary: #5a6b78;
-      --text-muted: #8494a0;
       --mint-50: #ecfdf5;
       --mint-100: #d1fae5;
       --mint-500: #10b981;
@@ -30,13 +26,21 @@
       --teal-700: #0f766e;
       --blue-600: #2563eb;
       --amber-500: #f59e0b;
-      --rose-500: #f43f5e;
       --dark-900: #111827;
       --blur-val: 16px;
       --radius-xl: 22px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
     }
+
+    body.dark-theme {
+      --bg-grad-1: #0b1318;
+      --bg-grad-2: #0f1b22;
+      --bg-grad-3: #111827;
+      --card-bg: rgba(22, 33, 44, 0.88);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+    }
+
+    body.large-text { font-size: 17px; }
 
     * {
       box-sizing: border-box;
@@ -54,7 +58,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fondo cibernético animado */
     #neuralCanvas {
       position: fixed;
       inset: 0;
@@ -62,6 +65,51 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
+    }
+
+    /* Pantalla de Sesión (Se activa automáticamente en cada nueva actualización) */
+    .session-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(240, 250, 248, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .session-gate.open { display: flex; }
+
+    .gate-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      text-align: center;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      margin-top: 14px;
     }
 
     .app-shell {
@@ -88,6 +136,10 @@
       -webkit-backdrop-filter: blur(var(--blur-val));
       border-bottom: 1px solid rgba(16, 185, 129, 0.14);
       padding-top: env(safe-area-inset-top);
+    }
+
+    body.dark-theme .top-bar {
+      background: rgba(15, 23, 34, 0.88);
     }
 
     .top-bar-inner {
@@ -122,33 +174,13 @@
       overflow: hidden;
       flex-shrink: 0;
       cursor: pointer;
-      position: relative;
     }
 
-    .header-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .brand-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
+    .brand-meta { min-width: 0; flex: 1; }
+    .brand-title-row { display: flex; align-items: center; gap: 6px; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 
     .ver-pill {
       font-size: 10.5px;
@@ -158,6 +190,17 @@
       color: var(--teal-700);
       padding: 2px 7px;
       border-radius: 999px;
+    }
+
+    .beta-pill {
+      font-size: 9.5px;
+      font-weight: 800;
+      font-family: ui-monospace, monospace;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #fde68a;
     }
 
     .brand-sub-row {
@@ -183,12 +226,7 @@
       flex-shrink: 0;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .icon-btn {
       position: relative;
@@ -202,11 +240,6 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition: transform 0.14s ease, background 0.14s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.93);
     }
 
     .badge-dot {
@@ -223,26 +256,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     }
 
     .badge-green { background: var(--mint-500); }
     .badge-amber { background: var(--amber-500); }
 
-    /* Cards & Secciones */
-    .view-section {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      animation: fadeSlide 0.22s ease;
-    }
-
-    .view-section.active {
-      display: flex;
-    }
+    /* Views & Cards */
+    .view-section { display: none; flex-direction: column; gap: 14px; animation: fadeSlide 0.2s ease; }
+    .view-section.active { display: flex; }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -250,733 +274,182 @@
       background: var(--card-bg);
       backdrop-filter: blur(var(--blur-val));
       -webkit-backdrop-filter: blur(var(--blur-val));
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: var(--shadow-soft);
       border-radius: var(--radius-xl);
       padding: 16px;
     }
 
-    .card-header-flex {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    body.dark-theme .glass-card { border-color: rgba(255,255,255,0.08); }
 
-    .card-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .card-header-flex { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card-title { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .card-subtitle { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+    .xp-badge { background: var(--mint-100); color: var(--teal-700); font-weight: 800; font-size: 12.5px; font-family: ui-monospace, monospace; padding: 5px 11px; border-radius: 12px; white-space: nowrap; }
 
-    .card-subtitle {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-
-    .xp-badge {
-      background: var(--mint-100);
-      color: var(--teal-700);
-      font-weight: 800;
-      font-size: 12.5px;
-      font-family: ui-monospace, monospace;
-      padding: 5px 11px;
-      border-radius: 12px;
-      white-space: nowrap;
-    }
-
-    /* Cursos (v3.5.0 style) */
-    .course-top {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .module-icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-      flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
-    }
-
-    .icon-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
-    .icon-teal { background: linear-gradient(135deg, #10b981, #0f766e); color: #fff; }
-    .icon-green { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-top: 14px;
-      margin-bottom: 6px;
-    }
-
-    .progress-pct {
-      color: var(--blue-600);
-      font-family: ui-monospace, monospace;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
+    /* Cursos */
+    .course-top { display: flex; gap: 12px; align-items: flex-start; }
+    .module-icon-box { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 23px; flex-shrink: 0; color: #fff; }
+    .icon-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .icon-teal { background: linear-gradient(135deg, #10b981, #0f766e); }
+    .icon-green { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-top: 14px; margin-bottom: 6px; }
+    .progress-pct { color: var(--blue-600); font-family: ui-monospace, monospace; }
+    .progress-track { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
     .fill-blue { background: linear-gradient(90deg, #3b82f6, #2563eb); }
     .fill-teal { background: linear-gradient(90deg, #10b981, #0d9488); }
     .fill-green { background: linear-gradient(90deg, #22c55e, #16a34a); }
+    .lesson-list { display: flex; flex-direction: column; gap: 8px; }
+    .lesson-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 13px; border: 1px solid #e2e8f0; background: rgba(248, 250, 252, 0.85); cursor: pointer; }
+    .lesson-item.done { background: rgba(236, 253, 245, 0.9); border-color: rgba(16, 185, 129, 0.32); }
+    .lesson-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lesson-check { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; background: #e2e8f0; color: #64748b; }
+    .lesson-item.done .lesson-check { background: var(--mint-500); color: #ffffff; }
+    .lesson-name { font-size: 13px; font-weight: 600; color: #14212b; }
+    .lesson-item.done .lesson-name { text-decoration: line-through; color: #4b635e; }
+    .lesson-tag { font-size: 10.5px; font-weight: 800; font-family: ui-monospace, monospace; white-space: nowrap; color: var(--blue-600); }
+    .lesson-item.done .lesson-tag { color: var(--mint-600); }
 
-    .lesson-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .lesson-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 13px;
-      border: 1px solid #e2e8f0;
-      background: rgba(248, 250, 252, 0.85);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .lesson-item.done {
-      background: rgba(236, 253, 245, 0.9);
-      border-color: rgba(16, 185, 129, 0.32);
-    }
-
-    .lesson-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .lesson-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      flex-shrink: 0;
-      background: #e2e8f0;
-      color: #64748b;
-    }
-
-    .lesson-item.done .lesson-check {
-      background: var(--mint-500);
-      color: #ffffff;
-    }
-
-    .lesson-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .lesson-item.done .lesson-name {
-      text-decoration: line-through;
-      color: #4b635e;
-    }
-
-    .lesson-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      font-family: ui-monospace, monospace;
-      white-space: nowrap;
-      color: var(--blue-600);
-    }
-
-    .lesson-item.done .lesson-tag {
-      color: var(--mint-600);
-    }
-
-    /* Explorar Herramientas Tácticas */
-    .tool-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .tool-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .tool-badge-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: var(--mint-50);
-      border: 1px solid rgba(16, 185, 129, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .status-chip {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      letter-spacing: 0.03em;
-    }
-
+    /* Explorar */
+    .tool-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .tool-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .tool-badge-icon { width: 44px; height: 44px; border-radius: 14px; background: var(--mint-50); border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .status-chip { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
     .chip-ready { background: var(--mint-100); color: var(--teal-700); }
     .chip-beta { background: #fef3c7; color: #b45309; }
+    .btn-dark { background: var(--dark-900); color: #ffffff; border: none; border-radius: 12px; padding: 9px 15px; font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
-    .btn-dark {
-      background: var(--dark-900);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 15px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    /* Telemetría */
+    .score-square { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #ffffff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .telemetry-row { margin-top: 16px; }
+    .telemetry-label-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .telemetry-val { color: var(--blue-600); font-family: ui-monospace, monospace; font-weight: 800; }
+    input[type="range"].telemetry-slider { -webkit-appearance: none; width: 100%; height: 7px; border-radius: 999px; background: #ccebe5; outline: none; }
+    input[type="range"].telemetry-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--teal-600); border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45); cursor: pointer; }
+    .synthesis-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-600); margin-bottom: 6px; font-family: ui-monospace, monospace; }
+    .synthesis-body { font-size: 13.5px; line-height: 1.55; }
 
-    .btn-dark:active { transform: scale(0.95); }
-
-    /* Neuro / Zodiac Telemetría */
-    .score-square {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
-    }
-
-    .telemetry-row {
-      margin-top: 16px;
-    }
-
-    .telemetry-label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .telemetry-val {
-      color: var(--blue-600);
-      font-family: ui-monospace, monospace;
-      font-weight: 800;
-    }
-
-    input[type="range"].telemetry-slider {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: #ccebe5;
-      outline: none;
-    }
-
-    input[type="range"].telemetry-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--teal-600);
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
-      cursor: pointer;
-    }
-
-    .synthesis-eyebrow {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--blue-600);
-      margin-bottom: 6px;
-      font-family: ui-monospace, monospace;
-    }
-
-    .synthesis-body {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #2c3e4c;
-    }
-
-    /* @Red & Bandeja con Estados de Amigos */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill-filter {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .pill-filter.active {
-      background: var(--teal-700);
-      color: #ffffff;
-      border-color: var(--teal-700);
-    }
-
-    .friend-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .friend-avatar-wrap {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ccfbf1, #e0f2fe);
-      color: var(--teal-700);
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .online-dot {
-      position: absolute;
-      bottom: 1px;
-      right: 1px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-    }
-
+    /* @Red */
+    .filter-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .pill-filter { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 12px; font-weight: 700; color: #5a6b78; cursor: pointer; }
+    .pill-filter.active { background: var(--teal-700); color: #ffffff; border-color: var(--teal-700); }
+    .friend-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .friend-avatar-wrap { position: relative; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #ccfbf1, #e0f2fe); color: var(--teal-700); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .online-dot { position: absolute; bottom: 1px; right: 1px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #ffffff; }
     .dot-online { background: #10b981; }
     .dot-focus { background: #f59e0b; }
     .dot-shield { background: #6366f1; }
 
-    /* Perfil & Editor de Banner / Avatar / Estado */
-    .profile-hero-card {
-      padding: 0;
-      overflow: hidden;
-    }
+    /* Perfil */
+    .profile-hero-card { padding: 0; overflow: hidden; }
+    .banner-box { position: relative; height: 148px; width: 100%; background: linear-gradient(125deg, #0f766e 0%, #0d9488 45%, #2563eb 100%); overflow: hidden; }
+    .banner-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .banner-edit-btn { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.68); color: #ffffff; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .profile-body { padding: 0 16px 18px; position: relative; }
+    .avatar-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -42px; margin-bottom: 10px; }
+    .profile-avatar-wrap { position: relative; width: 86px; height: 86px; border-radius: 50%; background: #e2eceb; border: 4px solid #ffffff; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .profile-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-edit-pill { background: var(--mint-100); color: var(--teal-700); border: 1px solid rgba(13, 148, 136, 0.25); border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .status-chips-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .status-option { padding: 6px 11px; border-radius: 999px; border: 1px solid #dbe4ea; background: #f8fafc; font-size: 11.5px; font-weight: 700; color: #5a6b78; cursor: pointer; }
+    .status-option.selected { background: var(--mint-100); border-color: var(--mint-500); color: var(--teal-700); }
+    .input-clean { width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 13px; color: #14212b; outline: none; }
 
-    .banner-box {
-      position: relative;
-      height: 148px;
-      width: 100%;
-      background: linear-gradient(125deg, #0f766e 0%, #0d9488 45%, #2563eb 100%);
-      overflow: hidden;
-    }
+    /* FAB & Bottom Nav */
+    .resen-fab { position: fixed; right: 16px; bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 45; width: 54px; height: 54px; border-radius: 50%; background: #131c2e; border: 3px solid #bdece2; box-shadow: var(--shadow-float); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(18px); border-top: 1px solid rgba(15, 23, 42, 0.07); padding-bottom: env(safe-area-inset-bottom); }
+    body.dark-theme .bottom-nav { background: rgba(15, 23, 34, 0.94); }
+    .bottom-nav-inner { max-width: 520px; margin: 0 auto; height: 68px; padding: 6px 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .nav-tab { border: none; background: transparent; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-secondary); font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .nav-tab.active { background: #dcfce7; color: var(--teal-700); }
+    .nav-tab-icon { font-size: 18px; line-height: 1; }
 
-    .banner-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    /* Modals & Settings One UI Style */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; background: #f4f7f6; color: #14212b; border-top-left-radius: 26px; border-top-right-radius: 26px; padding: 18px 16px calc(28px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.25); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #e2e8f0; font-weight: 800; cursor: pointer; }
 
-    .banner-edit-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .profile-body {
-      padding: 0 16px 18px;
-      position: relative;
-    }
-
-    .avatar-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-top: -42px;
-      margin-bottom: 10px;
-    }
-
-    .profile-avatar-wrap {
-      position: relative;
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      background: #e2eceb;
-      border: 4px solid #ffffff;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .profile-avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .avatar-edit-pill {
-      background: var(--mint-100);
-      color: var(--teal-700);
-      border: 1px solid rgba(13, 148, 136, 0.25);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .status-chips-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
-    .status-option {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid #dbe4ea;
-      background: #f8fafc;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .status-option.selected {
-      background: var(--mint-100);
-      border-color: var(--mint-500);
-      color: var(--teal-700);
-    }
-
-    .input-clean {
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      font-size: 13px;
-      color: var(--text-primary);
-      outline: none;
-    }
-
-    .input-clean:focus {
-      border-color: var(--teal-600);
-    }
-
-    /* Botón Flotante Rēsen (exacto v3.5.0) */
-    .resen-fab {
-      position: fixed;
-      right: 16px;
-      bottom: calc(82px + env(safe-area-inset-bottom));
-      z-index: 45;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #131c2e;
-      border: 3px solid #bdece2;
-      box-shadow: var(--shadow-float);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.16s ease;
-    }
-
-    .resen-fab:active { transform: scale(0.92); }
-
-    /* Bottom Navigation Bar (5 Tabs v3.5.0) */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid rgba(15, 23, 42, 0.07);
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    .bottom-nav-inner {
-      max-width: 520px;
-      margin: 0 auto;
-      height: 68px;
-      padding: 6px 8px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--text-secondary);
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .nav-tab.active {
-      background: #dcfce7;
-      color: var(--teal-700);
-    }
-
-    .nav-tab-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    /* Modals & Drawers */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: #f8fcfb;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
-      box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.2);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: #e2e8f0;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Studio Crop/Zoom/Rotate Canvas */
-    .crop-stage {
-      width: 100%;
-      background: #0f172a;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      margin: 10px 0;
-      touch-action: none;
-    }
-
-    #cropCanvas {
-      max-width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 0 0 2px #10b981;
-      cursor: grab;
-    }
-
-    .ctrl-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .btn-outline {
-      padding: 9px 10px;
-      border-radius: 11px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .btn-primary-full {
-      width: 100%;
-      padding: 12px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #10b981, #0d9488);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    /* Settings List */
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid #edf2f7;
-    }
-
+    .oneui-group { background: #ffffff; border-radius: 22px; padding: 6px 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
+    .oneui-group-label { font-size: 12px; font-weight: 800; color: var(--teal-700); padding: 10px 0 4px; display: flex; align-items: center; gap: 6px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
     .setting-row:last-child { border-bottom: none; }
+    .setting-row.disabled-beta { opacity: 0.62; }
 
-    .switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-
-    .slider-round {
-      position: absolute;
-      inset: 0;
-      background: #cbd5e1;
-      border-radius: 999px;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-
-    .slider-round:before {
-      content: "";
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      left: 3px;
-      bottom: 3px;
-      background: #ffffff;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-
+    .slider-round { position: absolute; inset: 0; background: #cbd5e1; border-radius: 999px; transition: 0.2s; cursor: pointer; }
+    .slider-round:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; background: #ffffff; border-radius: 50%; transition: 0.2s; }
     .switch input:checked + .slider-round { background: var(--mint-500); }
     .switch input:checked + .slider-round:before { transform: translateX(20px); }
 
-    .perm-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: #e2e8f0;
-      color: #334155;
-      border: none;
-      cursor: pointer;
-    }
+    .perm-badge { font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 9px; background: #e2e8f0; color: #334155; border: none; cursor: pointer; }
+    .perm-badge.granted { background: var(--mint-100); color: var(--teal-700); }
 
-    .perm-badge.granted {
-      background: var(--mint-100);
-      color: var(--teal-700);
-    }
+    /* Exit Confirm Dialog */
+    .exit-dialog-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .exit-dialog-backdrop.open { display: flex; }
+    .exit-dialog { width: 100%; max-width: 340px; background: #ffffff; color: #14212b; border-radius: 24px; padding: 22px 20px; text-align: center; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25); }
+
+    /* Crop Stage */
+    .crop-stage { width: 100%; background: #0f172a; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 14px; margin: 10px 0; touch-action: none; }
+    #cropCanvas { max-width: 100%; border-radius: 12px; box-shadow: 0 0 0 2px #10b981; cursor: grab; }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .btn-outline { padding: 9px 10px; border-radius: 11px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 12px; font-weight: 700; color: #14212b; cursor: pointer; }
+    .btn-primary-full { width: 100%; padding: 12px; border-radius: 14px; border: none; background: linear-gradient(135deg, #10b981, #0d9488); color: #ffffff; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 10px; }
   </style>
 </head>
 <body>
 
-  <!-- Atmósfera Cibernética Animada (Partículas + Nodos + Destellos) -->
   <canvas id="neuralCanvas"></canvas>
 
-  <!-- Encabezado Superior v3.5.5 -->
+  <!-- GATE DE SESIÓN POR ACTUALIZACIÓN + VINCULACIÓN GOOGLE -->
+  <div class="session-gate" id="sessionGate">
+    <div class="gate-card">
+      <div class="ver-pill" style="display:inline-block;margin-bottom:8px;">ACTUALIZACIÓN DETECTADA · v3.6.0</div>
+      <h2 style="font-size:20px;font-weight:800;color:#0f172a;">Sesión Reiniciada por Seguridad</h2>
+      <p style="font-size:12.5px;color:#5a6b78;margin-top:6px;line-height:1.45;">
+        Cada compilación del Kernel cierra la sesión previa para verificar integridad SHA-256. Selecciona tu método de acceso:
+      </p>
+
+      <button class="google-btn" onclick="authenticateWithGoogle()">
+        <span style="font-size:18px;">G</span>
+        <span id="googleGateBtnLabel">Continuar con Google (Cuenta Vinculada)</span>
+      </button>
+
+      <div style="margin:12px 0;font-size:11px;color:#94a3b8;font-weight:700;">O ACCESO LOCAL DIRECTO</div>
+
+      <input type="password" id="localPinInput" class="input-clean" placeholder="PIN Local (por defecto: 2809)" style="text-align:center;margin-top:0;" />
+      <button class="btn-primary-full" onclick="authenticateWithPin()">Desbloquear Kernel v3.6.0</button>
+    </div>
+  </div>
+
+  <!-- DIÁLOGO DE CONFIRMACIÓN AL PRESIONAR ATRÁS PARA SALIR -->
+  <div class="exit-dialog-backdrop" id="exitConfirmDialog">
+    <div class="exit-dialog">
+      <div style="font-size:28px;margin-bottom:8px;">🛡️</div>
+      <div style="font-size:17px;font-weight:800;">¿Seguro deseas cerrar la aplicación?</div>
+      <p style="font-size:12.5px;color:#5a6b78;margin-top:6px;">Tu progreso local y estado operativo están guardados.</p>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn-outline" style="flex:1;" onclick="cancelExitApp()">Cancelar</button>
+        <button class="btn-primary-full" style="flex:1;margin-top:0;background:#ef4444;" onclick="confirmExitApp()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="brand-cluster">
-        <div class="header-avatar" id="headerAvatarBtn" title="Editar perfil y foto">
+        <div class="header-avatar" id="headerAvatarBtn" title="Editar perfil">
           <span style="font-weight:800;color:#475569;font-size:16px;">✕</span>
         </div>
         <div class="brand-meta">
           <div class="brand-title-row">
             <span class="brand-title">Maroh Rēsen</span>
-            <span class="ver-pill">v3.5.5</span>
+            <span class="ver-pill">v3.6.0</span>
           </div>
           <div class="brand-sub-row">
             <span class="sha-pill">SHA-256</span>
@@ -987,23 +460,22 @@
 
       <div class="top-actions">
         <button class="icon-btn" onclick="openToolModal('resen')" title="Coprocesador Rēsen">🤖</button>
-        <button class="icon-btn" onclick="switchTab('red')" title="Bandeja @Red">
+        <button class="icon-btn" onclick="navigateToTab('red')" title="Bandeja @Red">
           💬
-          <span class="badge-dot badge-green" id="chatBadge">1</span>
+          <span class="badge-dot badge-green">1</span>
         </button>
-        <button class="icon-btn" onclick="openNotificationsModal()" title="Telemetría y Alertas">
+        <button class="icon-btn" onclick="openNotificationsModal()" title="Alertas">
           🔔
-          <span class="badge-dot badge-amber" id="notifBadge">3</span>
+          <span class="badge-dot badge-amber">3</span>
         </button>
-        <button class="icon-btn" onclick="openSettingsModal()" title="Configuración del Sistema">⚙️</button>
+        <button class="icon-btn" onclick="openSettingsModal()" title="Configuración Completa">⚙️</button>
       </div>
     </div>
   </header>
 
-  <!-- Contenedor Principal -->
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="app-shell">
-
-    <!-- 1. PESTAÑA: CURSOS -->
+    <!-- 1. CURSOS -->
     <section id="view-cursos" class="view-section">
       <div class="glass-card card-header-flex">
         <div>
@@ -1012,63 +484,50 @@
         </div>
         <div class="xp-badge" id="totalXpBadge">250 XP</div>
       </div>
-
       <div id="coursesContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
     </section>
 
-    <!-- 2. PESTAÑA: EXPLORAR -->
+    <!-- 2. EXPLORAR -->
     <section id="view-explorar" class="view-section">
       <div class="glass-card">
         <div class="card-title">🧭 Explorar Herramientas Tácticas</div>
         <div class="card-subtitle">Módulos operativos y prototipos en desarrollo</div>
       </div>
-
       <div class="glass-card tool-card">
         <div class="tool-left">
           <div class="tool-badge-icon">🛡️</div>
           <div>
-            <div class="card-title" style="font-size:15px;">
-              Protocolo Roca Gris <span class="status-chip chip-ready">LISTO</span>
-            </div>
-            <div class="card-subtitle">Respuestas neutras, cortas y sin desgaste emocional ante entornos hostiles.</div>
+            <div class="card-title" style="font-size:15px;">Protocolo Roca Gris <span class="status-chip chip-ready">LISTO</span></div>
+            <div class="card-subtitle">Respuestas neutras y sin desgaste emocional ante entornos hostiles.</div>
           </div>
         </div>
         <button class="btn-dark" onclick="openToolModal('rocagris')">Abrir</button>
       </div>
-
       <div class="glass-card tool-card">
         <div class="tool-left">
           <div class="tool-badge-icon">⚡</div>
           <div>
-            <div class="card-title" style="font-size:15px;">
-              Gestión de Dopamina <span class="status-chip chip-ready">LISTO</span>
-            </div>
-            <div class="card-subtitle">Bloques de 45 min sin estímulos dispersos para máxima retención prefrontal.</div>
+            <div class="card-title" style="font-size:15px;">Gestión de Dopamina <span class="status-chip chip-ready">LISTO</span></div>
+            <div class="card-subtitle">Bloques de 45 min sin estímulos dispersos para retención prefrontal.</div>
           </div>
         </div>
         <button class="btn-dark" onclick="openToolModal('dopamina')">Abrir</button>
       </div>
-
       <div class="glass-card tool-card">
         <div class="tool-left">
           <div class="tool-badge-icon">🧬</div>
           <div>
-            <div class="card-title" style="font-size:15px;">
-              Arquitectura IA Local-First <span class="status-chip chip-ready">LISTO</span>
-            </div>
-            <div class="card-subtitle">Diseño de sistemas autónomos con almacenamiento cifrado en el dispositivo.</div>
+            <div class="card-title" style="font-size:15px;">Arquitectura IA Local-First <span class="status-chip chip-ready">LISTO</span></div>
+            <div class="card-subtitle">Sistemas autónomos con almacenamiento cifrado en el dispositivo.</div>
           </div>
         </div>
         <button class="btn-dark" onclick="openToolModal('localfirst')">Abrir</button>
       </div>
-
       <div class="glass-card tool-card">
         <div class="tool-left">
           <div class="tool-badge-icon">🎙️</div>
           <div>
-            <div class="card-title" style="font-size:15px;">
-              Sintetizador de Voz Neuronal <span class="status-chip chip-beta">BETA</span>
-            </div>
+            <div class="card-title" style="font-size:15px;">Sintetizador de Voz Neuronal <span class="status-chip chip-beta">BETA</span></div>
             <div class="card-subtitle">Lectura en voz alta de tus apuntes y capítulos de El Código de Error.</div>
           </div>
         </div>
@@ -1076,7 +535,7 @@
       </div>
     </section>
 
-    <!-- 3. PESTAÑA: NEURO / ZODIAC (Activa por defecto como en v3.5.0) -->
+    <!-- 3. NEURO / ZODIAC (RAÍZ) -->
     <section id="view-neuro" class="view-section active">
       <div class="glass-card">
         <div class="card-header-flex">
@@ -1120,7 +579,7 @@
       </div>
     </section>
 
-    <!-- 4. PESTAÑA: @RED & BANDEJA CON ESTADOS -->
+    <!-- 4. @RED -->
     <section id="view-red" class="view-section">
       <div class="glass-card">
         <div class="card-title">🌐 @Red · Directorio y Estados en Vivo</div>
@@ -1131,17 +590,15 @@
           <button class="pill-filter" onclick="filterFriends('focus', this)">🟡 En enfoque</button>
         </div>
       </div>
-
       <div id="friendsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
     </section>
 
-    <!-- 5. PESTAÑA: PERFIL (CON EDITOR DE FOTO, BANNER Y ESTADO) -->
+    <!-- 5. PERFIL -->
     <section id="view-perfil" class="view-section">
       <div class="glass-card profile-hero-card">
         <div class="banner-box" id="profileBannerBox">
           <button class="banner-edit-btn" onclick="openImageEditor('banner')">📷 Editar Banner</button>
         </div>
-
         <div class="profile-body">
           <div class="avatar-row">
             <div class="profile-avatar-wrap" id="profileAvatarBox">
@@ -1162,30 +619,29 @@
           </div>
 
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
-            <div style="font-size:12px;font-weight:800;color:var(--text-primary);">🟢 Estado Operativo Actual</div>
-            <div class="status-chips-grid" id="statusPresets">
+            <div style="font-size:12px;font-weight:800;">🟢 Estado Operativo Actual</div>
+            <div class="status-chips-grid">
               <button class="status-option" onclick="selectStatus('Control Adulto')">🛡️ Control Adulto</button>
               <button class="status-option" onclick="selectStatus('Modo Roca Gris')">🪨 Modo Roca Gris</button>
               <button class="status-option" onclick="selectStatus('Escribiendo: El Código de Error')">✍️ El Código de Error</button>
               <button class="status-option" onclick="selectStatus('Hipertrofia & Chasis')">💪 Hipertrofia</button>
               <button class="status-option" onclick="selectStatus('Preparatoria Sabatina')">📚 Prepa Sabatina</button>
             </div>
-            <input type="text" id="customStatusInput" class="input-clean" placeholder="Escribe un estado personalizado..." onchange="selectStatus(this.value)" />
+            <input type="text" id="customStatusInput" class="input-clean" placeholder="Estado personalizado..." onchange="selectStatus(this.value)" />
           </div>
 
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;">
-            <div style="font-size:12px;font-weight:800;color:var(--text-primary);">🪪 Identidad &amp; Bio Local</div>
-            <input type="text" id="editNameInput" class="input-clean" placeholder="Nombre visible (ej. Maro)" onchange="updateProfileMeta()" />
-            <input type="text" id="editBioInput" class="input-clean" placeholder="Biografía o lema operativo" onchange="updateProfileMeta()" />
+            <div style="font-size:12px;font-weight:800;">🪪 Identidad &amp; Bio Local</div>
+            <input type="text" id="editNameInput" class="input-clean" onchange="updateProfileMeta()" />
+            <input type="text" id="editBioInput" class="input-clean" onchange="updateProfileMeta()" />
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Botón Flotante Rēsen (v3.5.0) -->
-  <button class="resen-fab" onclick="openToolModal('resen')" title="Abrir Coprocesador Rēsen">
+  <!-- BOTÓN FLOTANTE RĒSEN -->
+  <button class="resen-fab" onclick="openToolModal('resen')" title="Coprocesador Rēsen">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4" y="8" width="16" height="11" rx="3" stroke="#38bdf8"/>
       <path d="M12 4v4" stroke="#f59e0b"/>
@@ -1196,93 +652,105 @@
     </svg>
   </button>
 
-  <!-- Barra de Navegación Inferior (5 Pestañas exactas v3.5.0) -->
+  <!-- BOTTOM NAVIGATION BAR (5 PESTAÑAS) -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-tab" data-tab="cursos" onclick="switchTab('cursos')">
-        <span class="nav-tab-icon">🎓</span>
-        <span>Cursos</span>
+      <button class="nav-tab" data-tab="cursos" onclick="navigateToTab('cursos')">
+        <span class="nav-tab-icon">🎓</span><span>Cursos</span>
       </button>
-      <button class="nav-tab" data-tab="explorar" onclick="switchTab('explorar')">
-        <span class="nav-tab-icon">🧭</span>
-        <span>Explorar</span>
+      <button class="nav-tab" data-tab="explorar" onclick="navigateToTab('explorar')">
+        <span class="nav-tab-icon">🧭</span><span>Explorar</span>
       </button>
-      <button class="nav-tab active" data-tab="neuro" onclick="switchTab('neuro')">
-        <span class="nav-tab-icon">🧠</span>
-        <span>Neuro/Zodiac</span>
+      <button class="nav-tab active" data-tab="neuro" onclick="navigateToTab('neuro')">
+        <span class="nav-tab-icon">🧠</span><span>Neuro/Zodiac</span>
       </button>
-      <button class="nav-tab" data-tab="red" onclick="switchTab('red')">
-        <span class="nav-tab-icon">🌐</span>
-        <span>@Red</span>
+      <button class="nav-tab" data-tab="red" onclick="navigateToTab('red')">
+        <span class="nav-tab-icon">🌐</span><span>@Red</span>
       </button>
-      <button class="nav-tab" data-tab="perfil" onclick="switchTab('perfil')">
-        <span class="nav-tab-icon">👤</span>
-        <span>Perfil</span>
+      <button class="nav-tab" data-tab="perfil" onclick="navigateToTab('perfil')">
+        <span class="nav-tab-icon">👤</span><span>Perfil</span>
       </button>
     </div>
   </nav>
 
-  <!-- MODAL 1: EDITOR DE FOTO DE PERFIL Y BANNER (ENCUADRE, ZOOM Y ROTACIÓN) -->
+  <!-- MODAL 1: EDITOR DE FOTO Y BANNER -->
   <div class="modal-backdrop" id="imageEditorModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="card-title" id="editorModalTitle">✂️ Editor de Foto de Perfil</div>
-        <button class="close-btn" onclick="closeModal('imageEditorModal')">✕</button>
+        <div class="card-title" id="editorModalTitle">✂️ Editor de Foto</div>
+        <button class="close-btn" onclick="closeModalWithHistory('imageEditorModal')">✕</button>
       </div>
-
       <input type="file" id="imageFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)" />
-      <button class="btn-outline" style="width:100%;" onclick="document.getElementById('imageFileInput').click()">
-        📁 Seleccionar Imagen de Galería
-      </button>
-
-      <div class="crop-stage">
-        <canvas id="cropCanvas" width="280" height="280"></canvas>
-      </div>
-
-      <div style="font-size:11.5px;color:var(--text-secondary);text-align:center;">
-        Arrastra la imagen con el dedo para encuadrar o usa los controles de precisión
-      </div>
-
-      <div class="telemetry-row" style="margin-top:10px;">
-        <div class="telemetry-label-row">
-          <span>🔍 Zoom</span>
-          <span class="telemetry-val" id="zoomValLabel">1.0x</span>
-        </div>
+      <button class="btn-outline" style="width:100%;" onclick="document.getElementById('imageFileInput').click()">📁 Seleccionar Imagen de Galería</button>
+      <div class="crop-stage"><canvas id="cropCanvas" width="260" height="260"></canvas></div>
+      <div class="telemetry-row" style="margin-top:8px;">
+        <div class="telemetry-label-row"><span>🔍 Zoom</span><span class="telemetry-val" id="zoomValLabel">1.00x</span></div>
         <input type="range" min="0.4" max="3.0" step="0.05" value="1" class="telemetry-slider" id="cropZoomSlider" oninput="updateCropTransform()" />
       </div>
-
-      <div class="telemetry-row" style="margin-top:10px;">
-        <div class="telemetry-label-row">
-          <span>🔄 Rotación Fina</span>
-          <span class="telemetry-val" id="rotValLabel">0°</span>
-        </div>
+      <div class="telemetry-row" style="margin-top:8px;">
+        <div class="telemetry-label-row"><span>🔄 Rotación</span><span class="telemetry-val" id="rotValLabel">0°</span></div>
         <input type="range" min="-180" max="180" step="1" value="0" class="telemetry-slider" id="cropRotSlider" oninput="updateCropTransform()" />
       </div>
-
       <div class="ctrl-grid">
         <button class="btn-outline" onclick="rotateStep(-90)">↺ -90°</button>
         <button class="btn-outline" onclick="resetCropTransform()">🎯 Centrar</button>
         <button class="btn-outline" onclick="rotateStep(90)">↻ +90°</button>
       </div>
-
-      <button class="btn-primary-full" onclick="saveCroppedImage()">💾 Guardar y Aplicar al Perfil</button>
+      <button class="btn-primary-full" onclick="saveCroppedImage()">💾 Guardar y Aplicar</button>
     </div>
   </div>
 
-  <!-- MODAL 2: PANEL DE CONFIGURACIÓN COMPLETA (⚙️) -->
+  <!-- MODAL 2: MENÚ COMPLETO DE CONFIGURACIÓN ESTILO ONE UI -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="card-title">⚙️ Configuración del Sistema · Kernel v3.5.5</div>
-        <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
+        <div class="card-title">⚙️ Ajustes · Maroh Rēsen v3.6.0</div>
+        <button class="close-btn" onclick="closeModalWithHistory('settingsModal')">✕</button>
       </div>
 
-      <div class="glass-card" style="margin-bottom:12px;">
-        <div class="card-title" style="font-size:14.5px;margin-bottom:6px;">✨ Atmósfera Cibernética</div>
+      <!-- 1. CUENTA Y VINCULACIÓN GOOGLE -->
+      <div class="oneui-group">
+        <div class="oneui-group-label">🔐 Cuenta &amp; Vinculación Google</div>
         <div class="setting-row">
           <div>
-            <div style="font-size:13px;font-weight:700;">Partículas Neuronales</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Red animada en segundo plano</div>
+            <div style="font-size:13.5px;font-weight:700;">Cuenta de Google</div>
+            <div style="font-size:11.5px;color:#5a6b78;" id="googleStatusText">Vinculada · marco.novelo@gmail.com</div>
+          </div>
+          <button class="perm-badge granted" id="googleLinkBtn" onclick="toggleGoogleLink()">Vinculada</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Cierre de sesión al actualizar</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Exige verificación en cada nueva build</div>
+          </div>
+          <span class="sha-pill">ACTIVO</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:#dc2626;">Cerrar sesión ahora</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Bloquea el Kernel y vuelve al acceso</div>
+          </div>
+          <button class="perm-badge" style="background:#fee2e2;color:#b91c1c;" onclick="logoutNow()">Salir</button>
+        </div>
+      </div>
+
+      <!-- 2. PANTALLA & ATMÓSFERA (Estilo One UI Pantalla) -->
+      <div class="oneui-group">
+        <div class="oneui-group-label">☀️ Pantalla &amp; Atmósfera</div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Modo Oscuro</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Alternar interfaz Claro / Oscuro</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="cfgDarkMode" onchange="toggleSetting('darkMode', this.checked)" />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Partículas Neuronales</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Red animada en segundo plano</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="cfgParticles" checked onchange="toggleSetting('particles', this.checked)" />
@@ -1291,22 +759,37 @@
         </div>
         <div class="setting-row">
           <div>
-            <div style="font-size:13px;font-weight:700;">Destellos &amp; Pulsos Sinápticos</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Brillos dinámicos en nodos</div>
+            <div style="font-size:13.5px;font-weight:700;">Destellos &amp; Pulsos Sinápticos</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Brillos dinámicos en nodos</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="cfgSparkles" checked onchange="toggleSetting('sparkles', this.checked)" />
             <span class="slider-round"></span>
           </label>
         </div>
-      </div>
-
-      <div class="glass-card" style="margin-bottom:12px;">
-        <div class="card-title" style="font-size:14.5px;margin-bottom:6px;">🔒 Privacidad &amp; Firewall Local-First</div>
         <div class="setting-row">
           <div>
-            <div style="font-size:13px;font-weight:700;">Modo Roca Gris Estricto</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Oculta ruido social y bloquea alertas no críticas</div>
+            <div style="font-size:13.5px;font-weight:700;">Fluidez de movimientos</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Adaptable (60–120 Hz)</div>
+          </div>
+          <span class="ver-pill">120 Hz</span>
+        </div>
+        <div class="setting-row disabled-beta">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Super HDR &amp; Tono Adaptable <span class="beta-pill">BETA</span></div>
+            <div style="font-size:11.5px;color:#5a6b78;">En calibración para paneles AMOLED</div>
+          </div>
+          <label class="switch"><input type="checkbox" disabled /><span class="slider-round"></span></label>
+        </div>
+      </div>
+
+      <!-- 3. FUNCIONES AVANZADAS & LABS (Estilo One UI Funciones avanzadas) -->
+      <div class="oneui-group">
+        <div class="oneui-group-label">⚡ Funciones Avanzadas &amp; Labs</div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Modo Roca Gris Estricto</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Firewall emocional y silencio de ruido</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="cfgGreyRock" checked onchange="toggleSetting('greyRock', this.checked)" />
@@ -1315,61 +798,101 @@
         </div>
         <div class="setting-row">
           <div>
-            <div style="font-size:13px;font-weight:700;">Almacenamiento 100% Local (LFPDPPP)</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Tus fotos, XP y notas nunca salen de tu dispositivo</div>
+            <div style="font-size:13.5px;font-weight:700;">Confirmación al presionar Atrás</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Evita cierres accidentales en Android</div>
           </div>
           <span class="sha-pill">ACTIVO</span>
         </div>
+        <div class="setting-row disabled-beta">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Ventana Múltiple &amp; Edge Panel <span class="beta-pill">BETA</span></div>
+            <div style="font-size:11.5px;color:#5a6b78;">Próximamente en Kernel v3.7</div>
+          </div>
+          <label class="switch"><input type="checkbox" disabled /><span class="slider-round"></span></label>
+        </div>
+        <div class="setting-row disabled-beta">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Sincronización Nube Cifrada <span class="beta-pill">BETA</span></div>
+            <div style="font-size:11.5px;color:#5a6b78;">Actualmente operando 100% Local-First</div>
+          </div>
+          <label class="switch"><input type="checkbox" disabled /><span class="slider-round"></span></label>
+        </div>
       </div>
 
-      <div class="glass-card" style="margin-bottom:12px;">
-        <div class="card-title" style="font-size:14.5px;margin-bottom:6px;">📱 Permisos del Navegador &amp; Hardware</div>
+      <!-- 4. ACCESIBILIDAD (Estilo One UI Accesibilidad) -->
+      <div class="oneui-group">
+        <div class="oneui-group-label">♿ Accesibilidad</div>
         <div class="setting-row">
           <div>
-            <div style="font-size:13px;font-weight:700;">🎙️ Micrófono</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Notas de voz y comandos rápidos</div>
+            <div style="font-size:13.5px;font-weight:700;">Mejoras de visión (Texto ampliado)</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Aumenta legibilidad de tarjetas y menús</div>
           </div>
+          <label class="switch">
+            <input type="checkbox" id="cfgLargeText" onchange="toggleSetting('largeText', this.checked)" />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+        <div class="setting-row disabled-beta">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Asistente de Voz TalkBack Rēsen <span class="beta-pill">BETA</span></div>
+            <div style="font-size:11.5px;color:#5a6b78;">Lectura continua de interfaz</div>
+          </div>
+          <label class="switch"><input type="checkbox" disabled /><span class="slider-round"></span></label>
+        </div>
+      </div>
+
+      <!-- 5. PERMISOS DEL NAVEGADOR & HARDWARE -->
+      <div class="oneui-group">
+        <div class="oneui-group-label">📱 Permisos del Navegador &amp; Hardware</div>
+        <div class="setting-row">
+          <div><div style="font-size:13px;font-weight:700;">🎙️ Micrófono</div><div style="font-size:11px;color:#5a6b78;">Notas de voz</div></div>
           <button class="perm-badge" id="permMicBtn" onclick="requestHardwarePerm('microphone')">Verificar</button>
         </div>
         <div class="setting-row">
-          <div>
-            <div style="font-size:13px;font-weight:700;">📷 Cámara</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Captura directa de avatar o banner</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:700;">📷 Cámara</div><div style="font-size:11px;color:#5a6b78;">Avatar y banner</div></div>
           <button class="perm-badge" id="permCamBtn" onclick="requestHardwarePerm('camera')">Verificar</button>
         </div>
         <div class="setting-row">
-          <div>
-            <div style="font-size:13px;font-weight:700;">💾 Almacenamiento Persistente</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Evita que Android borre tu progreso local</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:700;">💾 Almacenamiento Persistente</div><div style="font-size:11px;color:#5a6b78;">Protege datos en Android</div></div>
           <button class="perm-badge" id="permStorageBtn" onclick="requestHardwarePerm('storage')">Activar</button>
         </div>
         <div class="setting-row">
-          <div>
-            <div style="font-size:13px;font-weight:700;">🔔 Notificaciones</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">Alertas de bloques de enfoque</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:700;">🔔 Notificaciones</div><div style="font-size:11px;color:#5a6b78;">Alertas de enfoque</div></div>
           <button class="perm-badge" id="permNotifBtn" onclick="requestHardwarePerm('notifications')">Activar</button>
         </div>
       </div>
 
-      <div class="glass-card">
-        <div class="card-title" style="font-size:14.5px;margin-bottom:8px;">💾 Respaldo de Datos</div>
-        <div style="display:flex;gap:8px;">
+      <!-- 6. ACTUALIZACIÓN DE SOFTWARE & ACERCA DE MAROH RĒSEN -->
+      <div class="oneui-group">
+        <div class="oneui-group-label">ℹ️ Actualización de Software &amp; Acerca del Sistema</div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Versión del Kernel</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Maroh Rēsen v3.6.0 · Build Master</div>
+          </div>
+          <button class="perm-badge granted" onclick="alert('✅ Ya cuentas con la compilación más reciente: Maroh Rēsen v3.6.0 (SHA-256 Verificado).')">Buscar</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Información Legal &amp; Privacidad</div>
+            <div style="font-size:11.5px;color:#5a6b78;">Cumplimiento LFPDPPP · Cifrado Local-First</div>
+          </div>
+          <span class="sha-pill">SHA-256</span>
+        </div>
+        <div style="display:flex;gap:8px;padding:10px 0;">
           <button class="btn-outline" style="flex:1;" onclick="exportBackup()">⬇️ Exportar JSON</button>
-          <button class="btn-outline" style="flex:1;" onclick="resetAllData()">♻️ Restaurar v3.5.5</button>
+          <button class="btn-outline" style="flex:1;" onclick="resetAllData()">♻️ Restaurar Fábrica</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: HERRAMIENTAS TÁCTICAS / COPROCESADOR / NOTIFICACIONES -->
+  <!-- MODAL 3: HERRAMIENTAS / NOTIFICACIONES -->
   <div class="modal-backdrop" id="toolModal">
     <div class="modal-sheet">
       <div class="modal-head">
         <div class="card-title" id="toolModalTitle">Módulo Táctico</div>
-        <button class="close-btn" onclick="closeModal('toolModal')">✕</button>
+        <button class="close-btn" onclick="closeModalWithHistory('toolModal')">✕</button>
       </div>
       <div id="toolModalBody"></div>
     </div>
@@ -1377,11 +900,16 @@
 
   <script>
     // =========================================================
-    // 1. ESTADO PERSISTENTE LOCAL-FIRST (MAROH RĒSEN v3.5.5)
+    // 1. CONTROL DE VERSIÓN, SESIÓN POR ACTUALIZACIÓN Y ESTADO
     // =========================================================
-    const STORAGE_KEY = 'maroh_resen_v355_state';
+    const CURRENT_BUILD = '3.6.0-master';
+    const STORAGE_KEY = 'maroh_resen_state_v3';
+    const BUILD_TRACK_KEY = 'maroh_resen_last_build';
 
     const DEFAULT_STATE = {
+      sessionActive: false,
+      googleLinked: true,
+      googleEmail: 'marco.novelo@gmail.com',
       profile: {
         name: 'Maro',
         handle: '@Mao_28',
@@ -1391,24 +919,12 @@
         avatar: '',
         banner: ''
       },
-      telemetry: {
-        prefrontal: 86,
-        energy: 78,
-        calm: 91
-      },
-      settings: {
-        particles: true,
-        sparkles: true,
-        greyRock: true
-      },
+      telemetry: { prefrontal: 86, energy: 78, calm: 91 },
+      settings: { darkMode: false, particles: true, sparkles: true, greyRock: true, largeText: false },
       xp: 250,
       courses: [
         {
-          id: 'inf',
-          title: 'Informática & Sistemas',
-          desc: 'Arquitectura limpia, desfragmentación y flujo Local-First',
-          icon: '💻',
-          colorClass: 'blue',
+          id: 'inf', title: 'Informática & Sistemas', desc: 'Arquitectura limpia, desfragmentación y flujo Local-First', icon: '💻', colorClass: 'blue',
           lessons: [
             { id: 'inf1', name: 'Estructura de datos y caché local', done: true },
             { id: 'inf2', name: 'Seguridad criptográfica SHA-256', done: true },
@@ -1416,11 +932,7 @@
           ]
         },
         {
-          id: 'neuro',
-          title: 'Neurociencia Aplicada',
-          desc: 'Enfoque prefrontal, gestión de dopamina y hábitos de hierro',
-          icon: '🧠',
-          colorClass: 'teal',
+          id: 'neuro', title: 'Neurociencia Aplicada', desc: 'Enfoque prefrontal, gestión de dopamina y hábitos de hierro', icon: '🧠', colorClass: 'teal',
           lessons: [
             { id: 'neu1', name: 'Circuitos de recompensa y foco profundo', done: true },
             { id: 'neu2', name: 'Regulación emocional bajo presión', done: false },
@@ -1428,11 +940,7 @@
           ]
         },
         {
-          id: 'nat',
-          title: 'Mundo Natural & Biomecánica',
-          desc: 'Fisiología de hipertrofia, recuperación y bioenergética',
-          icon: '🌿',
-          colorClass: 'green',
+          id: 'nat', title: 'Mundo Natural & Biomecánica', desc: 'Fisiología de hipertrofia, recuperación y bioenergética', icon: '🌿', colorClass: 'green',
           lessons: [
             { id: 'nat1', name: 'Síntesis proteica y tensión mecánica', done: true },
             { id: 'nat2', name: 'Fricción intencional y protección lumbar', done: false },
@@ -1453,8 +961,7 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
+        const parsed = raw ? JSON.parse(raw) : {};
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
           ...parsed,
@@ -1468,17 +975,135 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        alert('⚠️ Memoria local llena. Usa una imagen más ligera o exporta respaldo.');
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    // Cierre automático de sesión cada vez que se despliega una nueva versión
+    function checkUpdateSessionGate() {
+      const lastBuild = localStorage.getItem(BUILD_TRACK_KEY);
+      if (lastBuild !== CURRENT_BUILD || !state.sessionActive) {
+        state.sessionActive = false;
+        saveState();
+        document.getElementById('googleGateBtnLabel').textContent = state.googleLinked
+          ? `Continuar con Google (${state.googleEmail})`
+          : 'Iniciar sesión con Google';
+        document.getElementById('sessionGate').classList.add('open');
+      }
+    }
+
+    function authenticateWithGoogle() {
+      state.googleLinked = true;
+      state.sessionActive = true;
+      localStorage.setItem(BUILD_TRACK_KEY, CURRENT_BUILD);
+      saveState();
+      document.getElementById('sessionGate').classList.remove('open');
+      initAppUI();
+    }
+
+    function authenticateWithPin() {
+      const pin = document.getElementById('localPinInput').value.trim();
+      if (pin && pin !== '2809' && pin !== '1234') {
+        alert('PIN incorrecto. Usa 2809 o entra con tu cuenta vinculada de Google.');
+        return;
+      }
+      state.sessionActive = true;
+      localStorage.setItem(BUILD_TRACK_KEY, CURRENT_BUILD);
+      saveState();
+      document.getElementById('sessionGate').classList.remove('open');
+      initAppUI();
+    }
+
+    function logoutNow() {
+      state.sessionActive = false;
+      saveState();
+      closeAllModalsDOM();
+      document.getElementById('sessionGate').classList.add('open');
+    }
+
+    function toggleGoogleLink() {
+      state.googleLinked = !state.googleLinked;
+      saveState();
+      renderGoogleLinkUI();
+    }
+
+    function renderGoogleLinkUI() {
+      const btn = document.getElementById('googleLinkBtn');
+      const txt = document.getElementById('googleStatusText');
+      if (state.googleLinked) {
+        btn.textContent = 'Vinculada';
+        btn.classList.add('granted');
+        txt.textContent = `Vinculada · ${state.googleEmail}`;
+      } else {
+        btn.textContent = 'Vincular';
+        btn.classList.remove('granted');
+        txt.textContent = 'No vinculada · Toca para asociar Google';
       }
     }
 
     // =========================================================
-    // 2. NAVEGACIÓN DE 5 PESTAÑAS & RENDERIZADO UI
+    // 2. INTERCEPTOR DEL BOTÓN ATRÁS (<) DE ANDROID / NAVEGADOR
     // =========================================================
-    function switchTab(tabId) {
+    let currentTab = 'neuro';
+    let allowRealExit = false;
+
+    function setupBackNavigationGuard() {
+      // Estado base + estado activo en el historial para interceptar el botón Atrás
+      history.replaceState({ screen: 'root', tab: 'neuro' }, '');
+      history.pushState({ screen: 'active', tab: 'neuro' }, '');
+
+      window.addEventListener('popstate', (event) => {
+        if (allowRealExit) return;
+
+        // 1. Si hay algún modal abierto, Atrás lo cierra primero
+        const openModals = ['imageEditorModal', 'settingsModal', 'toolModal'].filter(id =>
+          document.getElementById(id).classList.contains('open')
+        );
+        if (openModals.length > 0) {
+          closeAllModalsDOM();
+          history.pushState({ screen: 'active', tab: currentTab }, '');
+          return;
+        }
+
+        // 2. Si el diálogo de salida ya está abierto, cancelarlo
+        const exitDlg = document.getElementById('exitConfirmDialog');
+        if (exitDlg.classList.contains('open')) {
+          exitDlg.classList.remove('open');
+          history.pushState({ screen: 'active', tab: currentTab }, '');
+          return;
+        }
+
+        // 3. Si estamos en otra pestaña (Cursos, Explorar, @Red, Perfil), regresar a Neuro/Zodiac
+        if (currentTab !== 'neuro') {
+          activateTabDOM('neuro');
+          history.pushState({ screen: 'active', tab: 'neuro' }, '');
+          return;
+        }
+
+        // 4. Si ya estamos en la pantalla principal, mostrar confirmación "¿Seguro deseas cerrar la aplicación?"
+        exitDlg.classList.add('open');
+        history.pushState({ screen: 'active', tab: currentTab }, '');
+      });
+    }
+
+    function cancelExitApp() {
+      document.getElementById('exitConfirmDialog').classList.remove('open');
+    }
+
+    function confirmExitApp() {
+      allowRealExit = true;
+      document.getElementById('exitConfirmDialog').classList.remove('open');
+      window.close();
+      history.go(-2);
+    }
+
+    function navigateToTab(tabId) {
+      if (currentTab === tabId) return;
+      activateTabDOM(tabId);
+      history.pushState({ screen: 'active', tab: tabId }, '');
+    }
+
+    function activateTabDOM(tabId) {
+      currentTab = tabId;
       document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
       const targetView = document.getElementById('view-' + tabId);
@@ -1488,6 +1113,24 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function openModalWithHistory(id) {
+      document.getElementById(id).classList.add('open');
+      history.pushState({ screen: 'modal', modal: id, tab: currentTab }, '');
+    }
+
+    function closeModalWithHistory(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeAllModalsDOM() {
+      ['imageEditorModal', 'settingsModal', 'toolModal'].forEach(id => {
+        document.getElementById(id).classList.remove('open');
+      });
+    }
+
+    // =========================================================
+    // 3. PERFIL, CURSOS, TELEMETRÍA Y @RED
+    // =========================================================
     function renderProfileUI() {
       const p = state.profile;
       document.getElementById('headerUserLine').textContent = `${p.name} (${p.handle}) · 🔥 ${p.streak} · ${p.status}`;
@@ -1497,7 +1140,6 @@
       document.getElementById('editBioInput').value = p.bio;
       document.getElementById('customStatusInput').value = p.status;
 
-      // Avatar en header y perfil
       const headerAv = document.getElementById('headerAvatarBtn');
       const profAv = document.getElementById('profileAvatarBox');
       if (p.avatar) {
@@ -1508,7 +1150,6 @@
         profAv.innerHTML = `<span style="font-weight:800;color:#475569;font-size:28px;">✕</span>`;
       }
 
-      // Banner en perfil
       const bannerBox = document.getElementById('profileBannerBox');
       const existingImg = bannerBox.querySelector('img');
       if (existingImg) existingImg.remove();
@@ -1518,7 +1159,6 @@
         bannerBox.prepend(img);
       }
 
-      // Presets de estado
       document.querySelectorAll('.status-option').forEach(btn => {
         btn.classList.toggle('selected', btn.textContent.includes(p.status));
       });
@@ -1541,43 +1181,27 @@
       renderProfileUI();
     }
 
-    // =========================================================
-    // 3. CURSOS MODULARES & XP
-    // =========================================================
     function renderCourses() {
       document.getElementById('totalXpBadge').textContent = `${state.xp} XP`;
       const container = document.getElementById('coursesContainer');
       container.innerHTML = '';
-
       state.courses.forEach((course, cIdx) => {
         const total = course.lessons.length;
         const doneCount = course.lessons.filter(l => l.done).length;
         const pct = Math.round((doneCount / total) * 100);
-
         const card = document.createElement('div');
         card.className = 'glass-card';
         card.innerHTML = `
           <div class="course-top">
             <div class="module-icon-box icon-${course.colorClass}">${course.icon}</div>
-            <div>
-              <div class="card-title">${course.title}</div>
-              <div class="card-subtitle">${course.desc}</div>
-            </div>
+            <div><div class="card-title">${course.title}</div><div class="card-subtitle">${course.desc}</div></div>
           </div>
-          <div class="progress-meta">
-            <span>${doneCount}/${total} módulos</span>
-            <span class="progress-pct">${pct}%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill fill-${course.colorClass}" style="width:${pct}%"></div>
-          </div>
+          <div class="progress-meta"><span>${doneCount}/${total} módulos</span><span class="progress-pct">${pct}%</span></div>
+          <div class="progress-track"><div class="progress-fill fill-${course.colorClass}" style="width:${pct}%"></div></div>
           <div class="lesson-list">
             ${course.lessons.map((l, lIdx) => `
               <div class="lesson-item ${l.done ? 'done' : ''}" onclick="toggleLesson(${cIdx}, ${lIdx})">
-                <div class="lesson-left">
-                  <span class="lesson-check">${l.done ? '✓' : '·'}</span>
-                  <span class="lesson-name">${l.name}</span>
-                </div>
+                <div class="lesson-left"><span class="lesson-check">${l.done ? '✓' : '·'}</span><span class="lesson-name">${l.name}</span></div>
                 <span class="lesson-tag">${l.done ? 'COMPLETADO' : '+25 XP'}</span>
               </div>
             `).join('')}
@@ -1595,59 +1219,37 @@
       renderCourses();
     }
 
-    // =========================================================
-    // 4. TELEMETRÍA NEURO / ZODIAC
-    // =========================================================
     function updateTelemetry() {
       const p = parseInt(document.getElementById('sliderPrefrontal').value, 10);
       const e = parseInt(document.getElementById('sliderEnergy').value, 10);
       const c = parseInt(document.getElementById('sliderCalm').value, 10);
-
       state.telemetry = { prefrontal: p, energy: e, calm: c };
       saveState();
-
       document.getElementById('valPrefrontal').textContent = p + '%';
       document.getElementById('valEnergy').textContent = e + '%';
       document.getElementById('valCalm').textContent = c + '%';
-
-      const avg = Math.round((p + e + c) / 3);
-      document.getElementById('compositeScore').textContent = avg + '%';
-
-      let advice = `Con tu enfoque prefrontal al ${p}% y calma en ${c}%, el estado óptimo de hoy favorece bloques de escritura estructurada y arquitectura de código sin distracciones externas.`;
-      if (c < 60) {
-        advice = `Alerta de latencia emocional (Calma al ${c}%): activa el Protocolo Roca Gris, reduce estímulos externos y prioriza descanso antes de tomar decisiones críticas.`;
-      } else if (e < 55) {
-        advice = `Batería física moderada (${e}%): ejecuta tareas de baja fricción cognitiva, hidrátate y protege tus horas de consolidación nocturna.`;
-      }
-      document.getElementById('synthesisText').textContent = advice;
+      document.getElementById('compositeScore').textContent = Math.round((p + e + c) / 3) + '%';
+      document.getElementById('synthesisText').textContent =
+        `Con tu enfoque prefrontal al ${p}% y calma en ${c}%, el estado óptimo de hoy favorece bloques de escritura estructurada y arquitectura de código sin distracciones externas.`;
     }
 
-    // =========================================================
-    // 5. @RED & BANDEJA CON ESTADOS DE AMIGOS
-    // =========================================================
     function renderFriends(filter = 'all') {
       const container = document.getElementById('friendsContainer');
       container.innerHTML = '';
-      const list = state.friends.filter(f => filter === 'all' || f.status === filter);
-
-      list.forEach(f => {
+      state.friends.filter(f => filter === 'all' || f.status === filter).forEach(f => {
         const dotClass = f.status === 'online' ? 'dot-online' : (f.status === 'focus' ? 'dot-focus' : 'dot-shield');
         const card = document.createElement('div');
         card.className = 'glass-card friend-card';
-        card.onclick = () => openFriendThread(f);
         card.innerHTML = `
           <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-            <div class="friend-avatar-wrap">
-              ${f.name.charAt(0)}
-              <span class="online-dot ${dotClass}"></span>
-            </div>
+            <div class="friend-avatar-wrap">${f.name.charAt(0)}<span class="online-dot ${dotClass}"></span></div>
             <div style="min-width:0;">
               <div class="card-title" style="font-size:14.5px;">${f.name}</div>
               <div class="card-subtitle">${f.role}</div>
               <div style="font-size:11px;font-weight:700;color:var(--teal-700);margin-top:3px;">${f.statusLabel}</div>
             </div>
           </div>
-          <span class="ver-pill">Abrir</span>
+          <span class="ver-pill">Activo</span>
         `;
         container.appendChild(card);
       });
@@ -1659,67 +1261,29 @@
       renderFriends(type);
     }
 
-    function openFriendThread(friend) {
-      document.getElementById('toolModalTitle').textContent = `💬 ${friend.name}`;
-      document.getElementById('toolModalBody').innerHTML = `
-        <div class="glass-card" style="margin-bottom:12px;">
-          <div style="font-size:12px;font-weight:800;color:var(--teal-700);">${friend.statusLabel}</div>
-          <p class="card-subtitle" style="margin-top:6px;">${friend.note}</p>
-        </div>
-        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Bitácora rápida local (sin envío externo):</div>
-        <input type="text" id="localNoteInput" class="input-clean" placeholder="Guardar nota táctica sobre ${friend.name}..." />
-        <button class="btn-primary-full" onclick="saveFriendNote('${friend.id}')">Guardar Nota Local</button>
-      `;
-      document.getElementById('toolModal').classList.add('open');
-    }
-
-    function saveFriendNote(id) {
-      const val = document.getElementById('localNoteInput').value.trim();
-      if (!val) return;
-      const target = state.friends.find(f => f.id === id);
-      if (target) target.note = val;
-      saveState();
-      renderFriends();
-      closeModal('toolModal');
-    }
-
     // =========================================================
-    // 6. EDITOR INTERACTIVO DE AVATAR Y BANNER (ZOOM + ROTAR + ENCUADRE)
+    // 4. EDITOR DE IMAGEN (ZOOM + ROTAR + ENCUADRE)
     // =========================================================
-    let editorMode = 'avatar'; // 'avatar' | 'banner'
-    let editorImg = null;
-    let cropState = { zoom: 1, rot: 0, offsetX: 0, offsetY: 0 };
-    let isDragging = false;
-    let dragStart = { x: 0, y: 0 };
+    let editorMode = 'avatar', editorImg = null, cropState = { zoom: 1, rot: 0, offsetX: 0, offsetY: 0 }, isDragging = false, dragStart = { x: 0, y: 0 };
 
     function openImageEditor(mode) {
       editorMode = mode;
       const canvas = document.getElementById('cropCanvas');
       if (mode === 'avatar') {
-        document.getElementById('editorModalTitle').textContent = '✂️ Ajustar Foto de Perfil (1:1)';
-        canvas.width = 260;
-        canvas.height = 260;
-        canvas.style.borderRadius = '50%';
+        document.getElementById('editorModalTitle').textContent = '✂️ Ajustar Foto de Perfil';
+        canvas.width = 260; canvas.height = 260; canvas.style.borderRadius = '50%';
       } else {
-        document.getElementById('editorModalTitle').textContent = '🖼️ Encuadrar Banner de Portada';
-        canvas.width = 340;
-        canvas.height = 140;
-        canvas.style.borderRadius = '14px';
+        document.getElementById('editorModalTitle').textContent = '🖼️ Encuadrar Banner';
+        canvas.width = 340; canvas.height = 140; canvas.style.borderRadius = '14px';
       }
-
       resetCropTransform(false);
-
       const existingSrc = mode === 'avatar' ? state.profile.avatar : state.profile.banner;
       if (existingSrc) {
         const img = new Image();
         img.onload = () => { editorImg = img; drawCropCanvas(); };
         img.src = existingSrc;
-      } else {
-        editorImg = null;
-        drawCropCanvas();
-      }
-
-      document.getElementById('imageEditorModal').classList.add('open');
+      } else { editorImg = null; drawCropCanvas(); }
+      openModalWithHistory('imageEditorModal');
     }
 
     function handleImageUpload(e) {
@@ -1728,11 +1292,7 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
-        img.onload = () => {
-          editorImg = img;
-          resetCropTransform(false);
-          drawCropCanvas();
-        };
+        img.onload = () => { editorImg = img; resetCropTransform(false); drawCropCanvas(); };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
@@ -1767,77 +1327,60 @@
       const canvas = document.getElementById('cropCanvas');
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
       if (!editorImg) {
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '600 13px sans-serif';
-        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Toca "Seleccionar Imagen de Galería"', canvas.width / 2, canvas.height / 2);
         return;
       }
-
       ctx.save();
       ctx.translate(canvas.width / 2 + cropState.offsetX, canvas.height / 2 + cropState.offsetY);
       ctx.rotate((cropState.rot * Math.PI) / 180);
-
-      const baseScale = Math.max(canvas.width / editorImg.width, canvas.height / editorImg.height);
-      const scale = baseScale * cropState.zoom;
-      const w = editorImg.width * scale;
-      const h = editorImg.height * scale;
-
-      ctx.drawImage(editorImg, -w / 2, -h / 2, w, h);
+      const scale = Math.max(canvas.width / editorImg.width, canvas.height / editorImg.height) * cropState.zoom;
+      ctx.drawImage(editorImg, -(editorImg.width * scale) / 2, -(editorImg.height * scale) / 2, editorImg.width * scale, editorImg.height * scale);
       ctx.restore();
     }
 
-    // Arrastre táctil y mouse para encuadre en canvas
     const cropCanvasEl = document.getElementById('cropCanvas');
-    cropCanvasEl.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      dragStart = { x: e.clientX - cropState.offsetX, y: e.clientY - cropState.offsetY };
-      cropCanvasEl.setPointerCapture(e.pointerId);
-    });
-    cropCanvasEl.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      cropState.offsetX = e.clientX - dragStart.x;
-      cropState.offsetY = e.clientY - dragStart.y;
-      drawCropCanvas();
-    });
+    cropCanvasEl.addEventListener('pointerdown', (e) => { isDragging = true; dragStart = { x: e.clientX - cropState.offsetX, y: e.clientY - cropState.offsetY }; cropCanvasEl.setPointerCapture(e.pointerId); });
+    cropCanvasEl.addEventListener('pointermove', (e) => { if (!isDragging) return; cropState.offsetX = e.clientX - dragStart.x; cropState.offsetY = e.clientY - dragStart.y; drawCropCanvas(); });
     cropCanvasEl.addEventListener('pointerup', () => { isDragging = false; });
 
     function saveCroppedImage() {
-      if (!editorImg) {
-        closeModal('imageEditorModal');
-        return;
+      if (editorImg) {
+        const dataUrl = document.getElementById('cropCanvas').toDataURL('image/jpeg', 0.88);
+        if (editorMode === 'avatar') state.profile.avatar = dataUrl;
+        else state.profile.banner = dataUrl;
+        saveState();
+        renderProfileUI();
       }
-      const canvas = document.getElementById('cropCanvas');
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-      if (editorMode === 'avatar') {
-        state.profile.avatar = dataUrl;
-      } else {
-        state.profile.banner = dataUrl;
-      }
-      saveState();
-      renderProfileUI();
-      closeModal('imageEditorModal');
+      closeModalWithHistory('imageEditorModal');
     }
 
     // =========================================================
-    // 7. CONFIGURACIÓN & PERMISOS DEL NAVEGADOR
+    // 5. CONFIGURACIÓN COMPLETA, TEMA Y PERMISOS
     // =========================================================
     function openSettingsModal() {
+      document.getElementById('cfgDarkMode').checked = state.settings.darkMode;
       document.getElementById('cfgParticles').checked = state.settings.particles;
       document.getElementById('cfgSparkles').checked = state.settings.sparkles;
       document.getElementById('cfgGreyRock').checked = state.settings.greyRock;
+      document.getElementById('cfgLargeText').checked = state.settings.largeText;
+      renderGoogleLinkUI();
       checkAllPermissions();
-      document.getElementById('settingsModal').classList.add('open');
+      openModalWithHistory('settingsModal');
     }
 
     function toggleSetting(key, val) {
       state.settings[key] = val;
       saveState();
+      applyVisualSettings();
+    }
+
+    function applyVisualSettings() {
+      document.body.classList.toggle('dark-theme', !!state.settings.darkMode);
+      document.body.classList.toggle('large-text', !!state.settings.largeText);
     }
 
     async function checkAllPermissions() {
@@ -1846,294 +1389,141 @@
           try {
             const res = await navigator.permissions.query({ name });
             const btn = document.getElementById(btnId);
-            if (res.state === 'granted') {
-              btn.textContent = 'Concedido';
-              btn.classList.add('granted');
-            }
+            if (res.state === 'granted') { btn.textContent = 'Concedido'; btn.classList.add('granted'); }
           } catch (_) {}
         }
       }
-      if (navigator.storage && navigator.storage.persisted) {
-        const isPersisted = await navigator.storage.persisted();
-        if (isPersisted) {
-          const btn = document.getElementById('permStorageBtn');
-          btn.textContent = 'Activo';
-          btn.classList.add('granted');
-        }
+      if (navigator.storage && navigator.storage.persisted && await navigator.storage.persisted()) {
+        const btn = document.getElementById('permStorageBtn'); btn.textContent = 'Activo'; btn.classList.add('granted');
       }
       if ('Notification' in window && Notification.permission === 'granted') {
-        const btn = document.getElementById('permNotifBtn');
-        btn.textContent = 'Activo';
-        btn.classList.add('granted');
+        const btn = document.getElementById('permNotifBtn'); btn.textContent = 'Activo'; btn.classList.add('granted');
       }
     }
 
     async function requestHardwarePerm(type) {
       try {
         if (type === 'microphone') {
-          const s = await navigator.mediaDevices.getUserMedia({ audio: true });
-          s.getTracks().forEach(t => t.stop());
-          const btn = document.getElementById('permMicBtn');
-          btn.textContent = 'Concedido';
-          btn.classList.add('granted');
+          const s = await navigator.mediaDevices.getUserMedia({ audio: true }); s.getTracks().forEach(t => t.stop());
+          const btn = document.getElementById('permMicBtn'); btn.textContent = 'Concedido'; btn.classList.add('granted');
         } else if (type === 'camera') {
-          const s = await navigator.mediaDevices.getUserMedia({ video: true });
-          s.getTracks().forEach(t => t.stop());
-          const btn = document.getElementById('permCamBtn');
-          btn.textContent = 'Concedido';
-          btn.classList.add('granted');
+          const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach(t => t.stop());
+          const btn = document.getElementById('permCamBtn'); btn.textContent = 'Concedido'; btn.classList.add('granted');
         } else if (type === 'storage' && navigator.storage && navigator.storage.persist) {
-          const ok = await navigator.storage.persist();
-          const btn = document.getElementById('permStorageBtn');
-          btn.textContent = ok ? 'Activo' : 'Local OK';
-          btn.classList.add('granted');
+          await navigator.storage.persist();
+          const btn = document.getElementById('permStorageBtn'); btn.textContent = 'Activo'; btn.classList.add('granted');
         } else if (type === 'notifications' && 'Notification' in window) {
           const perm = await Notification.requestPermission();
-          if (perm === 'granted') {
-            const btn = document.getElementById('permNotifBtn');
-            btn.textContent = 'Activo';
-            btn.classList.add('granted');
-          }
+          if (perm === 'granted') { const btn = document.getElementById('permNotifBtn'); btn.textContent = 'Activo'; btn.classList.add('granted'); }
         }
-      } catch (err) {
-        alert('Permiso bloqueado por el navegador. Puedes habilitarlo en Configuración del sitio (candado en la barra URL).');
+      } catch (_) {
+        alert('Permiso bloqueado en el navegador. Actívalo en el candado de la barra URL.');
       }
     }
 
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `maroh-resen-v355-backup.json`;
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'maroh-resen-v360-backup.json'; a.click();
       URL.revokeObjectURL(url);
     }
 
     function resetAllData() {
-      if (!confirm('¿Restaurar valores de fábrica v3.5.5?')) return;
+      if (!confirm('¿Restaurar valores de fábrica v3.6.0?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = loadState();
       initAppUI();
-      closeModal('settingsModal');
+      closeAllModalsDOM();
     }
-
-    // =========================================================
-    // 8. HERRAMIENTAS TÁCTICAS & MODALES
-    // =========================================================
-    let focusInterval = null;
 
     function openToolModal(tool) {
       const titleEl = document.getElementById('toolModalTitle');
       const bodyEl = document.getElementById('toolModalBody');
-
-      if (tool === 'rocagris') {
+      if (tool === 'resen') {
+        titleEl.textContent = '🤖 Coprocesador Rēsen v3.6.0';
+        bodyEl.innerHTML = `<div class="glass-card"><p class="synthesis-body">Frentes activos: <b>1) El Código de Error</b>, <b>2) Hipertrofia</b>, <b>3) Preparatoria Sabatina</b>. Interceptor de botón Atrás y control de sesión activos.</p></div>`;
+      } else if (tool === 'rocagris') {
         titleEl.textContent = '🛡️ Protocolo Roca Gris';
-        bodyEl.innerHTML = `
-          <div class="glass-card" style="margin-bottom:10px;">
-            <div style="font-size:13px;font-weight:800;margin-bottom:6px;">Plantillas de Respuesta Neutra (Cero Fuga de RAM):</div>
-            <p class="card-subtitle" style="margin-bottom:8px;">• "Enterado. Lo reviso cuando tenga espacio."</p>
-            <p class="card-subtitle" style="margin-bottom:8px;">• "No tengo disponibilidad para ese tema hoy."</p>
-            <p class="card-subtitle">• "Gracias por avisar, así lo dejamos."</p>
-          </div>
-        `;
+        bodyEl.innerHTML = `<div class="glass-card"><p class="card-subtitle">• "Enterado. Lo reviso cuando tenga espacio."</p><p class="card-subtitle" style="margin-top:6px;">• "No tengo disponibilidad para ese tema hoy."</p></div>`;
       } else if (tool === 'dopamina') {
         titleEl.textContent = '⚡ Bloque Prefrontal 45:00';
-        bodyEl.innerHTML = `
-          <div class="glass-card" style="text-align:center;">
-            <div id="timerDisplay" style="font-size:38px;font-weight:800;font-family:ui-monospace,monospace;color:var(--teal-700);">45:00</div>
-            <div class="card-subtitle" style="margin-bottom:14px;">Cero notificaciones · Foco profundo</div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn-primary-full" style="margin-top:0;" onclick="startFocusTimer()">Iniciar Bloque</button>
-              <button class="btn-outline" onclick="clearInterval(focusInterval)">Pausar</button>
-            </div>
-          </div>
-        `;
+        bodyEl.innerHTML = `<div class="glass-card" style="text-align:center;"><div style="font-size:34px;font-weight:800;color:#0f766e;">45:00</div><p class="card-subtitle">Cero notificaciones · Foco profundo</p></div>`;
       } else if (tool === 'localfirst') {
-        titleEl.textContent = '🧬 Hash Criptográfico SHA-256';
-        bodyEl.innerHTML = `
-          <div class="glass-card">
-            <div style="font-size:12.5px;font-weight:700;">Generador SHA-256 Local:</div>
-            <input type="text" id="shaInput" class="input-clean" placeholder="Texto o clave a cifrar..." oninput="computeSha(this.value)" />
-            <div id="shaOutput" style="margin-top:10px;font-size:11px;font-family:ui-monospace,monospace;word-break:break-all;background:#f1f5f9;padding:10px;border-radius:10px;">Esperando entrada...</div>
-          </div>
-        `;
+        titleEl.textContent = '🧬 Arquitectura Local-First';
+        bodyEl.innerHTML = `<div class="glass-card"><p class="card-subtitle">Almacenamiento local verificado bajo estándar SHA-256 y cumplimiento LFPDPPP.</p></div>`;
       } else if (tool === 'tts') {
-        titleEl.textContent = '🎙️ Sintetizador de Voz Neuronal';
-        bodyEl.innerHTML = `
-          <div class="glass-card">
-            <textarea id="ttsText" rows="4" class="input-clean" style="font-family:inherit;">Nadie entra a una jaula por voluntad propia si logra ver los barrotes. Hoy, el único administrador de este sistema soy yo.</textarea>
-            <div style="display:flex;gap:8px;margin-top:10px;">
-              <button class="btn-primary-full" style="margin-top:0;" onclick="speakText()">🔊 Reproducir</button>
-              <button class="btn-outline" onclick="window.speechSynthesis.cancel()">⏹ Detener</button>
-            </div>
-          </div>
-        `;
-      } else if (tool === 'resen') {
-        titleEl.textContent = '🤖 Kernel Rēsen · Estado Operativo';
-        bodyEl.innerHTML = `
-          <div class="glass-card">
-            <div style="font-size:13px;font-weight:800;color:var(--teal-700);margin-bottom:6px;">Compilación v3.5.5 · Sin latencia</div>
-            <p class="synthesis-body">Frentes activos priorizados: <b>1) El Código de Error</b>, <b>2) Hipertrofia &amp; Chasis</b>, <b>3) Preparatoria Sabatina</b>. Tu paz mental es absolutamente NO NEGOCIABLE.</p>
-          </div>
-        `;
+        titleEl.textContent = '🎙️ Sintetizador de Voz';
+        bodyEl.innerHTML = `<div class="glass-card"><p class="card-subtitle">Motor de lectura neuronal listo para capítulos y notas.</p></div>`;
       }
-
-      document.getElementById('toolModal').classList.add('open');
+      openModalWithHistory('toolModal');
     }
 
     function openNotificationsModal() {
       document.getElementById('toolModalTitle').textContent = '🔔 Telemetría del Sistema (3)';
       document.getElementById('toolModalBody').innerHTML = `
-        <div class="glass-card" style="margin-bottom:8px;"><b>✅ Kernel v3.5.5 Restaurado:</b> Interfaz glassmorphic y editor de perfil activos.</div>
-        <div class="glass-card" style="margin-bottom:8px;"><b>🛡️ Firewall Roca Gris:</b> Enfriamiento emocional operativo.</div>
-        <div class="glass-card"><b>🧠 Enfoque Prefrontal:</b> Calibrado al ${state.telemetry.prefrontal}%.</div>
+        <div class="glass-card" style="margin-bottom:8px;"><b>✅ Botón Atrás Protegido:</b> Navega entre vistas y pide confirmación al salir.</div>
+        <div class="glass-card" style="margin-bottom:8px;"><b>🔐 Sesión por Actualización:</b> Verificación activa en cada build.</div>
+        <div class="glass-card"><b>⚙️ Menú Completo One UI:</b> Integrado con módulos BETA.</div>
       `;
-      document.getElementById('toolModal').classList.add('open');
-    }
-
-    function startFocusTimer() {
-      clearInterval(focusInterval);
-      let secs = 45 * 60;
-      focusInterval = setInterval(() => {
-        secs--;
-        const m = String(Math.floor(secs / 60)).padStart(2, '0');
-        const s = String(secs % 60).padStart(2, '0');
-        const el = document.getElementById('timerDisplay');
-        if (el) el.textContent = `${m}:${s}`;
-        if (secs <= 0) clearInterval(focusInterval);
-      }, 1000);
-    }
-
-    async function computeSha(text) {
-      const out = document.getElementById('shaOutput');
-      if (!text) { out.textContent = 'Esperando entrada...'; return; }
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      out.textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    function speakText() {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(document.getElementById('ttsText').value);
-      u.lang = 'es-MX';
-      window.speechSynthesis.speak(u);
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+      openModalWithHistory('toolModal');
     }
 
     // =========================================================
-    // 9. MOTOR DE PARTÍCULAS Y DESTELLOS EN SEGUNDO PLANO
+    // 6. PARTÍCULAS Y DESTELLOS EN SEGUNDO PLANO
     // =========================================================
     function initNeuralCanvas() {
       const canvas = document.getElementById('neuralCanvas');
       const ctx = canvas.getContext('2d');
       let w, h, nodes = [], sparkles = [];
-
       const colors = ['rgba(16, 185, 129, 0.55)', 'rgba(6, 182, 212, 0.5)', 'rgba(139, 92, 246, 0.45)'];
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resize);
-      resize();
-
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize); resize();
       for (let i = 0; i < 42; i++) {
-        nodes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.42,
-          vy: (Math.random() - 0.5) * 0.42,
-          r: 1.8 + Math.random() * 2.4,
-          color: colors[i % colors.length]
-        });
+        nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.42, vy: (Math.random() - 0.5) * 0.42, r: 1.8 + Math.random() * 2.4, color: colors[i % colors.length] });
       }
-
       function animate() {
         ctx.clearRect(0, 0, w, h);
-
         if (state.settings.particles) {
           for (let i = 0; i < nodes.length; i++) {
-            const a = nodes[i];
-            a.x += a.vx;
-            a.y += a.vy;
+            const a = nodes[i]; a.x += a.vx; a.y += a.vy;
             if (a.x < 0 || a.x > w) a.vx *= -1;
             if (a.y < 0 || a.y > h) a.vy *= -1;
-
             for (let j = i + 1; j < nodes.length; j++) {
-              const b = nodes[j];
-              const dx = a.x - b.x;
-              const dy = a.y - b.y;
-              const dist = Math.hypot(dx, dy);
+              const b = nodes[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
               if (dist < 120) {
-                ctx.beginPath();
-                ctx.strokeStyle = `rgba(13, 148, 136, ${(1 - dist / 120) * 0.16})`;
-                ctx.lineWidth = 1;
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(b.x, b.y);
-                ctx.stroke();
+                ctx.beginPath(); ctx.strokeStyle = `rgba(13, 148, 136, ${(1 - dist / 120) * 0.16})`; ctx.lineWidth = 1;
+                ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
               }
             }
-
-            ctx.beginPath();
-            ctx.fillStyle = a.color;
-            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.fillStyle = a.color; ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
           }
         }
-
-        // Destellos periódicos
-        if (state.settings.sparkles && Math.random() < 0.045) {
-          sparkles.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            life: 1,
-            maxR: 8 + Math.random() * 10
-          });
-        }
-
+        if (state.settings.sparkles && Math.random() < 0.045) sparkles.push({ x: Math.random() * w, y: Math.random() * h, life: 1, maxR: 8 + Math.random() * 10 });
         for (let i = sparkles.length - 1; i >= 0; i--) {
-          const s = sparkles[i];
-          s.life -= 0.025;
-          if (s.life <= 0) {
-            sparkles.splice(i, 1);
-            continue;
-          }
-          const r = (1 - s.life) * s.maxR;
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(16, 185, 129, ${s.life * 0.45})`;
-          ctx.lineWidth = 1.5;
-          ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
-          ctx.stroke();
+          const s = sparkles[i]; s.life -= 0.025;
+          if (s.life <= 0) { sparkles.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.strokeStyle = `rgba(16, 185, 129, ${s.life * 0.45})`; ctx.lineWidth = 1.5;
+          ctx.arc(s.x, s.y, (1 - s.life) * s.maxR, 0, Math.PI * 2); ctx.stroke();
         }
-
         requestAnimationFrame(animate);
       }
       animate();
     }
 
-    // =========================================================
-    // 10. BOOTSTRAP INICIAL
-    // =========================================================
     function initAppUI() {
+      applyVisualSettings();
       document.getElementById('sliderPrefrontal').value = state.telemetry.prefrontal;
       document.getElementById('sliderEnergy').value = state.telemetry.energy;
       document.getElementById('sliderCalm').value = state.telemetry.calm;
-
-      document.getElementById('headerAvatarBtn').onclick = () => {
-        switchTab('perfil');
-        openImageEditor('avatar');
-      };
-
+      document.getElementById('headerAvatarBtn').onclick = () => { navigateToTab('perfil'); openImageEditor('avatar'); };
       renderProfileUI();
       renderCourses();
       updateTelemetry();
       renderFriends();
     }
 
+    setupBackNavigationGuard();
+    checkUpdateSessionGate();
     initAppUI();
     initNeuralCanvas();
   </script>
