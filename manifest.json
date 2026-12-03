@@ -1,4 +1,17 @@
 {
+    "name": "Academia Maroh Rēsen",
+  "short_name": "Maroh Rēsen",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  
   "webVersion": "4.2.0",
   "apkVersion": "1.6.0",
   "buildTag": "v4.2.0-BETA-Nivel20",
