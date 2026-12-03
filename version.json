@@ -1,8 +1,16 @@
-
 {
   "version": "4.2.0",
+  "webVersion": "4.2.0",
   "apkVersion": "1.6.0",
+  "buildNumber": "MR26.1203.R4-TWA",
   "status": "BETA",
   "releaseDate": "2026-12-03",
-  "notes": "Academia Maroh Rēsen v4.2.0 (BETA): parches de seguridad activos, motor dual de fondos y 5 cursos completos."
+  "notes": [
+    "Layout rígido 100dvh sin filter en body: dock inferior y modales siempre fijos",
+    "Botón Atrás paso a paso (popstate) y cero alertas/selects nativos",
+    "3 paquetes de íconos propios (Estándar, Gaming Pro Beta, Liquid Glass Pro Beta)",
+    "Tienda Kōra tipo escaparate categorizada con prendas dibujadas en capas reales y recarga Beta",
+    "Motor Web Audio reutilizable, onda cromática fluida, orbe Rēsen IA y constelación transparente",
+    "Firebase @Red sin bots con bandeja Messenger/DM, modo Offline-First y 40+ lecciones reales"
+  ]
 }
