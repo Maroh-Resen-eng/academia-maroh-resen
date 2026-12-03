@@ -1,22 +1,14 @@
-const CACHE_NAME = 'maroh-resen-v4.2.0-beta';
+/* Academia Maroh Rēsen · LösenOS 1.0 Service Worker (MR26.1203.R1-CORE) */
+const CACHE_NAME = 'losenos-mr26-1203-r1';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './version.json',
-  './favicon.ico',
-  './favicon-32x32.png',
-  './apple-touch-icon.png',
-  './icon-192.png',
-  './icon-192-maskable.png',
-  './icon-512.png',
-  './icon-512-maskable.png'
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
   );
 });
 
@@ -29,34 +21,36 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  const isDynamicDoc = req.mode === 'navigate' || url.pathname.endsWith('index.html') || url.pathname.endsWith('version.json');
-
-  if (isDynamicDoc) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
-    );
-    return;
-  }
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin) return;
 
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
+    caches.match(event.request).then((cached) => {
+      const networkFetch = fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => cached);
+      return cached || networkFetch;
     })
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'CHECK_UPDATE') {
+    self.registration.update().then(() => {
+      if (event.source) {
+        event.source.postMessage({
+          type: 'UPDATE_STATUS',
+          version: 'MR26.1203.R1-CORE',
+          upToDate: true
+        });
+      }
+    });
+  }
 });
