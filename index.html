@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0284c7" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Academia Maroh Rēsen · LösenOS 1.0</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
   <!-- Zero-Flash Synchronous Boot Script -->
   <script>
     (function() {
@@ -661,6 +664,80 @@
     }
     .seg-part { height: 100%; transition: width 0.5s ease; }
 
+    /* Cyber-Astral Neural Background Canvas (120 Hz Restored & GPU Accelerated) */
+    #cyber-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: opacity 0.4s ease;
+    }
+    html[data-theme="dark"] #cyber-bg-canvas { opacity: 0.88; }
+    html[data-reduce-motion="true"] #cyber-bg-canvas { display: none; }
+
+    /* Edge-to-Edge Safe-Area Support (Samsung S25 Ultra / Android 15-16) */
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));
+    }
+    .top-bar {
+      top: env(safe-area-inset-top);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+    }
+    .app-main { position: relative; z-index: 2; }
+    .card {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .sheet-header {
+      padding-top: calc(12px + env(safe-area-inset-top));
+    }
+    .fullscreen-sheet {
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+    #shooting-star-banner {
+      top: calc(14px + env(safe-area-inset-top));
+    }
+
+    /* Cloud Sync Status Badge */
+    .cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+    }
+    .cloud-pill.offline {
+      background: rgba(245, 158, 11, 0.16);
+      color: #d97706;
+    }
+
+    /* Star Rating Row */
+    .star-rate-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .star-rate-btn.active, .star-rate-btn:hover {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      transform: scale(1.08);
+    }
+
     /* Dimensional Jump Canvas */
     #dimensional-canvas {
       position: fixed;
@@ -672,6 +749,7 @@
   </style>
 </head>
 <body>
+  <canvas id="cyber-bg-canvas"></canvas>
   <div id="night-shield-overlay"></div>
   <div id="brightness-dimmer-overlay"></div>
   <canvas id="dimensional-canvas"></canvas>
@@ -1012,23 +1090,26 @@
       </div>
     </section>
 
-    <!-- TAB 5: @RED (COMUNIDAD SEGURA +18 · ZERO-STRANGER DM · LEXICAL FIREWALL) -->
+    <!-- TAB 5: @RED (COMUNIDAD SEGURA +18 · TIEMPO REAL CLOUD FIRESTORE · ZERO-STRANGER DM) -->
     <section id="view-red" class="view-section">
       <div class="card" style="border-left:4px solid var(--success);">
-        <div class="card-title">🛡️ Comunidad @Red · Entorno Blindado +18 <span class="pill-tag">Aegis Safe-Guard</span></div>
-        <p class="card-sub">Sin envío de imágenes externas, sin mensajes de desconocidos y con filtro léxico activo contra acoso, vulgaridad o citas fuera de la app.</p>
+        <div class="card-title">
+          <span>🛡️ Comunidad @Red · Blindado +18</span>
+          <span class="cloud-pill offline" id="red-cloud-status">● Modo Local</span>
+        </div>
+        <p class="card-sub">Mensajería en tiempo real entre nodos verificados +18. Sin imágenes externas, sin mensajes de desconocidos y con Firewall Léxico Aegis activo.</p>
       </div>
 
       <div class="pill-tabs">
-        <button class="pill-tab active" id="red-tab-feed" onclick="switchRedSub('feed')">📡 Muro Beta</button>
-        <button class="pill-tab" id="red-tab-radar" onclick="switchRedSub('radar')">🧭 Radar y Amigos</button>
-        <button class="pill-tab" id="red-tab-dms" onclick="switchRedSub('dms')">💬 Mensajes Directos</button>
+        <button class="pill-tab active" id="red-tab-feed" onclick="switchRedSub('feed')">📡 Muro Vivo</button>
+        <button class="pill-tab" id="red-tab-radar" onclick="switchRedSub('radar')">🧭 Radar y Solicitudes</button>
+        <button class="pill-tab" id="red-tab-dms" onclick="switchRedSub('dms')">💬 Mensajes Reales</button>
       </div>
 
       <!-- Feed Pane -->
       <div id="red-feed-pane">
         <div class="card">
-          <textarea id="red-post-input" class="input-field" rows="2" placeholder="Comparte una reflexión de estudio o progreso (solo texto verificado)..."></textarea>
+          <textarea id="red-post-input" class="input-field" rows="2" placeholder="Comparte una reflexión de estudio o progreso en tiempo real..."></textarea>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
             <span style="font-size:0.7rem;color:var(--text-muted);">Filtro anti-doxxing y anti-acoso activo</span>
             <button class="btn btn-primary btn-sm" onclick="publishRedPost()">Publicar en @Red</button>
@@ -1039,9 +1120,14 @@
 
       <!-- Radar & Friends Pane -->
       <div id="red-radar-pane" style="display:none;">
+        <div id="red-requests-card" class="card" style="display:none;border-left:4px solid var(--accent);">
+          <div class="card-title">📩 Solicitudes de Conexión Pendientes</div>
+          <div id="red-requests-list"></div>
+        </div>
         <div class="card">
-          <div class="card-title">🧭 Radar de Exploradores Activos</div>
-          <p class="card-sub" style="margin-bottom:10px;">Envía solicitud de conexión. El chat directo solo se habilita tras aceptación mutua.</p>
+          <div class="card-title">🧭 Radar de Usuarios Reales (+18)</div>
+          <p class="card-sub" style="margin-bottom:8px;">Busca por @alias o nombre. El chat directo en tiempo real se activa tras aceptación mutua.</p>
+          <input type="search" id="red-search-input" class="input-field" style="margin-bottom:10px;padding:8px 12px;font-size:0.8rem;" placeholder="🔍 Buscar usuario real (ej. @patri, @solo_player)..." oninput="renderRed()" />
           <div id="red-explorers-list"></div>
         </div>
       </div>
@@ -1049,11 +1135,14 @@
       <!-- Direct Messages Pane (Confirmed Friends Only) -->
       <div id="red-dms-pane" style="display:none;">
         <div class="card">
-          <div class="card-title">💬 Conversaciones Confirmadas <button class="btn btn-danger btn-sm" onclick="reportCurrentDM()">🚫 Bloquear y Reportar</button></div>
-          <select id="dm-friend-select" class="select-field" style="margin:8px 0;" onchange="renderDMThread()"></select>
+          <div class="card-title">
+            <span>💬 Chat Directo en Tiempo Real</span>
+            <button class="btn btn-danger btn-sm" onclick="reportCurrentDM()">🚫 Bloquear</button>
+          </div>
+          <select id="dm-friend-select" class="select-field" style="margin:8px 0;" onchange="selectDMFriend(this.value)"></select>
           <div class="chat-box" id="dm-chat-box"></div>
           <div style="display:flex;gap:8px;">
-            <input type="text" id="dm-input" class="input-field" placeholder="Escribe un mensaje seguro a tu amigo..." onkeydown="if(event.key==='Enter')sendDirectMessage()" />
+            <input type="text" id="dm-input" class="input-field" placeholder="Escribe un mensaje en tiempo real a tu amigo..." onkeydown="if(event.key==='Enter')sendDirectMessage()" />
             <button class="btn btn-primary btn-sm" onclick="sendDirectMessage()">Enviar</button>
           </div>
         </div>
@@ -1114,35 +1203,61 @@
     </div>
   </div>
 
-  <!-- MODAL: +18 STRICT REGISTRATION & PRIVACY NOTICE -->
+  <!-- MODAL: +18 STRICT REGISTRATION, GOOGLE CLOUD AUTH & PRIVACY NOTICE -->
   <div id="auth-modal" class="modal-backdrop">
-    <div class="modal-box"style="max-height:85dvh;overflow-y:auto;".>
-      <div style="text-align:center;margin-bottom:12px;">
-        <span class="pill-tag">Acceso Exclusivo +18 · Aegis Vault</span>
-        <h2 style="font-size:1.15rem;font-weight:800;margin-top:6px;">Bienvenido a Academia Maroh Rēsen</h2>
-        <p class="card-sub">Plataforma educativa de alto rendimiento y comunidad segura bajo estándar Control Adulto.</p>
+    <div class="modal-box">
+      <div style="text-align:center;margin-bottom:10px;">
+        <span class="pill-tag">Acceso Exclusivo +18 · Cloud & Aegis Vault</span>
+        <h2 style="font-size:1.15rem;font-weight:800;margin-top:6px;">Academia Maroh Rēsen</h2>
+        <p class="card-sub">Sincroniza tu progreso, Kōra y mensajes reales en @Red con tu cuenta Google o correo.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <input type="text" id="reg-name" class="input-field" placeholder="Tu nombre o nombre preferido (ej. Mao)" />
-        <input type="text" id="reg-alias" class="input-field" placeholder="Tu @alias único (ej. @solo_player)" />
-        <div>
-          <label style="font-size:0.74rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Año de nacimiento (4 dígitos · Obligatorio +18):</label>
-          <input type="number" id="reg-year" class="input-field" placeholder="Ej. 1994" min="1930" max="2026" />
-        </div>
-        <div id="age-gate-error" style="display:none;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);color:var(--danger);font-size:0.78rem;font-weight:700;"></div>
-        <details style="background:var(--surface-2);padding:10px;border-radius:14px;font-size:0.74rem;">
-          <summary style="font-weight:800;cursor:pointer;">📜 Leer Aviso Integral de Privacidad y Reglas +18 (LFPDPPP 2025–2026)</summary>
-          <div style="margin-top:8px;max-height:130px;overflow-y:auto;line-height:1.45;color:var(--text-muted);">
-            <p><b>CLÁUSULA 6. RESTRICCIÓN ESTRICTA DE EDAD (+18 EXCLUSIVO):</b> El acceso y uso de Academia Maroh Rēsen está estrictamente limitado a personas mayores de 18 años. Cualquier cuenta con indicio de pertenecer a un menor será suspendida de forma inmediata.</p>
-            <p style="margin-top:6px;"><b>CLÁUSULA 7. TOLERANCIA CERO EN @RED:</b> Queda prohibido emitir insultos, acoso, vulgaridad, contenido sexual explícito, prostitución, solicitar teléfonos/enlaces externos o coordinar encuentros físicos fuera de la plataforma.</p>
-            <p style="margin-top:6px;"><b>CLÁUSULA 8. SEGURIDAD Y DESLINDE:</b> System Maroh Rēsen implementa filtros automatizados y bloqueo inmediato, deslindándose de conductas realizadas por usuarios fuera de la aplicación.</p>
+
+      <!-- Google One-Tap / Popup Button -->
+      <button type="button" class="btn btn-block" style="background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,0.06);" onclick="signInWithGoogleCloud()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+        <span>Continuar con Google</span>
+      </button>
+
+      <div class="pill-tabs" style="margin-bottom:10px;">
+        <button type="button" class="pill-tab active" id="auth-mode-register" onclick="setAuthModalMode('register')">Registro Nuevo +18</button>
+        <button type="button" class="pill-tab" id="auth-mode-login" onclick="setAuthModalMode('login')">Ya tengo cuenta</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <div id="auth-register-fields" style="display:flex;flex-direction:column;gap:9px;">
+          <input type="text" id="reg-name" class="input-field" placeholder="Tu nombre o nombre preferido (ej. Mao)" />
+          <input type="text" id="reg-alias" class="input-field" placeholder="Tu @alias único (ej. @solo_player)" />
+          <div>
+            <label style="font-size:0.72rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:3px;">Año de nacimiento (4 dígitos · Obligatorio +18):</label>
+            <input type="number" id="reg-year" class="input-field" placeholder="Ej. 1994" min="1930" max="2026" />
           </div>
-        </details>
-        <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.76rem;cursor:pointer;">
-          <input type="checkbox" id="reg-privacy-check" style="margin-top:3px;" />
-          <span>Confirmo ser <b>mayor de 18 años</b> y acepto el Aviso Integral de Privacidad y las reglas de seguridad de @Red.</span>
-        </label>
-        <button class="btn btn-primary btn-block" onclick="completeRegistration()">Entrar a LösenOS 1.0</button>
+        </div>
+
+        <input type="email" id="reg-email" class="input-field" placeholder="Correo electrónico (para nube y mensajes reales)" />
+        <input type="password" id="reg-password" class="input-field" placeholder="Contraseña (mín. 6 caracteres, opcional en modo local)" />
+
+        <div id="age-gate-error" style="display:none;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);color:var(--danger);font-size:0.78rem;font-weight:700;"></div>
+
+        <div id="auth-privacy-block">
+          <details style="background:var(--surface-2);padding:9px;border-radius:14px;font-size:0.73rem;margin-bottom:8px;">
+            <summary style="font-weight:800;cursor:pointer;">📜 Leer Aviso Integral de Privacidad y Reglas +18 (LFPDPPP 2025–2026)</summary>
+            <div style="margin-top:8px;max-height:120px;overflow-y:auto;line-height:1.45;color:var(--text-muted);">
+              <p><b>CLÁUSULA 6. RESTRICCIÓN ESTRICTA DE EDAD (+18 EXCLUSIVO):</b> El acceso y uso de Academia Maroh Rēsen está estrictamente limitado a personas mayores de 18 años. Cualquier cuenta con indicio de pertenecer a un menor será suspendida de forma inmediata.</p>
+              <p style="margin-top:6px;"><b>CLÁUSULA 7. TOLERANCIA CERO EN @RED:</b> Queda prohibido emitir insultos, acoso, vulgaridad, contenido sexual explícito, prostitución, solicitar teléfonos/enlaces externos o coordinar encuentros físicos fuera de la plataforma.</p>
+              <p style="margin-top:6px;"><b>CLÁUSULA 8. SEGURIDAD Y DESLINDE:</b> System Maroh Rēsen implementa filtros automatizados y bloqueo inmediato, deslindándose de conductas realizadas por usuarios fuera de la aplicación.</p>
+            </div>
+          </details>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.75rem;cursor:pointer;">
+            <input type="checkbox" id="reg-privacy-check" style="margin-top:3px;" />
+            <span>Confirmo ser <b>mayor de 18 años</b> y acepto el Aviso Integral de Privacidad y las reglas de seguridad de @Red.</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="auth-submit-btn" onclick="completeRegistration()">Crear Cuenta y Entrar ▶</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;">
+          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="resetCloudPassword()">🔑 Recuperar contraseña</button>
+          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="completeLocalOnlyRegistration()">📴 Entrar sin nube</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1177,19 +1292,21 @@
     </div>
   </div>
 
-  <!-- MODAL: CIRCULAR AVATAR EDITOR (FIXED TO VIEWPORT) -->
+  <!-- MODAL: CIRCULAR AVATAR EDITOR (TOUCH DRAG + ZOOM + ROTATE) -->
   <div id="avatar-modal" class="modal-backdrop">
-    <div class="modal-box" style="text-align:center;max-width:360px;">
-      <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:8px;">Editor Circular de Perfil</h3>
-      <canvas id="avatar-crop-canvas" width="220" height="220" style="border-radius:50%;border:3px solid var(--accent);background:#0f172a;margin:0 auto 10px;display:block;"></canvas>
+    <div class="modal-box" style="text-align:center;max-width:370px;">
+      <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:4px;">Editor Circular de Perfil</h3>
+      <p class="card-sub" style="font-size:0.72rem;margin-bottom:8px;">Arrastra la imagen con tu dedo para encuadrar tu rostro.</p>
+      <canvas id="avatar-crop-canvas" width="240" height="240" style="border-radius:50%;border:3px solid var(--accent);background:#0f172a;margin:0 auto 10px;display:block;touch-action:none;cursor:grab;"></canvas>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-        <span style="font-size:0.75rem;font-weight:700;">Zoom</span>
-        <input type="range" id="avatar-zoom-range" min="1" max="2.5" step="0.05" value="1" style="flex:1;" oninput="drawAvatarPreview()" />
-        <button class="btn btn-soft btn-sm" onclick="rotateAvatarCrop()">↻ 90°</button>
+        <span style="font-size:0.74rem;font-weight:700;">Zoom</span>
+        <input type="range" id="avatar-zoom-range" min="1" max="3.0" step="0.05" value="1" style="flex:1;" oninput="drawAvatarPreview()" />
+        <button type="button" class="btn btn-soft btn-sm" onclick="rotateAvatarCrop()">↻ 90°</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="resetAvatarPan()">Centrar</button>
       </div>
       <div style="display:flex;gap:8px;">
-        <button class="btn btn-soft btn-block" onclick="closeModal('avatar-modal')">Cancelar</button>
-        <button class="btn btn-primary btn-block" onclick="saveCroppedAvatar()">Guardar Foto</button>
+        <button type="button" class="btn btn-soft btn-block" onclick="closeModal('avatar-modal')">Cancelar</button>
+        <button type="button" class="btn btn-primary btn-block" onclick="saveCroppedAvatar()">Guardar Foto</button>
       </div>
     </div>
   </div>
@@ -1215,9 +1332,9 @@
 
   <script>
     /* =========================================================================
-       ACADEMIA MAROH RĒSEN · LÖSEN-OS 1.0 (MR26.1203.R1-CORE)
+       ACADEMIA MAROH RĒSEN · LÖSEN-OS 1.0 (MR26.1203.R2-TWA)
        ========================================================================= */
-    const BUILD_NUMBER = 'MR26.1203.R1-CORE';
+    const BUILD_NUMBER = 'MR26.1203.R2-TWA';
     const STORAGE_KEY = 'losenos_mr26_state';
     const SESSION_START = Date.now();
 
@@ -1450,6 +1567,32 @@
       }
     };
 
+    /* 22 Official Modules of Preparatoria Modular (+18) */
+    const PREPA_22_MODULES = [
+      { num: 1, title: 'Módulo 01 · De la información al conocimiento', area: 'Comunicación y Aprendizaje', key: 'Estrategias de estudio autónomo, tipos de texto y contratos de aprendizaje adulto.' },
+      { num: 2, title: 'Módulo 02 · El lenguaje en la relación del hombre con el mundo', area: 'Humanidades y Lenguaje', key: 'Análisis de hechos históricos y fenómenos naturales mediante discurso argumentado.' },
+      { num: 3, title: 'Módulo 03 · Representaciones simbólicas y algoritmos', area: 'Matemáticas', key: 'Números reales, lenguaje algebraico, ecuaciones lineales y cuadráticas aplicadas.' },
+      { num: 4, title: 'Módulo 04 · Ser social y sociedad', area: 'Ciencias Sociales', key: 'Identidad, ética ciudadana, derechos humanos y transformación de estructuras sociales.' },
+      { num: 5, title: 'Módulo 05 · Mi mundo en otra lengua', area: 'Inglés I', key: 'Estructuras básicas en inglés para presentación personal, entorno y vida cotidiana.' },
+      { num: 6, title: 'Módulo 06 · Tecnología de la información y la comunicación', area: 'TICs', key: 'Herramientas digitales productivas, ciudadanía digital y seguridad de datos.' },
+      { num: 7, title: 'Módulo 07 · Textos y visiones del mundo', area: 'Literatura', key: 'Géneros literarios, contexto sociohistórico y lectura crítica.' },
+      { num: 8, title: 'Módulo 08 · Matemáticas y representaciones del sistema natural', area: 'Matemáticas y Física', key: 'Funciones, geometría, trigonometría y modelado de fenómenos físicos.' },
+      { num: 9, title: 'Módulo 09 · Universo natural', area: 'Ciencias Experimentales', key: 'Estructura atómica, enlaces químicos, leyes de Newton y niveles de organización biológica.' },
+      { num: 10, title: 'Módulo 10 · Sociedad mexicana contemporánea', area: 'Historia de México', key: 'Indicadores demográficos, economía nacional, cultura y sistema político mexicano.' },
+      { num: 11, title: 'Módulo 11 · Transformaciones en el mundo contemporáneo', area: 'Historia Universal', key: 'Guerras mundiales, Guerra Fría, globalización y bloques geopolíticos actuales.' },
+      { num: 12, title: 'Módulo 12 · Mi vida en otra lengua', area: 'Inglés II', key: 'Tiempos pasados y futuros en inglés para narrar experiencias y proyectos.' },
+      { num: 13, title: 'Módulo 13 · Argumentación', area: 'Lógica y Retórica', key: 'Premisas, conclusiones, detección de falacias y estructura de ensayos académicos.' },
+      { num: 14, title: 'Módulo 14 · Variación en procesos sociales', area: 'Matemáticas Aplicadas', key: 'Crecimiento poblacional, ahorro, crédito, tasas de interés e inversión.' },
+      { num: 15, title: 'Módulo 15 · Hacia un desarrollo sustentable', area: 'Ecología y Química', key: 'Estequiometría básica, bioética, huella ecológica y políticas ambientales.' },
+      { num: 16, title: 'Módulo 16 · Evolución y sus repercusiones sociales', area: 'Biología y Genética', key: 'Teoría sintética de la evolución, leyes de Mendel, ADN y bioética moderna.' },
+      { num: 17, title: 'Módulo 17 · Estadística en fenómenos naturales y procesos sociales', area: 'Probabilidad y Estadística', key: 'Media, mediana, moda, desviación estándar y distribuciones de probabilidad.' },
+      { num: 18, title: 'Módulo 18 · Cálculo en fenómenos naturales y procesos sociales', area: 'Cálculo Diferencial e Integral', key: 'Límites, razón de cambio, derivadas y área bajo la curva en modelos reales.' },
+      { num: 19, title: 'Módulo 19 · Dinámica en la naturaleza: El movimiento', area: 'Física Mecánica', key: 'Cinemática, movimiento rectilíneo, ondas, energía y conservación del momento.' },
+      { num: 20, title: 'Módulo 20 · Optimización en sistemas naturales y sociales', area: 'Modelado Sistémico', key: 'Variables dependientes/independientes, optimización de recursos y proyectos.' },
+      { num: 21, title: 'Módulo 21 · Impacto de la ciencia y la tecnología', area: 'Ciencia, Tecnología y Sociedad', key: 'Biotecnología, IA, telecomunicaciones y ética en la innovación del siglo XXI.' },
+      { num: 22, title: 'Módulo 22 · Informática y Proyecto de Vida', area: 'Componente Profesional', key: 'Integración tecnológica, arquitectura digital y plan ejecutivo de carrera profesional.' }
+    ];
+
     /* 24 Medals Catalog */
     const MEDALS_24 = [
       { id: 'm1', tier: 'Bronce', icon: '🌱', name: 'Primer Paso Adulto', desc: 'Completar tu registro +18 y activar tu nodo.' },
@@ -1561,7 +1704,7 @@
         { from: 'ai', text: 'Sistema Kōra en línea. Dime qué rama vamos a entrenar hoy o qué objetivo deseas resolver con enfoque adulto.' }
       ],
       notifications: [
-        { id: 'n1', cat: 'system', title: 'LösenOS 1.0 (MR26.1203.R1-CORE) Activo', body: 'Motor de 120 Hz, Aegis Vault SHA-256 y currículo 2026 verificados.', read: false, time: 'Ahora' },
+        { id: 'n1', cat: 'system', title: 'LösenOS 1.0 (MR26.1203.R2-TWA) Activo', body: 'Motor de 120 Hz, Aegis Vault SHA-256 y currículo 2026 verificados.', read: false, time: 'Ahora' },
         { id: 'n2', cat: 'kora', title: 'Huevo Astral de Kōra listo', body: 'Visita tu Perfil para acariciar a Kōra y revisar tu auditoría privada.', read: false, time: 'Hoy' }
       ],
       settings: {
@@ -1792,6 +1935,14 @@
       root.setAttribute('data-contrast', cfg.highContrast ? 'high' : 'normal');
       root.setAttribute('data-font', cfg.fontStyle);
       root.style.fontSize = cfg.fontScale + '%';
+      root.setAttribute('data-reduce-motion', cfg.reduceMotion ? 'true' : 'false');
+
+      // Dynamic Android Status Bar / TWA theme-color
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) {
+        const accentHex = { cyan: '#0284c7', indigo: '#4f46e5', emerald: '#059669', amber: '#d97706' };
+        metaTheme.setAttribute('content', theme === 'dark' ? '#0b1120' : (accentHex[cfg.accent] || '#0284c7'));
+      }
 
       // Safe-floor brightness anti-blackout in dark mode
       let br = Number(cfg.brightness);
@@ -1863,9 +2014,115 @@
       requestAnimationFrame(anim);
     }
 
-    /* Navigation & Android Back-Stack */
-    function switchTab(tabId) {
+    /* Continuous 120 Hz Cyber-Astral Neural Background Engine */
+    function startCyberBackgroundEngine() {
+      const canvas = document.getElementById('cyber-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const count = Math.min(46, Math.max(22, Math.floor((w * h) / 24000)));
+      const nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.48,
+        vy: (Math.random() - 0.5) * 0.48,
+        r: 1.4 + Math.random() * 1.9,
+        pulse: Math.random() * Math.PI * 2
+      }));
+      let lastFrame = 0;
+      function loop(ts) {
+        requestAnimationFrame(loop);
+        if (state.settings.reduceMotion) return;
+        const minDelta = state.settings.motion === '60fps' ? 16 : 7;
+        if (ts - lastFrame < minDelta) return;
+        lastFrame = ts;
+
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const accentMap = {
+          cyan: isDark ? '56, 189, 248' : '2, 132, 199',
+          indigo: isDark ? '129, 140, 248' : '79, 70, 229',
+          emerald: isDark ? '52, 211, 153' : '5, 150, 105',
+          amber: isDark ? '251, 191, 36' : '217, 119, 6'
+        };
+        const rgb = accentMap[state.settings.accent] || accentMap.cyan;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx;
+          a.y += a.vy;
+          a.pulse += 0.03;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              const alpha = (1 - dist / 130) * (isDark ? 0.22 : 0.13);
+              ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          const nodeAlpha = (isDark ? 0.45 : 0.32) + Math.sin(a.pulse) * 0.14;
+          ctx.fillStyle = `rgba(${rgb}, ${nodeAlpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    /* Navigation & Native Android Hardware Back-Button Interceptor */
+    let currentActiveTab = 'cursos';
+    function pushNavHistory(tag) {
+      try { history.pushState({ losenos: tag }, ''); } catch (e) {}
+    }
+
+    window.addEventListener('popstate', () => {
+      // 1. Close open modals first (except mandatory auth/pin gates)
+      const closableModals = ['notifications-modal', 'avatar-modal', 'master-console-modal'];
+      for (const mId of closableModals) {
+        const el = document.getElementById(mId);
+        if (el && el.classList.contains('active')) {
+          closeModal(mId);
+          return;
+        }
+      }
+      // 2. Step back inside Settings sheet
+      const settingsSheet = document.getElementById('settings-sheet');
+      if (settingsSheet && settingsSheet.classList.contains('active')) {
+        settingsGoBack();
+        return;
+      }
+      // 3. Close active Lesson sheet
+      const lessonSheet = document.getElementById('lesson-sheet');
+      if (lessonSheet && lessonSheet.classList.contains('active')) {
+        closeLessonSheet();
+        return;
+      }
+      // 4. Return to main Cursos tab if on another tab
+      if (currentActiveTab !== 'cursos') {
+        switchTab('cursos', true);
+      }
+    });
+    function switchTab(tabId, fromPop = false) {
       playFX('tap');
+      if (!fromPop && tabId !== currentActiveTab) pushNavHistory('tab:' + tabId);
+      currentActiveTab = tabId;
       document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       const sec = document.getElementById('view-' + tabId);
@@ -2013,6 +2270,35 @@
       state.progress.lastBranchId = branch.id;
       saveState();
 
+      // Special 22-Module Curriculum Selector for Preparatoria Modular (+18)
+      if (branch.id === 'academic') {
+        openLessonSheet();
+        const body = document.getElementById('lesson-body-container');
+        const completedMods = state.progress.completedPrepaModules || [];
+        body.innerHTML = `
+          <div class="card">
+            <span class="pill-tag">Plan Oficial 22 Módulos · +18</span>
+            <h2 style="font-size:1.12rem;font-weight:800;margin:8px 0 4px;">🎓 Preparatoria Modular Completa</h2>
+            <p class="card-sub" style="margin-bottom:10px;">Progreso: <b>${completedMods.length} / 22 módulos</b> acreditados. Selecciona el módulo que deseas estudiar:</p>
+            <div style="max-height:58dvh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;">
+              ${PREPA_22_MODULES.map(m => {
+                const done = completedMods.includes(m.num);
+                return `
+                  <button class="quiz-opt" style="margin-bottom:0;${done ? 'border-color:var(--success);' : ''}" onclick="startPrepaModule(${m.num})">
+                    <span style="font-weight:800;color:${done ? 'var(--success)' : 'var(--accent)'};">${done ? '✓' : String(m.num).padStart(2, '0')}</span>
+                    <div>
+                      <div style="font-weight:800;font-size:0.82rem;">${m.title}</div>
+                      <div style="font-size:0.71rem;color:var(--text-muted);">${m.area} · ${m.key}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       // If branch has subModes (e.g. Social Media Personal vs Business niches), show selector inside lesson sheet first
       if (branch.subModes && branch.subModes.length > 0) {
         openLessonSheet();
@@ -2033,6 +2319,38 @@
       } else {
         startBranchLesson(branch.id, 'Ruta Estándar 2026');
       }
+    }
+
+    function startPrepaModule(modNum) {
+      const mod = PREPA_22_MODULES.find(m => m.num === modNum) || PREPA_22_MODULES[0];
+      const baseBranch = BRANCHES.find(b => b.id === 'academic') || BRANCHES[0];
+      const customQ = {
+        q: `[${mod.title}] En el área de ${mod.area}, ¿cuál es el eje central que debes dominar para acreditar este módulo?`,
+        opts: [
+          mod.key,
+          'Memorizar fechas aisladas sin comprender su aplicación metodológica ni resolver problemas prácticos.',
+          'Omitir el análisis de fuentes confiables y responder por intuición sin verificar datos.',
+          'Aplicar fórmulas fuera de contexto sin identificar las variables del sistema.'
+        ],
+        ans: 0,
+        why: `El objetivo oficial de ${mod.title} (${mod.area}) consiste en dominar: ${mod.key}`
+      };
+      activeLesson = {
+        branch: {
+          ...baseBranch,
+          name: mod.title,
+          story: `Síntesis ejecutiva de ${mod.title} (${mod.area}): ${mod.key} Aplica lectura analítica, identifica conceptos clave y valida cada paso con rigor lógico.`
+        },
+        subModeLabel: `${mod.area} · Módulo ${mod.num}/22`,
+        questions: [customQ, ...baseBranch.questions],
+        step: -1,
+        combo: 1.0,
+        hits: 0,
+        answeredCurrent: false,
+        prepaModNum: mod.num
+      };
+      openLessonSheet();
+      renderLessonStep();
     }
 
     function startBranchLesson(branchId, subModeLabel) {
@@ -2140,6 +2458,7 @@
 
     function openLessonSheet() {
       navStack.push('lesson');
+      pushNavHistory('lesson');
       document.getElementById('lesson-sheet').classList.add('active');
       document.getElementById('bottom-nav').classList.add('hidden');
     }
@@ -2198,6 +2517,12 @@
         state.progress.correctAnswers += activeLesson.hits;
         const bId = activeLesson.branch.id;
         state.progress.branchXP[bId] = (state.progress.branchXP[bId] || 0) + earnedXP;
+        if (activeLesson.prepaModNum) {
+          if (!Array.isArray(state.progress.completedPrepaModules)) state.progress.completedPrepaModules = [];
+          if (!state.progress.completedPrepaModules.includes(activeLesson.prepaModNum)) {
+            state.progress.completedPrepaModules.push(activeLesson.prepaModNum);
+          }
+        }
         if (activeLesson.isVault && acc === 100) state.progress.errorVault = [];
 
         unlockMedal('m2');
@@ -2224,8 +2549,16 @@
             <div style="font-size:2.6rem;margin-bottom:6px;">🏆</div>
             <h2 style="font-size:1.2rem;font-weight:800;">¡Módulo Completado!</h2>
             <p class="card-sub">Precisión: <b>${acc}%</b> · Ganaste <b>+${earnedXP} XP</b> y <b>+${earnedCoins} 🪙</b></p>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
-              <button class="btn btn-primary btn-block" onclick="shareAchievementToRed('${activeLesson.branch.name}', ${acc}, ${earnedXP})">📡 Compartir logro en @Red</button>
+            <div style="margin-top:14px;padding:12px;border-radius:16px;background:var(--surface-2);">
+              <div style="font-size:0.78rem;font-weight:800;margin-bottom:6px;">Califica la calidad de este curso:</div>
+              <div style="display:flex;justify-content:center;gap:6px;" id="course-rating-row">
+                ${[1,2,3,4,5].map(st => `<button type="button" class="star-rate-btn" onclick="rateCompletedCourse('${activeLesson.branch.name.replace(/'/g, '')}', ${st}, this)">⭐</button>`).join('')}
+              </div>
+              <div id="course-rating-feedback" style="font-size:0.72rem;color:var(--accent);font-weight:700;margin-top:5px;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+              <button class="btn btn-primary btn-block" onclick="shareAchievementToRed('${activeLesson.branch.name.replace(/'/g, '')}', ${acc}, ${earnedXP})">📡 Compartir logro en @Red</button>
+              <button class="btn btn-soft btn-sm btn-block" onclick="reportCourseIssue('${activeLesson.branch.name.replace(/'/g, '')}')">🐞 Reportar error o mejora en este módulo</button>
               <button class="btn btn-soft btn-block" onclick="closeLessonSheet()">Volver a Cursos</button>
             </div>
           </div>
@@ -2317,6 +2650,31 @@
       closeLessonSheet();
       switchTab('red');
       showShootingStar('📡 Logro publicado en la comunidad @Red');
+    }
+
+    function rateCompletedCourse(courseName, stars, btnEl) {
+      playFX('hit');
+      document.querySelectorAll('#course-rating-row .star-rate-btn').forEach((b, i) => {
+        b.classList.toggle('active', i < stars);
+      });
+      if (!Array.isArray(state.progress.courseRatings)) state.progress.courseRatings = [];
+      state.progress.courseRatings.push({ course: courseName, stars, date: new Date().toISOString() });
+      saveState();
+      const fb = document.getElementById('course-rating-feedback');
+      if (fb) fb.textContent = `✓ Calificación registrada: ${stars}/5 estrellas`;
+      showShootingStar(`⭐ Gracias por evaluar con ${stars}/5 estrellas`);
+    }
+
+    function reportCourseIssue(courseName) {
+      const detail = prompt(`Describe el error técnico o sugerencia para "${courseName}":`);
+      if (!detail || !detail.trim()) return;
+      const ticket = { from: state.user.alias, text: `[Curso: ${courseName}] ${detail.trim()}`, date: new Date().toLocaleString() };
+      state.master.supportTickets.push(ticket);
+      saveState();
+      if (window.LosenCloud && window.LosenCloud.submitSupportTicket) {
+        window.LosenCloud.submitSupportTicket(ticket);
+      }
+      showShootingStar('🐞 Reporte enviado directo a Consola Master');
     }
 
     /* Explorer & Kōra Shop */
@@ -2622,15 +2980,63 @@
       reader.readAsDataURL(file);
     }
 
+    let cropOffsetX = 0;
+    let cropOffsetY = 0;
+    let isDraggingCrop = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    function initAvatarCanvasGestures() {
+      const c = document.getElementById('avatar-crop-canvas');
+      if (!c || c._gesturesReady) return;
+      c._gesturesReady = true;
+
+      const getPoint = ev => {
+        if (ev.touches && ev.touches.length) return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+        return { x: ev.clientX, y: ev.clientY };
+      };
+      const startDrag = ev => {
+        isDraggingCrop = true;
+        const pt = getPoint(ev);
+        dragStartX = pt.x - cropOffsetX;
+        dragStartY = pt.y - cropOffsetY;
+      };
+      const moveDrag = ev => {
+        if (!isDraggingCrop) return;
+        if (ev.cancelable) ev.preventDefault();
+        const pt = getPoint(ev);
+        cropOffsetX = Math.max(-140, Math.min(140, pt.x - dragStartX));
+        cropOffsetY = Math.max(-140, Math.min(140, pt.y - dragStartY));
+        drawAvatarPreview();
+      };
+      const endDrag = () => { isDraggingCrop = false; };
+
+      c.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', moveDrag);
+      window.addEventListener('mouseup', endDrag);
+      c.addEventListener('touchstart', startDrag, { passive: true });
+      c.addEventListener('touchmove', moveDrag, { passive: false });
+      c.addEventListener('touchend', endDrag);
+    }
+
+    function resetAvatarPan() {
+      cropOffsetX = 0;
+      cropOffsetY = 0;
+      drawAvatarPreview();
+    }
+
     function openAvatarCropper(e) {
       const file = e.target.files[0];
       if (!file) return;
+      initAvatarCanvasGestures();
       const reader = new FileReader();
       reader.onload = ev => {
         cropImgObj = new Image();
         cropImgObj.onload = () => {
           cropRotation = 0;
-          document.getElementById('avatar-zoom-range').value = 1;
+          cropOffsetX = 0;
+          cropOffsetY = 0;
+          document.getElementById('avatar-zoom-range').value = 1.1;
           openModal('avatar-modal');
           drawAvatarPreview();
         };
@@ -2646,7 +3052,7 @@
       const zoom = Number(document.getElementById('avatar-zoom-range').value) || 1;
       ctx.clearRect(0, 0, c.width, c.height);
       ctx.save();
-      ctx.translate(c.width / 2, c.height / 2);
+      ctx.translate(c.width / 2 + cropOffsetX, c.height / 2 + cropOffsetY);
       ctx.rotate((cropRotation * Math.PI) / 180);
       const scale = Math.max(c.width / cropImgObj.width, c.height / cropImgObj.height) * zoom;
       ctx.drawImage(cropImgObj, (-cropImgObj.width * scale) / 2, (-cropImgObj.height * scale) / 2, cropImgObj.width * scale, cropImgObj.height * scale);
@@ -2660,12 +3066,15 @@
 
     function saveCroppedAvatar() {
       const c = document.getElementById('avatar-crop-canvas');
-      state.user.avatarData = c.toDataURL('image/jpeg', 0.8);
+      state.user.avatarData = c.toDataURL('image/jpeg', 0.82);
       saveState();
+      if (window.LosenCloud && window.LosenCloud.syncUserProfile) {
+        window.LosenCloud.syncUserProfile();
+      }
       closeModal('avatar-modal');
       refreshAllUI();
       renderProfile();
-      showShootingStar('📸 Foto circular actualizada');
+      showShootingStar('📸 Foto circular actualizada y sincronizada');
     }
 
     function saveWeeklyStatus(val) {
@@ -3060,6 +3469,7 @@
     function openSettings() {
       playFX('tap');
       navStack.push('settings');
+      pushNavHistory('settings');
       currentSettingsSub = 'root';
       document.getElementById('settings-sheet').classList.add('active');
       document.getElementById('bottom-nav').classList.add('hidden');
@@ -3148,16 +3558,34 @@
       }
 
       if (sub === 'account') {
-        titleEl.textContent = 'Cuenta y Visibilidad';
+        titleEl.textContent = 'Cuenta, Nube y Visibilidad';
+        const cloudUser = window.LosenCloud && window.LosenCloud.getCurrentUser ? window.LosenCloud.getCurrentUser() : null;
         box.innerHTML = `
+          <div class="card" style="border-left:4px solid ${cloudUser ? 'var(--success)' : 'var(--warning)'};">
+            <div class="card-title">
+              <span>☁️ Sincronización Firebase Cloud</span>
+              <span class="cloud-pill ${cloudUser ? '' : 'offline'}">${cloudUser ? '● Conectado' : '● Modo Local'}</span>
+            </div>
+            <p class="card-sub" style="margin-top:4px;">
+              ${cloudUser
+                ? `Cuenta activa: <b>${cloudUser.email || state.user.name}</b> · Tus cursos, foto de perfil y mensajes en tiempo real @Red están sincronizados.`
+                : 'Vincula tu cuenta Google o correo para respaldar tu avance y enviar mensajes en tiempo real a otros usuarios verificados.'}
+            </p>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              ${cloudUser
+                ? `<button class="btn btn-primary btn-sm" onclick="window.LosenCloud.syncUserProfile(true)">🔄 Sincronizar ahora</button>
+                   <button class="btn btn-danger btn-sm" onclick="window.LosenCloud.signOutCloud()">Cerrar sesión nube</button>`
+                : `<button class="btn btn-primary btn-sm" onclick="openModal('auth-modal')">🔗 Vincular Google / Correo</button>`}
+            </div>
+          </div>
           <div class="settings-group">
             <div class="settings-row" onclick="settingsGoBack();switchTab('perfil')">
-              <div><strong>Editar Foto Circular, Banner y Estado</strong><div class="card-sub">Abrir editor de identidad en Perfil</div></div>
+              <div><strong>Editar Foto Circular, Banner y Estado</strong><div class="card-sub">Abrir editor táctil de identidad en Perfil</div></div>
               <span>›</span>
             </div>
             <div class="settings-row">
               <div><strong>Perfil Público en Radar @Red</strong><div class="card-sub">Si lo desactivas, sales del Radar y ocultas tu estado en línea</div></div>
-              <label class="switch"><input type="checkbox" ${state.user.publicProfile ? 'checked' : ''} onchange="state.user.publicProfile=this.checked;saveState();"><span class="slider-round"></span></label>
+              <label class="switch"><input type="checkbox" ${state.user.publicProfile ? 'checked' : ''} onchange="state.user.publicProfile=this.checked;saveState();window.LosenCloud?.syncUserProfile();"><span class="slider-round"></span></label>
             </div>
           </div>
         `;
@@ -3518,29 +3946,49 @@
       if (box && KORA_POOLS[val]) box.textContent = `"${KORA_POOLS[val].hit[0]}"`;
     }
 
-    function configureQuickPin() {
-      if (state.settings.pinCode) {
-        if (confirm('¿Deseas desactivar el PIN rápido actual?')) {
+    async function hashPinSHA256(pinStr) {
+      const buf = new TextEncoder().encode('LOSENOS_AEGIS_SALT_' + String(pinStr));
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function configureQuickPin() {
+      if (state.settings.pinCode || state.settings.pinHash) {
+        if (confirm('¿Deseas desactivar o restablecer el PIN rápido actual?')) {
           state.settings.pinCode = '';
+          state.settings.pinHash = '';
           saveState();
           renderSettingsView('security');
+          showShootingStar('🔓 PIN rápido desactivado');
         }
         return;
       }
-      const p = prompt('Crea un PIN numérico de 4 dígitos:');
+      const p = prompt('Crea un PIN numérico de 4 dígitos (cifrado SHA-256):');
       if (p && /^\d{4}$/.test(p)) {
-        state.settings.pinCode = p;
+        state.settings.pinHash = await hashPinSHA256(p);
+        state.settings.pinCode = 'SHA256_ACTIVE';
         saveState();
         renderSettingsView('security');
-        showShootingStar('🔐 PIN rápido activado');
+        showShootingStar('🔐 PIN rápido cifrado con SHA-256');
       } else if (p !== null) {
         alert('El PIN debe tener exactamente 4 dígitos numéricos.');
       }
     }
 
-    function verifyUnlockPin() {
-      const val = document.getElementById('pin-unlock-input').value;
-      if (val === state.settings.pinCode) {
+    async function verifyUnlockPin() {
+      const val = document.getElementById('pin-unlock-input').value.trim();
+      if (!val) return;
+      const hashed = await hashPinSHA256(val);
+      const valid = (state.settings.pinHash && hashed === state.settings.pinHash) || (val === state.settings.pinCode);
+      if (valid) {
+        // Migrate plaintext PIN to SHA-256 automatically
+        if (!state.settings.pinHash) {
+          state.settings.pinHash = hashed;
+          state.settings.pinCode = 'SHA256_ACTIVE';
+          saveState();
+        }
+        document.getElementById('pin-unlock-input').value = '';
+        document.getElementById('pin-error-msg').textContent = '';
         closeModal('pin-modal');
       } else {
         document.getElementById('pin-error-msg').textContent = 'PIN incorrecto';
@@ -3769,6 +4217,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       evaluateStreakShieldOnBoot();
       detectScreenHz();
+      startCyberBackgroundEngine();
       refreshAllUI();
 
       // Capture referral param if present
@@ -3792,6 +4241,710 @@
       // Register Service Worker
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
+
+  <!-- =========================================================================
+       FIREBASE CLOUD AUTH & REAL-TIME FIRESTORE (@RED FEED, RADAR & LIVE DMs)
+       Project: academia-maroh-resen
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.3.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      setPersistence,
+      browserLocalPersistence,
+      onAuthStateChanged,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/11.3.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      updateDoc,
+      addDoc,
+      collection,
+      query,
+      orderBy,
+      limit,
+      onSnapshot,
+      serverTimestamp,
+      arrayUnion,
+      arrayRemove
+    } from 'https://www.gstatic.com/firebasejs/11.3.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDSG2Ns_mDduq4pJ61KR8Vyfc6xeB74JoY",
+      authDomain: "academia-maroh-resen.firebaseapp.com",
+      projectId: "academia-maroh-resen",
+      storageBucket: "academia-maroh-resen.appspot.com",
+      messagingSenderId: "937284369283",
+      appId: "1:937284369283:web:2d7f497c24c5931c56d4b6",
+      measurementId: "G-ENKQXCP0FL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    let currentFirebaseUser = null;
+    let authModalMode = 'register';
+    let unsubPosts = null;
+    let unsubUsers = null;
+    let unsubRequests = null;
+    let unsubActiveDM = null;
+    let livePosts = [];
+    let liveUsers = [];
+    let liveConnections = [];
+    let liveActiveChatMsgs = [];
+    let selectedChatPeerUid = '';
+
+    // Ensure session stays logged in across PWA updates & Android restarts
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    // Handle redirect fallback result if popup was blocked in mobile WebView
+    getRedirectResult(auth).then(async res => {
+      if (res && res.user) {
+        await handlePostCloudLogin(res.user);
+      }
+    }).catch(() => {});
+
+    window.setAuthModalMode = function(mode) {
+      authModalMode = mode;
+      document.getElementById('auth-mode-register')?.classList.toggle('active', mode === 'register');
+      document.getElementById('auth-mode-login')?.classList.toggle('active', mode === 'login');
+      const regFields = document.getElementById('auth-register-fields');
+      const privBlock = document.getElementById('auth-privacy-block');
+      const btn = document.getElementById('auth-submit-btn');
+      if (regFields) regFields.style.display = mode === 'register' ? 'flex' : 'none';
+      if (privBlock) privBlock.style.display = mode === 'register' ? 'block' : 'none';
+      if (btn) btn.textContent = mode === 'register' ? 'Crear Cuenta y Entrar ▶' : 'Iniciar Sesión en Nube ▶';
+    };
+
+    function showAuthErr(msg) {
+      const errBox = document.getElementById('age-gate-error');
+      if (errBox) {
+        errBox.style.display = 'block';
+        errBox.textContent = msg;
+      }
+    }
+
+    async function handlePostCloudLogin(fbUser) {
+      currentFirebaseUser = fbUser;
+      const userRef = doc(db, 'users', fbUser.uid);
+      const snap = await getDoc(userRef);
+
+      if (snap.exists()) {
+        const cloudData = snap.data();
+        state.registered = true;
+        state.user.name = cloudData.name || fbUser.displayName || state.user.name;
+        state.user.alias = cloudData.alias || state.user.alias;
+        state.user.birthYear = cloudData.birthYear || state.user.birthYear || 1994;
+        state.user.sign = cloudData.sign || state.user.sign;
+        state.user.status = cloudData.status || state.user.status;
+        if (cloudData.avatarData) state.user.avatarData = cloudData.avatarData;
+        if (cloudData.bannerStyle) state.user.bannerStyle = cloudData.bannerStyle;
+        if (typeof cloudData.publicProfile === 'boolean') state.user.publicProfile = cloudData.publicProfile;
+        if (cloudData.economy) state.economy = { ...state.economy, ...cloudData.economy };
+        if (cloudData.progress) state.progress = { ...state.progress, ...cloudData.progress };
+        saveState();
+        closeModal('auth-modal');
+        refreshAllUI();
+        showShootingStar(`☁️ Sesión restaurada: ${state.user.name} (${state.user.alias})`);
+      } else {
+        // New Google/Email user: verify +18 age gate from form or prompt
+        const yearInp = parseInt(document.getElementById('reg-year')?.value || '0', 10);
+        const nameInp = (document.getElementById('reg-name')?.value || fbUser.displayName || 'Explorador').trim();
+        let aliasInp = (document.getElementById('reg-alias')?.value || '').trim();
+        if (!aliasInp) {
+          const base = (fbUser.email ? fbUser.email.split('@')[0] : nameInp).replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase();
+          aliasInp = '@' + base + '_' + String(Math.floor(10 + Math.random() * 89));
+        }
+        if (!aliasInp.startsWith('@')) aliasInp = '@' + aliasInp.replace(/\s+/g, '_').toLowerCase();
+
+        let verifiedYear = yearInp;
+        if (!verifiedYear) {
+          const pYear = parseInt(prompt('Verificación obligatoria +18: Ingresa tu año de nacimiento (4 dígitos, ej. 1994):') || '0', 10);
+          verifiedYear = pYear;
+        }
+        if (!verifiedYear || (2026 - verifiedYear) < 18 || verifiedYear > 2008) {
+          await signOut(auth);
+          showAuthErr('ACCESO DENEGADO: Academia Maroh Rēsen es exclusiva para mayores de 18 años (Cláusula 6).');
+          return;
+        }
+
+        state.registered = true;
+        state.user.name = nameInp;
+        state.user.alias = aliasInp;
+        state.user.birthYear = verifiedYear;
+        saveState();
+        await syncUserProfile(false);
+        closeModal('auth-modal');
+        refreshAllUI();
+        showShootingStar(`⚔️ ¡Cuenta Cloud +18 creada, ${state.user.name}!`);
+      }
+      attachRealtimeListeners();
+    }
+
+    window.signInWithGoogleCloud = async function() {
+      try {
+        const res = await signInWithPopup(auth, googleProvider);
+        if (res && res.user) await handlePostCloudLogin(res.user);
+      } catch (err) {
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+          try { await signInWithRedirect(auth, googleProvider); } catch (e2) { showAuthErr('No se pudo abrir Google Sign-In: ' + e2.message); }
+        } else {
+          showAuthErr('Error Google Auth: ' + (err.message || err.code));
+        }
+      }
+    };
+
+    window.resetCloudPassword = async function() {
+      const email = (document.getElementById('reg-email')?.value || '').trim();
+      if (!email) {
+        showAuthErr('Escribe tu correo electrónico arriba para enviarte el enlace de recuperación.');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showShootingStar('🔑 Enlace de recuperación enviado a ' + email);
+      } catch (err) {
+        showAuthErr('No se pudo enviar el correo: ' + err.message);
+      }
+    };
+
+    // Preserve local-only entry if offline or user prefers offline mode
+    const originalCompleteRegistration = window.completeRegistration;
+    window.completeLocalOnlyRegistration = function() {
+      originalCompleteRegistration();
+    };
+
+    window.completeRegistration = async function() {
+      const email = (document.getElementById('reg-email')?.value || '').trim();
+      const pass = (document.getElementById('reg-password')?.value || '').trim();
+
+      if (authModalMode === 'login') {
+        if (!email || !pass) {
+          showAuthErr('Ingresa tu correo y contraseña para iniciar sesión.');
+          return;
+        }
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          await handlePostCloudLogin(cred.user);
+        } catch (err) {
+          showAuthErr('Credenciales inválidas: ' + err.message);
+        }
+        return;
+      }
+
+      // Register mode: if no email/password provided, run standard local registration
+      if (!email && !pass) {
+        originalCompleteRegistration();
+        return;
+      }
+
+      const name = document.getElementById('reg-name').value.trim();
+      let alias = document.getElementById('reg-alias').value.trim();
+      const year = parseInt(document.getElementById('reg-year').value, 10);
+      const accepted = document.getElementById('reg-privacy-check').checked;
+
+      if (!name || !alias || !year) {
+        showAuthErr('Completa tu nombre, @alias y año de nacimiento.');
+        return;
+      }
+      if ((2026 - year) < 18 || year > 2008) {
+        showAuthErr('ACCESO DENEGADO: Academia Maroh Rēsen es exclusiva para mayores de 18 años conforme a la Cláusula 6.');
+        playFX('miss');
+        return;
+      }
+      if (!accepted) {
+        showAuthErr('Debes aceptar el Aviso Integral de Privacidad y las reglas de seguridad +18.');
+        return;
+      }
+      if (pass.length < 6) {
+        showAuthErr('La contraseña en la nube debe tener al menos 6 caracteres.');
+        return;
+      }
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await handlePostCloudLogin(cred.user);
+      } catch (err) {
+        showAuthErr('Error al registrar en nube: ' + err.message);
+      }
+    };
+
+    async function syncUserProfile(notify = false) {
+      if (!currentFirebaseUser) return;
+      const rankNames = ['Nivel 1 · Básico', 'Nivel 2 · Medio', 'Nivel 3 · Alto', 'Nivel 4 · Pro', 'Nivel 5 · Máster'];
+      try {
+        await setDoc(doc(db, 'users', currentFirebaseUser.uid), {
+          uid: currentFirebaseUser.uid,
+          name: state.user.name,
+          alias: state.user.alias,
+          birthYear: state.user.birthYear || 1994,
+          sign: state.user.sign || 'libra',
+          status: state.user.status || '',
+          avatarData: (state.user.avatarData && state.user.avatarData.length < 180000) ? state.user.avatarData : '',
+          bannerStyle: state.user.bannerStyle || '',
+          publicProfile: state.user.publicProfile !== false,
+          betaTester: !!state.user.betaTester,
+          rankLabel: rankNames[state.progress.selectedRank] || rankNames[0],
+          economy: {
+            xp: state.economy.xp,
+            coins: state.economy.coins,
+            streak: state.economy.streak,
+            koraStage: state.economy.koraStage,
+            equippedItem: state.economy.equippedItem
+          },
+          progress: {
+            selectedRank: state.progress.selectedRank,
+            lessonsCompleted: state.progress.lessonsCompleted,
+            unlockedMedals: state.progress.unlockedMedals,
+            completedPrepaModules: state.progress.completedPrepaModules || []
+          },
+          online: true,
+          lastSeen: serverTimestamp()
+        }, { merge: true });
+        if (notify) showShootingStar('☁️ Perfil y progreso sincronizados en la nube');
+      } catch (e) {
+        console.warn('Cloud sync warning:', e);
+      }
+    }
+
+    function updateCloudIndicators() {
+      const pill = document.getElementById('red-cloud-status');
+      if (pill) {
+        if (currentFirebaseUser) {
+          pill.classList.remove('offline');
+          pill.textContent = '● Tiempo Real Activo';
+        } else {
+          pill.classList.add('offline');
+          pill.textContent = '● Modo Local (Conecta Google para chat real)';
+        }
+      }
+    }
+
+    function attachRealtimeListeners() {
+      updateCloudIndicators();
+      if (!currentFirebaseUser) return;
+
+      if (unsubPosts) unsubPosts();
+      if (unsubUsers) unsubUsers();
+      if (unsubRequests) unsubRequests();
+
+      // 1. Live Community Feed (@Red)
+      const postsQ = query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(40));
+      unsubPosts = onSnapshot(postsQ, snap => {
+        livePosts = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+        renderRed();
+      }, () => {});
+
+      // 2. Live Verified Users Directory (Radar)
+      const usersQ = query(collection(db, 'users'), limit(60));
+      unsubUsers = onSnapshot(usersQ, snap => {
+        liveUsers = snap.docs
+          .map(d => d.data())
+          .filter(u => u.uid !== currentFirebaseUser.uid && u.publicProfile !== false);
+        renderRed();
+      }, () => {});
+
+      // 3. Live Bidirectional Friend Connections
+      const connQ = query(collection(db, 'connections'), limit(100));
+      unsubRequests = onSnapshot(connQ, snap => {
+        liveConnections = snap.docs
+          .map(d => ({ docId: d.id, ...d.data() }))
+          .filter(c => c.fromUid === currentFirebaseUser.uid || c.toUid === currentFirebaseUser.uid);
+        renderRed();
+      }, () => {});
+    }
+
+    function getChatRoomId(uidA, uidB) {
+      return [uidA, uidB].sort().join('_');
+    }
+
+    function subscribeToActiveDM(peerUid) {
+      if (unsubActiveDM) { unsubActiveDM(); unsubActiveDM = null; }
+      selectedChatPeerUid = peerUid;
+      if (!currentFirebaseUser || !peerUid || !peerUid.startsWith('fb:')) {
+        liveActiveChatMsgs = [];
+        renderDMThread();
+        return;
+      }
+      const realPeerUid = peerUid.slice(3);
+      const roomId = getChatRoomId(currentFirebaseUser.uid, realPeerUid);
+      const msgsQ = query(collection(db, 'chats', roomId, 'messages'), orderBy('createdAt', 'asc'), limit(80));
+      unsubActiveDM = onSnapshot(msgsQ, snap => {
+        liveActiveChatMsgs = snap.docs.map(d => d.data());
+        renderDMThread();
+      }, () => {});
+    }
+
+    window.selectDMFriend = function(val) {
+      subscribeToActiveDM(val);
+    };
+
+    // Override publishRedPost to write to Cloud Firestore in real time when signed in
+    const localPublishRedPost = window.publishRedPost;
+    window.publishRedPost = async function() {
+      const inp = document.getElementById('red-post-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const check = checkAegisLexicalFirewall(txt);
+      if (!check.ok) {
+        playFX('miss');
+        alert(check.reason);
+        return;
+      }
+      if (!currentFirebaseUser) {
+        localPublishRedPost();
+        return;
+      }
+      try {
+        await addDoc(collection(db, 'posts'), {
+          authorUid: currentFirebaseUser.uid,
+          author: state.user.name,
+          alias: state.user.alias,
+          badge: state.user.betaTester ? 'Beta Tester' : 'Explorador +18',
+          text: txt,
+          likedBy: [],
+          createdAt: serverTimestamp(),
+          timeLabel: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        inp.value = '';
+        unlockMedal('m5');
+        saveState();
+        syncUserProfile(false);
+        showShootingStar('📡 Publicado en tiempo real en @Red');
+      } catch (err) {
+        localPublishRedPost();
+      }
+    };
+
+    const localShareAchievement = window.shareAchievementToRed;
+    window.shareAchievementToRed = async function(courseName, acc, xp) {
+      if (!currentFirebaseUser) {
+        localShareAchievement(courseName, acc, xp);
+        return;
+      }
+      try {
+        await addDoc(collection(db, 'posts'), {
+          authorUid: currentFirebaseUser.uid,
+          author: state.user.name,
+          alias: state.user.alias,
+          badge: state.user.betaTester ? 'Beta Tester' : 'Explorador +18',
+          text: `🏆 Logro desbloqueado en ${courseName}: ${acc}% de precisión (+${xp} XP) bajo estándar Control Adulto.`,
+          likedBy: [currentFirebaseUser.uid],
+          createdAt: serverTimestamp(),
+          timeLabel: 'Ahora'
+        });
+        closeLessonSheet();
+        switchTab('red');
+        showShootingStar('📡 Logro transmitido en tiempo real en @Red');
+      } catch (e) {
+        localShareAchievement(courseName, acc, xp);
+      }
+    };
+
+    window.sendCloudFriendRequest = async function(targetUid, targetName, targetAlias) {
+      if (!currentFirebaseUser) return;
+      const connId = getChatRoomId(currentFirebaseUser.uid, targetUid);
+      await setDoc(doc(db, 'connections', connId), {
+        fromUid: currentFirebaseUser.uid,
+        fromName: state.user.name,
+        fromAlias: state.user.alias,
+        toUid: targetUid,
+        toName: targetName,
+        toAlias: targetAlias,
+        status: 'pending',
+        updatedAt: serverTimestamp()
+      });
+      showShootingStar(`📨 Solicitud enviada a ${targetAlias}`);
+    };
+
+    window.acceptCloudFriendRequest = async function(connId, peerAlias) {
+      if (!currentFirebaseUser) return;
+      await updateDoc(doc(db, 'connections', connId), {
+        status: 'friends',
+        updatedAt: serverTimestamp()
+      });
+      unlockMedal('m16');
+      saveState();
+      showShootingStar(`🤝 Amistad en tiempo real confirmada con ${peerAlias}`);
+    };
+
+    window.toggleCloudPostLike = async function(docId, alreadyLiked) {
+      if (!currentFirebaseUser) return;
+      const pRef = doc(db, 'posts', docId);
+      await updateDoc(pRef, {
+        likedBy: alreadyLiked ? arrayRemove(currentFirebaseUser.uid) : arrayUnion(currentFirebaseUser.uid)
+      });
+    };
+
+    // Unified Render @Red (Blends Real-Time Cloud Users/Posts/DMs + Offline Fallback)
+    window.renderRed = function() {
+      updateCloudIndicators();
+      const searchQ = (document.getElementById('red-search-input')?.value || '').trim().toLowerCase();
+
+      // 1. Feed (Real-Time Cloud Posts + Local Posts)
+      const cloudPostHTML = livePosts.map(p => {
+        const likedBy = Array.isArray(p.likedBy) ? p.likedBy : [];
+        const isLiked = currentFirebaseUser ? likedBy.includes(currentFirebaseUser.uid) : false;
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div>
+                <strong style="font-size:0.84rem;">${p.author || 'Explorador'}</strong>
+                <span style="font-size:0.72rem;color:var(--accent);font-weight:700;"> ${p.alias || ''}</span>
+                <span class="pill-tag" style="margin-left:4px;">${p.badge || 'Nodo +18'}</span>
+              </div>
+              <span style="font-size:0.68rem;color:var(--text-muted);">${p.timeLabel || 'En vivo'}</span>
+            </div>
+            <p style="font-size:0.82rem;line-height:1.45;margin-bottom:8px;">${p.text}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <button class="btn btn-soft btn-sm" onclick="toggleCloudPostLike('${p.docId}', ${isLiked})">${isLiked ? '❤️' : '🤍'} ${likedBy.length}</button>
+              <button class="btn btn-soft btn-sm" onclick="reportCloudContent('${p.alias}', '${(p.text || '').replace(/'/g, '')}')">⚠️ Reportar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const localPostHTML = state.social.posts.map((p, idx) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div>
+              <strong style="font-size:0.84rem;">${p.author}</strong>
+              <span style="font-size:0.72rem;color:var(--accent);font-weight:700;"> ${p.alias}</span>
+              <span class="pill-tag" style="margin-left:4px;">${p.badge}</span>
+            </div>
+            <span style="font-size:0.68rem;color:var(--text-muted);">${p.time}</span>
+          </div>
+          <p style="font-size:0.82rem;line-height:1.45;margin-bottom:8px;">${p.text}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button class="btn btn-soft btn-sm" onclick="togglePostLike(${idx})">${p.liked ? '❤️' : '🤍'} ${p.likes}</button>
+            <button class="btn btn-soft btn-sm" onclick="reportPost(${idx})">⚠️ Reportar</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('red-posts-list').innerHTML = cloudPostHTML + localPostHTML;
+
+      // 2. Pending Incoming Connection Requests
+      const incomingReqs = currentFirebaseUser
+        ? liveConnections.filter(c => c.toUid === currentFirebaseUser.uid && c.status === 'pending')
+        : [];
+      const reqCard = document.getElementById('red-requests-card');
+      if (reqCard) {
+        reqCard.style.display = incomingReqs.length ? 'block' : 'none';
+        document.getElementById('red-requests-list').innerHTML = incomingReqs.map(r => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <strong style="font-size:0.82rem;">${r.fromName}</strong>
+              <span style="font-size:0.74rem;color:var(--accent);font-weight:700;"> ${r.fromAlias}</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="acceptCloudFriendRequest('${r.docId}', '${r.fromAlias}')">✓ Aceptar chat</button>
+          </div>
+        `).join('');
+      }
+
+      // 3. Radar Users (Real Cloud Users + Local Fallback Nodes)
+      const filteredCloudUsers = liveUsers.filter(u =>
+        !searchQ || (u.name || '').toLowerCase().includes(searchQ) || (u.alias || '').toLowerCase().includes(searchQ)
+      );
+      const cloudUsersHTML = filteredCloudUsers.map(u => {
+        const conn = liveConnections.find(c =>
+          (c.fromUid === currentFirebaseUser.uid && c.toUid === u.uid) ||
+          (c.toUid === currentFirebaseUser.uid && c.fromUid === u.uid)
+        );
+        let btnHTML = `<button class="btn btn-primary btn-sm" onclick="sendCloudFriendRequest('${u.uid}', '${(u.name || '').replace(/'/g, '')}', '${u.alias}')">Conectar +</button>`;
+        if (conn?.status === 'friends') {
+          btnHTML = `<button class="btn btn-soft btn-sm" onclick="switchRedSub('dms');selectDMFriend('fb:${u.uid}')">💬 Chatear</button>`;
+        } else if (conn?.status === 'pending') {
+          btnHTML = conn.toUid === currentFirebaseUser.uid
+            ? `<button class="btn btn-primary btn-sm" onclick="acceptCloudFriendRequest('${conn.docId}', '${u.alias}')">✓ Aceptar</button>`
+            : `<span class="pill-tag">Pendiente</span>`;
+        }
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <div class="avatar-sm" style="width:34px;height:34px;font-size:0.8rem;">
+                ${u.avatarData ? `<img src="${u.avatarData}" alt="Av" />` : (u.name?.[0] || 'U').toUpperCase()}
+              </div>
+              <div>
+                <div style="font-size:0.84rem;font-weight:800;">🟢 ${u.name} <span style="color:var(--accent);font-size:0.74rem;">${u.alias}</span></div>
+                <div style="font-size:0.7rem;color:var(--text-muted);">${u.rankLabel || 'Nivel 1 · Básico'} · Nodo Real</div>
+              </div>
+            </div>
+            ${btnHTML}
+          </div>
+        `;
+      }).join('');
+
+      const filteredLocalExplorers = state.social.explorers
+        .map((ex, idx) => ({ ex, idx }))
+        .filter(({ ex }) => !searchQ || ex.name.toLowerCase().includes(searchQ) || ex.alias.toLowerCase().includes(searchQ));
+
+      const localUsersHTML = filteredLocalExplorers.map(({ ex, idx }) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:0.84rem;font-weight:800;">${ex.online && state.user.publicProfile ? '🟢' : '⚪'} ${ex.name} <span style="color:var(--accent);font-size:0.74rem;">${ex.alias}</span></div>
+            <div style="font-size:0.7rem;color:var(--text-muted);">${ex.rank}</div>
+          </div>
+          <button class="btn ${ex.status==='friends'?'btn-soft':'btn-primary'} btn-sm" onclick="connectExplorer(${idx})">
+            ${ex.status === 'friends' ? '✓ Amigos' : 'Conectar +'}
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('red-explorers-list').innerHTML = (cloudUsersHTML || '') + localUsersHTML;
+
+      // 4. Confirmed Friends Selector for DMs
+      const cloudFriends = currentFirebaseUser
+        ? liveConnections.filter(c => c.status === 'friends').map(c => {
+            const isSender = c.fromUid === currentFirebaseUser.uid;
+            return {
+              val: 'fb:' + (isSender ? c.toUid : c.fromUid),
+              label: `${isSender ? c.toName : c.fromName} (${isSender ? c.toAlias : c.fromAlias}) · En Vivo`
+            };
+          })
+        : [];
+      const localFriends = state.social.explorers
+        .filter(e => e.status === 'friends')
+        .map(f => ({ val: 'local:' + f.alias, label: `${f.name} (${f.alias})` }));
+
+      const allFriends = [...cloudFriends, ...localFriends];
+      const sel = document.getElementById('dm-friend-select');
+      const prevVal = selectedChatPeerUid || sel.value;
+      sel.innerHTML = allFriends.length
+        ? allFriends.map(f => `<option value="${f.val}">${f.label}</option>`).join('')
+        : '<option value="">Sin amigos confirmados aún</option>';
+
+      if (allFriends.some(f => f.val === prevVal)) {
+        sel.value = prevVal;
+      } else if (allFriends.length) {
+        sel.value = allFriends[0].val;
+      }
+
+      if (sel.value && sel.value !== selectedChatPeerUid) {
+        subscribeToActiveDM(sel.value);
+      } else {
+        renderDMThread();
+      }
+    };
+
+    window.renderDMThread = function() {
+      const selVal = document.getElementById('dm-friend-select')?.value || '';
+      const box = document.getElementById('dm-chat-box');
+      if (!box) return;
+
+      if (selVal.startsWith('fb:') && currentFirebaseUser) {
+        box.innerHTML = liveActiveChatMsgs.length
+          ? liveActiveChatMsgs.map(m => {
+              const isMe = m.senderUid === currentFirebaseUser.uid;
+              return `<div class="bubble ${isMe ? 'me' : 'ai'}">
+                <div style="font-size:0.64rem;opacity:0.75;margin-bottom:2px;">${isMe ? 'Tú' : (m.senderAlias || 'Amigo')} · ${m.timeLabel || ''}</div>
+                <div>${m.text}</div>
+              </div>`;
+            }).join('')
+          : '<div style="font-size:0.78rem;color:var(--text-muted);text-align:center;padding:20px;">Conexión cifrada en tiempo real lista. Envía el primer mensaje.</div>';
+        box.scrollTop = box.scrollHeight;
+        return;
+      }
+
+      const alias = selVal.startsWith('local:') ? selVal.slice(6) : selVal;
+      const msgs = state.social.dms[alias] || [];
+      box.innerHTML = msgs.length
+        ? msgs.map(m => `<div class="bubble ${m.from === 'me' ? 'me' : 'ai'}">${m.text}</div>`).join('')
+        : '<div style="font-size:0.78rem;color:var(--text-muted);text-align:center;padding:20px;">Solo puedes chatear con amigos confirmados.</div>';
+    };
+
+    window.sendDirectMessage = async function() {
+      const selVal = document.getElementById('dm-friend-select')?.value || '';
+      if (!selVal) return;
+      const inp = document.getElementById('dm-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+
+      const check = checkAegisLexicalFirewall(txt);
+      if (!check.ok) {
+        playFX('miss');
+        alert(check.reason);
+        return;
+      }
+
+      if (selVal.startsWith('fb:') && currentFirebaseUser) {
+        const peerUid = selVal.slice(3);
+        const roomId = getChatRoomId(currentFirebaseUser.uid, peerUid);
+        inp.value = '';
+        await addDoc(collection(db, 'chats', roomId, 'messages'), {
+          senderUid: currentFirebaseUser.uid,
+          senderAlias: state.user.alias,
+          text: txt,
+          createdAt: serverTimestamp(),
+          timeLabel: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        playFX('tap');
+        return;
+      }
+
+      const alias = selVal.startsWith('local:') ? selVal.slice(6) : selVal;
+      if (!state.social.dms[alias]) state.social.dms[alias] = [];
+      state.social.dms[alias].push({ from: 'me', text: txt });
+      inp.value = '';
+      saveState();
+      renderDMThread();
+    };
+
+    window.reportCloudContent = async function(targetAlias, contentText) {
+      const rep = { target: targetAlias, content: contentText, date: new Date().toLocaleString() };
+      state.master.reports.push(rep);
+      saveState();
+      try { await addDoc(collection(db, 'reports'), { ...rep, createdAt: serverTimestamp() }); } catch (e) {}
+      showShootingStar('🛡️ Reporte registrado y enviado a Consola Master');
+    };
+
+    window.LosenCloud = {
+      getCurrentUser: () => currentFirebaseUser,
+      syncUserProfile,
+      submitSupportTicket: async (ticket) => {
+        try { await addDoc(collection(db, 'support_tickets'), { ...ticket, createdAt: serverTimestamp() }); } catch (e) {}
+      },
+      signOutCloud: async () => {
+        await signOut(auth);
+        currentFirebaseUser = null;
+        updateCloudIndicators();
+        renderSettingsView('account');
+        showShootingStar('☁️ Sesión de nube cerrada · Datos locales intactos');
+      }
+    };
+
+    onAuthStateChanged(auth, async user => {
+      currentFirebaseUser = user || null;
+      updateCloudIndicators();
+      if (user) {
+        const snap = await getDoc(doc(db, 'users', user.uid)).catch(() => null);
+        if (snap && snap.exists()) {
+          const d = snap.data();
+          state.registered = true;
+          if (d.name) state.user.name = d.name;
+          if (d.alias) state.user.alias = d.alias;
+          if (d.avatarData) state.user.avatarData = d.avatarData;
+          saveState();
+          closeModal('auth-modal');
+          refreshAllUI();
+        }
+        attachRealtimeListeners();
       }
     });
   </script>
