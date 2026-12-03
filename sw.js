@@ -1,4 +1,4 @@
-const CACHE_NAME = 'losenos-mr26-1203-r2-twa';
+const CACHE_NAME = 'losenos-mr26-1203-r3-twa';
 const APP_SHELL = [
   './',
   './index.html',

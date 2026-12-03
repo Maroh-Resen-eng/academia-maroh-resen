@@ -746,6 +746,161 @@
       pointer-events: none;
       display: none;
     }
+
+    /* =========================================================================
+       R3 UPGRADE: LIQUID GLASS ICON SYSTEM & 100dvh FULLSCREEN CLEAN AUTH
+       ========================================================================= */
+    .lg-icon {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.34));
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 2px rgba(2, 132, 199, 0.12);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    html[data-theme="dark"] .lg-icon {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.48));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.36),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -1px 2px rgba(56, 189, 248, 0.14);
+    }
+    .lg-icon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 22% 18%, var(--lg-tint, rgba(2, 132, 199, 0.26)), transparent 68%);
+      pointer-events: none;
+    }
+    .lg-icon svg {
+      position: relative;
+      z-index: 1;
+    }
+    .nav-item.active .nav-icon-wrap {
+      background: linear-gradient(145deg, var(--accent-soft), rgba(79, 70, 229, 0.16));
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Fullscreen 100dvh Clean Auth Gateway (Zero Scroll Clipping / Zero Visual Noise) */
+    #auth-modal.modal-backdrop {
+      padding: 0;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.22), transparent 44%),
+        radial-gradient(circle at 84% 82%, rgba(99, 102, 241, 0.20), transparent 48%),
+        var(--bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      align-items: stretch;
+      justify-content: center;
+    }
+    .auth-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      position: relative;
+    }
+    .auth-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 38px;
+    }
+    .auth-state-pane {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      animation: viewFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-state-pane.active {
+      display: flex;
+    }
+    .auth-hero-emblem {
+      width: 92px;
+      height: 92px;
+      border-radius: 28px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(224, 242, 254, 0.42));
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 20px 44px rgba(2, 132, 199, 0.22),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 8px rgba(79, 70, 229, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html[data-theme="dark"] .auth-hero-emblem {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.56));
+      border: 1.5px solid rgba(56, 189, 248, 0.32);
+      box-shadow:
+        0 20px 46px rgba(2, 132, 199, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+    .auth-btn-outline {
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .auth-btn-outline:hover {
+      border-color: var(--accent);
+    }
+    .auth-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      font-family: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .auth-link-btn:hover {
+      color: var(--accent);
+    }
+    .auth-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: auto 0;
+      padding: 10px 0;
+    }
+    .auth-error-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
   </style>
 </head>
 <body>
@@ -1203,62 +1358,197 @@
     </div>
   </div>
 
-  <!-- MODAL: +18 STRICT REGISTRATION, GOOGLE CLOUD AUTH & PRIVACY NOTICE -->
+  <!-- FULLSCREEN GATEWAY (100dvh): CLEAN DEFRAGMENTED ACCESS +18 -->
   <div id="auth-modal" class="modal-backdrop">
-    <div class="modal-box">
-      <div style="text-align:center;margin-bottom:10px;">
-        <span class="pill-tag">Acceso Exclusivo +18 · Cloud & Aegis Vault</span>
-        <h2 style="font-size:1.15rem;font-weight:800;margin-top:6px;">Academia Maroh Rēsen</h2>
-        <p class="card-sub">Sincroniza tu progreso, Kōra y mensajes reales en @Red con tu cuenta Google o correo.</p>
-      </div>
+    <div class="auth-shell">
 
-      <!-- Google One-Tap / Popup Button -->
-      <button type="button" class="btn btn-block" style="background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,0.06);" onclick="signInWithGoogleCloud()">
-        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-        <span>Continuar con Google</span>
-      </button>
+      <!-- STATE 1: PORTADA MINIMALISTA (WELCOME) -->
+      <div id="auth-view-welcome" class="auth-state-pane active">
+        <div class="auth-topbar">
+          <span class="pill-tag" style="letter-spacing:0.05em;">+18 · Control Adulto</span>
+          <button type="button" class="icon-btn" aria-label="Cambiar tema" onclick="toggleAuthTheme()" title="Alternar Claro / Oscuro">🌓</button>
+        </div>
 
-      <div class="pill-tabs" style="margin-bottom:10px;">
-        <button type="button" class="pill-tab active" id="auth-mode-register" onclick="setAuthModalMode('register')">Registro Nuevo +18</button>
-        <button type="button" class="pill-tab" id="auth-mode-login" onclick="setAuthModalMode('login')">Ya tengo cuenta</button>
-      </div>
+        <div style="text-align:center;margin:auto 0;padding:12px 4px;">
+          <div class="auth-hero-emblem">
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="lgCrestGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#4f46e5"/>
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="23" stroke="url(#lgCrestGrad)" stroke-width="2.8" stroke-dasharray="11 5"/>
+              <path d="M32 13L37.5 26.5L51 32L37.5 37.5L32 51L26.5 37.5L13 32L26.5 26.5Z" fill="url(#lgCrestGrad)"/>
+              <circle cx="32" cy="32" r="4.5" fill="#ffffff"/>
+            </svg>
+          </div>
+          <h1 style="font-size:1.42rem;font-weight:900;letter-spacing:-0.02em;line-height:1.2;">Academia Maroh Rēsen</h1>
+          <p style="font-size:0.84rem;color:var(--accent);font-weight:800;margin-top:4px;">LösenOS 1.0 · Ecosistema Cognitivo</p>
+          <p class="card-sub" style="max-width:320px;margin:12px auto 0;font-size:0.8rem;">
+            Neurociencia aplicada, Preparatoria Modular de 22 módulos y comunidad verificada sin ruido visual.
+          </p>
+        </div>
 
-      <div style="display:flex;flex-direction:column;gap:9px;">
-        <div id="auth-register-fields" style="display:flex;flex-direction:column;gap:9px;">
-          <input type="text" id="reg-name" class="input-field" placeholder="Tu nombre o nombre preferido (ej. Mao)" />
-          <input type="text" id="reg-alias" class="input-field" placeholder="Tu @alias único (ej. @solo_player)" />
-          <div>
-            <label style="font-size:0.72rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:3px;">Año de nacimiento (4 dígitos · Obligatorio +18):</label>
-            <input type="number" id="reg-year" class="input-field" placeholder="Ej. 1994" min="1930" max="2026" />
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="btn btn-primary btn-block" style="padding:14px 18px;font-size:0.9rem;border-radius:16px;" onclick="setAuthSubView('login')">
+            Iniciar sesión
+          </button>
+          <button type="button" class="btn auth-btn-outline btn-block" style="padding:13px 18px;font-size:0.88rem;border-radius:16px;" onclick="setAuthSubView('register')">
+            Crear cuenta (+18)
+          </button>
+          <div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <button type="button" class="auth-link-btn" onclick="setAuthSubView('local')">Entrar en modo local (sin nube)</button>
+            <span style="color:var(--text-muted);font-size:0.72rem;">•</span>
+            <button type="button" class="auth-link-btn" onclick="setAuthSubView('privacy')">Aviso Integral de Privacidad +18</button>
           </div>
         </div>
+      </div>
 
-        <input type="email" id="reg-email" class="input-field" placeholder="Correo electrónico (para nube y mensajes reales)" />
-        <input type="password" id="reg-password" class="input-field" placeholder="Contraseña (mín. 6 caracteres, opcional en modo local)" />
-
-        <div id="age-gate-error" style="display:none;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);color:var(--danger);font-size:0.78rem;font-weight:700;"></div>
-
-        <div id="auth-privacy-block">
-          <details style="background:var(--surface-2);padding:9px;border-radius:14px;font-size:0.73rem;margin-bottom:8px;">
-            <summary style="font-weight:800;cursor:pointer;">📜 Leer Aviso Integral de Privacidad y Reglas +18 (LFPDPPP 2025–2026)</summary>
-            <div style="margin-top:8px;max-height:120px;overflow-y:auto;line-height:1.45;color:var(--text-muted);">
-              <p><b>CLÁUSULA 6. RESTRICCIÓN ESTRICTA DE EDAD (+18 EXCLUSIVO):</b> El acceso y uso de Academia Maroh Rēsen está estrictamente limitado a personas mayores de 18 años. Cualquier cuenta con indicio de pertenecer a un menor será suspendida de forma inmediata.</p>
-              <p style="margin-top:6px;"><b>CLÁUSULA 7. TOLERANCIA CERO EN @RED:</b> Queda prohibido emitir insultos, acoso, vulgaridad, contenido sexual explícito, prostitución, solicitar teléfonos/enlaces externos o coordinar encuentros físicos fuera de la plataforma.</p>
-              <p style="margin-top:6px;"><b>CLÁUSULA 8. SEGURIDAD Y DESLINDE:</b> System Maroh Rēsen implementa filtros automatizados y bloqueo inmediato, deslindándose de conductas realizadas por usuarios fuera de la aplicación.</p>
-            </div>
-          </details>
-          <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.75rem;cursor:pointer;">
-            <input type="checkbox" id="reg-privacy-check" style="margin-top:3px;" />
-            <span>Confirmo ser <b>mayor de 18 años</b> y acepto el Aviso Integral de Privacidad y las reglas de seguridad de @Red.</span>
-          </label>
+      <!-- STATE 2: VISTA DE INICIO DE SESIÓN -->
+      <div id="auth-view-login" class="auth-state-pane">
+        <div class="auth-topbar">
+          <button type="button" class="btn btn-soft btn-sm" onclick="authGoBack()">← Volver</button>
+          <span class="pill-tag">Acceso Nube · +18</span>
         </div>
 
-        <button type="button" class="btn btn-primary btn-block" id="auth-submit-btn" onclick="completeRegistration()">Crear Cuenta y Entrar ▶</button>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;">
-          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="resetCloudPassword()">🔑 Recuperar contraseña</button>
-          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="completeLocalOnlyRegistration()">📴 Entrar sin nube</button>
+        <div class="auth-form-stack">
+          <div style="margin-bottom:4px;">
+            <h2 style="font-size:1.24rem;font-weight:900;">Bienvenido de vuelta</h2>
+            <p class="card-sub">Sincroniza tu progreso, Kōra y mensajes reales en @Red.</p>
+          </div>
+
+          <button type="button" class="btn btn-block" style="background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;padding:13px;border-radius:15px;box-shadow:0 4px 14px rgba(0,0,0,0.06);" onclick="signInWithGoogleCloud('login')">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+            <span>Continuar con Google</span>
+          </button>
+
+          <div style="display:flex;align-items:center;gap:10px;margin:2px 0;">
+            <div style="flex:1;height:1px;background:var(--border);"></div>
+            <span style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">O CON TU CORREO</span>
+            <div style="flex:1;height:1px;background:var(--border);"></div>
+          </div>
+
+          <input type="email" id="login-email" class="input-field" placeholder="Correo electrónico" autocomplete="email" />
+          <input type="password" id="login-password" class="input-field" placeholder="Contraseña" autocomplete="current-password" />
+
+          <div id="login-error-box" class="auth-error-banner"></div>
+
+          <button type="button" class="btn btn-primary btn-block" style="padding:13px;border-radius:15px;" onclick="submitCloudLogin()">
+            Entrar a LösenOS ▶
+          </button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;">
+          <button type="button" class="auth-link-btn" onclick="resetCloudPassword()">🔑 Recuperar contraseña</button>
+          <button type="button" class="auth-link-btn" onclick="setAuthSubView('register')">Crear cuenta (+18) →</button>
         </div>
       </div>
+
+      <!-- STATE 3: VISTA DE REGISTRO NUEVO (+18) -->
+      <div id="auth-view-register" class="auth-state-pane">
+        <div class="auth-topbar">
+          <button type="button" class="btn btn-soft btn-sm" onclick="authGoBack()">← Volver</button>
+          <span class="pill-tag">Registro Nuevo · +18</span>
+        </div>
+
+        <div class="auth-form-stack">
+          <div>
+            <h2 style="font-size:1.18rem;font-weight:900;">Crear Nodo +18</h2>
+            <p class="card-sub" id="reg-google-hint">Valida tu año de nacimiento antes de vincular Google o correo.</p>
+          </div>
+
+          <div class="grid-2">
+            <input type="text" id="reg-name" class="input-field" placeholder="Nombre (ej. Mao)" />
+            <input type="text" id="reg-alias" class="input-field" placeholder="@alias (ej. @mao)" />
+          </div>
+
+          <div>
+            <label style="font-size:0.72rem;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">Año de nacimiento (4 dígitos · Exclusivo +18):</label>
+            <input type="number" id="reg-year" class="input-field" placeholder="Ej. 1994" min="1930" max="2026" inputmode="numeric" />
+          </div>
+
+          <div id="reg-credentials-wrap" style="display:flex;flex-direction:column;gap:9px;">
+            <input type="email" id="reg-email" class="input-field" placeholder="Correo electrónico (nube y @Red)" />
+            <input type="password" id="reg-password" class="input-field" placeholder="Contraseña (mín. 6 caracteres)" />
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:9px;font-size:0.75rem;cursor:pointer;background:var(--surface);padding:10px 12px;border-radius:14px;border:1px solid var(--border);">
+            <input type="checkbox" id="reg-privacy-check" style="margin-top:2px;accent-color:var(--accent);" />
+            <span>Confirmo ser <b>mayor de 18 años</b> y acepto el <a href="#" onclick="event.preventDefault();setAuthSubView('privacy');" style="color:var(--accent);font-weight:800;">Aviso Integral de Privacidad +18</a>.</span>
+          </label>
+
+          <div id="age-gate-error" class="auth-error-banner"></div>
+
+          <button type="button" class="btn btn-primary btn-block" id="auth-submit-btn" style="padding:13px;border-radius:15px;" onclick="completeRegistration()">
+            Crear Cuenta y Entrar ▶
+          </button>
+
+          <button type="button" id="reg-google-btn" class="btn btn-block" style="background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;padding:12px;border-radius:15px;" onclick="signInWithGoogleCloud('register')">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+            <span>Registrarme con Google (+18)</span>
+          </button>
+        </div>
+
+        <div style="text-align:center;padding-top:4px;">
+          <button type="button" class="auth-link-btn" onclick="setAuthSubView('login')">¿Ya tienes cuenta? Inicia sesión</button>
+        </div>
+      </div>
+
+      <!-- STATE 4: MODO LOCAL SIN NUBE -->
+      <div id="auth-view-local" class="auth-state-pane">
+        <div class="auth-topbar">
+          <button type="button" class="btn btn-soft btn-sm" onclick="authGoBack()">← Volver</button>
+          <span class="pill-tag">Aegis Vault · Modo Local</span>
+        </div>
+
+        <div class="auth-form-stack">
+          <div>
+            <h2 style="font-size:1.18rem;font-weight:900;">Acceso Local (Sin Nube)</h2>
+            <p class="card-sub">Tus cursos, Kōra y progreso se almacenan cifrados en este dispositivo. Podrás vincular Google cuando quieras desde Configuración.</p>
+          </div>
+
+          <input type="text" id="local-name" class="input-field" placeholder="Tu nombre o alias preferido (ej. Mao)" />
+          <input type="text" id="local-alias" class="input-field" placeholder="Tu @alias (ej. @mao)" />
+          <div>
+            <label style="font-size:0.72rem;font-weight:800;color:var(--text-muted);display:block;margin-bottom:4px;">Año de nacimiento (4 dígitos · Exclusivo +18):</label>
+            <input type="number" id="local-year" class="input-field" placeholder="Ej. 1994" min="1930" max="2026" inputmode="numeric" />
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:9px;font-size:0.75rem;cursor:pointer;background:var(--surface);padding:10px 12px;border-radius:14px;border:1px solid var(--border);">
+            <input type="checkbox" id="local-privacy-check" style="margin-top:2px;accent-color:var(--accent);" />
+            <span>Confirmo ser <b>mayor de 18 años</b> y acepto el Aviso Integral de Privacidad +18.</span>
+          </label>
+
+          <div id="local-error-box" class="auth-error-banner"></div>
+
+          <button type="button" class="btn btn-primary btn-block" style="padding:13px;border-radius:15px;" onclick="completeLocalOnlyRegistration()">
+            Entrar en Modo Local ▶
+          </button>
+        </div>
+        <div style="height:10px;"></div>
+      </div>
+
+      <!-- STATE 5: AVISO INTEGRAL DE PRIVACIDAD +18 -->
+      <div id="auth-view-privacy" class="auth-state-pane">
+        <div class="auth-topbar">
+          <button type="button" class="btn btn-soft btn-sm" onclick="authGoBack()">← Volver</button>
+          <span class="pill-tag">LFPDPPP 2025–2026</span>
+        </div>
+
+        <div class="card" style="margin:auto 0;max-height:76dvh;overflow-y:auto;">
+          <h2 style="font-size:1.05rem;font-weight:900;margin-bottom:6px;">📜 Aviso Integral de Privacidad y Reglas +18</h2>
+          <p class="card-sub" style="margin-bottom:10px;">Academia Maroh Rēsen · LösenOS 1.0 (Compilación MR26.1203.R3-TWA)</p>
+          <div style="font-size:0.78rem;line-height:1.52;color:var(--text-muted);display:flex;flex-direction:column;gap:10px;">
+            <p><b style="color:var(--text);">CLÁUSULA 6. RESTRICCIÓN ESTRICTA DE EDAD (+18 EXCLUSIVO):</b> El acceso y uso de Academia Maroh Rēsen está estrictamente limitado a personas mayores de 18 años. Cualquier cuenta con indicio de pertenecer a un menor será suspendida de forma inmediata.</p>
+            <p><b style="color:var(--text);">CLÁUSULA 7. TOLERANCIA CERO EN @RED:</b> Queda prohibido emitir insultos, acoso, vulgaridad, contenido sexual explícito, prostitución, solicitar teléfonos o enlaces externos, o coordinar encuentros físicos fuera de la plataforma.</p>
+            <p><b style="color:var(--text);">CLÁUSULA 8. SEGURIDAD Y DESLINDE:</b> System Maroh Rēsen implementa filtros léxicos automatizados, cifrado local Aegis Vault y bloqueo inmediato, deslindándose de conductas realizadas por usuarios fuera de la aplicación.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" style="margin-top:14px;" onclick="authGoBack()">Entendido · Volver</button>
+        </div>
+        <div style="height:8px;"></div>
+      </div>
+
     </div>
   </div>
 
@@ -1332,9 +1622,9 @@
 
   <script>
     /* =========================================================================
-       ACADEMIA MAROH RĒSEN · LÖSEN-OS 1.0 (MR26.1203.R2-TWA)
+       ACADEMIA MAROH RĒSEN · LÖSEN-OS 1.0 (MR26.1203.R3-TWA)
        ========================================================================= */
-    const BUILD_NUMBER = 'MR26.1203.R2-TWA';
+    const BUILD_NUMBER = 'MR26.1203.R3-TWA';
     const STORAGE_KEY = 'losenos_mr26_state';
     const SESSION_START = Date.now();
 
@@ -1567,6 +1857,67 @@
       }
     };
 
+    /* Liquid Glass Icon Renderer & 22 Dedicated Prepa Module Icons */
+    function renderLiquidIcon(svgInner, tint = 'rgba(2, 132, 199, 0.28)', size = 42, radius = 14) {
+      return `<span class="lg-icon" style="width:${size}px;height:${size}px;border-radius:${radius}px;--lg-tint:${tint};">${svgInner}</span>`;
+    }
+
+    const BRANCH_LG_SVGS = {
+      social: {
+        tint: 'rgba(2, 132, 199, 0.34)',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" fill="rgba(2,132,199,0.18)"/><circle cx="6" cy="12" r="3" fill="rgba(2,132,199,0.18)"/><circle cx="18" cy="19" r="3" fill="rgba(2,132,199,0.18)"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`
+      },
+      gamedev: {
+        tint: 'rgba(124, 58, 237, 0.34)',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6" fill="rgba(124,58,237,0.16)"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1" fill="#7c3aed"/><circle cx="17" cy="13" r="1" fill="#7c3aed"/></svg>`
+      },
+      tech: {
+        tint: 'rgba(15, 118, 110, 0.34)',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`
+      },
+      academic: {
+        tint: 'rgba(37, 99, 235, 0.36)',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="rgba(37,99,235,0.16)"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`
+      },
+      neuro: {
+        tint: 'rgba(99, 102, 241, 0.36)',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1-2 2.83V17a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3.17A3 3 0 0 1 5 11v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z" fill="rgba(79,70,229,0.16)"/></svg>`
+      },
+      business: {
+        tint: 'rgba(217, 119, 6, 0.34)',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="3" fill="rgba(217,119,6,0.16)"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/></svg>`
+      },
+      languages: {
+        tint: 'rgba(5, 150, 105, 0.34)',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="rgba(5,150,105,0.15)"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+      }
+    };
+
+    const PREPA_MODULE_ICONS = {
+      1:  { color: '#0284c7', tint: 'rgba(2,132,199,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>` },
+      2:  { color: '#6366f1', tint: 'rgba(99,102,241,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>` },
+      3:  { color: '#2563eb', tint: 'rgba(37,99,235,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>` },
+      4:  { color: '#0d9488', tint: 'rgba(13,148,136,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>` },
+      5:  { color: '#059669', tint: 'rgba(5,150,105,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>` },
+      6:  { color: '#0ea5e9', tint: 'rgba(14,165,233,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>` },
+      7:  { color: '#8b5cf6', tint: 'rgba(139,92,246,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>` },
+      8:  { color: '#3b82f6', tint: 'rgba(59,130,246,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><polygon points="3 20 21 20 12 4 3 20"/></svg>` },
+      9:  { color: '#7c3aed', tint: 'rgba(124,58,237,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/></svg>` },
+      10: { color: '#d97706', tint: 'rgba(217,119,6,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>` },
+      11: { color: '#4f46e5', tint: 'rgba(79,70,229,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>` },
+      12: { color: '#10b981', tint: 'rgba(16,185,129,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>` },
+      13: { color: '#ec4899', tint: 'rgba(236,72,153,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6h6l-3-6z"/><path d="M19 7l-3 6h6l-3-6z"/></svg>` },
+      14: { color: '#f59e0b', tint: 'rgba(245,158,11,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>` },
+      15: { color: '#16a34a', tint: 'rgba(22,163,74,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>` },
+      16: { color: '#0891b2', tint: 'rgba(8,145,178,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/></svg>` },
+      17: { color: '#6366f1', tint: 'rgba(99,102,241,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>` },
+      18: { color: '#2563eb', tint: 'rgba(37,99,235,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M3 17c4 0 5-10 9-10s5 10 9 10"/><line x1="3" y1="20" x2="21" y2="20"/></svg>` },
+      19: { color: '#e11d48', tint: 'rgba(225,29,72,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
+      20: { color: '#0d9488', tint: 'rgba(13,148,136,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="8"/></svg>` },
+      21: { color: '#7c3aed', tint: 'rgba(124,58,237,0.28)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>` },
+      22: { color: '#0284c7', tint: 'rgba(2,132,199,0.34)', svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M12 2L15 8L21 9L16.5 14L17.5 20L12 17L6.5 20L7.5 14L3 9L9 8Z"/></svg>` }
+    };
+
     /* 22 Official Modules of Preparatoria Modular (+18) */
     const PREPA_22_MODULES = [
       { num: 1, title: 'Módulo 01 · De la información al conocimiento', area: 'Comunicación y Aprendizaje', key: 'Estrategias de estudio autónomo, tipos de texto y contratos de aprendizaje adulto.' },
@@ -1704,7 +2055,7 @@
         { from: 'ai', text: 'Sistema Kōra en línea. Dime qué rama vamos a entrenar hoy o qué objetivo deseas resolver con enfoque adulto.' }
       ],
       notifications: [
-        { id: 'n1', cat: 'system', title: 'LösenOS 1.0 (MR26.1203.R2-TWA) Activo', body: 'Motor de 120 Hz, Aegis Vault SHA-256 y currículo 2026 verificados.', read: false, time: 'Ahora' },
+        { id: 'n1', cat: 'system', title: 'LösenOS 1.0 (MR26.1203.R3-TWA) Activo', body: 'Motor de 120 Hz, Aegis Vault SHA-256 y currículo 2026 verificados.', read: false, time: 'Ahora' },
         { id: 'n2', cat: 'kora', title: 'Huevo Astral de Kōra listo', body: 'Visita tu Perfil para acariciar a Kōra y revisar tu auditoría privada.', read: false, time: 'Hoy' }
       ],
       settings: {
@@ -1741,7 +2092,7 @@
         geminiApiKey: ''
       },
       master: {
-        masterPin: '2809',
+        masterPinHash: '2d87bf8c9d80ac79caa5553efc2ace391aebed8c986b665ddbbef87ad8a6f6cf',
         proInterestCount: 1,
         proNotified: false,
         redeemedCodes: [],
@@ -2088,11 +2439,50 @@
 
     /* Navigation & Native Android Hardware Back-Button Interceptor */
     let currentActiveTab = 'cursos';
+    let currentAuthSub = 'welcome';
     function pushNavHistory(tag) {
       try { history.pushState({ losenos: tag }, ''); } catch (e) {}
     }
 
+    function setAuthSubView(sub, fromPop = false) {
+      if (!fromPop && sub !== currentAuthSub) pushNavHistory('auth:' + sub);
+      currentAuthSub = sub;
+      ['welcome', 'login', 'register', 'local', 'privacy'].forEach(v => {
+        const el = document.getElementById('auth-view-' + v);
+        if (el) el.classList.toggle('active', v === sub);
+      });
+      ['login-error-box', 'age-gate-error', 'local-error-box'].forEach(id => {
+        const eb = document.getElementById(id);
+        if (eb) eb.style.display = 'none';
+      });
+    }
+
+    function authGoBack(fromPop = false) {
+      playFX('tap');
+      if (currentAuthSub !== 'welcome') {
+        setAuthSubView('welcome', true);
+      }
+    }
+
+    function toggleAuthTheme() {
+      playFX('tap');
+      const next = state.settings.theme === 'dark' ? 'light' : 'dark';
+      state.settings.theme = next;
+      saveState();
+      applyVisualSettings();
+    }
+
     window.addEventListener('popstate', () => {
+      // 0. Step back inside Fullscreen Auth Gateway if open
+      const authModal = document.getElementById('auth-modal');
+      if (authModal && authModal.classList.contains('active')) {
+        if (currentAuthSub !== 'welcome') {
+          authGoBack(true);
+        } else {
+          pushNavHistory('auth:welcome');
+        }
+        return;
+      }
       // 1. Close open modals first (except mandatory auth/pin gates)
       const closableModals = ['notifications-modal', 'avatar-modal', 'master-console-modal'];
       for (const mId of closableModals) {
@@ -2102,10 +2492,10 @@
           return;
         }
       }
-      // 2. Step back inside Settings sheet
+      // 2. Step back inside Settings sheet submenus -> root -> close
       const settingsSheet = document.getElementById('settings-sheet');
       if (settingsSheet && settingsSheet.classList.contains('active')) {
-        settingsGoBack();
+        settingsGoBack(true);
         return;
       }
       // 3. Close active Lesson sheet
@@ -2142,23 +2532,23 @@
       switchExplorerSub('shop');
     }
 
-    /* Registration & +18 Age Gate */
-    function completeRegistration() {
-      const name = document.getElementById('reg-name').value.trim();
-      let alias = document.getElementById('reg-alias').value.trim();
-      const year = parseInt(document.getElementById('reg-year').value, 10);
-      const accepted = document.getElementById('reg-privacy-check').checked;
-      const errBox = document.getElementById('age-gate-error');
+    /* Clean Local-Only Registration (+18 Age Gate) */
+    function completeLocalOnlyRegistration() {
+      const name = (document.getElementById('local-name')?.value || '').trim();
+      let alias = (document.getElementById('local-alias')?.value || '').trim();
+      const year = parseInt(document.getElementById('local-year')?.value || '0', 10);
+      const accepted = document.getElementById('local-privacy-check')?.checked;
+      const errBox = document.getElementById('local-error-box');
 
       if (!name || !alias || !year) {
         errBox.style.display = 'block';
-        errBox.textContent = 'Completa tu nombre, @alias y año de nacimiento.';
+        errBox.textContent = 'Completa tu nombre, @alias y año de nacimiento (4 dígitos).';
         return;
       }
       const age = 2026 - year;
       if (age < 18 || year > 2008) {
         errBox.style.display = 'block';
-        errBox.textContent = 'ACCESO DENEGADO: Academia Maroh Rēsen es exclusiva para mayores de 18 años conforme a la Cláusula 6.';
+        errBox.textContent = 'ACCESO DENEGADO: Academia Maroh Rēsen es exclusiva para mayores de 18 años (Cláusula 6).';
         playFX('miss');
         return;
       }
@@ -2175,7 +2565,7 @@
       saveState();
       closeModal('auth-modal');
       refreshAllUI();
-      showShootingStar('⚔️ ¡Bienvenido, ' + name + '! Nodo +18 verificado.');
+      showShootingStar('⚔️ ¡Bienvenido, ' + name + '! Nodo Local +18 activo.');
     }
 
     /* Render Top Bar & Home Courses */
@@ -2213,7 +2603,7 @@
       document.getElementById('cont-sub').textContent = `${rankNames[state.progress.selectedRank]} · Historia + Esquema Visual`;
       document.getElementById('vault-count').textContent = `${state.progress.errorVault.length} pendientes`;
 
-      // Pinned courses
+      // Pinned courses (Liquid Glass Icons)
       const pinned = state.progress.pinnedBranches || [];
       const pinWrap = document.getElementById('pinned-courses-wrap');
       const pinList = document.getElementById('pinned-courses-list');
@@ -2222,8 +2612,10 @@
         pinList.innerHTML = pinned.map(id => {
           const b = BRANCHES.find(x => x.id === id);
           if (!b) return '';
+          const lg = BRANCH_LG_SVGS[b.id];
+          const iconHtml = lg ? renderLiquidIcon(lg.svg, lg.tint, 36, 12) : `<span style="font-size:1.3rem;">${b.icon}</span>`;
           return `<div class="card" style="margin-bottom:0;padding:11px;cursor:pointer;display:flex;align-items:center;gap:9px;" onclick="openBranchSetup('${b.id}')">
-            <span style="font-size:1.3rem;">${b.icon}</span>
+            ${iconHtml}
             <div style="min-width:0;"><div style="font-size:0.8rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.short}</div><div style="font-size:0.68rem;color:var(--accent);font-weight:700;">Acceso directo ▶</div></div>
           </div>`;
         }).join('');
@@ -2231,16 +2623,18 @@
         pinWrap.style.display = 'none';
       }
 
-      // 7 Branches Grid
+      // 7 Branches Grid (Liquid Glass Icons)
       const grid = document.getElementById('branches-grid');
       const selRank = state.progress.selectedRank;
       grid.innerHTML = BRANCHES.map(b => {
         const xp = state.progress.branchXP[b.id] || 0;
         const pct = Math.min(100, Math.round((xp / 250) * 100));
         const isBetaRank = selRank >= 3;
+        const lg = BRANCH_LG_SVGS[b.id];
+        const iconHtml = lg ? renderLiquidIcon(lg.svg, lg.tint, 44, 15) : `<div class="branch-icon" style="background:${b.color};font-size:1.3rem;">${b.icon}</div>`;
         return `<div class="branch-card" onclick="openBranchSetup('${b.id}')">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-            <div class="branch-icon" style="background:${b.color};font-size:1.3rem;">${b.icon}</div>
+            ${iconHtml}
             ${isBetaRank ? '<span class="pill-tag pill-beta">Beta</span>' : `<span class="pill-tag">${pct}%</span>`}
           </div>
           <h4 style="font-size:0.86rem;font-weight:800;line-height:1.25;">${b.name}</h4>
@@ -2280,15 +2674,21 @@
             <span class="pill-tag">Plan Oficial 22 Módulos · +18</span>
             <h2 style="font-size:1.12rem;font-weight:800;margin:8px 0 4px;">🎓 Preparatoria Modular Completa</h2>
             <p class="card-sub" style="margin-bottom:10px;">Progreso: <b>${completedMods.length} / 22 módulos</b> acreditados. Selecciona el módulo que deseas estudiar:</p>
-            <div style="max-height:58dvh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;">
+            <div style="max-height:62dvh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px;">
               ${PREPA_22_MODULES.map(m => {
                 const done = completedMods.includes(m.num);
+                const mIcon = PREPA_MODULE_ICONS[m.num] || PREPA_MODULE_ICONS[1];
+                const lgBadge = renderLiquidIcon(mIcon.svg, done ? 'rgba(16,185,129,0.28)' : mIcon.tint, 38, 12);
                 return `
-                  <button class="quiz-opt" style="margin-bottom:0;${done ? 'border-color:var(--success);' : ''}" onclick="startPrepaModule(${m.num})">
-                    <span style="font-weight:800;color:${done ? 'var(--success)' : 'var(--accent)'};">${done ? '✓' : String(m.num).padStart(2, '0')}</span>
-                    <div>
-                      <div style="font-weight:800;font-size:0.82rem;">${m.title}</div>
-                      <div style="font-size:0.71rem;color:var(--text-muted);">${m.area} · ${m.key}</div>
+                  <button class="quiz-opt" style="margin-bottom:0;align-items:center;${done ? 'border-color:var(--success);' : ''}" onclick="startPrepaModule(${m.num})">
+                    ${lgBadge}
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <span style="font-size:0.68rem;font-weight:800;color:${done ? 'var(--success)' : mIcon.color};">${m.area}</span>
+                        <span class="pill-tag" style="${done ? 'background:rgba(16,185,129,0.16);color:var(--success);' : ''}">${done ? '✓ Acreditado' : 'M' + String(m.num).padStart(2, '0')}</span>
+                      </div>
+                      <div style="font-weight:800;font-size:0.82rem;margin-top:2px;">${m.title}</div>
+                      <div style="font-size:0.71rem;color:var(--text-muted);margin-top:2px;">${m.key}</div>
                     </div>
                   </button>
                 `;
@@ -3477,11 +3877,13 @@
       renderSettingsView('root');
     }
 
-    function settingsGoBack() {
+    function settingsGoBack(fromPop = false) {
       playFX('tap');
       if (currentSettingsSub !== 'root') {
         currentSettingsSub = 'root';
-        renderSettingsView('root');
+        const sInp = document.getElementById('settings-search-input');
+        if (sInp) sInp.value = '';
+        renderSettingsView('root', true);
       } else {
         document.getElementById('settings-sheet').classList.remove('active');
         document.getElementById('bottom-nav').classList.remove('hidden');
@@ -3509,7 +3911,10 @@
       </div>`;
     }
 
-    function renderSettingsView(sub) {
+    function renderSettingsView(sub, fromPop = false) {
+      if (!fromPop && sub !== 'root' && sub !== currentSettingsSub) {
+        pushNavHistory('settings:' + sub);
+      }
       currentSettingsSub = sub;
       const box = document.getElementById('settings-dynamic-view');
       const titleEl = document.getElementById('settings-header-title');
@@ -3518,16 +3923,16 @@
       if (sub === 'root') {
         titleEl.textContent = 'Configuración · LösenOS 1.0';
         const categories = [
-          { id: 'account', color: '#0284c7', icon: '👤', title: 'Cuenta, Perfil y Visibilidad', sub: `${state.user.name} (${state.user.alias}) · ${state.user.publicProfile ? 'Público' : 'Privado'}` },
-          { id: 'display', color: '#10b981', icon: '☀️', title: 'Pantalla y Estilo Visual', sub: `Tema ${cfg.theme === 'dark' ? 'Oscuro' : 'Claro'} · ${cfg.motion === '120hz' ? 'Alta fluidez 120 Hz' : '60 FPS'} · ${cfg.vivid === 'vivid' ? 'Vívido' : 'Natural'}` },
-          { id: 'home', color: '#6366f1', icon: '🏠', title: 'Pantalla de Inicio', sub: 'Cursos anclados, continuidad y widgets internos' },
-          { id: 'sound', color: '#8b5cf6', icon: '🔊', title: 'Sonido, Vibración y Kōra', sub: `Modo ${cfg.soundMode} · Personalidad: ${cfg.koraPersonality}` },
-          { id: 'security', color: '#0ea5e9', icon: '🛡️', title: 'Seguridad y Privacidad', sub: 'Escáner Aegis Vault, PIN rápido, permisos y +18' },
-          { id: 'storage', color: '#f59e0b', icon: '💾', title: 'Almacenamiento y Respaldo', sub: 'Barra segmentada, copia total y backup de chats' },
-          { id: 'expansion', color: '#ec4899', icon: '🚀', title: 'Expansión, Códigos Beta y Comunidad', sub: 'Rēsen Pro Beta, canje de códigos e invitaciones' },
-          { id: 'advanced', color: '#64748b', icon: '⚡', title: 'Funciones Avanzadas (Pro Labs)', sub: 'Vista dividida, modo una mano y herramientas Pro' },
-          { id: 'update', color: '#3b82f6', icon: '🔄', title: 'Actualización de LösenOS 1.0', sub: 'Orbe cromático y verificación de versión' },
-          { id: 'about', color: '#0f172a', icon: 'ℹ️', title: 'Acerca de Academia Maroh Rēsen', sub: `Compilación ${BUILD_NUMBER} · Sello Control Adulto` }
+          { id: 'account', tint: 'rgba(2,132,199,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`, title: 'Cuenta, Perfil y Visibilidad', sub: `${state.user.name} (${state.user.alias}) · ${state.user.publicProfile ? 'Público' : 'Privado'}` },
+          { id: 'display', tint: 'rgba(16,185,129,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.1"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`, title: 'Pantalla y Estilo Visual', sub: `Tema ${cfg.theme === 'dark' ? 'Oscuro' : 'Claro'} · ${cfg.motion === '120hz' ? 'Alta fluidez 120 Hz' : '60 FPS'} · ${cfg.vivid === 'vivid' ? 'Vívido' : 'Natural'}` },
+          { id: 'home', tint: 'rgba(99,102,241,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`, title: 'Pantalla de Inicio', sub: 'Cursos anclados, continuidad y widgets internos' },
+          { id: 'sound', tint: 'rgba(139,92,246,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`, title: 'Sonido, Vibración y Kōra', sub: `Modo ${cfg.soundMode} · Personalidad: ${cfg.koraPersonality}` },
+          { id: 'security', tint: 'rgba(14,165,233,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`, title: 'Seguridad y Privacidad', sub: 'Escáner Aegis Vault, PIN rápido, permisos y +18' },
+          { id: 'storage', tint: 'rgba(245,158,11,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.1"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`, title: 'Almacenamiento y Respaldo', sub: 'Barra segmentada, copia total y backup de chats' },
+          { id: 'expansion', tint: 'rgba(236,72,153,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.1"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`, title: 'Expansión, Códigos Beta y Comunidad', sub: 'Rēsen Pro Beta, canje de códigos e invitaciones' },
+          { id: 'advanced', tint: 'rgba(100,116,139,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`, title: 'Funciones Avanzadas (Pro Labs)', sub: 'Vista dividida, modo una mano y herramientas Pro' },
+          { id: 'update', tint: 'rgba(59,130,246,0.28)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`, title: 'Actualización de LösenOS 1.0', sub: 'Orbe cromático y verificación de versión' },
+          { id: 'about', tint: 'rgba(2,132,199,0.25)', svg: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`, title: 'Acerca de Academia Maroh Rēsen', sub: `Compilación ${BUILD_NUMBER} · Sello Control Adulto` }
         ];
 
         box.innerHTML = `
@@ -3543,7 +3948,7 @@
             ${categories.map(c => `
               <div class="settings-row" onclick="renderSettingsView('${c.id}')">
                 <div style="display:flex;align-items:center;gap:12px;">
-                  <div class="s-icon" style="background:${c.color};font-size:1.1rem;">${c.icon}</div>
+                  ${renderLiquidIcon(c.svg, c.tint, 38, 12)}
                   <div>
                     <div style="font-size:0.86rem;font-weight:800;">${c.title}</div>
                     <div style="font-size:0.72rem;color:var(--text-muted);">${c.sub}</div>
@@ -4133,18 +4538,26 @@
       }, 900);
     }
 
-    /* Hidden Master Console (7 Taps on Build Number + PIN) */
-    function handleBuildNumberTap() {
+    /* SHA-256 Helper & Hidden Master Console (7 Taps on Build Number + PIN) */
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function handleBuildNumberTap() {
       buildTapCount++;
       clearTimeout(buildTapTimer);
       buildTapTimer = setTimeout(() => { buildTapCount = 0; }, 2200);
       if (buildTapCount >= 7) {
         buildTapCount = 0;
         const pin = prompt('Acceso Privado de Autoridad · Ingresa PIN Master:');
-        if (pin === state.master.masterPin) {
+        if (pin === null) return;
+        const enteredHash = await sha256Hex(pin.trim());
+        const expectedHash = state.master.masterPinHash || '2d87bf8c9d80ac79caa5553efc2ace391aebed8c986b665ddbbef87ad8a6f6cf';
+        if (enteredHash === expectedHash) {
           openModal('master-console-modal');
           switchMasterTab('codes');
-        } else if (pin !== null) {
+        } else {
           alert('PIN Master incorrecto.');
         }
       }
@@ -4299,7 +4712,7 @@
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     let currentFirebaseUser = null;
-    let authModalMode = 'register';
+    let pendingGoogleUser = null;
     let unsubPosts = null;
     let unsubUsers = null;
     let unsubRequests = null;
@@ -4320,20 +4733,8 @@
       }
     }).catch(() => {});
 
-    window.setAuthModalMode = function(mode) {
-      authModalMode = mode;
-      document.getElementById('auth-mode-register')?.classList.toggle('active', mode === 'register');
-      document.getElementById('auth-mode-login')?.classList.toggle('active', mode === 'login');
-      const regFields = document.getElementById('auth-register-fields');
-      const privBlock = document.getElementById('auth-privacy-block');
-      const btn = document.getElementById('auth-submit-btn');
-      if (regFields) regFields.style.display = mode === 'register' ? 'flex' : 'none';
-      if (privBlock) privBlock.style.display = mode === 'register' ? 'block' : 'none';
-      if (btn) btn.textContent = mode === 'register' ? 'Crear Cuenta y Entrar ▶' : 'Iniciar Sesión en Nube ▶';
-    };
-
-    function showAuthErr(msg) {
-      const errBox = document.getElementById('age-gate-error');
+    function showAuthErr(msg, targetId = 'age-gate-error') {
+      const errBox = document.getElementById(targetId) || document.getElementById('age-gate-error');
       if (errBox) {
         errBox.style.display = 'block';
         errBox.textContent = msg;
@@ -4346,6 +4747,7 @@
       const snap = await getDoc(userRef);
 
       if (snap.exists()) {
+        pendingGoogleUser = null;
         const cloudData = snap.data();
         state.registered = true;
         state.user.name = cloudData.name || fbUser.displayName || state.user.name;
@@ -4362,118 +4764,142 @@
         closeModal('auth-modal');
         refreshAllUI();
         showShootingStar(`☁️ Sesión restaurada: ${state.user.name} (${state.user.alias})`);
-      } else {
-        // New Google/Email user: verify +18 age gate from form or prompt
-        const yearInp = parseInt(document.getElementById('reg-year')?.value || '0', 10);
-        const nameInp = (document.getElementById('reg-name')?.value || fbUser.displayName || 'Explorador').trim();
-        let aliasInp = (document.getElementById('reg-alias')?.value || '').trim();
-        if (!aliasInp) {
-          const base = (fbUser.email ? fbUser.email.split('@')[0] : nameInp).replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase();
-          aliasInp = '@' + base + '_' + String(Math.floor(10 + Math.random() * 89));
-        }
-        if (!aliasInp.startsWith('@')) aliasInp = '@' + aliasInp.replace(/\s+/g, '_').toLowerCase();
-
-        let verifiedYear = yearInp;
-        if (!verifiedYear) {
-          const pYear = parseInt(prompt('Verificación obligatoria +18: Ingresa tu año de nacimiento (4 dígitos, ej. 1994):') || '0', 10);
-          verifiedYear = pYear;
-        }
-        if (!verifiedYear || (2026 - verifiedYear) < 18 || verifiedYear > 2008) {
-          await signOut(auth);
-          showAuthErr('ACCESO DENEGADO: Academia Maroh Rēsen es exclusiva para mayores de 18 años (Cláusula 6).');
-          return;
-        }
-
-        state.registered = true;
-        state.user.name = nameInp;
-        state.user.alias = aliasInp;
-        state.user.birthYear = verifiedYear;
-        saveState();
-        await syncUserProfile(false);
-        closeModal('auth-modal');
-        refreshAllUI();
-        showShootingStar(`⚔️ ¡Cuenta Cloud +18 creada, ${state.user.name}!`);
+        attachRealtimeListeners();
+        return;
       }
+
+      // New Google/Email user: verify +18 age gate inline (NO invasive window.prompt!)
+      const yearInp = parseInt(document.getElementById('reg-year')?.value || '0', 10);
+      const accepted = document.getElementById('reg-privacy-check')?.checked;
+      const nameInp = (document.getElementById('reg-name')?.value || fbUser.displayName || 'Explorador').trim();
+      let aliasInp = (document.getElementById('reg-alias')?.value || '').trim();
+      if (!aliasInp) {
+        const base = (fbUser.email ? fbUser.email.split('@')[0] : nameInp).replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase();
+        aliasInp = '@' + base + '_' + String(Math.floor(10 + Math.random() * 89));
+      }
+      if (!aliasInp.startsWith('@')) aliasInp = '@' + aliasInp.replace(/\s+/g, '_').toLowerCase();
+
+      if (!yearInp || (2026 - yearInp) < 18 || yearInp > 2008 || !accepted) {
+        pendingGoogleUser = fbUser;
+        setAuthSubView('register');
+        if (document.getElementById('reg-name') && !document.getElementById('reg-name').value) {
+          document.getElementById('reg-name').value = nameInp;
+        }
+        if (document.getElementById('reg-alias') && !document.getElementById('reg-alias').value) {
+          document.getElementById('reg-alias').value = aliasInp;
+        }
+        const credWrap = document.getElementById('reg-credentials-wrap');
+        if (credWrap) credWrap.style.display = 'none';
+        const gBtn = document.getElementById('reg-google-btn');
+        if (gBtn) gBtn.style.display = 'none';
+        const hint = document.getElementById('reg-google-hint');
+        if (hint) hint.innerHTML = `Cuenta Google detectada (<b>${fbUser.email || nameInp}</b>). Confirma tu año de nacimiento (+18) para activar tu perfil:`;
+        showAuthErr('Ingresa tu año de nacimiento (4 dígitos) y marca la casilla +18 para completar tu entrada.', 'age-gate-error');
+        return;
+      }
+
+      pendingGoogleUser = null;
+      state.registered = true;
+      state.user.name = nameInp;
+      state.user.alias = aliasInp;
+      state.user.birthYear = yearInp;
+      saveState();
+      await syncUserProfile(false);
+      closeModal('auth-modal');
+      refreshAllUI();
+      showShootingStar(`⚔️ ¡Cuenta Cloud +18 creada, ${state.user.name}!`);
       attachRealtimeListeners();
     }
 
-    window.signInWithGoogleCloud = async function() {
+    window.signInWithGoogleCloud = async function(context = 'login') {
+      if (context === 'register') {
+        const yearInp = parseInt(document.getElementById('reg-year')?.value || '0', 10);
+        const accepted = document.getElementById('reg-privacy-check')?.checked;
+        if (!yearInp || (2026 - yearInp) < 18 || yearInp > 2008) {
+          showAuthErr('ACCESO DENEGADO: Ingresa un año de nacimiento válido (+18, ej. 1994) antes de continuar con Google.', 'age-gate-error');
+          playFX('miss');
+          return;
+        }
+        if (!accepted) {
+          showAuthErr('Acepta el Aviso Integral de Privacidad y la cláusula +18 antes de continuar.', 'age-gate-error');
+          return;
+        }
+      }
       try {
         const res = await signInWithPopup(auth, googleProvider);
         if (res && res.user) await handlePostCloudLogin(res.user);
       } catch (err) {
         if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
-          try { await signInWithRedirect(auth, googleProvider); } catch (e2) { showAuthErr('No se pudo abrir Google Sign-In: ' + e2.message); }
+          try { await signInWithRedirect(auth, googleProvider); } catch (e2) { showAuthErr('No se pudo abrir Google Sign-In: ' + e2.message, context === 'login' ? 'login-error-box' : 'age-gate-error'); }
         } else {
-          showAuthErr('Error Google Auth: ' + (err.message || err.code));
+          showAuthErr('Error Google Auth: ' + (err.message || err.code), context === 'login' ? 'login-error-box' : 'age-gate-error');
         }
       }
     };
 
+    window.submitCloudLogin = async function() {
+      const email = (document.getElementById('login-email')?.value || '').trim();
+      const pass = (document.getElementById('login-password')?.value || '').trim();
+      if (!email || !pass) {
+        showAuthErr('Ingresa tu correo electrónico y contraseña para iniciar sesión.', 'login-error-box');
+        return;
+      }
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        await handlePostCloudLogin(cred.user);
+      } catch (err) {
+        showAuthErr('Credenciales inválidas o cuenta no encontrada: ' + err.message, 'login-error-box');
+      }
+    };
+
     window.resetCloudPassword = async function() {
-      const email = (document.getElementById('reg-email')?.value || '').trim();
+      const email = (document.getElementById('login-email')?.value || document.getElementById('reg-email')?.value || '').trim();
       if (!email) {
-        showAuthErr('Escribe tu correo electrónico arriba para enviarte el enlace de recuperación.');
+        showAuthErr('Escribe tu correo electrónico arriba para enviarte el enlace de recuperación.', 'login-error-box');
         return;
       }
       try {
         await sendPasswordResetEmail(auth, email);
         showShootingStar('🔑 Enlace de recuperación enviado a ' + email);
       } catch (err) {
-        showAuthErr('No se pudo enviar el correo: ' + err.message);
+        showAuthErr('No se pudo enviar el correo: ' + err.message, 'login-error-box');
       }
-    };
-
-    // Preserve local-only entry if offline or user prefers offline mode
-    const originalCompleteRegistration = window.completeRegistration;
-    window.completeLocalOnlyRegistration = function() {
-      originalCompleteRegistration();
     };
 
     window.completeRegistration = async function() {
-      const email = (document.getElementById('reg-email')?.value || '').trim();
-      const pass = (document.getElementById('reg-password')?.value || '').trim();
-
-      if (authModalMode === 'login') {
-        if (!email || !pass) {
-          showAuthErr('Ingresa tu correo y contraseña para iniciar sesión.');
-          return;
-        }
-        try {
-          const cred = await signInWithEmailAndPassword(auth, email, pass);
-          await handlePostCloudLogin(cred.user);
-        } catch (err) {
-          showAuthErr('Credenciales inválidas: ' + err.message);
-        }
-        return;
-      }
-
-      // Register mode: if no email/password provided, run standard local registration
-      if (!email && !pass) {
-        originalCompleteRegistration();
-        return;
-      }
-
-      const name = document.getElementById('reg-name').value.trim();
-      let alias = document.getElementById('reg-alias').value.trim();
-      const year = parseInt(document.getElementById('reg-year').value, 10);
-      const accepted = document.getElementById('reg-privacy-check').checked;
+      const name = (document.getElementById('reg-name')?.value || '').trim();
+      let alias = (document.getElementById('reg-alias')?.value || '').trim();
+      const year = parseInt(document.getElementById('reg-year')?.value || '0', 10);
+      const accepted = document.getElementById('reg-privacy-check')?.checked;
 
       if (!name || !alias || !year) {
-        showAuthErr('Completa tu nombre, @alias y año de nacimiento.');
+        showAuthErr('Completa tu nombre, @alias y año de nacimiento.', 'age-gate-error');
         return;
       }
       if ((2026 - year) < 18 || year > 2008) {
-        showAuthErr('ACCESO DENEGADO: Academia Maroh Rēsen es exclusiva para mayores de 18 años conforme a la Cláusula 6.');
+        showAuthErr('ACCESO DENEGADO: Academia Maroh Rēsen es exclusiva para mayores de 18 años conforme a la Cláusula 6.', 'age-gate-error');
         playFX('miss');
         return;
       }
       if (!accepted) {
-        showAuthErr('Debes aceptar el Aviso Integral de Privacidad y las reglas de seguridad +18.');
+        showAuthErr('Debes aceptar el Aviso Integral de Privacidad y las reglas de seguridad +18.', 'age-gate-error');
+        return;
+      }
+
+      // If finishing an inline Google account verification:
+      if (pendingGoogleUser) {
+        await handlePostCloudLogin(pendingGoogleUser);
+        return;
+      }
+
+      const email = (document.getElementById('reg-email')?.value || '').trim();
+      const pass = (document.getElementById('reg-password')?.value || '').trim();
+      if (!email || !pass) {
+        showAuthErr('Ingresa un correo electrónico y una contraseña (mín. 6 caracteres), o usa Google.', 'age-gate-error');
         return;
       }
       if (pass.length < 6) {
-        showAuthErr('La contraseña en la nube debe tener al menos 6 caracteres.');
+        showAuthErr('La contraseña en la nube debe tener al menos 6 caracteres.', 'age-gate-error');
         return;
       }
 
@@ -4481,7 +4907,7 @@
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
         await handlePostCloudLogin(cred.user);
       } catch (err) {
-        showAuthErr('Error al registrar en nube: ' + err.message);
+        showAuthErr('Error al registrar en nube: ' + err.message, 'age-gate-error');
       }
     };
 
@@ -4738,7 +5164,8 @@
         </div>
       `).join('');
 
-      document.getElementById('red-posts-list').innerHTML = cloudPostHTML + localPostHTML;
+      const showSeedFallback = !currentFirebaseUser || livePosts.length === 0;
+      document.getElementById('red-posts-list').innerHTML = cloudPostHTML + (showSeedFallback ? localPostHTML : '');
 
       // 2. Pending Incoming Connection Requests
       const incomingReqs = currentFirebaseUser
