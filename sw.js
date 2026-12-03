@@ -1,11 +1,16 @@
-const CACHE_NAME = 'maroh-resen-v3.8.0-beta';
+const CACHE_NAME = 'maroh-resen-v4.2.0-beta';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './version.json',
+  './favicon.ico',
+  './favicon-32x32.png',
+  './apple-touch-icon.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-192-maskable.png',
+  './icon-512.png',
+  './icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
