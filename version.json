@@ -1,7 +1,8 @@
+
 {
-  "version": "3.8.0",
+  "version": "4.2.0",
   "apkVersion": "1.6.0",
   "status": "BETA",
-  "releaseDate": "2026-12-02",
-  "notes": "Academia Maroh Rēsen v3.8.0 (BETA): aviso global BETA, parches de seguridad con acceso temporal 1234 y +500 monedas, notificaciones y tonos configurables, permisos del sistema, copia local automática, personalidad reactiva ante errores, núcleo neurocientífico, cursos reestructurados con contexto de Mérida y candados de nivel, y Auditoría QA en ClickMaster."
+  "releaseDate": "2026-12-03",
+  "notes": "Academia Maroh Rēsen v4.2.0 (BETA): parches de seguridad activos, motor dual de fondos y 5 cursos completos."
 }
