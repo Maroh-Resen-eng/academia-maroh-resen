@@ -1,77 +1,12 @@
 {
-  "id": "/academia-maroh-resen/",
-  "name": "Academia Maroh Rēsen · LösenOS 1.0",
-  "short_name": "Maroh Rēsen",
-  "description": "Plataforma educativa +18 de neurociencia, preparatoria modular, tecnología y comunidad segura bajo el estándar Control Adulto.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone"
-  ],
-  "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0284c7",
-  "lang": "es-MX",
-  "categories": [
-    "education",
-    "productivity",
-    "lifestyle"
-  ],
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Continuar Último Curso",
-      "short_name": "Reanudar",
-      "url": "./index.html?action=resume",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Pulso Sináptico 24h",
-      "short_name": "Pulso 24h",
-      "url": "./index.html?action=pulse",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Mentoría Kōra IA",
-      "short_name": "Kōra IA",
-      "url": "./index.html?tab=neuro",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    }
+  "version": "4.5.2-MAINT",
+  "webVersion": "4.5.2-MAINT",
+  "apkVersion": "1.7.0",
+  "buildNumber": "MR26.1203.MAINT",
+  "status": "MAINTENANCE",
+  "releaseDate": "2026-12-03",
+  "notes": [
+    "Ventana de mantenimiento activa mientras se compila el núcleo R6.0-TWA",
+    "Protección de bóveda local y contención de módulos"
   ]
 }
