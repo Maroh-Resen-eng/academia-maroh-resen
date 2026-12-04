@@ -1,77 +1,18 @@
 {
-  "id": "/academia-maroh-resen/",
-  "name": "Academia Maroh Rēsen · LösenOS 1.0",
-  "short_name": "Maroh Rēsen",
-  "description": "Plataforma educativa +18 de neurociencia, preparatoria modular, tecnología y comunidad segura bajo el estándar Control Adulto.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone"
-  ],
-  "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0284c7",
-  "lang": "es-MX",
-  "categories": [
-    "education",
-    "productivity",
-    "lifestyle"
-  ],
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Continuar Último Curso",
-      "short_name": "Reanudar",
-      "url": "./index.html?action=resume",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Pulso Sináptico 24h",
-      "short_name": "Pulso 24h",
-      "url": "./index.html?action=pulse",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Mentoría Kōra IA",
-      "short_name": "Kōra IA",
-      "url": "./index.html?tab=neuro",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    }
+  "version": "5.1.0",
+  "webVersion": "5.1.0",
+  "apkVersion": "1.8.0",
+  "buildNumber": "MR26.1204.R7.0-TWA",
+  "osName": "LösenOS 1.0",
+  "uiChassis": "One UI 9 + Symbian Core",
+  "status": "ACTIVE",
+  "releaseDate": "2026-12-04",
+  "packageId": "io.github.maroh_resen_eng.twa",
+  "cacheName": "losenos-r7-0-twa-v5.1.0",
+  "notes": [
+    "LösenOS 1.0 (v5.1.0): chasis híbrido One UI 9 + Nokia Symbian con íconos vectoriales multicolor y persistencia de sesión blindada",
+    "Motor pedagógico anti-patrón: barajado dinámico Fisher-Yates en los 22 módulos SEP y 6 ramas (cero respuestas fijas en índice 0) + descarga offline real",
+    "Ciclo completo Kōra: Huevo IA con eclosión animada, auras zodiacales y 4 modos de personalidad (Burlón, Chistoso, Profesional, Reto)",
+    "Configuración nivel Android One UI en 8 bloques, gestor de bloqueados, recorte de avatar, búsqueda global en @Red y Acerca de LösenOS con ClickMaster"
   ]
 }
