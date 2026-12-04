@@ -1003,6 +1003,121 @@
     }
     .wink-btn:active { transform: scale(0.92); }
 
+
+    /* =========================================================================
+       PARCHE R8.6: PIEL Y ROPA (PREPA PRO ORO · 5 NIVELES · EDADES · DOCENTE)
+    ========================================================================= */
+    :root {
+      --sem-amber: #d97706;
+      --sem-amber-bg: rgba(245, 158, 11, 0.14);
+      --sem-cyan: #0284c7;
+      --sem-cyan-bg: rgba(6, 182, 212, 0.13);
+      --sem-emerald: #059669;
+      --sem-emerald-bg: rgba(16, 185, 129, 0.14);
+      --sem-coral: #dc2626;
+      --sem-coral-bg: rgba(239, 68, 68, 0.13);
+      --sem-violet: #7c3aed;
+      --sem-violet-bg: rgba(139, 92, 246, 0.14);
+    }
+    body.dark {
+      --sem-amber: #fbbf24;
+      --sem-amber-bg: rgba(251, 191, 36, 0.16);
+      --sem-cyan: #38bdf8;
+      --sem-cyan-bg: rgba(56, 189, 248, 0.16);
+      --sem-emerald: #34d399;
+      --sem-emerald-bg: rgba(52, 211, 153, 0.16);
+      --sem-coral: #f87171;
+      --sem-coral-bg: rgba(248, 113, 113, 0.16);
+      --sem-violet: #c084fc;
+      --sem-violet-bg: rgba(192, 132, 252, 0.16);
+    }
+
+    body.age-read-clean .main-viewport { font-size: 118%; line-height: 1.62; }
+    body.age-read-clean .btn { padding: 13px 16px; font-size: 14.5px; }
+    body.age-read-clean .card { border-width: 1.8px; border-color: var(--border-strong); }
+    body.age-read-clean .anim-float,
+    body.age-read-clean .anim-pulse,
+    body.age-read-clean .anim-spin { animation: none !important; }
+    body.age-balanced .anim-float { animation-duration: 5.2s; }
+
+    body.focus-mode .top-actions,
+    body.focus-mode #resen-orb { opacity: 0.16; pointer-events: none; transition: opacity 0.25s ease; }
+
+    .sem-box {
+      border-radius: var(--radius-sm); padding: 11px 12px; margin: 9px 0;
+      border: 1.5px solid var(--border); font-size: 12.5px; line-height: 1.5;
+    }
+    .sem-amber { background: var(--sem-amber-bg); border-color: var(--sem-amber); }
+    .sem-cyan  { background: var(--sem-cyan-bg); border-color: var(--sem-cyan); }
+    .sem-ok    { background: var(--sem-emerald-bg); border-color: var(--sem-emerald); }
+    .sem-coral { background: var(--sem-coral-bg); border-color: var(--sem-coral); }
+    .sem-violet{ background: var(--sem-violet-bg); border-color: var(--sem-violet); }
+    .sem-hdr {
+      display: flex; align-items: center; gap: 6px; font-size: 11px;
+      font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px;
+    }
+
+    .lvl-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px;
+    }
+    .lvl-pill {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 6px 2px; font-size: 10px; font-weight: 800;
+      cursor: pointer; text-align: center; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .lvl-pill:active { transform: scale(0.95); }
+    .lvl-pill.done { background: var(--sem-emerald-bg); border-color: var(--sem-emerald); color: var(--sem-emerald); }
+    .lvl-pill.active-lvl { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .form-dots { display: inline-flex; gap: 4px; align-items: center; }
+    .form-dot {
+      width: 21px; height: 21px; border-radius: 6px; font-size: 10px; font-weight: 900;
+      display: grid; place-items: center; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted);
+    }
+    .form-dot.used-fail { background: var(--sem-coral-bg); border-color: var(--sem-coral); color: var(--sem-coral); }
+    .form-dot.used-pass { background: var(--sem-emerald-bg); border-color: var(--sem-emerald); color: var(--sem-emerald); }
+    .form-dot.next-form { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .inter-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .match-chip {
+      width: 100%; text-align: left; padding: 9px 10px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 12px; font-weight: 700; cursor: pointer; line-height: 1.35;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .match-chip.sel { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01); }
+    .match-chip.paired { border-color: var(--sem-emerald); background: var(--sem-emerald-bg); }
+    .bug-line {
+      display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left;
+      padding: 10px 11px; border-radius: 10px; margin-bottom: 6px; cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .bug-line.picked { border-color: var(--accent); background: var(--accent-soft); }
+    .bug-line.is-ok { border-color: var(--sem-emerald); background: var(--sem-emerald-bg); }
+    .bug-line.is-bad { border-color: var(--sem-coral); background: var(--sem-coral-bg); }
+    .order-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; margin-bottom: 6px;
+      border: 1px solid var(--border); background: var(--surface-2); font-size: 12.5px; font-weight: 700;
+    }
+    .diag-svg-box {
+      border-radius: 14px; padding: 10px; margin: 10px 0;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.35); color: #f8fafc; text-align: center;
+    }
+    .exam-timer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 12px; border-radius: 12px; margin-bottom: 10px;
+      background: var(--sem-violet-bg); border: 1px solid var(--sem-violet);
+      font-size: 12px; font-weight: 800;
+    }
+    .teacher-panel-box {
+      border-radius: var(--radius); padding: 13px; margin: 10px 0;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(37, 99, 235, 0.12));
+      border: 1.5px solid var(--sem-emerald);
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -1786,8 +1901,8 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.5-TWA';
-    const APP_VERSION = '5.2.5';
+    const APP_BUILD = 'MR26.1204.R8.6-TWA';
+    const APP_VERSION = '5.2.6';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2350,6 +2465,632 @@
       return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
+
+    /* =========================================================================
+       PARCHE R8.6: MOTOR PEDAGÓGICO PRO (5 NIVELES · 4 FORMAS A/B/C/D · EDADES
+       +18-80 · PANEL DOCENTE 4 GRADOS · FIREWALL CIENTÍFICO · BANCOS ORO M22/M09)
+    ========================================================================= */
+    const PREPA_LEVELS = [
+      { id:'basico',  num:1, label:'Básico',  short:'1·Bás', eq:'Estándar SEP limpio', xp:45,  coins:20, timerSec:0,   maxErrors:99, color:'#059669', desc:'Conceptos y fórmulas verificadas (sin erratas), opción múltiple A–D y explicación del por qué.' },
+      { id:'medio',   num:2, label:'Medio',   short:'2·Med', eq:'Examen SEP exigente', xp:65,  coins:30, timerSec:0,   maxErrors:99, color:'#0284c7', desc:'Formatos reales SEP: relación de columnas, clasificación, ordenamiento secuencial y conversiones.' },
+      { id:'alto',    num:3, label:'Alto',    short:'3·Alt', eq:'Sobresaliente (9–10)', xp:90,  coins:45, timerSec:300, maxErrors:99, color:'#7c3aed', desc:'Problemas de 2 pasos, lectura de diagramas SVG/tablas y distractores de precisión.' },
+      { id:'pro',     num:4, label:'Pro',     short:'4·Pro', eq:'Auditor técnico',      xp:130, coins:65, timerSec:240, maxErrors:99, color:'#d97706', desc:'Contrarreloj sin pistas: modo "Encuentra el error" y respuesta tecleada directa.' },
+      { id:'maestro', num:5, label:'Maestro', short:'5·Mtr', eq:'Pre-universitario',    xp:180, coins:95, timerSec:210, maxErrors:1,  color:'#dc2626', desc:'Integración multipaso contrarreloj con máximo 1 error permitido y variables paramétricas.' }
+    ];
+
+    const EXAM_FORMS = ['A', 'B', 'C', 'D'];
+
+    const AGE_PROFILES = {
+      '18-25': {
+        label: '18 a 25 años',
+        visualMode: 'dinamico',
+        capsuleMin: '10–15 min',
+        badge: 'Bloques Ágiles · Foco',
+        tip: 'Sesiones cortas de alta intensidad (Active Recall) para vencer la distracción de pantallas y conectar con primer empleo o universidad.',
+        tcc: 'Deja el celular en silencio 12 minutos: terminar un bloque completo libera dopamina real y sostenida.'
+      },
+      '26-40': {
+        label: '26 a 40 años',
+        visualMode: 'dinamico',
+        capsuleMin: '5–10 min',
+        badge: 'Estudio de Bolsillo · TTS',
+        tip: 'Micro-cápsulas pensadas para turnos largos y doble jornada: usa el audio TTS manos libres y repasa sin perder tu avance.',
+        tcc: 'Aunque hoy solo tengas 8 minutos libres, 1 micro-cápsula + 1 repaso mantienen viva tu consolidación neuronal.'
+      },
+      '41-50': {
+        label: '41 a 50 años',
+        visualMode: 'equilibrado',
+        capsuleMin: '10–12 min',
+        badge: 'Andragogía · Puente Práctico',
+        tip: 'Conecta cada tema con tu experiencia laboral y familiar; incluye recordatorios silenciosos de base sin infantilizar.',
+        tcc: 'Tu cerebro adulto aprende por significado y utilidad real: relaciona cada concepto con un caso cotidiano.'
+      },
+      '51-60': {
+        label: '51 a 60 años',
+        visualMode: 'equilibrado',
+        capsuleMin: '8–10 min',
+        badge: 'Fragmentación Atómica',
+        tip: '1 concepto + 1 diagrama limpio + 1 chequeo inmediato para proteger tu memoria de trabajo y consolidar con calma.',
+        tcc: 'Prioriza comprensión sobre velocidad: leer en voz alta y usar el termómetro de comprensión fija el aprendizaje.'
+      },
+      '61-80': {
+        label: '61 a 80 años',
+        visualMode: 'lectura_limpia',
+        capsuleMin: 'Ritmo Libre',
+        badge: 'Lectura Limpia +20 % · Sin Reloj',
+        tip: 'Tipografía ampliada (+20 %), alto contraste, pocos toques, audio TTS a un botón y práctica sin presión de reloj.',
+        tcc: 'Aprender a cualquier edad fortalece la neuroplasticidad y la reserva cognitiva. Avanza a tu propio ritmo.'
+      }
+    };
+
+    const TEACHER_GRADES = [
+      { id:'primaria',     label:'Primaria',     focus:'Transposición concreta: analogías de comunidad, materiales baratos y vocabulario base.' },
+      { id:'secundaria',   label:'Secundaria',   focus:'Puente al pensamiento abstracto: primeros despejes, gráficas sencillas y debates breves.' },
+      { id:'preparatoria', label:'Preparatoria', focus:'Resultados de Aprendizaje SEP/SEGEY, 5 formatos de examen, Firewall Científico y Formas A–D.' },
+      { id:'licenciatura', label:'Licenciatura', focus:'Rigor formal y epistemológico: demostraciones, modelado completo, fuentes primarias y rúbricas.' }
+    ];
+
+    const PREPA_SVG_ICONS = {
+      'Comunicación': `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      'Matemáticas': `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h4M10 7v4M14 15h4M8 15l3 3M11 15l-3 3"/></svg>`,
+      'Ciencias Experimentales': `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>`,
+      'Ciencias Sociales': `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+      'Humanidades': `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>`,
+      'Tecnología': `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg>`,
+      alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>`,
+      update2026: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>`,
+      teacher: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8l10-5 10 5-10 5-10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>`
+    };
+
+    function getFieldIconSvg(area) {
+      const a = String(area || '');
+      if (a.includes('Tecnolog')) return PREPA_SVG_ICONS['Tecnología'];
+      if (a.includes('Matem')) return PREPA_SVG_ICONS['Matemáticas'];
+      if (a.includes('Ciencias Exp')) return PREPA_SVG_ICONS['Ciencias Experimentales'];
+      if (a.includes('Social')) return PREPA_SVG_ICONS['Ciencias Sociales'];
+      if (a.includes('Human')) return PREPA_SVG_ICONS['Humanidades'];
+      return PREPA_SVG_ICONS['Comunicación'];
+    }
+
+    const PREPA_DIAGRAMS = {
+      M22: {
+        title: 'Arquitectura en 3 Capas + Flujo de Decisión (Rombo)',
+        svg: `<svg width="100%" height="122" viewBox="0 0 340 122" fill="none">
+          <rect x="8" y="14" width="110" height="24" rx="7" fill="#2563eb" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="63" y="30" fill="#fff" font-size="10.5" font-weight="800" text-anchor="middle">1. Presentación (UI)</text>
+          <rect x="8" y="48" width="110" height="24" rx="7" fill="#7c3aed" fill-opacity="0.35" stroke="#c084fc" stroke-width="1.6"/>
+          <text x="63" y="64" fill="#fff" font-size="10.5" font-weight="800" text-anchor="middle">2. Lógica de App</text>
+          <rect x="8" y="82" width="110" height="24" rx="7" fill="#059669" fill-opacity="0.35" stroke="#34d399" stroke-width="1.6"/>
+          <text x="63" y="98" fill="#fff" font-size="10.5" font-weight="800" text-anchor="middle">3. Acceso a Datos</text>
+          <path d="M63 38v10M63 72v10" stroke="#94a3b8" stroke-width="1.5"/>
+          <polygon points="235,16 292,52 235,88 178,52" fill="#f59e0b" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2"/>
+          <text x="235" y="49" fill="#fef3c7" font-size="10" font-weight="800" text-anchor="middle">ROMBO</text>
+          <text x="235" y="62" fill="#fff" font-size="9.5" text-anchor="middle">¿Condición?</text>
+          <path d="M292 52h32M178 52h-26" stroke="#34d399" stroke-width="1.8"/>
+          <text x="314" y="46" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle">SÍ</text>
+          <text x="160" y="46" fill="#f87171" font-size="9.5" font-weight="800" text-anchor="middle">NO</text>
+          <text x="235" y="108" fill="#94a3b8" font-size="9.5" text-anchor="middle">Excel: () → ^ → */ → +-  |  $D$1 = Absoluta</text>
+        </svg>`
+      },
+      M09: {
+        title: 'Triángulo de Cambios de Estado + 4° Estado (Plasma)',
+        svg: `<svg width="100%" height="130" viewBox="0 0 340 130" fill="none">
+          <rect x="18" y="82" width="76" height="26" rx="8" fill="#2563eb" fill-opacity="0.4" stroke="#60a5fa" stroke-width="1.6"/>
+          <text x="56" y="99" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">SÓLIDO</text>
+          <rect x="246" y="82" width="76" height="26" rx="8" fill="#0891b2" fill-opacity="0.4" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="284" y="99" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">LÍQUIDO</text>
+          <rect x="132" y="14" width="76" height="26" rx="8" fill="#7c3aed" fill-opacity="0.45" stroke="#c084fc" stroke-width="1.6"/>
+          <text x="170" y="31" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">GAS</text>
+          <path d="M96 90h148" stroke="#fbbf24" stroke-width="1.8"/><text x="170" y="86" fill="#fbbf24" font-size="9.5" font-weight="800" text-anchor="middle">Fusión →  /  ← Solidificación</text>
+          <path d="M64 80L142 40" stroke="#34d399" stroke-width="1.6"/><text x="72" y="54" fill="#34d399" font-size="9" font-weight="800" text-anchor="middle">Sublimación</text>
+          <path d="M276 80L198 40" stroke="#38bdf8" stroke-width="1.6"/><text x="272" y="54" fill="#38bdf8" font-size="9" font-weight="800" text-anchor="middle">Evap. / Cond.</text>
+          <text x="170" y="122" fill="#f472b6" font-size="9.5" font-weight="800" text-anchor="middle">Gas ionizado → PLASMA  |  M = mol / L (sin ×100)</text>
+        </svg>`
+      },
+      M10: {
+        title: 'Pirámides Poblacionales Corregidas (Firewall SEP)',
+        svg: `<svg width="100%" height="112" viewBox="0 0 340 112" fill="none">
+          <polygon points="56,18 96,84 16,84" fill="#10b981" fill-opacity="0.35" stroke="#34d399" stroke-width="1.8"/>
+          <text x="56" y="102" fill="#34d399" font-size="10" font-weight="800" text-anchor="middle">Pagoda · Progresiva</text>
+          <path d="M138 84 Q142 30 170 20 Q198 30 202 84 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="170" y="102" fill="#38bdf8" font-size="10" font-weight="800" text-anchor="middle">Campana · Estancada</text>
+          <path d="M266 84 Q244 52 256 26 Q284 16 312 26 Q324 52 302 84 Z" fill="#f59e0b" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="284" y="102" fill="#fbbf24" font-size="10" font-weight="800" text-anchor="middle">Bulbo · Regresiva</text>
+        </svg>`
+      },
+      M19: {
+        title: 'Descomposición Vectorial + MRUA Corregido',
+        svg: `<svg width="100%" height="118" viewBox="0 0 340 118" fill="none">
+          <line x1="36" y1="88" x2="180" y2="88" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="36" y1="88" x2="36" y2="16" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="36" y1="88" x2="152" y2="26" stroke="#38bdf8" stroke-width="2.6"/>
+          <line x1="36" y1="88" x2="152" y2="88" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="152" y1="88" x2="152" y2="26" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="95" y="104" fill="#34d399" font-size="10" font-weight="800" text-anchor="middle">rx = r·cos(θ)</text>
+          <text x="178" y="60" fill="#fbbf24" font-size="10" font-weight="800">ry = r·sen(θ)</text>
+          <text x="255" y="36" fill="#fff" font-size="10.5" font-weight="800" text-anchor="middle">MRUA Verificado:</text>
+          <text x="255" y="54" fill="#38bdf8" font-size="11.5" font-weight="900" text-anchor="middle">d = ½·a·t² + v₀t + d₀</text>
+          <text x="255" y="76" fill="#94a3b8" font-size="9.5" text-anchor="middle">90° = π/2 rad | U = m·g·h</text>
+        </svg>`
+      }
+    };
+
+    const MODULE_GOLD_META = {
+      M22: {
+        sepExamLabel: 'Banco oficial NUPLES evalúa Excel, Word clásico (Presentación preliminar), Sistemas de Información (ciclo de vida en 7 etapas, espiral de Boehm, diseño ER/normalización) y HTML clásico (HEAD/BODY, UL, TD, type="radio", publicación FTP).',
+        update2026Label: 'En 2026 la web utiliza HTML5 semántico, CSS Flexbox/Grid y despliegue continuo seguro (HTTPS/GitHub Pages en lugar de FTP), y la ofimática trabaja en nube colaborativa.',
+        firewallAlert: 'Ojo en examen: en Excel, Suma es una FUNCIÓN y NO un formato de número; Word NO detecta homófonas ni acentos diacríticos; en HTML, H1 es el título más grande (no H6) y type="radio" elige solo una opción.',
+        blocks: [
+          { id:'T1', title:'Tema 1 · Hojas de cálculo (Excel)', summary:'Celda, filas (números) y columnas (letras), rango A1:B5, barra de fórmulas, errores (#¿NOMBRE?, #¡NUM!, #N/A, #¡REF!), Pegado especial, Macros, CONCATENAR, jerarquía ()→^→*/→+-, candado absoluto $D$1 y Revisar > Proteger hoja.' },
+          { id:'T2', title:'Tema 2 · Procesador de textos (Word)', summary:'Escalar imagen desde esquinas para no deformar, barra de estado, regla horizontal, sangría francesa (triángulo inferior izquierdo), Ctrl+Enter (salto de página), Presentación preliminar, Portapapeles, alineación justificada, interlineado, combinar celdas, encabezados/pies y límite ortográfico ante homófonas.' },
+          { id:'T3', title:'Tema 3 · Sistemas de información', summary:'Personas + máquinas + métodos; 7 etapas en orden (Planificación, Análisis, Diseño, Implementación, Pruebas, Instalación, Uso/Mantenimiento); viabilidad económica/técnica/legal; Project Charter (prueba del ascensor); causas de fracaso; arquitectura 3 capas; pruebas alfa/beta; mantenimiento perfectivo; espiral de Boehm; ER conceptual vs. normalización lógica.' },
+          { id:'T4', title:'Tema 4 · Páginas Web (HTML)', summary:'Hipertexto vs. hipermedia, HTML, URL, cabecera (HEAD) y cuerpo (BODY), H1 mayor tamaño, BR salto de línea, UL lista desordenada, A HREF, GIF (256 colores, transparencia, animación), tabla (TABLE/TR/TD), formulario type="radio" vs. checkbox y transferencia FTP.' }
+        ],
+        teacherNotes: {
+          primaria: 'Usa una cuadrícula física dibujada en cartulina (A1, B2) para jugar "Batalla Naval de Celdas" y una receta de cocina con preguntas Sí/No para introducir el rombo de decisión.',
+          secundaria: 'Construye en clase un presupuesto de tiendita escolar aplicando =A2*$D$1 y muestra en vivo cómo una página HTML mínima se arma solo con cabecera y cuerpo.',
+          preparatoria: 'Entrena los 4 bloques con peso exacto de examen (12 Excel, 12 Word, 14 Sistemas de Información, 12 HTML) y aplica las 4 Formas (A–D) para validar comprensión sin memorización.',
+          licenciatura: 'Conecta el diseño conceptual (ER) y lógico (3FN) con arquitectura en 3 capas, modelos ágiles vs. espiral de Boehm y validación de requerimientos ante stakeholders reales.'
+        }
+      },
+      M09: {
+        sepExamLabel: 'El examen oficial SEP/SEGEY evalúa modelos atómicos, Moeller, cálculo de p+/e-/n⁰, enlaces, tabla periódica, nomenclatura IUPAC, disoluciones, método científico, Kepler/Newton, Geología/eras, célula, biomoléculas, 5 Reinos e IMC.',
+        update2026Label: 'En 2026 la clasificación biológica vigente prioriza el sistema de 3 Dominios (Bacteria, Archaea, Eukarya) de Carl Woese y se usa el SI actualizado para energía y concentraciones.',
+        firewallAlert: 'Firewall Científico M09 (erratas detectadas en libros/manuales SEP-SEGEY): 1) Molaridad es M = mol/L (SIN ×100); 2) 2ª Ley de Kepler: el planeta va MÁS RÁPIDO cerca del Sol (perihelio), NO lejos; 3) La membrana celular es una bicapa de FOSFOLÍPIDOS (no "líquidos"); 4) Monera es procariota (no pertenece a Eukarya); 5) Masa del protón es ~1,836 veces mayor que la del electrón; 6) Leche: el libro SEP la cita como homogénea a simple vista, pero microscópicamente es un coloide (heterogénea).',
+        blocks: [
+          { id:'T1', title:'Tema 1 · Materia y energía', summary:'Modelos atómicos (Dalton 1803, Thomson 1897, Rutherford 1911, Bohr 1913, Dirac-Jordan), Moeller y iones (p+/e-/n⁰), Lavoisier, mezclas y estados + plasma, enlaces (iónico/covalente/metálico), Tabla periódica (Mendeléyev/Moseley, bloques s,p,d,f), IUPAC, disoluciones (M = mol/L), Ec = ½mv² y Ep = mgh.' },
+          { id:'T2', title:'Tema 2 · Universo y Geología', summary:'Etapas del método científico, Aristóteles vs. Galileo, 3 Leyes de Kepler (perihelio más rápido, T²=kL³), 3 Leyes de Newton (F=ma), estratigrafía/C-14, 4 capas terrestres, eras geológicas, vulcanismo y sismos (foco vs. epicentro).' },
+          { id:'T3', title:'Tema 3 · Sistemas vivos', summary:'CHONPS, biomoléculas (carbohidratos, lípidos, proteínas, ADN/ARN, ATP), teorías del origen de la vida (Oparin-Haldane, Miller-Urey), célula procariota vs. eucariota (bicapa de fosfolípidos), 3 Dominios y 5 Reinos, fotosíntesis, respiración, homeostasis e IMC = peso / altura².' }
+        ],
+        teacherNotes: {
+          primaria: 'Clasifica mezclas de la cocina (agua con sal vs. ensalada vs. leche) y demuestra con hielo y vapor los cambios de estado sin fórmulas pesadas.',
+          secundaria: 'Arma maquetas simples del átomo de Bohr contando protones y electrones, y mide masa y volumen con báscula y vasos graduados.',
+          preparatoria: 'Aplica explícitamente el Firewall Científico sobre Molaridad, 2ª Ley de Kepler y fosfolípidos para que el alumno no copie erratas del manual impreso.',
+          licenciatura: 'Profundiza en números cuánticos (n, l, m, s), equilibrio químico en disoluciones reales, mecánica orbital de Kepler-Newton y bioenergética celular (ATP).'
+        }
+      },
+      M10: {
+        sepExamLabel: 'Evalúa indicadores INEGI/CONAPO/IDH, pirámides poblacionales, hogares, Modelos Económicos (ISI 1934–1985 vs. Neoliberal, GATT/TLCAN, FOBAPROA), Constitución de 1917 (dogmática/orgánica) y división de poderes.',
+        update2026Label: 'En 2026 el TLCAN fue sustituido por el T-MEC (2020), el IFE es el INE, el Distrito Federal es CDMX y la referencia demográfica reciente es el Censo INEGI 2020.',
+        firewallAlert: 'Firewall Científico M10: el texto del libro SEP invierte Campana y Bulbo respecto a su propia gráfica; lo correcto es Pagoda = Progresiva, Campana = Estancada/en transición y Bulbo = Regresiva. Un Estado monolítico es Unitario (no Federal) y un hogar compuesto incluye personas NO emparentadas.',
+        blocks: [
+          { id:'T1', title:'Tema 1 · Sociedad y Demografía', summary:'INEGI, CONAPO, PNUD/IDH, Mito de la Sociedad Única, pirámides (Pagoda/Campana/Bulbo), bono demográfico, tipos de hogar, migración y corrientes artísticas.' },
+          { id:'T2', title:'Tema 2 · Estructura Económica', summary:'PIB nominal vs. real, inflación, PEA, balanza de pagos, Modelo ISI (Cárdenas, Milagro Mexicano, Desarrollo Estabilizador) vs. Neoliberal (GATT, TLCAN/T-MEC, crisis 1994, FOBAPROA).' },
+          { id:'T3', title:'Tema 3 · Sistema Político', summary:'Estado, Gobierno y Sociedad Civil, Constitución 1917 (parte dogmática y orgánica, art. 1°, 3°, 27, 40, 49, 123), Estado monolítico vs. alternancia, federalismo y división de poderes.' }
+        ]
+      },
+      M19: {
+        sepExamLabel: 'Evalúa conversión de unidades, MRU, MRUA, caída libre, tiro parabólico, MCU (grados↔radianes, periodo/frecuencia), círculo unitario, MAS, 3 Leyes de Newton, suma de vectores, trabajo, potencia y energía.',
+        update2026Label: 'Mismas leyes físicas universales aplicadas en 2026 a sensores inerciales, movilidad eléctrica (frenado regenerativo) y trayectorias satelitales.',
+        firewallAlert: 'Firewall Científico M19: tanto el libro SEP como el manual SEGEY imprimen mal el MRUA como ½a²t; la fórmula física real es d = ½at² + v₀t + d₀. Además 90° = π/2 rad (no π/4), cot = adyacente/opuesto, ω se mide en rad/s y la energía potencial de 100 kg a 1 m es 981 J (no 9.81 J).',
+        blocks: [
+          { id:'T1', title:'Tema 1 · Movimiento Rectilíneo y Circular', summary:'Funciones, SI, MRU (d=vt+d₀), MRUA (d=½at²+v₀t+d₀), caída libre, tiro parabólico, conversión grados↔radianes, MCU (v=ωr, T=1/f), círculo unitario y MAS.' },
+          { id:'T2', title:'Tema 2 · Dinámica, Vectores y Energía', summary:'3 Leyes de Newton (inercia, F=ma, acción-reacción, fricción fr=μN), suma de vectores (componentes axiales y Ley de Senos/Cosenos), trabajo W=Fd, potencia P=W/t, K=½mv² y U=mgh.' }
+        ]
+      }
+    };
+
+    const GOLD_BANKS = {
+      M22: {
+        mcq: [
+          // TEMA 1: EXCEL (14 reactivos auditados 100%)
+          { topic:'Excel', ref:'M22 · T1 (p. 5)', q:'Unidad básica de una hoja de cálculo; puede contener números, texto o fórmulas:', opts:['Celda','Rango','Columna','Fila'], ans:0, exp:'La celda es la intersección de una fila y una columna y constituye la unidad básica de captura.' },
+          { topic:'Excel', ref:'M22 · T1 (pp. 5-6)', q:'¿Cómo se identifican las filas y las columnas en una hoja de cálculo?', opts:['Las filas con números (1, 2, 3...) y las columnas con letras (A, B, C...)','Las filas con letras y las columnas con números','Ambas con letras','Ambas con números'], ans:0, exp:'En toda hoja de cálculo estándar las filas son numéricas y las columnas alfabéticas.' },
+          { topic:'Excel', ref:'M22 · T1 (p. 5)', q:'¿Qué es un rango en una hoja de cálculo?', opts:['Un grupo de celdas seleccionadas, por ejemplo A1:B5','Una serie vertical de celdas con letras','Una serie horizontal de celdas con números','Cada pestaña del libro'], ans:0, exp:'Un rango agrupa celdas contiguas delimitado por dos puntos (inicio:fin).' },
+          { topic:'Excel', ref:'M22 · T1 (pp. 5-6)', q:'La barra que muestra la fórmula o valor de la celda activa y permite editarla es la barra de:', opts:['fórmulas.','estado.','etiquetas.','desplazamiento.'], ans:0, exp:'La barra de fórmulas permite visualizar y editar la expresión interna de la celda activa.' },
+          { topic:'Excel', ref:'M22 · T1 (p. 6)', q:'Si en una celda aparece #¿NOMBRE?, el error en la fórmula indica que:', opts:['Excel no reconoce el texto o nombre de función escrito en la fórmula.','el valor no está disponible.','los valores numéricos no son válidos.','se dividió entre cero.'], ans:0, exp:'#¿NOMBRE? surge al escribir mal el nombre de una función o una referencia inexistente.' },
+          { topic:'Excel', ref:'M22 · T1 (p. 6)', q:'¿Qué error aparece cuando los valores numéricos escritos no son válidos en una fórmula o función?', opts:['#¡NUM!','#¿NOMBRE?','#N/A','#¡REF!'], ans:0, exp:'#¡NUM! advierte un número inválido (ej. raíz cuadrada de negativo o valor fuera de rango).' },
+          { topic:'Excel', ref:'M22 · T1 (p. 6)', q:'Para copiar únicamente el valor resultado de una celda sin llevarse la fórmula se utiliza:', opts:['Pegado especial.','Autosuma.','Proteger hoja.','Configuración de página.'], ans:0, exp:'Pegado especial permite elegir copiar solo valores, solo formatos o solo fórmulas.' },
+          { topic:'Excel', ref:'M22 · T1 (p. 7)', q:'¿Qué permite hacer una macro en Excel?', opts:['Automatizar varias tareas y fusionarlas en una sola, por ejemplo con un botón.','Dar formato de moneda únicamente.','Crear títulos con efectos WordArt.','Ordenar alfabéticamente una sola vez.'], ans:0, exp:'Una macro graba o programa una secuencia de acciones repetitivas para ejecutarlas juntas.' },
+          { topic:'Excel', ref:'M22 · T1 (p. 9)', q:'¿Qué función de Excel une dos o más cadenas de texto en una misma celda?', opts:['CONCATENAR','SUMA','PROMEDIO','CONTAR'], ans:0, exp:'CONCATENAR (o CONCAT en versiones actuales) une textos; las demás operan números.' },
+          { topic:'Excel', ref:'M22 · T1 (pp. 4, 9)', q:'¿Cuál es la ruta correcta para crear un gráfico en Excel?', opts:['Seleccionar las celdas > Insertar > Gráfico.','Fórmulas > Datos > Gráfico.','Seleccionar las celdas > Fórmulas > Gráfico.','Vista > Gráfico > Aceptar.'], ans:0, exp:'Primero se seleccionan los datos y después se accede a Insertar > Gráfico.' },
+          { topic:'Excel', ref:'M22 · T1 (pp. 8-9)', q:'Todos son formatos de número aplicables a una celda en Excel, EXCEPTO:', opts:['Suma.','Fecha.','Moneda.','Porcentaje.'], ans:0, exp:'Suma es una función matemática, no un formato de presentación numérica.' },
+          { topic:'Excel', ref:'M22 · T1 (p. 9)', q:'¿Cuál es la ruta para bloquear (proteger) una hoja en Excel?', opts:['Revisar > Proteger hoja > Aceptar.','Vista > Bloquear hoja > Aceptar.','Disposición de página > Freeze > Aceptar.','Hoja > Ocultar > Aceptar.'], ans:0, exp:'La protección de escritura sobre celdas se activa desde la pestaña Revisar > Proteger hoja.' },
+          { topic:'Excel', ref:'M22 · T1 (Crítico)', q:'Respetando la jerarquía de operadores en Excel, ¿qué devuelve =10+5*2^2?', opts:['30','60','100','20'], ans:0, exp:'Primero potencia (2^2=4), luego multiplicación (5*4=20) y al final suma (10+20=30).' },
+          { topic:'Excel', ref:'M22 · T1 (Crítico)', q:'Al copiar la fórmula =A2*$D$1 una fila hacia abajo (fila 3), ¿cómo queda escrita?', opts:['=A3*$D$1','=A3*$D$2','=A2*$D$1','=B2*$E$1'], ans:0, exp:'A2 es referencia relativa (avanza a A3) y $D$1 es absoluta (permanece fija).' },
+
+          // TEMA 2: WORD (12 reactivos auditados 100%)
+          { topic:'Word', ref:'M22 · T2 (p. 28)', q:'Para cambiar el tamaño de una imagen en Word sin deformar su proporción ancho-alto se debe arrastrar desde:', opts:['una de sus esquinas.','el lado izquierdo.','el lado derecho.','el borde inferior.'], ans:0, exp:'Arrastrar una esquina escala proporcionalmente; los lados laterales deforman la imagen.' },
+          { topic:'Word', ref:'M22 · T2 (p. 12)', q:'¿Qué barra informa el número total de páginas, la página actual, línea, columna e idioma del diccionario?', opts:['Barra de estado.','Barra de título.','Barra estándar.','Barra de formato.'], ans:0, exp:'La barra de estado ubicada en la parte inferior despliega métricas en tiempo real del documento.' },
+          { topic:'Word', ref:'M22 · T2 (p. 12)', q:'La regla horizontal de Word sirve principalmente para:', opts:['controlar los márgenes, las sangrías y las tabulaciones.','insertar tablas y bordes.','corregir ortografía automáticamente.','guardar el archivo en una carpeta.'], ans:0, exp:'Permite ajustar visualmente márgenes, sangrías y tabuladores sin entrar a cuadros de diálogo.' },
+          { topic:'Word', ref:'M22 · T2 (pp. 12-13)', q:'Para dar a un párrafo una sangría francesa se desplaza en la regla el triángulo:', opts:['inferior izquierdo.','superior izquierdo.','derecho.','cuadrado inferior.'], ans:0, exp:'En la sangría francesa la primera línea queda a la izquierda y el resto se recorre con el triángulo inferior izquierdo.' },
+          { topic:'Word', ref:'M22 · T2 (p. 21)', q:'¿Qué combinación de teclas inserta un salto de página para añadir una nueva página al documento?', opts:['Ctrl + Enter','Ctrl + P','Alt + Enter','Ctrl + Z'], ans:0, exp:'Ctrl + Enter fuerza un salto de página limpio; Ctrl+P abre imprimir y Ctrl+Z deshace.' },
+          { topic:'Word', ref:'M22 · T2 (p. 23)', q:'¿Qué opción del menú Archivo permite observar el aspecto final del documento antes de imprimirlo?', opts:['Presentación preliminar.','Guardar como.','Configurar página.','Imprimir directo.'], ans:0, exp:'Presentación preliminar (o Vista previa de impresión) muestra exactamente cómo saldrá impreso.' },
+          { topic:'Word', ref:'M22 · T2 (p. 23)', q:'Para copiar y mover texto, Word utiliza un área de memoria temporal llamada:', opts:['Portapapeles.','Papelera de reciclaje.','Autotexto.','Presentación preliminar.'], ans:0, exp:'Los comandos Cortar, Copiar y Pegar intercambian información a través del Portapapeles.' },
+          { topic:'Word', ref:'M22 · T2 (p. 26)', q:'Alineación en la que el inicio y el final de cada línea se ajustan a ambos márgenes:', opts:['Justificada.','Izquierda.','Derecha.','Centrada.'], ans:0, exp:'La alineación justificada distribuye el espacio para pegar el texto al margen izquierdo y derecho.' },
+          { topic:'Word', ref:'M22 · T2 (pp. 26-27)', q:'Espacio de separación vertical entre las líneas de un párrafo (sencillo, 1.5, doble, etc.):', opts:['Interlineado.','Sangría.','Tabulación.','Alineación.'], ans:0, exp:'El interlineado controla la distancia vertical entre renglones dentro de un párrafo.' },
+          { topic:'Word', ref:'M22 · T2 (p. 32)', q:'En una tabla de Word, ¿qué comando une varias celdas seleccionadas en una sola?', opts:['Combinar celdas.','Dividir celdas.','Autoformato de tablas.','Ordenar.'], ans:0, exp:'Combinar celdas fusiona el bloque seleccionado; Dividir celdas hace la operación inversa.' },
+          { topic:'Word', ref:'M22 · T2 (p. 33)', q:'Los textos que se repiten en la parte superior o inferior de todas las páginas (título, fecha, número) se llaman:', opts:['encabezados y pies de página.','sangrías.','viñetas.','letras capitales.'], ans:0, exp:'Los encabezados aparecen en el margen superior y los pies de página en el margen inferior.' },
+          { topic:'Word', ref:'M22 · T2 (p. 35)', q:'Una limitación importante del corrector ortográfico y gramatical de Word es que:', opts:['no detecta palabras homófonas ni todos los acentos diacríticos.','no subraya palabras mal escritas.','solo funciona tras imprimir.','no deja agregar palabras al diccionario.'], ans:0, exp:'Por ejemplo, si escribes "tubo" en lugar de "tuvo" o "te" por "té", el corrector puede no marcar error.' },
+
+          // TEMA 3: SISTEMAS DE INFORMACIÓN (14 reactivos auditados 100%)
+          { topic:'Sistemas', ref:'M22 · T3 (p. 40)', q:'¿Qué es un sistema de información?', opts:['Un sistema, automatizado o manual, que engloba personas, máquinas y/o métodos para recopilar, procesar y transmitir datos.','Únicamente el hardware y software de una empresa.','Un lenguaje de programación para bases de datos.','Una red conectada a Internet.'], ans:0, exp:'Incluye el componente humano y los procedimientos organizados, no solo las computadoras.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 40)', q:'¿Cuál es el orden correcto del ciclo de vida de un sistema de información?', opts:['Planificación, análisis, diseño, implementación, pruebas, instalación/despliegue, uso y mantenimiento.','Análisis, planificación, diseño, implementación, pruebas, instalación y mantenimiento.','Planificación, diseño, análisis, pruebas, implementación y mantenimiento.','Diseño, planificación, análisis, implementación y pruebas.'], ans:0, exp:'Siempre se planifica primero, luego se analiza, diseña, programa (implementa), prueba, despliega y mantiene.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 41)', q:'El estudio de viabilidad previo al desarrollo determina si el proyecto es:', opts:['económica, técnica y legalmente viable.','rápido, barato y sencillo.','visual, sonoro y funcional.','flexible, portátil y seguro.'], ans:0, exp:'Evalúa costos/beneficios (económica), tecnología/equipo (técnica) y cumplimiento normativo (legal).' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 41)', q:'Documento breve (1–2 páginas) que delimita el ámbito del proyecto, describe el problema y supera la "prueba del ascensor":', opts:['Mission statement o Project Charter.','Diagrama entidad-relación.','Plan de pruebas.','Diccionario de metadatos.'], ans:0, exp:'El Project Charter alinea a todo el equipo en lenguaje claro sobre el objetivo central del sistema.' },
+          { topic:'Sistemas', ref:'M22 · T3 (pp. 42, 44)', q:'¿Cuáles son las dos causas más comunes del fracaso en un proyecto de software?', opts:['Malas estimaciones y requerimientos inestables sujetos a continuos cambios.','Exceso de pruebas y falta de programadores.','Falta de documentación y equipos antiguos.','Comunicación constante y planificación semanal.'], ans:0, exp:'Subestimar costo/esfuerzo y cambiar el alcance sin control descarrilan los proyectos.' },
+          { topic:'Sistemas', ref:'M22 · T3 (pp. 44-45, 51)', q:'Todas son técnicas de elicitación de requerimientos en análisis, EXCEPTO:', opts:['Pruebas beta.','Entrevistas.','Cuestionarios.','Desarrollo de prototipos.'], ans:0, exp:'Las pruebas beta pertenecen a la etapa de pruebas, no a la recolección inicial de requerimientos.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 45)', q:'Modelo de comportamiento que representa los distintos estados de un sistema y cómo pasa de uno a otro:', opts:['Diagrama de estados.','Diagrama entidad-relación.','Diagrama de flujo de datos.','Diagrama de red.'], ans:0, exp:'ER y DFD son modelos estructurales/de datos; el diagrama de estados modela el comportamiento dinámico.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 47)', q:'En una arquitectura de software de tres capas, ¿cuáles son esas capas?', opts:['Presentación, lógica de la aplicación y acceso a los datos.','Entrada, proceso y salida.','Hardware, software y usuario.','Planificación, análisis y diseño.'], ans:0, exp:'Separar interfaz (presentación), reglas de negocio (lógica) y persistencia (datos) facilita el mantenimiento.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 51)', q:'Pruebas realizadas por usuarios finales ajenos al equipo de desarrollo cuando el software saldrá al mercado:', opts:['Pruebas beta.','Pruebas de unidad.','Pruebas de integración.','Pruebas alfa internas.'], ans:0, exp:'Las pruebas alfa son internas; las beta las ejecutan usuarios externos reales.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 52)', q:'El mantenimiento que consiste en añadir nueva funcionalidad a un sistema ya existente se denomina:', opts:['perfectivo.','correctivo.','adaptativo.','preventivo.'], ans:0, exp:'Correctivo repara fallos, adaptativo ajusta a nuevos entornos y perfectivo añade nuevas funciones.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 57)', q:'Modelo iterativo propuesto por Barry Boehm centrado en la prevención de riesgos (planificación, riesgos, ingeniería, evaluación):', opts:['Modelo en espiral.','Modelo en cascada.','Prototipos desechables.','Modelo lineal simple.'], ans:0, exp:'El modelo en espiral reduce riesgos en cada ciclo construyendo versiones progresivas.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 55)', q:'Un inconveniente frecuente del desarrollo basado en prototipos es que:', opts:['el cliente puede pensar que el prototipo es el sistema definitivo.','no permite conocer requerimientos.','impide la comunicación con el usuario.','siempre impide escribir código.'], ans:0, exp:'Si el prototipo rápido no se descarta o refactoriza, su deuda técnica pasa al producto final.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 60)', q:'Fase del diseño de bases de datos que produce un esquema independiente del SGBD (como un diagrama ER):', opts:['Diseño conceptual.','Diseño lógico.','Diseño físico.','Instalación y mantenimiento.'], ans:0, exp:'El diseño conceptual modela entidades y relaciones sin depender aún del motor de base de datos.' },
+          { topic:'Sistemas', ref:'M22 · T3 (p. 61)', q:'En el diseño lógico de una base de datos relacional se realiza principalmente:', opts:['pasar el diagrama ER a un conjunto de tablas y normalizarlas.','escribir parámetros físicos de disco y DDL.','elicitar requerimientos iniciales.','instalar servidores en red.'], ans:0, exp:'El diseño lógico traduce entidades a tablas relacionales normalizadas (1FN, 2FN, 3FN).' },
+
+          // TEMA 4: PÁGINAS WEB / HTML (12 reactivos auditados 100%)
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 66)', q:'Documento de texto donde cualquier palabra puede enlazar a otros documentos, permitiendo lectura no lineal:', opts:['Hipertexto.','Hipermedia.','Navegador.','Servidor Web.'], ans:0, exp:'El hipertexto enlaza texto de forma no secuencial; hipermedia suma además audio, video o gráficos.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 66)', q:'Las siglas HTML corresponden a:', opts:['HyperText Markup Language (Lenguaje de Marcas de Hipertexto).','High Transfer Markup Language.','Hyper Tool Machine Language.','Home Text Mark Link.'], ans:0, exp:'HTML es el lenguaje estándar de etiquetas para estructurar páginas web.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 67)', q:'Mecanismo que usa el navegador para localizar cualquier recurso en Internet (dirección web):', opts:['URL','HTML','WWW','FTP'], ans:0, exp:'URL (Uniform Resource Locator) indica protocolo, servidor y ruta del recurso.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 70)', q:'Un documento HTML se compone siempre de dos partes principales dentro de la etiqueta raíz:', opts:['la cabecera (HEAD) y el cuerpo (BODY).','TITLE y BODY solamente.','HTML y TABLE.','H1 y FOOT.'], ans:0, exp:'HEAD aloja metadatos y título; BODY contiene todo lo visible en la ventana del navegador.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 71)', q:'HTML ofrece seis niveles de encabezado (H1 a H6). ¿Cuál produce el encabezado de MAYOR tamaño?', opts:['H1','H6','H3','HEAD'], ans:0, exp:'H1 es el nivel jerárquico más grande y H6 el más pequeño.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 71)', q:'Marca HTML que introduce un salto de línea (retorno de carro) en el punto donde se coloca:', opts:['BR','HR','LI','TR'], ans:0, exp:'BR inserta salto de línea; HR traza una línea horizontal; LI es ítem de lista y TR fila de tabla.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (pp. 74-75)', q:'La marca UL en HTML se utiliza para crear:', opts:['una lista desordenada con viñetas (puntos o cuadrados).','una lista numerada ordenada.','una lista de definición.','una tabla de datos.'], ans:0, exp:'UL = Unordered List (viñetas); OL = Ordered List (numerada).' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 77)', q:'Para definir un hipervínculo en la etiqueta A, el atributo que indica la dirección destino es:', opts:['HREF','SRC','ALT','BORDER'], ans:0, exp:'La sintaxis usa el atributo HREF con la dirección destino; SRC se usa en imágenes.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 79)', q:'Formato gráfico web limitado a 256 colores simultáneos que admite transparencia y animación:', opts:['GIF','JPEG','BMP','TXT'], ans:0, exp:'GIF soporta hasta 256 colores, fondo transparente y cuadros animados.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 84)', q:'En una tabla HTML, la etiqueta que delimita el contenido de una celda individual es:', opts:['TD','TR','TABLE','CAPTION'], ans:0, exp:'TABLE define la tabla, TR cada fila y TD cada celda de datos.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 91)', q:'En un formulario HTML, ¿qué tipo de INPUT permite elegir UNA SOLA opción con botones circulares?', opts:['type="radio"','type="checkbox"','type="password"','type="hidden"'], ans:0, exp:'Los botones radio con el mismo atributo name son excluyentes; checkbox permite selección múltiple.' },
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 97)', q:'Según el manual oficial SEP, tras probar una página web localmente, se transfiere al servidor mediante:', opts:['FTP (File Transfer Protocol).','HTML.','CSS.','URL.'], ans:0, exp:'Para examen SEP: FTP transfiere archivos al servidor. Actualización 2026: hoy también se usa Git/HTTPS.' }
+        ],
+        interactive: {
+          medio: [
+            { type:'match', topic:'Excel', ref:'M22 · Relación de Columnas', q:'Relaciona cada concepto o error de Excel con su significado exacto:',
+              pairs:[
+                { l:'#¿NOMBRE?', r:'Excel no reconoce el nombre de función escrito' },
+                { l:'#¡NUM!', r:'Valor numérico inválido en fórmula o función' },
+                { l:'$D$1', r:'Referencia absoluta fija al arrastrar' },
+                { l:'CONCATENAR', r:'Une dos o más cadenas de texto' }
+              ],
+              exp:'Dominar errores y referencias absolutas evita fallas en hojas de cálculo reales y en el examen SEP.'
+            },
+            { type:'order', topic:'Sistemas', ref:'M22 · Ordenamiento Secuencial', q:'Ordena cronológicamente las primeras 5 etapas del ciclo de vida de un Sistema de Información:',
+              steps:['Planificación (ámbito y viabilidad)','Análisis (elicitación de requerimientos)','Diseño (arquitectura y BD)','Implementación (programación)','Pruebas (unidad, integración, beta)'],
+              exp:'El ciclo de vida SEP sigue: Planificación → Análisis → Diseño → Implementación → Pruebas → Despliegue → Mantenimiento.'
+            },
+            { type:'classify', topic:'HTML/Web', ref:'M22 · Clasificación Agrupada', q:'Clasifica cada pareja de etiquetas HTML según su función correcta:',
+              groups:['Estructura / Lista', 'Tabla / Enlace'],
+              items:[
+                { text:'HEAD y BODY', group:0 },
+                { text:'UL y LI', group:0 },
+                { text:'TR y TD', group:1 },
+                { text:'A con atributo HREF', group:1 }
+              ],
+              exp:'HEAD/BODY estructuran el documento, UL/LI crean listas; TR/TD arman tablas y A HREF enlaza recursos.'
+            },
+            { type:'match', topic:'Word', ref:'M22 · Relación de Columnas', q:'Relaciona cada herramienta de Word con su función oficial:',
+              pairs:[
+                { l:'Ctrl + Enter', r:'Inserta un salto de página nuevo' },
+                { l:'Portapapeles', r:'Memoria temporal para Cortar, Copiar y Pegar' },
+                { l:'Sangría francesa', r:'Se ajusta con el triángulo inferior izquierdo' },
+                { l:'Interlineado', r:'Espacio vertical entre renglones del párrafo' }
+              ],
+              exp:'Estas cuatro funciones de Word aparecen recurrentemente en el Tema 2 del Módulo 22.'
+            }
+          ],
+          pro: [
+            { type:'bug', topic:'Excel', ref:'M22 · Auditoría Pro', q:'ENCUENTRA EL ERROR: Un alumno quiere calcular el IVA fijo (en D1) para 10 productos y arrastrar hacia abajo. ¿Qué línea contiene el fallo lógico?',
+              lines:[
+                '1. Columna A contiene precios unitarios (A2:A11)',
+                '2. Celda D1 guarda la tasa fija de IVA (0.16)',
+                '3. En B2 escribe la fórmula: =A2*D1 y la arrastra a B11',
+                '4. Aplica formato de Moneda al rango B2:B11'
+              ],
+              bugIdx:2,
+              exp:'Al arrastrar =A2*D1 sin el candado absoluto ($D$1), la fila 3 buscará D2 (vacía) y dará 0.'
+            },
+            { type:'bug', topic:'HTML/Web', ref:'M22 · Auditoría Pro', q:'ENCUENTRA EL ERROR: Un desarrollador quiere una encuesta donde el usuario elija UNA sola ciudad y un enlace a la portada. ¿Qué línea está mal?',
+              lines:[
+                '1. Encabezado principal con etiqueta H1',
+                '2. Campo INPUT type="checkbox" name="ciudad" para elegir una sola opción',
+                '3. Enlace A con atributo HREF="index.html"',
+                '4. Tabla estructurada con TABLE, TR y TD'
+              ],
+              bugIdx:1,
+              exp:'checkbox permite marcar varias opciones; para elegir UNA sola opción mutuamente excluyente debe usarse type="radio".'
+            },
+            { type:'input', topic:'Excel', ref:'M22 · Respuesta Tecleada', q:'SIN OPCIONES: Calcula mentalmente respetando la jerarquía de operadores en Excel: =8+4*3^2 (escribe solo el número):',
+              accepted:['44'],
+              exp:'3^2 = 9; luego 4 * 9 = 36; finalmente 8 + 36 = 44.'
+            },
+            { type:'input', topic:'HTML/Web', ref:'M22 · Respuesta Tecleada', q:'SIN OPCIONES: ¿Qué atributo de la etiqueta HTML de enlace (A) indica la dirección destino? (una palabra):',
+              accepted:['href'],
+              exp:'HREF (Hypertext Reference) especifica la URL destino del enlace.'
+            }
+          ],
+          maestro: [
+            { type:'bug', topic:'Sistemas', ref:'M22 · Caso Maestro', q:'AUDITORÍA MAESTRO: En la especificación de un sistema de ventas en 3 capas se redactaron 4 cláusulas. Detecta la cláusula con error de ingeniería:',
+              lines:[
+                '1. Se definió un Project Charter de 1 página validado con prueba del ascensor.',
+                '2. La arquitectura separa Presentación, Lógica de la aplicación y Acceso a datos.',
+                '3. En el Diseño Conceptual se escribieron sentencias físicas DDL específicas del servidor.',
+                '4. Se programaron pruebas beta con clientes externos antes del despliegue final.'
+              ],
+              bugIdx:2,
+              exp:'El Diseño Conceptual es INDEPENDIENTE del SGBD (produce diagrama ER); las sentencias DDL pertenecen al Diseño Físico.'
+            },
+            { type:'input', topic:'Excel', ref:'M22 · Caso Maestro', q:'CASO MAESTRO (sin opciones): Si A2=10 y $D$1=3, ¿cuál es el resultado exacto de =(A2+2)*$D$1^2 - 8?',
+              accepted:['100'],
+              exp:'Paréntesis: (10+2)=12; Potencia: 3^2=9; Multiplicación: 12*9=108; Resta: 108-8=100.'
+            },
+            { type:'order', topic:'Sistemas', ref:'M22 · Caso Maestro', q:'Ordena de forma exacta las 4 fases de creación de una Base de Datos Relacional desde cero:',
+              steps:['Análisis de requerimientos de datos','Diseño conceptual (Diagrama ER independiente)','Diseño lógico (Tablas y normalización)','Diseño físico (Sentencias DDL e índices)'],
+              exp:'Primero se recopilan requisitos, luego ER conceptual, después tablas normalizadas (lógico) y por último DDL físico.'
+            },
+            { type:'input', topic:'Sistemas', ref:'M22 · Caso Maestro', q:'CASO MAESTRO: ¿Cómo se llama el tipo de mantenimiento de software que añade NUEVA funcionalidad a un sistema en operación? (una palabra):',
+              accepted:['perfectivo', 'mantenimiento perfectivo'],
+              exp:'El mantenimiento perfectivo agrega funciones nuevas; correctivo repara fallos y adaptativo migra de entorno.'
+            }
+          ]
+        }
+      },
+
+      M09: {
+        mcq: [
+          { topic:'Átomo', ref:'M09 · T1 (Auditado)', q:'¿En qué año y con qué descubrimiento demostró Ernest Rutherford la existencia del núcleo atómico?', opts:['En 1911 mediante el experimento de la lámina de oro','En 1900 con rayos catódicos','En 1803 con esferas macizas','En 1932 descubriendo el neutrón'], ans:0, exp:'Rutherford (1911) demostró que el átomo es casi vacío con un núcleo pequeño y positivo.' },
+          { topic:'Átomo', ref:'M09 · T1 (Firewall SEP)', q:'Al comparar las masas de un protón y un electrón, la relación científica correcta es:', opts:['El protón (~1.67×10⁻²⁴ g) es ~1,836 veces más pesado que el electrón (~9.11×10⁻²⁸ g)','El electrón es más pesado que el protón','Ambos tienen exactamente la misma masa','El protón no tiene masa'], ans:0, exp:'Firewall SEP: la tabla de p. 32 del libro SEP invirtió ambas masas; el protón concentra casi toda la masa junto con el neutrón.' },
+          { topic:'Átomo', ref:'M09 · T1 (Auditado)', q:'¿Cuál es la configuración electrónica correcta del Oxígeno (Z = 8) según el principio de Aufbau / Moeller?', opts:['1s² 2s² 2p⁴','1s¹ 2s² 2p⁴','1s² 2s² 2p⁶','1s² 2p⁶'], ans:0, exp:'Suma de exponentes: 2 + 2 + 4 = 8 electrones. (El manual SEGEY imprimió erróneamente 1s¹ en una clave).' },
+          { topic:'Materia', ref:'M09 · T1 (Auditado)', q:'¿Cómo se llama el cambio de estado directo de SÓLIDO a GAS sin pasar por estado líquido?', opts:['Sublimación (progresiva)','Condensación','Fusión','Solidificación'], ans:0, exp:'Ejemplo típico: hielo seco (CO₂ sólido) o naftalina pasando directo a gas.' },
+          { topic:'Materia', ref:'M09 · T1 (Auditado)', q:'¿Cuál es el cuarto estado de agregación de la materia formado por gas ionizado con partículas cargadas?', opts:['Plasma','Coloide','Suspensión','Condensado sólido'], ans:0, exp:'El plasma está presente en estrellas, relámpagos y lámparas fluorescentes.' },
+          { topic:'Materia', ref:'M09 · T1 (Firewall)', q:'¿Por qué la leche genera debate entre mezcla homogénea y heterogénea en los apuntes de M09?', opts:['A simple vista luce uniforme (criterio libro SEP), pero microscópicamente es un coloide con glóbulos de grasa suspendidos','Porque es un elemento puro','Porque no contiene agua','Porque es un compuesto iónico'], ans:0, exp:'Conocer ambos criterios te blinda tanto en preguntas del libro SEP como en química coloidal.' },
+          { topic:'Enlaces', ref:'M09 · T1 (Auditado)', q:'Un enlace iónico se forma típicamente entre:', opts:['Un metal (cede electrones) y un no metal (acepta electrones)','Dos gases nobles','Dos metales exclusivamente','Dos átomos idénticos sin diferencia de electronegatividad'], ans:0, exp:'La transferencia de electrones genera cationes (+) y aniones (−) unidos por atracción electrostática (ej. NaCl).' },
+          { topic:'Tabla Periódica', ref:'M09 · T1 (Firewall)', q:'¿Cómo varía el radio atómico en la tabla periódica y cuál es el orden decreciente correcto entre Cs, Na, Ag, Se y F?', opts:['Aumenta hacia abajo y hacia la izquierda: Cs > Na > Ag > Se > F','Aumenta hacia arriba y a la derecha: F > Se > Ag > Na > Cs','Es igual en todos los grupos','Solo depende del número de neutrones'], ans:0, exp:'Al bajar en un grupo crecen las capas electrónicas; al ir a la izquierda disminuye la carga nuclear efectiva.' },
+          { topic:'Nomenclatura', ref:'M09 · T1 (Firewall)', q:'¿A qué familia de compuestos inorgánicos pertenece el hidruro de potasio (KH)?', opts:['Hidruro metálico','Hidróxido metálico','Ácido hidrácido','Sal ternaria'], ans:0, exp:'Metal + Hidrógeno = Hidruro metálico. (Firewall: un manual lo etiquetó erróneamente como hidróxido, que requiere OH).' },
+          { topic:'Disoluciones', ref:'M09 · T1 (Firewall SEP)', q:'¿Cuál es la fórmula correcta de la Molaridad (M) de una disolución?', opts:['M = moles de soluto / litros de disolución','M = (moles de soluto / litros de disolución) × 100','M = gramos de soluto × litros de agua','M = litros de disolución / moles de soluto'], ans:0, exp:'Firewall SEP: el manual M09 p. 41 agrega un "×100" incorrecto; la Molaridad real es mol/L sin multiplicar por 100.' },
+          { topic:'Universo', ref:'M09 · T2 (Firewall SEP)', q:'Según la Segunda Ley de Kepler (Ley de las áreas), ¿en qué punto de su órbita elíptica se mueve MÁS RÁPIDO un planeta?', opts:['En el perihelio (cuando está más cerca del Sol)','En el afelio (cuando está más lejos del Sol)','Siempre lleva la misma velocidad exacta','Únicamente durante eclipses'], ans:0, exp:'Firewall SEP: el libro SEP p. 109 invirtió este hecho; para barrer áreas iguales en tiempos iguales, debe ir más rápido cerca del Sol.' },
+          { topic:'Universo', ref:'M09 · T2 (Firewall)', q:'¿Quién afirmaba erróneamente en la Antigüedad que los cuerpos más pesados caen más rápido que los ligeros, idea refutada por Galileo?', opts:['Aristóteles','Isaac Newton','Johannes Kepler','Nicolás Copérnico'], ans:0, exp:'Aristóteles sostuvo esa idea; Galileo demostró experimentalmente que en ausencia de fricción caen con la misma aceleración.' },
+          { topic:'Geología', ref:'M09 · T2 (Auditado)', q:'¿En qué se diferencian el foco (hipocentro) y el epicentro de un sismo?', opts:['El foco es el punto subterráneo donde ocurre la ruptura; el epicentro es el punto en la superficie justo encima','Son exactamente el mismo punto','El epicentro está en el núcleo externo','El foco solo mide tsunamis'], ans:0, exp:'Las ondas sísmicas nacen en el hipocentro (interior) y alcanzan primero el epicentro (superficie).' },
+          { topic:'Geología', ref:'M09 · T2 (Auditado)', q:'¿En qué era geológica dominaron los dinosaurios antes de la gran extinción de hace ~66 millones de años?', opts:['Mesozoico','Paleozoico','Cenozoico','Precámbrico'], ans:0, exp:'El Mesozoico (Triásico, Jurásico y Cretácico) es conocida como la era de los reptiles y dinosaurios.' },
+          { topic:'Célula', ref:'M09 · T3 (Firewall)', q:'La membrana plasmática celular está estructurada principalmente por una:', opts:['bicapa de fosfolípidos con proteínas incrustadas.','bicapa de líquidos minerales.','pared rígida de hierro puro.','cadena simple de glucosa.'], ans:0, exp:'Firewall SEP: tanto el manual M09 como diapositivas repetían "bicapa de líquidos" por error tipográfico; son LÍPIDOS (fosfolípidos).' },
+          { topic:'Clasificación', ref:'M09 · T3 (Firewall)', q:'En el sistema de 3 Dominios (Woese) y 5 Reinos, ¿dónde se ubican los organismos del antiguo reino Monera (bacterias)?', opts:['En los dominios procariotas Bacteria y Archaea (fuera de Eukarya)','Dentro del dominio Eukarya','Dentro del reino Fungi','Como plantas sin clorofila'], ans:0, exp:'Firewall: Eukarya solo agrupa organismos con núcleo definido (Protista, Fungi, Plantae, Animalia); las bacterias son procariotas.' },
+          { topic:'Biomoléculas', ref:'M09 · T3 (Auditado)', q:'¿Qué molécula actúa como la principal "moneda energética" inmediata dentro de la célula?', opts:['ATP (Adenosín trifosfato)','Cloruro de sodio (NaCl)','Celulosa','Colágeno'], ans:0, exp:'Al romperse un enlace fosfato del ATP se libera energía aprovechable para el metabolismo celular.' },
+          { topic:'Nutrición', ref:'M09 · T3 (Firewall)', q:'¿Cuál es el IMC real de una persona de 75 kg y 1.60 m de estatura (IMC = peso / altura²)?', opts:['29.30 kg/m²','29.97 kg/m²','46.87 kg/m²','23.40 kg/m²'], ans:0, exp:'Firewall SEP: 1.60² = 2.56; 75 / 2.56 = 29.2968 ≈ 29.30. (El manual M09 p. 175 imprimió mal 29.968).' }
+        ],
+        interactive: {
+          medio: [
+            { type:'match', topic:'Átomo', ref:'M09 · Relación de Columnas', q:'Relaciona cada científico con su aporte clave al modelo atómico:',
+              pairs:[
+                { l:'Dalton (1803)', r:'Átomo como esfera maciza indivisible' },
+                { l:'Thomson (1897)', r:'Descubrió el electrón (budín de pasas)' },
+                { l:'Rutherford (1911)', r:'Descubrió el núcleo atómico positivo' },
+                { l:'Bohr (1913)', r:'Niveles cuantizados de energía (2n²)' }
+              ],
+              exp:'La evolución del modelo atómico es uno de los reactivos más frecuentes del Tema 1 de M09.'
+            },
+            { type:'order', topic:'Método Científico', ref:'M09 · Ordenamiento', q:'Ordena secuencialmente los 5 pasos del Método Científico:',
+              steps:['Observación del fenómeno','Planteamiento del problema','Formulación de hipótesis','Experimentación controlada','Análisis de resultados y conclusión'],
+              exp:'El método científico exige observar y delimitar antes de plantear hipótesis y experimentar.'
+            },
+            { type:'classify', topic:'Célula', ref:'M09 · Clasificación', q:'Clasifica cada característica según corresponda a Célula Procariota o Eucariota:',
+              groups:['Procariota', 'Eucariota'],
+              items:[
+                { text:'Sin núcleo definido (ADN libre en nucleoide)', group:0 },
+                { text:'Bacterias y Arqueas', group:0 },
+                { text:'Núcleo con membrana y mitocondrias', group:1 },
+                { text:'Hongos, plantas y animales', group:1 }
+              ],
+              exp:'La presencia de núcleo verdadero y organelos membranosos distingue a los eucariotas.'
+            },
+            { type:'match', topic:'Materia', ref:'M09 · Relación de Columnas', q:'Relaciona cada cambio de estado con la transición física correcta:',
+              pairs:[
+                { l:'Fusión', r:'De sólido a líquido' },
+                { l:'Condensación', r:'De gas a líquido' },
+                { l:'Sublimación', r:'De sólido directo a gas' },
+                { l:'Solidificación', r:'De líquido a sólido' }
+              ],
+              exp:'Los cambios de estado son cambios físicos: modifican la organización molecular pero no la identidad química.'
+            }
+          ],
+          pro: [
+            { type:'bug', topic:'Disoluciones', ref:'M09 · Firewall Pro', q:'ENCUENTRA EL ERROR: Un manual impreso presenta este resumen de Física y Química. Señala la afirmación FALSA:',
+              lines:[
+                '1. La energía cinética se calcula como Ec = ½ · m · v²',
+                '2. La Molaridad se calcula como M = (moles de soluto / litros) × 100',
+                '3. El número atómico Z indica la cantidad de protones en el núcleo',
+                '4. La membrana celular está formada por una bicapa de fosfolípidos'
+              ],
+              bugIdx:1,
+              exp:'La Molaridad NO se multiplica por 100; M = moles de soluto / litros de disolución.'
+            },
+            { type:'bug', topic:'Universo', ref:'M09 · Firewall Pro', q:'ENCUENTRA EL ERROR: Audita estas 4 leyes físicas de M09 y toca la que está invertida:',
+              lines:[
+                '1. Primera Ley de Kepler: las órbitas planetarias son elipses con el Sol en un foco.',
+                '2. Segunda Ley de Kepler: los planetas se mueven más rápido cuanto más lejos están del Sol.',
+                '3. Segunda Ley de Newton: la fuerza neta equivale a F = m · a.',
+                '4. Ley de Lavoisier: la masa total se conserva en una reacción química.'
+              ],
+              bugIdx:1,
+              exp:'Invertida: los planetas alcanzan su máxima rapidez en el perihelio (más CERCA del Sol) y la mínima en el afelio.'
+            },
+            { type:'input', topic:'Átomo', ref:'M09 · Cálculo de Iones', q:'SIN OPCIONES: El ion Sodio Na⁺ tiene Z = 11 y masa A = 23. ¿Cuántos ELECTRONES tiene Na⁺? (escribe solo el número):',
+              accepted:['10'],
+              exp:'Átomo neutro tendría 11 electrones; la carga +1 significa que perdió 1 electrón → 11 - 1 = 10 e⁻.'
+            },
+            { type:'input', topic:'Átomo', ref:'M09 · Cálculo de Neutrones', q:'SIN OPCIONES: El átomo de Sodio (Z = 11, A = 23) tiene ¿cuántos NEUTRONES? (escribe solo el número):',
+              accepted:['12'],
+              exp:'Neutrones n⁰ = A - Z = 23 - 11 = 12 neutrones.'
+            }
+          ],
+          maestro: [
+            { type:'bug', topic:'Célula', ref:'M09 · Auditoría Maestro', q:'CASO MAESTRO: Un apunte de biología contiene un error taxonómico grave. Selecciónalo:',
+              lines:[
+                '1. Los bioelementos primarios (CHONPS) forman ~95% de la materia viva.',
+                '2. El ATP almacena y transfiere energía química utilizable.',
+                '3. El dominio Eukarya incluye a los reinos Animalia, Plantae, Fungi y Monera.',
+                '4. La fotosíntesis transforma energía luminosa en energía química (glucosa).'
+              ],
+              bugIdx:2,
+              exp:'Monera está integrado por organismos procariotas (sin núcleo) y NO pertenece al dominio Eukarya.'
+            },
+            { type:'input', topic:'Disoluciones', ref:'M09 · Caso Maestro', q:'CASO MAESTRO: Se disuelven 4 moles de NaCl hasta completar 2 litros de disolución. ¿Cuál es la Molaridad (M)? (escribe solo el número):',
+              accepted:['2', '2.0', '2m'],
+              exp:'M = moles / litros = 4 / 2 = 2 M (nunca multiplicar por 100).'
+            }
+          ]
+        }
+      }
+    };
+
+    function generateParametricItems(modCode, levelId, formIdx) {
+      const f = Number(formIdx || 0) % 4;
+      const isTyped = (levelId === 'pro' || levelId === 'maestro');
+      const items = [];
+
+      if (modCode === 'M09') {
+        const ions = [
+          { sym:'Na⁺', z:11, a:23, ask:'electrones', ans:10, exp:'Z=11 y carga +1 (perdió 1 e⁻): 11 - 1 = 10 electrones.' },
+          { sym:'Cl⁻', z:17, a:35, ask:'electrones', ans:18, exp:'Z=17 y carga -1 (ganó 1 e⁻): 17 + 1 = 18 electrones.' },
+          { sym:'Mg²⁺', z:12, a:24, ask:'electrones', ans:10, exp:'Z=12 y carga +2 (perdió 2 e⁻): 12 - 2 = 10 electrones.' },
+          { sym:'O²⁻', z:8,  a:16, ask:'electrones', ans:10, exp:'Z=8 y carga -2 (ganó 2 e⁻): 8 + 2 = 10 electrones.' }
+        ][f];
+        items.push(isTyped
+          ? { type:'input', topic:'Iones', ref:`M09 · Forma ${EXAM_FORMS[f]}`, q:`Calcula cuántos ${ions.ask} tiene el ion ${ions.sym} (Z=${ions.z}, A=${ions.a}). Escribe solo el número:`, accepted:[String(ions.ans)], exp:ions.exp }
+          : { type:'mcq', topic:'Iones', ref:`M09 · Forma ${EXAM_FORMS[f]}`, q:`¿Cuántos ${ions.ask} tiene el ion ${ions.sym} sabiendo que Z=${ions.z} y A=${ions.a}?`, opts:[String(ions.ans), String(ions.z), String(ions.a - ions.z), String(ions.ans + 2)], ans:0, exp:ions.exp }
+        );
+        const mols = [3, 6, 5, 8][f], lts = [1.5, 2, 2.5, 4][f], mRes = mols / lts;
+        items.push(isTyped
+          ? { type:'input', topic:'Disoluciones', ref:`M09 · Forma ${EXAM_FORMS[f]}`, q:`Se preparan ${lts} L de disolución con ${mols} moles de soluto. Calcula la Molaridad (M = mol/L):`, accepted:[String(mRes), mRes.toFixed(1)], exp:`M = ${mols} / ${lts} = ${mRes} M (sin multiplicar por 100).` }
+          : { type:'mcq', topic:'Disoluciones', ref:`M09 · Forma ${EXAM_FORMS[f]}`, q:`¿Cuál es la Molaridad (M) de ${mols} moles de soluto en ${lts} litros de disolución?`, opts:[`${mRes} M`, `${mRes * 100} M`, `${mols * lts} M`, `${(lts / mols).toFixed(2)} M`], ans:0, exp:`M = moles / litros = ${mols} / ${lts} = ${mRes} M.` }
+        );
+        const mKg = [4, 6, 8, 10][f], vMs = [5, 4, 3, 6][f], ec = 0.5 * mKg * vMs * vMs;
+        items.push(isTyped
+          ? { type:'input', topic:'Energía', ref:`M09 · Forma ${EXAM_FORMS[f]}`, q:`Calcula la Energía Cinética (Ec = ½·m·v²) en Joules de un cuerpo de ${mKg} kg que viaja a ${vMs} m/s:`, accepted:[String(ec)], exp:`Ec = 0.5 × ${mKg} × ${vMs}² = ${ec} J.` }
+          : { type:'mcq', topic:'Energía', ref:`M09 · Forma ${EXAM_FORMS[f]}`, q:`Un objeto de ${mKg} kg se mueve a ${vMs} m/s. ¿Cuál es su energía cinética (Ec = ½mv²)?`, opts:[`${ec} J`, `${mKg * vMs} J`, `${ec * 2} J`, `${mKg + vMs} J`], ans:0, exp:`Ec = 0.5 × ${mKg} × (${vMs}²) = ${ec} J.` }
+        );
+      }
+
+      if (modCode === 'M03') {
+        const a = [2, 3, 4, 5][f], b = [3, 2, 5, 4][f], x = [4, 5, 3, 6][f], rhs = a * x + b;
+        items.push(isTyped
+          ? { type:'input', topic:'Ecuaciones', ref:`M03 · Forma ${EXAM_FORMS[f]}`, q:`Resuelve para x: ${a}x + ${b} = ${rhs}. Escribe solo el valor de x:`, accepted:[String(x)], exp:`${a}x = ${rhs - b} → x = ${x}.` }
+          : { type:'mcq', topic:'Ecuaciones', ref:`M03 · Forma ${EXAM_FORMS[f]}`, q:`¿Cuál es el valor de x en la ecuación lineal ${a}x + ${b} = ${rhs}?`, opts:[String(x), String(x + 2), String(rhs - b), String(x - 1)], ans:0, exp:`Restamos ${b}: ${a}x = ${rhs - b}; dividimos entre ${a}: x = ${x}.` }
+        );
+      }
+
+      if (modCode === 'M08') {
+        const iAmp = [2, 3, 4, 5][f], rOhm = [6, 8, 5, 10][f], vVolt = iAmp * rOhm;
+        items.push(isTyped
+          ? { type:'input', topic:'Ley de Ohm', ref:`M08 · Forma ${EXAM_FORMS[f]}`, q:`Ley de Ohm (V = I·R): si circulan ${iAmp} A por una resistencia de ${rOhm} Ω, ¿cuál es el voltaje en Volts?`, accepted:[String(vVolt)], exp:`V = ${iAmp} × ${rOhm} = ${vVolt} V.` }
+          : { type:'mcq', topic:'Ley de Ohm', ref:`M08 · Forma ${EXAM_FORMS[f]}`, q:`Por una resistencia de ${rOhm} Ω pasa una corriente de ${iAmp} A. ¿Qué voltaje aplica la fuente (V = I·R)?`, opts:[`${vVolt} V`, `${(rOhm / iAmp).toFixed(1)} V`, `${iAmp + rOhm} V`, `${vVolt * 2} V`], ans:0, exp:`V = I · R = ${iAmp} × ${rOhm} = ${vVolt} V.` }
+        );
+      }
+
+      if (modCode === 'M14') {
+        const cap = [1000, 2000, 1500, 3000][f], pct = [10, 15, 20, 10][f], res = cap * (pct / 100);
+        items.push(isTyped
+          ? { type:'input', topic:'Interés Simple', ref:`M14 · Forma ${EXAM_FORMS[f]}`, q:`Calcula el interés simple anual (I = C·r·t) de $${cap} al ${pct}% anual durante 1 año (solo número):`, accepted:[String(res)], exp:`I = ${cap} × ${pct/100} × 1 = $${res}.` }
+          : { type:'mcq', topic:'Interés Simple', ref:`M14 · Forma ${EXAM_FORMS[f]}`, q:`¿Cuánto interés simple genera un capital de $${cap} al ${pct}% anual en 1 año?`, opts:[`$${res}`, `$${cap + res}`, `$${res / 2}`, `$${res * 2}`], ans:0, exp:`I = C·r·t = ${cap} × ${pct/100} = $${res}.` }
+        );
+      }
+
+      if (modCode === 'M15') {
+        const k = [3, 4, 5, 2][f], n = [4, 3, 2, 5][f], c = k * n, p = n - 1;
+        const ansStr = p === 1 ? `${c}x` : `${c}x^${p}`;
+        items.push(isTyped
+          ? { type:'input', topic:'Derivadas', ref:`M15 · Forma ${EXAM_FORMS[f]}`, q:`Deriva f(x) = ${k}x^${n} usando la regla de la potencia (ej. 12x^3):`, accepted:[ansStr, ansStr.replace('^','')], exp:`f'(x) = ${k}·${n}·x^(${n}-1) = ${ansStr}.` }
+          : { type:'mcq', topic:'Derivadas', ref:`M15 · Forma ${EXAM_FORMS[f]}`, q:`¿Cuál es la derivada f'(x) de la función f(x) = ${k}x^${n}?`, opts:[ansStr, `${k}x^${p}`, `${c}x^${n}`, `${k+n}x^${p}`], ans:0, exp:`Se baja el exponente ${n} multiplicando a ${k} y se resta 1 al exponente: ${ansStr}.` }
+        );
+      }
+
+      if (modCode === 'M18') {
+        const sets = [
+          { arr:'4, 6, 8, 10, 12', med:8 },
+          { arr:'5, 7, 9, 15, 19', med:9 },
+          { arr:'2, 6, 10, 14, 18', med:10 },
+          { arr:'3, 5, 11, 13, 18', med:11 }
+        ][f];
+        items.push(isTyped
+          ? { type:'input', topic:'Tendencia Central', ref:`M18 · Forma ${EXAM_FORMS[f]}`, q:`Encuentra la MEDIANA del conjunto ordenado {${sets.arr}} (escribe solo el número):`, accepted:[String(sets.med)], exp:`En 5 datos ordenados, el valor central (posición 3) es ${sets.med}.` }
+          : { type:'mcq', topic:'Tendencia Central', ref:`M18 · Forma ${EXAM_FORMS[f]}`, q:`¿Cuál es la mediana del conjunto {${sets.arr}}?`, opts:[String(sets.med), String(sets.med + 2), String(sets.med - 2), String(sets.med * 2)], ans:0, exp:`Al estar ordenados los 5 datos, la mediana es el tercer valor: ${sets.med}.` }
+        );
+      }
+
+      if (modCode === 'M19') {
+        const a = [2, 4, 6, 2][f], t = [4, 3, 2, 5][f], d = 0.5 * a * t * t, trap = 0.5 * a * a * t;
+        items.push(isTyped
+          ? { type:'input', topic:'MRUA Corregido', ref:`M19 · Forma ${EXAM_FORMS[f]}`, q:`Un móvil parte del reposo (v₀=0) con aceleración a = ${a} m/s² durante t = ${t} s. Calcula la distancia usando d = ½·a·t² (en metros):`, accepted:[String(d)], exp:`d = 0.5 × ${a} × (${t}²) = ${d} m. (Recuerda elevar t al cuadrado, nunca a).` }
+          : { type:'mcq', topic:'MRUA Corregido', ref:`M19 · Forma ${EXAM_FORMS[f]}`, q:`Un auto parte del reposo con a = ${a} m/s² durante t = ${t} s. ¿Qué distancia recorre (d = ½·a·t²)?`, opts:[`${d} m`, `${trap === d ? d + 6 : trap} m`, `${a * t} m`, `${d * 2} m`], ans:0, exp:`Firewall M19: d = ½·a·t² = 0.5 × ${a} × ${t*t} = ${d} m.` }
+        );
+        const fAp = [200, 150, 180, 240][f], fFr = [80, 50, 60, 40][f], m = [30, 20, 30, 40][f], acc = (fAp - fFr) / m;
+        items.push(isTyped
+          ? { type:'input', topic:'2ª Ley Newton', ref:`M19 · Forma ${EXAM_FORMS[f]}`, q:`Caja de ${m} kg empujada con ${fAp} N sobre piso con fricción de ${fFr} N. Calcula la aceleración (F_neta / m) en m/s²:`, accepted:[String(acc)], exp:`F_neta = ${fAp} - ${fFr} = ${fAp - fFr} N; a = ${fAp - fFr} / ${m} = ${acc} m/s².` }
+          : { type:'mcq', topic:'2ª Ley Newton', ref:`M19 · Forma ${EXAM_FORMS[f]}`, q:`Se aplican ${fAp} N a una caja de ${m} kg con fricción opuesta de ${fFr} N. ¿Cuál es su aceleración?`, opts:[`${acc} m/s²`, `${(fAp / m).toFixed(2)} m/s²`, `${((fAp + fFr) / m).toFixed(2)} m/s²`, `${fAp - fFr} m/s²`], ans:0, exp:`Primero se resta la fricción: F_neta = ${fAp - fFr} N; luego a = ${fAp - fFr} / ${m} = ${acc} m/s².` }
+        );
+      }
+      return items;
+    }
+
+    function buildModuleExam(mod, levelId, formIdx) {
+      const f = Number(formIdx || 0) % 4;
+      const bank = GOLD_BANKS[mod.code];
+      const finalItems = [];
+
+      if (bank && bank.mcq && bank.mcq.length) {
+        const slice = bank.mcq.filter((_, i) => i % 4 === f);
+        const cap = levelId === 'basico' ? 6 : (levelId === 'medio' ? 5 : 4);
+        slice.slice(0, cap).forEach(q => {
+          finalItems.push({ ...shuffleQuestionItem(q), type:'mcq' });
+        });
+      } else {
+        const baseQs = [mod.preQ, ...(mod.quiz || [])].filter(Boolean);
+        const rotated = baseQs.map((_, idx) => baseQs[(idx + f) % baseQs.length]);
+        rotated.forEach((q, idx) => {
+          finalItems.push({ ...shuffleQuestionItem(q), type:'mcq', topic: mod.area || mod.code, ref: `${mod.code} · Forma ${EXAM_FORMS[f]} · #${idx+1}` });
+        });
+      }
+
+      if (bank && bank.interactive) {
+        const pool = bank.interactive[levelId] || (levelId === 'alto' ? bank.interactive.medio : null) || [];
+        if (pool.length) {
+          finalItems.push(JSON.parse(JSON.stringify(pool[f % pool.length])));
+          if (pool.length > 1 && (levelId === 'pro' || levelId === 'maestro')) {
+            finalItems.push(JSON.parse(JSON.stringify(pool[(f + 1) % pool.length])));
+          }
+        }
+      } else if (levelId === 'pro' || levelId === 'maestro') {
+        finalItems.push({
+          type: 'bug',
+          topic: mod.area || mod.code,
+          ref: `${mod.code} · Auditoría ${EXAM_FORMS[f]}`,
+          q: `AUDITORÍA ${levelId.toUpperCase()} (${mod.code}): Detecta cuál de las siguientes afirmaciones contradice el método de aprendizaje verificado:`,
+          lines: [
+            `1. Núcleo evaluable: ${String(mod.official || '').slice(0, 78)}`,
+            `2. Puente 2026: ${String(mod.bridge2026 || '').slice(0, 78)}`,
+            `3. En el examen oficial conviene memorizar una sola forma sin verificar fuentes ni entender el por qué.`,
+            `4. Ancla cognitiva: ${String(mod.sabias || '').slice(0, 78)}`
+          ],
+          bugIdx: 2,
+          exp: 'Acreditar con dominio real exige comprensión activa y verificación, jamás memorización mecánica.'
+        });
+      }
+
+      const paramItems = generateParametricItems(mod.code, levelId, f);
+      paramItems.forEach(pi => {
+        finalItems.push(pi.type === 'mcq' ? { ...shuffleQuestionItem(pi), type:'mcq' } : pi);
+      });
+
+      return finalItems;
+    }
+
+    function getTeacherPlan(mod, gradeId) {
+      const meta = MODULE_GOLD_META[mod.code];
+      const customNote = meta && meta.teacherNotes && meta.teacherNotes[gradeId];
+      const gInfo = TEACHER_GRADES.find(g => g.id === gradeId) || TEACHER_GRADES[2];
+      const mapSeq = {
+        primaria: 'Inicio: pregunta detonadora de la vida del pueblo (5 min). Desarrollo: dinámica manipulativa con material cotidiano (15 min). Cierre: dibujo o explicación con palabras propias (10 min).',
+        secundaria: 'Inicio: diagnóstico breve en pizarrón (5 min). Desarrollo: ejemplo guiado + ejercicio en parejas (20 min). Cierre: reto rápido de 3 preguntas con corrección inmediata (10 min).',
+        preparatoria: 'Inicio: diagnóstico en frío de 3 min. Desarrollo: bloques alineados a Resultados de Aprendizaje SEP + Doble Etiqueta 2026 (25 min). Cierre: práctica en formato oficial + retroalimentación del por qué (12 min).',
+        licenciatura: 'Inicio: planteamiento de caso real o controversia disciplinar (10 min). Desarrollo: modelado formal y contraste de fuentes primarias (30 min). Cierre: defensa argumentada y evaluación por rúbrica (15 min).'
+      };
+      return {
+        gradeLabel: gInfo.label,
+        objective: `Que el grupo de ${gInfo.label} comprenda y aplique "${mod.title}" mediante ${gInfo.focus.toLowerCase()}`,
+        sequence: customNote ? `${customNote} — ${mapSeq[gradeId]}` : mapSeq[gradeId],
+        pitfalls: (meta && meta.firewallAlert) ? meta.firewallAlert : `Errores frecuentes en ${mod.code}: ${mod.critical}`,
+        neuro: 'Aplica Recuperación Activa (explicar sin apuntes a los 12 min), Doble Codificación (diagrama + palabra) y pausa breve de regulación TCC ante bloqueo grupal.'
+      };
+    }
+
     window.app = {
       state: null,
       tab: 'cursos',
@@ -2430,7 +3171,14 @@
             ratings: {},
             lastVisited: { branchId: 'prepa', modCode: 'M22' },
             pinnedBranches: ['prepa', 'mente', 'codigo'],
-            level0Done: false
+            level0Done: false,
+            examTracker: {},
+            comprehension: {},
+            ageProfile: '26-40',
+            dailyTime: 15,
+            studyContext: 'trabajo',
+            teacherMode: false,
+            teacherGrade: 'preparatoria'
           },
           kora: {
             owned: ['sh_visor_cyber'],
@@ -2483,7 +3231,9 @@
             privacyLastSeen: true,
             privacyPhoto: true,
             privacyStatus: true,
-            privacyReadReceipts: true
+            privacyReadReceipts: true,
+            focusMode: false,
+            visualIntensity: 'auto'
           }
         };
       },
@@ -2646,7 +3396,8 @@
         }
         try {
           window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
+          const spoken = String(text || '').replace(/Maroh\s+R[eē]sen/gi, 'Maro Resen').replace(/R[eē]sen/gi, 'Resen');
+          const u = new SpeechSynthesisUtterance(spoken);
           u.lang = 'es-MX';
           u.rate = rate;
           window.speechSynthesis.speak(u);
@@ -3221,6 +3972,11 @@
         document.body.classList.toggle('dark', isDark);
         document.body.classList.toggle('amoled', isDark && !!s.amoled);
         document.body.classList.toggle('solar-boost', !!s.solarBoost);
+        const ageK = (this.state.learning && this.state.learning.ageProfile) || '26-40';
+        const vMode = (s.visualIntensity && s.visualIntensity !== 'auto') ? s.visualIntensity : ((AGE_PROFILES[ageK] && AGE_PROFILES[ageK].visualMode) || 'dinamico');
+        document.body.classList.toggle('age-read-clean', vMode === 'lectura_limpia');
+        document.body.classList.toggle('age-balanced', vMode === 'equilibrado');
+        document.body.classList.toggle('focus-mode', !!s.focusMode && this.subview === 'lesson');
         document.body.classList.remove('style-cristal', 'style-organico', 'style-hud', 'style-reticula');
         document.body.classList.add('style-' + (s.iconPack || 'cristal'));
 
@@ -3416,7 +4172,7 @@
         const last = this.state.learning.lastVisited || { branchId: 'prepa', modCode: 'M22' };
         const totalCompleted = Object.keys(this.state.learning.completedModules).length;
         const prepaDone = PREPA_22_MODULES.filter(m =>
-          ['basico', 'intermedio', 'alto'].some(lvl => this.state.learning.completedModules[`${m.code}_${lvl}`])
+          ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(lvl => this.state.learning.completedModules[`${m.code}_${lvl}`])
         ).length;
         const pctPrepa = Math.round((prepaDone / 22) * 100);
         const spacedCount = this.state.learning.spacedQueue.length;
@@ -3452,6 +4208,18 @@
             </div>
           </div>` : ''}
 
+          <!-- PERFIL NEURO-ANDRAGÓGICO (+18-80) + PANEL DOCENTE -->
+          <div class="card" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; border-color:var(--sem-cyan); background:var(--sem-cyan-bg);">
+            <div style="min-width:0; cursor:pointer;" onclick="app.openLearningProfileModal()">
+              <div style="font-size:10px; font-weight:900; color:var(--sem-cyan);">ADAPTACIÓN NEURO-ANDRAGÓGICA · 5 NIVELES</div>
+              <div style="font-size:12px; font-weight:800;">${esc((AGE_PROFILES[this.state.learning.ageProfile || '26-40'] || AGE_PROFILES['26-40']).label)} · ${esc((AGE_PROFILES[this.state.learning.ageProfile || '26-40'] || AGE_PROFILES['26-40']).badge)}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button class="btn btn-ghost btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.openLearningProfileModal()">Edad</button>
+              <button class="btn ${this.state.learning.teacherMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.toggleTeacherMode()">${this.state.learning.teacherMode ? 'Docente ✓' : 'Docente'}</button>
+            </div>
+          </div>
+
           <!-- MÓDULO 0 DUA + REPASO ESPACIADO -->
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
             <div class="card" style="margin:0; padding:11px; cursor:pointer;" onclick="app.openLevel0Modal()">
@@ -3477,7 +4245,7 @@
 
           ${BRANCHES_META.map(b => {
             const mods = this.getBranchModules(b.id);
-            const doneCount = mods.filter(m => ['basico', 'intermedio', 'alto'].some(l => this.state.learning.completedModules[`${m.code}_${l}`])).length;
+            const doneCount = mods.filter(m => ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(l => this.state.learning.completedModules[`${m.code}_${l}`])).length;
             return `
               <div class="card" style="cursor:pointer;" onclick="app.openBranch('${b.id}')">
                 <div style="display:flex; align-items:center; gap:12px;">
@@ -3540,44 +4308,205 @@
         this.render();
       },
 
+
+      getExamTrack(modCode, levelId) {
+        if (!this.state.learning.examTracker) this.state.learning.examTracker = {};
+        const key = `${modCode}_${levelId}`;
+        if (!this.state.learning.examTracker[key]) {
+          this.state.learning.examTracker[key] = { attempts: [], cycle: 1, recoveryRequired: false, recoveryDone: false };
+        }
+        return this.state.learning.examTracker[key];
+      },
+
+      isLevelCompleted(modCode, levelId) {
+        const cm = this.state.learning.completedModules || {};
+        if (levelId === 'medio') return !!(cm[`${modCode}_medio`] || cm[`${modCode}_intermedio`]);
+        return !!cm[`${modCode}_${levelId}`];
+      },
+
+      setAgeProfile(ageKey) {
+        if (!AGE_PROFILES[ageKey]) return;
+        this.state.learning.ageProfile = ageKey;
+        this.saveState();
+        this.applyThemeAndStyle();
+        this.showToast(`Perfil adaptado a ${AGE_PROFILES[ageKey].label} ✓`);
+        this.render();
+      },
+
+      toggleTeacherMode() {
+        this.state.learning.teacherMode = !this.state.learning.teacherMode;
+        this.saveState();
+        this.playTone('tap');
+        this.showToast(this.state.learning.teacherMode ? 'Panel Docente (+18) activado ✓' : 'Panel Docente desactivado.');
+        this.render();
+      },
+
+      setTeacherGrade(gradeId) {
+        this.state.learning.teacherGrade = gradeId;
+        this.saveState();
+        this.render();
+      },
+
+      toggleFocusMode() {
+        this.state.settings.focusMode = !this.state.settings.focusMode;
+        this.saveState();
+        this.applyThemeAndStyle();
+        this.render();
+      },
+
+      openLearningProfileModal() {
+        const l = this.state.learning;
+        const curAge = l.ageProfile || '26-40';
+        const prof = AGE_PROFILES[curAge] || AGE_PROFILES['26-40'];
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">Perfil Neuro-Andragógico (+18 a 80)</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">Nunca recortamos temario: adaptamos dosificación, ergonomía visual, audio TTS y estrategia TCC a tu etapa de vida.</p>
+          <div style="font-size:11.5px; font-weight:800; margin-bottom:5px;">Rango de edad (enfoque INEGI):</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            ${Object.keys(AGE_PROFILES).map(k => `
+              <button class="pill-tab ${curAge === k ? 'active' : ''}" onclick="app.setAgeProfile('${k}'); app.openLearningProfileModal();">${AGE_PROFILES[k].label}</button>
+            `).join('')}
+          </div>
+          <div class="sem-box sem-cyan">
+            <div class="sem-hdr">${PREPA_SVG_ICONS.update2026} ${esc(prof.badge)} · ${esc(prof.capsuleMin)}</div>
+            <div>${esc(prof.tip)}</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0;">
+            <div>
+              <label style="font-size:11px; font-weight:800;">Tiempo diario real</label>
+              <select class="select" style="margin-top:4px; padding:7px; font-size:12px;" onchange="app.state.learning.dailyTime=Number(this.value); app.saveState();">
+                <option value="10" ${Number(l.dailyTime||15)===10?'selected':''}>10 min / día</option>
+                <option value="15" ${Number(l.dailyTime||15)===15?'selected':''}>15–20 min / día</option>
+                <option value="40" ${Number(l.dailyTime||15)===40?'selected':''}>40+ min / día</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:800;">Contexto actual</label>
+              <select class="select" style="margin-top:4px; padding:7px; font-size:12px;" onchange="app.state.learning.studyContext=this.value; app.saveState();">
+                <option value="trabajo" ${(l.studyContext||'trabajo')==='trabajo'?'selected':''}>Trabajo / Oficio</option>
+                <option value="hogar" ${(l.studyContext||'trabajo')==='hogar'?'selected':''}>Hogar / Crianza</option>
+                <option value="continuo" ${(l.studyContext||'trabajo')==='continuo'?'selected':''}>Estudio continuo</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-row" style="padding:8px 0;">
+            <div class="set-meta">
+              <div class="set-title">Panel Docente (+18 · 4 Grados)</div>
+              <div class="set-sub">Habilita el escalador para enseñar Primaria, Secundaria, Prepa y Licenciatura</div>
+            </div>
+            <button class="pill-switch ${l.teacherMode ? 'on' : ''}" onclick="app.toggleTeacherMode(); app.openLearningProfileModal();"></button>
+          </div>
+          <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.closeModal()">Listo, aplicar perfil</button>
+        `);
+      },
+
+      setComprehension(modCode, blockId, status) {
+        if (!this.state.learning.comprehension) this.state.learning.comprehension = {};
+        this.state.learning.comprehension[`${modCode}_${blockId}`] = status;
+        this.saveState();
+        this.haptic(12);
+        this.showToast(status === 'domino' ? 'Bloque marcado como Dominado ✓' : 'Marcado para refuerzo en Repaso Espaciado.');
+        this.render();
+      },
+
+      clearExamTimer() {
+        if (this._examTimerHandle) {
+          clearInterval(this._examTimerHandle);
+          this._examTimerHandle = null;
+        }
+      },
+
+      startExamTimerIfNeeded() {
+        this.clearExamTimer();
+        const ls = this.lessonState;
+        if (!ls || ls.phase !== 3 || ls.isSpacedReview || ls.isRecoverySession) return;
+        const ageKey = this.state.learning.ageProfile || '26-40';
+        if (ageKey === '61-80') return; // Sin presión de reloj para 61–80
+        const lvl = PREPA_LEVELS.find(x => x.id === this.activeLevel) || PREPA_LEVELS[0];
+        if (!lvl.timerSec) return;
+        if (ls.timeLeft === null || ls.timeLeft === undefined) ls.timeLeft = lvl.timerSec;
+        this._examTimerHandle = setInterval(() => {
+          if (!this.lessonState || this.subview !== 'lesson' || this.lessonState.phase !== 3) {
+            this.clearExamTimer();
+            return;
+          }
+          if (document.hidden) return;
+          this.lessonState.timeLeft = Math.max(0, this.lessonState.timeLeft - 1);
+          const el = document.getElementById('exam-timer-val');
+          if (el) {
+            const mm = String(Math.floor(this.lessonState.timeLeft / 60)).padStart(2, '0');
+            const ss = String(this.lessonState.timeLeft % 60).padStart(2, '0');
+            el.textContent = `${mm}:${ss}`;
+          }
+          if (this.lessonState.timeLeft <= 0) {
+            this.clearExamTimer();
+            this.showToast('Tiempo agotado. Cerrando evaluación...', '⏱');
+            this.finalizeExamSession();
+          }
+        }, 1000);
+      },
+
       renderBranchModules(vp) {
         const meta = BRANCHES_META.find(b => b.id === this.activeBranch) || BRANCHES_META[0];
         const mods = this.getBranchModules(this.activeBranch);
+        const ageKey = this.state.learning.ageProfile || '26-40';
+        const ageProf = AGE_PROFILES[ageKey] || AGE_PROFILES['26-40'];
+        const isTeacher = !!this.state.learning.teacherMode;
 
         vp.innerHTML = `
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
             <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Ramas</button>
-            <span class="chip">${esc(meta.badge)}</span>
-          </div>
-          <div class="card" style="background:linear-gradient(135deg, rgba(37,99,235,0.16), rgba(168,85,247,0.12));">
-            <h3 style="margin:0 0 4px;">${esc(meta.name)}</h3>
-            <div style="font-size:12px; color:var(--muted);">${esc(meta.desc)}</div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.openLearningProfileModal()">${esc(ageProf.label)}</button>
+              <button class="btn ${isTeacher ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.toggleTeacherMode()">${isTeacher ? 'Docente ON' : 'Docente'}</button>
+            </div>
           </div>
 
-          ${mods.map((m, idx) => {
-            const bDone = !!this.state.learning.completedModules[`${m.code}_basico`];
-            const iDone = !!this.state.learning.completedModules[`${m.code}_intermedio`];
-            const aDone = !!this.state.learning.completedModules[`${m.code}_alto`];
+          <div class="card" style="background:linear-gradient(135deg, rgba(37,99,235,0.16), rgba(168,85,247,0.12));">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 style="margin:0 0 4px;">${esc(meta.name)}</h3>
+              <span class="chip" style="font-size:9.5px;">5 NIVELES · 4 FORMAS</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted);">${esc(meta.desc)}</div>
+            <div style="font-size:11px; color:var(--accent); font-weight:700; margin-top:6px;">
+              ${esc(ageProf.badge)} (${esc(ageProf.capsuleMin)}) · Acreditado SEP = Básico + Medio (≥80 %)
+            </div>
+          </div>
+
+          ${mods.map((m) => {
+            const isGold = !!GOLD_BANKS[m.code];
+            const sepOk = this.isLevelCompleted(m.code, 'basico') && this.isLevelCompleted(m.code, 'medio');
             return `
               <div class="card">
                 <div style="display:flex; align-items:flex-start; gap:11px;">
-                  <div class="ico-wrap" style="color:${m.color}; font-weight:900; font-size:12px;">${esc(m.code)}</div>
+                  <div class="ico-wrap" style="color:${m.color}; flex-direction:column; gap:1px;">
+                    ${getFieldIconSvg(m.area)}
+                    <span style="font-size:9.5px; font-weight:900;">${esc(m.code)}</span>
+                  </div>
                   <div style="flex:1; min-width:0;">
-                    <div style="font-size:10.5px; font-weight:800; color:${m.color};">${esc(m.area)}</div>
-                    <div style="font-size:14px; font-weight:800; margin:2px 0 4px;">${esc(m.title)}</div>
-                    <div style="font-size:11.5px; color:var(--muted); line-height:1.35; margin-bottom:8px;">
-                      <strong>Puntos críticos:</strong> ${esc(m.critical.slice(0, 110))}...
+                    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                      <span style="font-size:10.5px; font-weight:800; color:${m.color};">${esc(m.area)}</span>
+                      ${isGold ? `<span class="pro-beta-pill">ESTÁNDAR ORO</span>` : ''}
+                      ${sepOk ? `<span class="chip" style="font-size:9.5px; background:var(--sem-emerald-bg); color:var(--sem-emerald);">ACREDITADO SEP ✓</span>` : ''}
                     </div>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                      <button class="btn ${bDone ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="app.openModule('${this.activeBranch}', '${m.code}', 'basico')">
-                        ${bDone ? 'Básico ✓' : 'Iniciar Básico'}
-                      </button>
-                      <button class="btn btn-ghost btn-sm" onclick="app.openModule('${this.activeBranch}', '${m.code}', 'intermedio')">
-                        ${iDone ? 'Intermedio ✓' : 'Intermedio'}
-                      </button>
-                      <button class="btn btn-ghost btn-sm" onclick="app.openModule('${this.activeBranch}', '${m.code}', 'alto')">
-                        ${aDone ? 'Maestro ✓' : 'Alto / Test'}
-                      </button>
+                    <div style="font-size:14px; font-weight:800; margin:2px 0 4px;">${esc(m.title)}</div>
+                    <div style="font-size:11.5px; color:var(--muted); line-height:1.35;">
+                      <strong>Puntos críticos:</strong> ${esc(m.critical.slice(0, 108))}...
+                    </div>
+                    <div class="lvl-strip">
+                      ${PREPA_LEVELS.map(lv => {
+                        const done = this.isLevelCompleted(m.code, lv.id);
+                        const tr = this.getExamTrack(m.code, lv.id);
+                        const rec = tr.recoveryRequired && !done;
+                        return `
+                          <button class="lvl-pill ${done ? 'done' : ''}" style="${rec ? 'border-color:var(--sem-amber); color:var(--sem-amber);' : ''}" onclick="app.openModule('${this.activeBranch}', '${m.code}', '${lv.id}')">
+                            ${lv.short}${done ? '✓' : (rec ? '!' : '')}
+                          </button>
+                        `;
+                      }).join('')}
                     </div>
                   </div>
                 </div>
@@ -3587,38 +4516,666 @@
         `;
       },
 
-      /* =========================================================================
-         MOTOR PEDAGÓGICO OBLIGATORIO EN 5 FASES (CERO XP CON 1 CLIC)
-      ========================================================================= */
       openModule(branchId, modCode, level = 'basico') {
+        const normLevel = level === 'intermedio' ? 'medio' : level;
         const mods = this.getBranchModules(branchId);
         const mod = mods.find(m => m.code === modCode) || mods[0];
         if (!mod) return;
+        this.clearExamTimer();
         this.activeBranch = branchId;
+        this.activeLevel = PREPA_LEVELS.some(l => l.id === normLevel) ? normLevel : 'basico';
+
+        const track = this.getExamTrack(mod.code, this.activeLevel);
+        const usedForms = track.attempts.filter(a => a.cycle === track.cycle).map(a => a.form);
+        const nextFormIdx = Math.min(3, usedForms.length);
+        const formLetter = EXAM_FORMS[nextFormIdx];
+        const examQuestions = buildModuleExam(mod, this.activeLevel, nextFormIdx);
+
         this.activeModule = {
           ...mod,
           preQ: shuffleQuestionItem(mod.preQ),
-          quiz: shuffleArray(mod.quiz.map(shuffleQuestionItem))
+          quiz: examQuestions
         };
-        this.activeLevel = level;
         this.state.learning.lastVisited = { branchId, modCode: mod.code };
         this.saveState();
 
         this.lessonState = {
-          phase: 1, // 1: Diagnóstico frío | 2: Síntesis + Esquema + TTS + Puente 2026 | 3: Práctica Active Recall | 5: Cierre
+          phase: track.recoveryRequired ? 6 : 1, // 1: Diag | 2: Síntesis+Docente+SVG | 3: Examen Forma A-D | 5: Auditoría | 6: Recuperación Kōra
+          formIdx: nextFormIdx,
+          formLetter,
           preAnswered: false,
           preCorrect: false,
           qIndex: 0,
           correctCount: 0,
+          errorCount: 0,
           streakErrors: 0,
+          weakTopics: [],
           selectedOpt: null,
           showFeedback: false,
           stars: 5,
-          isSpacedReview: false
+          isSpacedReview: false,
+          isRecoverySession: false,
+          timeLeft: null,
+          interState: null,
+          passedFinal: false
         };
         this.subview = 'lesson';
         this.pushLayer('lesson');
         this.render();
+      },
+
+      startRecoveryWithKora() {
+        const ls = this.lessonState;
+        const mod = this.activeModule;
+        const track = this.getExamTrack(mod.code, this.activeLevel);
+        const weakSet = Array.from(new Set(track.attempts.flatMap(a => a.weakTopics || [])));
+        // Seleccionar 3 reactivos de recuperación guiada
+        const pool = buildModuleExam(mod, 'basico', (track.cycle || 1) % 4).slice(0, 3);
+        this.activeModule.quiz = pool;
+        ls.phase = 3;
+        ls.isRecoverySession = true;
+        ls.qIndex = 0;
+        ls.correctCount = 0;
+        ls.errorCount = 0;
+        ls.streakErrors = 0;
+        ls.weakTopics = weakSet;
+        ls.selectedOpt = null;
+        ls.showFeedback = false;
+        ls.interState = null;
+        this.playTone('magic');
+        this.showToast('Recuperación guiada con Kōra iniciada ✦');
+        this.render();
+      },
+
+      initInteractiveState(qObj) {
+        if (!qObj || !qObj.type || qObj.type === 'mcq') return null;
+        if (qObj.type === 'match') {
+          const rightShuffled = shuffleArray(qObj.pairs.map((p, i) => ({ text: p.r, origIdx: i })));
+          return { selLeft: null, pairs: {}, rightShuffled };
+        }
+        if (qObj.type === 'classify') {
+          return { assigns: {} };
+        }
+        if (qObj.type === 'order') {
+          let shuf = shuffleArray(qObj.steps.map((s, i) => ({ text: s, origIdx: i })));
+          if (shuf.every((x, i) => x.origIdx === i) && shuf.length > 1) {
+            const t = shuf[0]; shuf[0] = shuf[1]; shuf[1] = t;
+          }
+          return { items: shuf };
+        }
+        if (qObj.type === 'bug') return { picked: null };
+        if (qObj.type === 'input') return { val: '' };
+        return null;
+      },
+
+      interMatchPickLeft(idx) {
+        const st = this.lessonState.interState;
+        if (!st || this.lessonState.showFeedback) return;
+        st.selLeft = idx;
+        this.playTone('tap');
+        this.render();
+      },
+
+      interMatchPickRight(rOrigIdx) {
+        const st = this.lessonState.interState;
+        if (!st || this.lessonState.showFeedback || st.selLeft === null) return;
+        st.pairs[st.selLeft] = rOrigIdx;
+        st.selLeft = null;
+        this.playTone('tap');
+        this.haptic(10);
+        this.render();
+      },
+
+      interClassifyAssign(itemIdx, groupIdx) {
+        const st = this.lessonState.interState;
+        if (!st || this.lessonState.showFeedback) return;
+        st.assigns[itemIdx] = groupIdx;
+        this.playTone('tap');
+        this.render();
+      },
+
+      interOrderMove(pos, delta) {
+        const st = this.lessonState.interState;
+        if (!st || this.lessonState.showFeedback) return;
+        const np = pos + delta;
+        if (np < 0 || np >= st.items.length) return;
+        const tmp = st.items[pos];
+        st.items[pos] = st.items[np];
+        st.items[np] = tmp;
+        this.playTone('tap');
+        this.render();
+      },
+
+      interBugPick(lineIdx) {
+        const st = this.lessonState.interState;
+        if (!st || this.lessonState.showFeedback) return;
+        st.picked = lineIdx;
+        this.playTone('tap');
+        this.render();
+      },
+
+      submitInteractiveAnswer() {
+        const ls = this.lessonState;
+        const qObj = this.activeModule.quiz[ls.qIndex];
+        const st = ls.interState;
+        if (!qObj || !st || ls.showFeedback) return;
+        let ok = false;
+
+        if (qObj.type === 'match') {
+          if (Object.keys(st.pairs).length < qObj.pairs.length) return this.showToast('Empareja todos los elementos antes de validar.');
+          ok = qObj.pairs.every((_, i) => st.pairs[i] === i);
+        } else if (qObj.type === 'classify') {
+          if (Object.keys(st.assigns).length < qObj.items.length) return this.showToast('Clasifica todos los elementos antes de validar.');
+          ok = qObj.items.every((it, i) => st.assigns[i] === it.group);
+        } else if (qObj.type === 'order') {
+          ok = st.items.every((it, i) => it.origIdx === i);
+        } else if (qObj.type === 'bug') {
+          if (st.picked === null) return this.showToast('Selecciona la línea que contiene el error.');
+          ok = st.picked === qObj.bugIdx;
+        } else if (qObj.type === 'input') {
+          const raw = (document.getElementById('inter-typed-inp')?.value || st.val || '').trim().toLowerCase().replace(/\s+/g, '');
+          if (!raw) return this.showToast('Escribe tu respuesta antes de validar.');
+          st.val = raw;
+          ok = (qObj.accepted || []).some(acc => String(acc).toLowerCase().replace(/\s+/g, '') === raw);
+        }
+
+        ls.showFeedback = true;
+        ls.lastInteractiveOk = ok;
+        this.recordQuestionOutcome(ok, qObj);
+      },
+
+      recordQuestionOutcome(ok, qObj) {
+        const ls = this.lessonState;
+        const lvl = PREPA_LEVELS.find(x => x.id === this.activeLevel) || PREPA_LEVELS[0];
+        if (ok) {
+          ls.correctCount++;
+          ls.streakErrors = 0;
+          this.playTone('success');
+          this.haptic(14);
+          if (ls.isSpacedReview) {
+            this.state.learning.spacedQueue = this.state.learning.spacedQueue.filter(item => item.qObj.q !== qObj.q);
+            this.saveState();
+          }
+        } else {
+          ls.errorCount = (ls.errorCount || 0) + 1;
+          ls.streakErrors++;
+          if (qObj.topic && !ls.weakTopics.includes(qObj.topic)) ls.weakTopics.push(qObj.topic);
+          this.playTone('error');
+          this.haptic([25, 35, 25]);
+          if (qObj.type === 'mcq' && !this.state.learning.spacedQueue.some(item => item.qObj.q === qObj.q)) {
+            this.state.learning.spacedQueue.push({ modCode: this.activeModule.code, qObj });
+            this.saveState();
+          }
+          if (ls.streakErrors >= 2 && !ls.isRecoverySession) {
+            this.triggerTccPauseModal();
+          }
+          if (lvl.maxErrors < 99 && ls.errorCount > lvl.maxErrors && !ls.isSpacedReview && !ls.isRecoverySession) {
+            this.showToast(`Nivel ${lvl.label}: excediste el máximo de ${lvl.maxErrors} error permitido.`, '!');
+            this.finalizeExamSession();
+            return;
+          }
+        }
+        this.render();
+      },
+
+      submitQuizAnswer(idx) {
+        const ls = this.lessonState;
+        const qObj = this.activeModule.quiz[ls.qIndex];
+        ls.selectedOpt = idx;
+        ls.showFeedback = true;
+        this.recordQuestionOutcome(idx === qObj.ans, qObj);
+      },
+
+      finalizeExamSession() {
+        this.clearExamTimer();
+        const ls = this.lessonState;
+        const totalQ = Math.max(1, this.activeModule.quiz.length);
+        const pct = Math.round((ls.correctCount / totalQ) * 100);
+        const lvl = PREPA_LEVELS.find(x => x.id === this.activeLevel) || PREPA_LEVELS[0];
+        const passed = pct >= 80 && (ls.errorCount <= lvl.maxErrors);
+        ls.passedFinal = passed;
+        ls.phase = 5;
+
+        if (ls.isRecoverySession) {
+          if (pct >= 65) {
+            const track = this.getExamTrack(this.activeModule.code, this.activeLevel);
+            track.recoveryRequired = false;
+            track.recoveryDone = true;
+            track.cycle = (track.cycle || 1) + 1;
+            this.state.economy.xp += 25;
+            this.saveState();
+            this.playTone('magic');
+            this.showToast('¡Recuperación completada! Nuevo ciclo de 4 Formas (A–D) desbloqueado ✓');
+          }
+          this.render();
+          return;
+        }
+
+        if (!ls.isSpacedReview) {
+          const track = this.getExamTrack(this.activeModule.code, this.activeLevel);
+          track.attempts.push({
+            form: ls.formLetter || 'A',
+            cycle: track.cycle || 1,
+            score: pct,
+            passed,
+            weakTopics: [...(ls.weakTopics || [])],
+            ts: Date.now()
+          });
+          const cycleAttempts = track.attempts.filter(a => a.cycle === (track.cycle || 1));
+          if (!passed && cycleAttempts.length >= 4) {
+            track.recoveryRequired = true;
+          }
+          if (passed) {
+            const key = `${this.activeModule.code}_${this.activeLevel}`;
+            const firstTime = !this.state.learning.completedModules[key];
+            this.state.learning.completedModules[key] = { score: pct, form: ls.formLetter, stars: 5, ts: Date.now() };
+            if (firstTime) {
+              this.state.economy.xp += lvl.xp;
+              this.state.economy.coins += lvl.coins;
+            }
+          }
+          this.saveState();
+        }
+        this.render();
+      },
+
+      nextQuizQuestion() {
+        const ls = this.lessonState;
+        if (ls.qIndex + 1 < this.activeModule.quiz.length) {
+          ls.qIndex++;
+          ls.selectedOpt = null;
+          ls.showFeedback = false;
+          ls.interState = null;
+          this.render();
+          return;
+        }
+        this.finalizeExamSession();
+      },
+
+      renderLessonPlayer(vp) {
+        const m = this.activeModule;
+        const ls = this.lessonState;
+        const lvl = PREPA_LEVELS.find(x => x.id === this.activeLevel) || PREPA_LEVELS[0];
+        const ageKey = this.state.learning.ageProfile || '26-40';
+        const ageProf = AGE_PROFILES[ageKey] || AGE_PROFILES['26-40'];
+        const meta = MODULE_GOLD_META[m.code] || null;
+        const diagram = PREPA_DIAGRAMS[m.code] || null;
+        const track = ls.isSpacedReview ? { attempts: [], cycle: 1 } : this.getExamTrack(m.code, this.activeLevel);
+        const cycleAttempts = (track.attempts || []).filter(a => a.cycle === (track.cycle || 1));
+
+        const phaseLabels = ['1. Diagnóstico', '2. Bloques + 2026', `3. Examen ${ls.formLetter || 'A'}`, '4. Auditoría'];
+        const activeIdx = ls.phase === 1 ? 0 : (ls.phase === 2 ? 1 : (ls.phase === 3 ? 2 : 3));
+
+        // Indicador de 4 Formas (A / B / C / D)
+        const formDotsHtml = ls.isSpacedReview ? '' : `
+          <div class="form-dots" title="4 exámenes exclusivos sin repetición (Formas A, B, C y D)">
+            ${EXAM_FORMS.map((fl, idx) => {
+              const att = cycleAttempts.find(a => a.form === fl);
+              const cls = att ? (att.passed ? 'used-pass' : 'used-fail') : (idx === ls.formIdx ? 'next-form' : '');
+              return `<span class="form-dot ${cls}">${fl}</span>`;
+            }).join('')}
+          </div>
+        `;
+
+        let bodyHtml = '';
+
+        // FASE 6: MODO RECUPERACIÓN OBLIGATORIA CON KŌRA (AL AGOTAR 4/4)
+        if (ls.phase === 6) {
+          const weakList = Array.from(new Set(cycleAttempts.flatMap(a => a.weakTopics || [])));
+          bodyHtml = `
+            <div class="card" style="border-color:var(--sem-violet);">
+              <div class="sem-hdr" style="color:var(--sem-violet);">${PREPA_SVG_ICONS.alert} Modo Recuperación Obligatoria · Kōra</div>
+              <h3 style="margin:4px 0 6px;">Agotaste las 4 Formas (A–D) del Nivel ${esc(lvl.label)}</h3>
+              <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">Tu progreso está a salvo. Antes de abrir el Ciclo ${(track.cycle || 1) + 1} de 4 exámenes nuevos, repasemos tus puntos débiles detectados:</p>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;">
+                ${(weakList.length ? weakList : [m.area || m.code]).map(w => `<span class="chip" style="background:var(--sem-coral-bg); color:var(--sem-coral);">Reforzar: ${esc(w)}</span>`).join('')}
+              </div>
+              <div class="sem-box sem-violet">
+                <strong>Guía TCC (${esc(ageProf.label)}):</strong> ${esc(ageProf.tcc)}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                <button class="btn btn-primary btn-block" onclick="app.startRecoveryWithKora()">Iniciar Repaso Guiado con Kōra (3 reactivos) ✦</button>
+                <button class="btn btn-ghost btn-block btn-sm" onclick="app.lessonState.phase=2; app.render();">Revisar micro-lecciones primero</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // FASE 1: DIAGNÓSTICO EN FRÍO
+        if (ls.phase === 1) {
+          const pq = m.preQ;
+          bodyHtml = `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                <span class="chip">Fase 1 · ¿Con qué saberes cuento?</span>
+                <span style="font-size:10.5px; font-weight:800; color:${lvl.color};">${esc(lvl.label)} · ${esc(lvl.eq)}</span>
+              </div>
+              <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">${esc(lvl.desc)}</div>
+              <p style="font-size:13.5px; font-weight:800; line-height:1.45;">${esc(pq.q)}</p>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                ${pq.opts.map((opt, idx) => `
+                  <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35;" onclick="app.answerPreTest(${idx})">
+                    <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(opt)}
+                  </button>
+                `).join('')}
+              </div>
+              ${ls.preAnswered ? `
+                <div class="sem-box ${ls.preCorrect ? 'sem-ok' : 'sem-amber'}" style="margin-top:12px;">
+                  <div class="sem-hdr" style="color:${ls.preCorrect ? 'var(--sem-emerald)' : 'var(--sem-amber)'};">
+                    ${ls.preCorrect ? '✓ Buen criterio inicial' : 'Punto detectado para reforzar'}
+                  </div>
+                  <div style="margin-bottom:10px;">${esc(pq.exp)}</div>
+                  <button class="btn btn-primary btn-block" onclick="app.lessonState.phase=2; app.render();">Ir a Fase 2 · Bloques + Doble Capa 2026 →</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // FASE 2: MICRO-LECCIONES + FIREWALL + DOBLE CAPA 2026 + DIAGRAMA SVG + PANEL DOCENTE + TERMÓMETRO
+        if (ls.phase === 2) {
+          const isTeacher = !!this.state.learning.teacherMode;
+          const tGrade = this.state.learning.teacherGrade || 'preparatoria';
+          const tPlan = isTeacher ? getTeacherPlan(m, tGrade) : null;
+          const comp = this.state.learning.comprehension || {};
+
+          bodyHtml = `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                <span class="chip">${esc(ageProf.badge)} · ${esc(ageProf.capsuleMin)}</span>
+                <div style="display:flex; gap:5px;">
+                  <button class="btn btn-primary btn-sm" onclick="app.speakLessonTheory(1.0)">Escuchar</button>
+                  <button class="btn btn-ghost btn-sm" onclick="app.speakLessonTheory(1.25)">1.25x</button>
+                </div>
+              </div>
+
+              <!-- ALERTA ÁMBAR: FIREWALL CIENTÍFICO / OJO EN EXAMEN -->
+              <div class="sem-box sem-amber">
+                <div class="sem-hdr" style="color:var(--sem-amber);">${PREPA_SVG_ICONS.alert} Ojo en Examen · Firewall Científico</div>
+                <div>${esc((meta && meta.firewallAlert) || m.critical)}</div>
+              </div>
+
+              <!-- DIAGRAMA VECTORIAL INTERACTIVO SVG (SI EXISTE PARA EL MÓDULO) -->
+              ${diagram ? `
+                <div class="diag-svg-box">
+                  <div style="font-size:10.5px; font-weight:800; color:#7dd3fc; margin-bottom:4px;">${esc(diagram.title)}</div>
+                  ${diagram.svg}
+                </div>
+              ` : ''}
+
+              <!-- DOBLE ETIQUETA 2026: EXAMEN SEP VS ACTUALIZACIÓN VIGENTE -->
+              <div class="sem-box sem-cyan">
+                <div class="sem-hdr" style="color:var(--sem-cyan);">${PREPA_SVG_ICONS.update2026} Doble Capa · Examen SEP vs. Vigente 2026</div>
+                <div style="margin-bottom:5px;"><strong>Para tu examen SEP:</strong> ${esc((meta && meta.sepExamLabel) || m.official)}</div>
+                <div><strong>Actualización vigente (2026):</strong> ${esc((meta && meta.update2026Label) || m.bridge2026)}</div>
+              </div>
+
+              <!-- BLOQUES TEMÁTICOS OFICIALES + TERMÓMETRO DE COMPRENSIÓN -->
+              ${meta && meta.blocks ? `
+                <div style="margin-top:10px;">
+                  <div style="font-size:11.5px; font-weight:900; margin-bottom:6px;">Bloques Oficiales · Termómetro de Comprensión</div>
+                  ${meta.blocks.map(bl => {
+                    const st = comp[`${m.code}_${bl.id}`] || '';
+                    return `
+                      <div class="card" style="padding:10px; margin-bottom:7px; background:var(--surface-2);">
+                        <div style="font-weight:800; font-size:12.5px; color:var(--accent);">${esc(bl.title)}</div>
+                        <div style="font-size:12px; line-height:1.45; margin:4px 0 7px;">${esc(bl.summary)}</div>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                          <button class="btn ${st==='domino'?'btn-primary':'btn-ghost'} btn-sm" style="font-size:10.5px; padding:4px 9px;" onclick="app.setComprehension('${m.code}','${bl.id}','domino')">Lo domino ✓</button>
+                          <button class="btn ${st==='practica'?'btn-danger':'btn-ghost'} btn-sm" style="font-size:10.5px; padding:4px 9px;" onclick="app.setComprehension('${m.code}','${bl.id}','practica')">Me falta práctica</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="sem-box sem-violet">
+                  <div class="sem-hdr" style="color:var(--sem-violet);">Ancla Neurocognitiva (${esc(ageProf.label)})</div>
+                  <div>${esc(m.sabias)}</div>
+                </div>
+              `}
+
+              <!-- PANEL DOCENTE EXCLUSIVO (+18 · ESCALADOR EN 4 GRADOS) -->
+              ${isTeacher && tPlan ? `
+                <div class="teacher-panel-box">
+                  <div class="sem-hdr" style="color:var(--sem-emerald);">${PREPA_SVG_ICONS.teacher} Panel Docente (+18) · Cómo Enseñar este Módulo</div>
+                  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin:6px 0 8px;">
+                    ${TEACHER_GRADES.map(g => `
+                      <button class="lvl-pill ${tGrade===g.id?'active-lvl':''}" onclick="app.setTeacherGrade('${g.id}')">${g.label}</button>
+                    `).join('')}
+                  </div>
+                  <div style="font-size:12px; line-height:1.48;">
+                    <div style="margin-bottom:4px;"><strong>1. Objetivo (${esc(tPlan.gradeLabel)}):</strong> ${esc(tPlan.objective)}</div>
+                    <div style="margin-bottom:4px;"><strong>2. Guion Inicio–Desarrollo–Cierre:</strong> ${esc(tPlan.sequence)}</div>
+                    <div style="margin-bottom:4px;"><strong>3. Errores frecuentes del grupo:</strong> ${esc(tPlan.pitfalls)}</div>
+                    <div><strong>4. Estrategia neuroeducativa:</strong> ${esc(tPlan.neuro)}</div>
+                  </div>
+                </div>
+              ` : ''}
+
+              <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.lessonState.phase=3; app.render(); app.startExamTimerIfNeeded();">
+                Iniciar Examen · Nivel ${esc(lvl.label)} · Forma ${esc(ls.formLetter)} (${m.quiz.length} reactivos) →
+              </button>
+            </div>
+          `;
+        }
+
+        // FASE 3: MOTOR DE EXAMEN MULTIFORMATO (MCQ, MATCH, CLASSIFY, ORDER, BUG, INPUT)
+        if (ls.phase === 3) {
+          const qObj = m.quiz[ls.qIndex];
+          const totalQ = m.quiz.length;
+          if (qObj && qObj.type && qObj.type !== 'mcq' && !ls.interState) {
+            ls.interState = this.initInteractiveState(qObj);
+          }
+          const st = ls.interState;
+          const showTimer = lvl.timerSec > 0 && ageKey !== '61-80' && !ls.isSpacedReview && !ls.isRecoverySession;
+          const mm = showTimer ? String(Math.floor((ls.timeLeft ?? lvl.timerSec) / 60)).padStart(2, '0') : '';
+          const ss = showTimer ? String((ls.timeLeft ?? lvl.timerSec) % 60).padStart(2, '0') : '';
+
+          let qWidgetHtml = '';
+
+          if (!qObj.type || qObj.type === 'mcq') {
+            qWidgetHtml = `
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                ${qObj.opts.map((opt, idx) => {
+                  let styleExtra = '';
+                  if (ls.showFeedback) {
+                    if (idx === qObj.ans) styleExtra = 'border-color:var(--sem-emerald); background:var(--sem-emerald-bg);';
+                    else if (idx === ls.selectedOpt) styleExtra = 'border-color:var(--sem-coral); background:var(--sem-coral-bg);';
+                  }
+                  return `
+                    <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35; ${styleExtra}" ${ls.showFeedback ? 'disabled' : ''} onclick="app.submitQuizAnswer(${idx})">
+                      <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(opt)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          } else if (qObj.type === 'match') {
+            qWidgetHtml = `
+              <div style="font-size:11.5px; color:var(--muted); margin:4px 0 6px;">Toca un concepto de la izquierda y luego su pareja de la derecha:</div>
+              <div class="inter-grid-2">
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  ${qObj.pairs.map((p, i) => {
+                    const paired = st.pairs[i] !== undefined;
+                    return `<button class="match-chip ${st.selLeft===i?'sel':(paired?'paired':'')}" onclick="app.interMatchPickLeft(${i})">${i+1}. ${esc(p.l)}${paired ? ' ✓' : ''}</button>`;
+                  }).join('')}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  ${st.rightShuffled.map((r) => {
+                    const assignedLeft = Object.keys(st.pairs).find(k => st.pairs[k] === r.origIdx);
+                    return `<button class="match-chip ${assignedLeft!==undefined?'paired':''}" onclick="app.interMatchPickRight(${r.origIdx})">${assignedLeft!==undefined ? `<strong>[${Number(assignedLeft)+1}]</strong> ` : ''}${esc(r.text)}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+              ${!ls.showFeedback ? `<button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitInteractiveAnswer()">Validar Relación de Columnas</button>` : ''}
+            `;
+          } else if (qObj.type === 'classify') {
+            qWidgetHtml = `
+              <div style="font-size:11.5px; color:var(--muted); margin:4px 0 8px;">Asigna cada elemento a su categoría correspondiente:</div>
+              ${qObj.items.map((it, i) => `
+                <div class="order-item" style="flex-direction:column; align-items:stretch;">
+                  <div style="margin-bottom:6px;">${esc(it.text)}</div>
+                  <div style="display:grid; grid-template-columns:repeat(${qObj.groups.length},1fr); gap:6px;">
+                    ${qObj.groups.map((g, gi) => `
+                      <button class="btn ${st.assigns[i]===gi?'btn-primary':'btn-ghost'} btn-sm" onclick="app.interClassifyAssign(${i}, ${gi})">${esc(g)}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+              ${!ls.showFeedback ? `<button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitInteractiveAnswer()">Validar Clasificación</button>` : ''}
+            `;
+          } else if (qObj.type === 'order') {
+            qWidgetHtml = `
+              <div style="font-size:11.5px; color:var(--muted); margin:4px 0 8px;">Usa ↑ / ↓ para dejar la secuencia en el orden exacto:</div>
+              ${st.items.map((it, pos) => `
+                <div class="order-item">
+                  <span><strong>${pos + 1}.</strong> ${esc(it.text)}</span>
+                  ${!ls.showFeedback ? `
+                    <div style="display:flex; gap:4px; flex-shrink:0;">
+                      <button class="btn btn-ghost btn-sm" style="padding:4px 8px;" onclick="app.interOrderMove(${pos}, -1)">↑</button>
+                      <button class="btn btn-ghost btn-sm" style="padding:4px 8px;" onclick="app.interOrderMove(${pos}, 1)">↓</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+              ${!ls.showFeedback ? `<button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitInteractiveAnswer()">Validar Secuencia</button>` : ''}
+            `;
+          } else if (qObj.type === 'bug') {
+            qWidgetHtml = `
+              <div style="font-size:11.5px; color:var(--sem-amber); font-weight:800; margin:4px 0 8px;">MODO AUDITOR · Toca la línea exacta que contiene el error:</div>
+              ${qObj.lines.map((ln, i) => {
+                let cls = st.picked === i ? 'picked' : '';
+                if (ls.showFeedback) {
+                  if (i === qObj.bugIdx) cls = 'is-ok';
+                  else if (st.picked === i) cls = 'is-bad';
+                }
+                return `<button class="bug-line ${cls}" onclick="app.interBugPick(${i})">${esc(ln)}</button>`;
+              }).join('')}
+              ${!ls.showFeedback ? `<button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitInteractiveAnswer()">Confirmar Error Detectado</button>` : ''}
+            `;
+          } else if (qObj.type === 'input') {
+            qWidgetHtml = `
+              <div style="font-size:11.5px; color:var(--sem-amber); font-weight:800; margin:4px 0 8px;">RESPUESTA TECLEADA SIN OPCIONES:</div>
+              <input id="inter-typed-inp" class="input" ${ls.showFeedback ? 'disabled' : ''} value="${esc(st.val || '')}" placeholder="Escribe tu respuesta exacta..." onkeydown="if(event.key==='Enter') app.submitInteractiveAnswer()" />
+              ${!ls.showFeedback ? `<button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitInteractiveAnswer()">Verificar Respuesta</button>` : ''}
+            `;
+          }
+
+          const isOkAns = (!qObj.type || qObj.type === 'mcq') ? (ls.selectedOpt === qObj.ans) : !!ls.lastInteractiveOk;
+
+          bodyHtml = `
+            ${showTimer ? `
+              <div class="exam-timer-bar">
+                <span>⏱ Contrarreloj · Nivel ${esc(lvl.label)} ${lvl.maxErrors < 99 ? `· Máx. ${lvl.maxErrors} error` : ''}</span>
+                <span id="exam-timer-val" style="font-size:14px; color:var(--sem-violet);">${mm}:${ss}</span>
+              </div>
+            ` : ''}
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                <span class="chip">${ls.isRecoverySession ? 'Recuperación Kōra' : `Forma ${esc(ls.formLetter || 'A')}`} · ${ls.qIndex + 1}/${totalQ}</span>
+                <span style="font-size:11px; font-weight:800; color:var(--muted);">${esc(qObj.ref || m.code)}</span>
+                <span style="font-size:11.5px; font-weight:800; color:var(--sem-emerald);">✓ ${ls.correctCount}/${totalQ}</span>
+              </div>
+              <p style="font-size:14px; font-weight:800; line-height:1.45; margin-top:4px;">${esc(qObj.q)}</p>
+              ${qWidgetHtml}
+
+              ${ls.showFeedback ? `
+                <div class="sem-box ${isOkAns ? 'sem-ok' : 'sem-coral'}" style="margin-top:12px;">
+                  <div class="sem-hdr" style="color:${isOkAns ? 'var(--sem-emerald)' : 'var(--sem-coral)'};">
+                    ${isOkAns ? '✓ Precisión validada · Por qué' : '✕ Corrección inmediata · Por qué'}
+                  </div>
+                  <div style="margin-bottom:10px;">${esc(this.formatKoraFeedback(isOkAns, qObj.exp))}</div>
+                  <button class="btn btn-primary btn-block" onclick="app.nextQuizQuestion()">
+                    ${ls.qIndex + 1 < totalQ ? 'Siguiente Reactivo →' : 'Ver Auditoría Final →'}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // FASE 5: AUDITORÍA FINAL (ESCALA OFICIAL + FORMAS A–D + RECUPERACIÓN)
+        if (ls.phase === 5) {
+          const totalQ = Math.max(1, m.quiz.length);
+          const pct = Math.round((ls.correctCount / totalQ) * 100);
+          const passed = !!ls.passedFinal;
+          const domainRank = pct >= 80 ? 'COMPETENTE' : (pct >= 60 ? 'EN DESARROLLO' : 'PRINCIPIANTE');
+          const freshTrack = ls.isSpacedReview ? { attempts: [], cycle: 1, recoveryRequired: false } : this.getExamTrack(m.code, this.activeLevel);
+          const freshCycle = (freshTrack.attempts || []).filter(a => a.cycle === (freshTrack.cycle || 1));
+          const remaining = Math.max(0, 4 - freshCycle.length);
+          const nextIdx = PREPA_LEVELS.findIndex(x => x.id === this.activeLevel) + 1;
+          const nextLvl = PREPA_LEVELS[nextIdx] || null;
+
+          bodyHtml = `
+            <div class="card" style="text-align:center;">
+              <span class="chip" style="background:${passed ? 'var(--sem-emerald-bg)' : 'var(--sem-coral-bg)'}; color:${passed ? 'var(--sem-emerald)' : 'var(--sem-coral)'};">
+                ${ls.isRecoverySession ? (pct >= 65 ? 'RECUPERACIÓN APROBADA ✓' : 'REINTENTAR RECUPERACIÓN') : `${domainRank} · ${passed ? 'ACREDITADO ✓' : 'NO ACREDITADO'}`}
+              </span>
+              <h2 style="margin:10px 0 4px; font-size:30px; font-weight:900;">${pct} %</h2>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+                Nivel <strong>${esc(lvl.label)}</strong> · Forma <strong>${esc(ls.formLetter || 'A')}</strong> · Aciertos: ${ls.correctCount}/${totalQ}
+              </div>
+
+              ${passed && !ls.isSpacedReview && !ls.isRecoverySession ? `
+                <div class="sem-box sem-ok">Recompensa acreditada: <strong>+${lvl.xp} XP</strong> y <strong>+${lvl.coins} ◈</strong>.</div>
+              ` : ''}
+
+              ${!passed && !ls.isSpacedReview && !ls.isRecoverySession ? `
+                <div class="sem-box ${freshTrack.recoveryRequired ? 'sem-violet' : 'sem-amber'}" style="text-align:left;">
+                  <div class="sem-hdr">${freshTrack.recoveryRequired ? '4/4 Formas usadas · Recuperación con Kōra' : `Oportunidades restantes en este nivel: ${remaining}/4`}</div>
+                  <div>
+                    ${freshTrack.recoveryRequired
+                      ? 'Ya presentaste las 4 versiones distintas (A, B, C y D). Completa el repaso guiado con Kōra para liberar un nuevo ciclo.'
+                      : `La Forma ${esc(ls.formLetter)} quedó bloqueada. Tu siguiente intento cargará la <strong>Forma ${EXAM_FORMS[Math.min(3, freshCycle.length)]}</strong> con reactivos diferentes.`}
+                  </div>
+                  ${(ls.weakTopics && ls.weakTopics.length) ? `<div style="margin-top:6px;"><strong>Subtemas a reforzar:</strong> ${esc(ls.weakTopics.join(', '))}</div>` : ''}
+                </div>
+              ` : ''}
+
+              <div style="margin:12px 0;">
+                <div style="font-size:11.5px; font-weight:700; margin-bottom:6px;">Califica la claridad de este módulo:</div>
+                <div style="display:flex; justify-content:center; gap:6px;">
+                  ${[1,2,3,4,5].map(st => `
+                    <button class="btn btn-ghost btn-sm" style="color:${st <= ls.stars ? 'var(--warn)' : 'var(--muted)'}; font-size:15px;" onclick="app.rateModule(${st})">★</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+                ${passed && nextLvl ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${nextLvl.id}')">Subir a Nivel ${nextLvl.num} · ${nextLvl.label} →</button>` : ''}
+                ${passed ? `<button class="btn btn-ghost btn-block" onclick="app.shareAchievementPost('${esc(m.code)}', '${esc(m.title)} (${esc(lvl.label)})', ${pct})">Compartir Logro en @Red</button>` : ''}
+                ${!passed && !freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}')">Presentar Siguiente Forma (${EXAM_FORMS[Math.min(3, freshCycle.length)]}) →</button>` : ''}
+                ${!passed && freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}')">Entrar a Recuperación con Kōra ✦</button>` : ''}
+                <button class="btn btn-ghost btn-block btn-sm" onclick="app.openBugReportModal('${esc(m.code)}')">Reportar error o mejora pedagógica</button>
+                <button class="btn btn-ghost btn-block btn-sm" onclick="app.clearExamTimer(); app.subview='${ls.isSpacedReview ? '' : 'branch'}'; app.render();">Volver al listado</button>
+              </div>
+            </div>
+          `;
+        }
+
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.clearExamTimer(); window.speechSynthesis && window.speechSynthesis.cancel(); app.subview='${ls.isSpacedReview ? '' : 'branch'}'; app.render();">← Salir</button>
+            ${formDotsHtml}
+            <button class="btn ${this.state.settings.focusMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.toggleFocusMode()">${this.state.settings.focusMode ? 'Foco ON' : 'Foco'}</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="color:${m.color};">${getFieldIconSvg(m.area)}</span>
+            <div style="min-width:0;">
+              <div style="font-size:14.5px; font-weight:900; line-height:1.25;">${esc(m.code)} · ${esc(m.title)}</div>
+              <div style="font-size:10.5px; color:${lvl.color}; font-weight:800;">Nivel ${lvl.num} · ${esc(lvl.label)} (${esc(lvl.eq)})</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-bottom:12px;">
+            ${phaseLabels.map((lbl, i) => `
+              <div style="padding:6px 4px; border-radius:8px; text-align:center; font-size:10px; font-weight:800; background:${i <= activeIdx ? 'var(--accent)' : 'var(--surface-2)'}; color:${i <= activeIdx ? '#fff' : 'var(--muted)'};">${lbl}</div>
+            `).join('')}
+          </div>
+
+          ${bodyHtml}
+        `;
       },
 
       startSpacedReview() {
@@ -3655,184 +5212,6 @@
         this.render();
       },
 
-      renderLessonPlayer(vp) {
-        const m = this.activeModule;
-        const ls = this.lessonState;
-        const paceNote = this.state.learning.pace === 'guiada'
-          ? 'Ruta Guiada: Lee con calma el esquema y escucha el audio antes de responder.'
-          : (this.state.learning.pace === 'intensiva'
-            ? 'Ruta Intensiva: Ve directo a los Puntos Críticos y demuestra dominio.'
-            : 'Ruta Estándar: Equilibrio entre núcleo evaluable y aplicación 2026.');
-
-        const phaseLabels = ['1. Diagnóstico', '2. Síntesis + 2026', '3-4. Práctica + Kōra', '5. Auditoría'];
-        const activeIdx = ls.phase === 1 ? 0 : (ls.phase === 2 ? 1 : (ls.phase <= 4 ? 2 : 3));
-
-        let bodyHtml = '';
-
-        // FASE 1: DIAGNÓSTICO RÁPIDO EN FRÍO
-        if (ls.phase === 1) {
-          const pq = m.preQ;
-          bodyHtml = `
-            <div class="card">
-              <span class="chip">Fase 1 · Diagnóstico Rápido en Frío</span>
-              <h4 style="margin:8px 0 6px;">Antes de leer la teoría, pon a prueba tu criterio:</h4>
-              <p style="font-size:13.5px; font-weight:700; line-height:1.45;">${esc(pq.q)}</p>
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
-                ${pq.opts.map((opt, idx) => `
-                  <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35;" onclick="app.answerPreTest(${idx})">
-                    <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(opt)}
-                  </button>
-                `).join('')}
-              </div>
-              ${ls.preAnswered ? `
-                <div class="card" style="margin-top:12px; background:var(--surface-2); border-color:${ls.preCorrect ? 'var(--ok)' : 'var(--warn)'};">
-                  <div style="font-weight:800; font-size:12.5px; color:${ls.preCorrect ? 'var(--ok)' : 'var(--warn)'};">
-                    ${ls.preCorrect ? '¡Buen criterio inicial!' : 'Punto detectado para reforzar:'}
-                  </div>
-                  <p style="font-size:12px; margin:4px 0 10px;">${esc(pq.exp)}</p>
-                  <button class="btn btn-primary btn-block" onclick="app.lessonState.phase=2; app.render();">Ir a Fase 2 · Síntesis y Puente 2026 →</button>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }
-
-        // FASE 2: SÍNTESIS ESTRUCTURADA + ESQUEMA + TTS + PUENTE 2026
-        if (ls.phase === 2) {
-          bodyHtml = `
-            <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-                <span class="chip">Fase 2 · Tesis → Fundamento → Matiz</span>
-                <div style="display:flex; gap:6px;">
-                  <button class="btn btn-primary btn-sm" onclick="app.speakLessonTheory(1.0)">Escuchar teoría</button>
-                  <button class="btn btn-ghost btn-sm" onclick="app.speakLessonTheory(1.3)">1.3x</button>
-                </div>
-              </div>
-              <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">${esc(paceNote)}</div>
-
-              <div class="card" style="background:rgba(239,68,68,0.08); border-color:rgba(239,68,68,0.3); padding:11px;">
-                <div style="font-size:11px; font-weight:900; color:var(--danger); text-transform:uppercase;">Mapa de Puntos Críticos (Donde más fallan)</div>
-                <div style="font-size:12.5px; line-height:1.45; margin-top:4px;">${esc(m.critical)}</div>
-              </div>
-
-              <table class="ped-table">
-                <thead>
-                  <tr>
-                    <th style="width:50%;">Capa A · Núcleo Evaluable Oficial</th>
-                    <th style="width:50%;">Capa B · Puente Mundo Real 2026</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>${esc(m.official)}</td>
-                    <td>${esc(m.bridge2026)}</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div class="card" style="background:var(--accent-soft); border-color:var(--border-strong); padding:11px; margin-top:8px;">
-                <div style="font-size:11px; font-weight:900; color:var(--accent);">¿SABÍAS QUE? · ANCLA NEUROCOGNITIVA</div>
-                <div style="font-size:12.5px; line-height:1.45; margin-top:3px;">${esc(m.sabias)}</div>
-              </div>
-
-              <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.lessonState.phase=3; app.render();">Iniciar Fase 3 · Práctica de Recuperación Activa →</button>
-            </div>
-          `;
-        }
-
-        // FASE 3 Y 4: PRÁCTICA ACTIVE RECALL + RETROALIMENTACIÓN TÉCNICO-LÓGICA DE KŌRA
-        if (ls.phase === 3) {
-          const qObj = m.quiz[ls.qIndex];
-          const totalQ = m.quiz.length;
-          bodyHtml = `
-            <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span class="chip">Fase 3 · Reactivo ${ls.qIndex + 1} de ${totalQ}</span>
-                <span style="font-size:11.5px; font-weight:800; color:var(--ok);">Aciertos: ${ls.correctCount}/${totalQ}</span>
-              </div>
-              <p style="font-size:14px; font-weight:800; line-height:1.45;">${esc(qObj.q)}</p>
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
-                ${qObj.opts.map((opt, idx) => {
-                  let styleExtra = '';
-                  if (ls.showFeedback) {
-                    if (idx === qObj.ans) styleExtra = 'border-color:var(--ok); background:rgba(16,185,129,0.16);';
-                    else if (idx === ls.selectedOpt) styleExtra = 'border-color:var(--danger); background:rgba(239,68,68,0.16);';
-                  }
-                  return `
-                    <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35; ${styleExtra}" ${ls.showFeedback ? 'disabled' : ''} onclick="app.submitQuizAnswer(${idx})">
-                      <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(opt)}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-
-              ${ls.showFeedback ? `
-                <div class="card" style="margin-top:12px; background:var(--surface-2); border-color:${ls.selectedOpt === qObj.ans ? 'var(--ok)' : 'var(--warn)'};">
-                  <div style="font-size:11px; font-weight:900; color:var(--accent);">FASE 4 · ANÁLISIS TÉCNICO-LÓGICO DE KŌRA</div>
-                  <p style="font-size:12.5px; line-height:1.45; margin:5px 0 10px;">${esc(this.formatKoraFeedback(ls.selectedOpt === qObj.ans, qObj.exp))}</p>
-                  <button class="btn btn-primary btn-block" onclick="app.nextQuizQuestion()">
-                    ${ls.qIndex + 1 < totalQ ? 'Siguiente Reactivo →' : 'Ir a Fase 5 · Auditoría de Dominio →'}
-                  </button>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }
-
-        // FASE 5: CIERRE Y AUDITORÍA DE DOMINIO (>=80% REQUERIDO)
-        if (ls.phase === 5) {
-          const totalQ = m.quiz.length;
-          const pct = Math.round((ls.correctCount / totalQ) * 100);
-          const passed = pct >= 80;
-          const xpEarned = passed ? (this.activeLevel === 'alto' ? 90 : (this.activeLevel === 'intermedio' ? 65 : 45)) : 10;
-          const coinsEarned = passed ? (this.activeLevel === 'alto' ? 45 : (this.activeLevel === 'intermedio' ? 30 : 20)) : 0;
-
-          bodyHtml = `
-            <div class="card" style="text-align:center;">
-              <span class="chip" style="background:${passed ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)'}; color:${passed ? 'var(--ok)' : 'var(--danger)'};">
-                ${passed ? 'DOMINIO ACREDITADO ✓' : 'UMBRAL NO ALCANZADO (<80 %)'}
-              </span>
-              <h2 style="margin:10px 0 4px; font-size:28px; font-weight:900;">${pct} %</h2>
-              <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
-                ${passed
-                  ? `Has ganado <strong>+${xpEarned} XP</strong> y <strong>+${coinsEarned} monedas ◈</strong>.`
-                  : 'Se requiere al menos 80 % de precisión para acreditar el módulo y liberar recompensas.'}
-              </div>
-
-              <div style="margin:12px 0;">
-                <div style="font-size:11.5px; font-weight:700; margin-bottom:6px;">Califica la claridad de este módulo:</div>
-                <div style="display:flex; justify-content:center; gap:6px;">
-                  ${[1,2,3,4,5].map(st => `
-                    <button class="btn btn-ghost btn-sm" style="color:${st <= ls.stars ? 'var(--warn)' : 'var(--muted)'}; font-size:15px;" onclick="app.rateModule(${st})">★</button>
-                  `).join('')}
-                </div>
-              </div>
-
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
-                ${passed ? `<button class="btn btn-primary btn-block" onclick="app.shareAchievementPost('${esc(m.code)}', '${esc(m.title)}', ${pct})">Compartir Logro en @Red</button>` : `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}')">Reintentar Evaluación</button>`}
-                <button class="btn btn-ghost btn-block btn-sm" onclick="app.openBugReportModal('${esc(m.code)}')">Reportar error o mejora pedagógica</button>
-                <button class="btn btn-ghost btn-block btn-sm" onclick="app.subview='${ls.isSpacedReview ? '' : 'branch'}'; app.render();">Volver al listado</button>
-              </div>
-            </div>
-          `;
-        }
-
-        vp.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <button class="btn btn-ghost btn-sm" onclick="window.speechSynthesis && window.speechSynthesis.cancel(); app.subview='${ls.isSpacedReview ? '' : 'branch'}'; app.render();">← Salir</button>
-            <span style="font-size:11.5px; font-weight:800; color:var(--accent);">${esc(m.code)} · ${this.activeLevel.toUpperCase()}</span>
-          </div>
-          <div style="font-size:15px; font-weight:900; margin-bottom:8px;">${esc(m.title)}</div>
-
-          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-bottom:12px;">
-            ${phaseLabels.map((lbl, i) => `
-              <div style="padding:6px 4px; border-radius:8px; text-align:center; font-size:10px; font-weight:800; background:${i <= activeIdx ? 'var(--accent)' : 'var(--surface-2)'}; color:${i <= activeIdx ? '#fff' : 'var(--muted)'};">${lbl}</div>
-            `).join('')}
-          </div>
-
-          ${bodyHtml}
-        `;
-      },
 
       answerPreTest(idx) {
         const ls = this.lessonState;
@@ -3855,34 +5234,6 @@
         }
       },
 
-      submitQuizAnswer(idx) {
-        const ls = this.lessonState;
-        const qObj = this.activeModule.quiz[ls.qIndex];
-        ls.selectedOpt = idx;
-        ls.showFeedback = true;
-        const ok = idx === qObj.ans;
-
-        if (ok) {
-          ls.correctCount++;
-          ls.streakErrors = 0;
-          this.playTone('success');
-          if (ls.isSpacedReview) {
-            this.state.learning.spacedQueue = this.state.learning.spacedQueue.filter(item => item.qObj.q !== qObj.q);
-            this.saveState();
-          }
-        } else {
-          ls.streakErrors++;
-          this.playTone('error');
-          if (!this.state.learning.spacedQueue.some(item => item.qObj.q === qObj.q)) {
-            this.state.learning.spacedQueue.push({ modCode: this.activeModule.code, qObj });
-            this.saveState();
-          }
-          if (ls.streakErrors >= 2) {
-            this.triggerTccPauseModal();
-          }
-        }
-        this.render();
-      },
 
       triggerTccPauseModal() {
         this.openModal(`
@@ -3899,32 +5250,6 @@
         `);
       },
 
-      nextQuizQuestion() {
-        const ls = this.lessonState;
-        if (ls.qIndex + 1 < this.activeModule.quiz.length) {
-          ls.qIndex++;
-          ls.selectedOpt = null;
-          ls.showFeedback = false;
-          this.render();
-          return;
-        }
-        // Finalizar y acreditar si >= 80%
-        ls.phase = 5;
-        const pct = Math.round((ls.correctCount / this.activeModule.quiz.length) * 100);
-        if (pct >= 80 && !ls.isSpacedReview) {
-          const key = `${this.activeModule.code}_${this.activeLevel}`;
-          const firstTime = !this.state.learning.completedModules[key];
-          const xpEarned = this.activeLevel === 'alto' ? 90 : (this.activeLevel === 'intermedio' ? 65 : 45);
-          const coinsEarned = this.activeLevel === 'alto' ? 45 : (this.activeLevel === 'intermedio' ? 30 : 20);
-          this.state.learning.completedModules[key] = { score: pct, stars: 5, ts: Date.now() };
-          if (firstTime) {
-            this.state.economy.xp += xpEarned;
-            this.state.economy.coins += coinsEarned;
-          }
-          this.saveState();
-        }
-        this.render();
-      },
 
       rateModule(stars) {
         this.lessonState.stars = stars;
@@ -6881,6 +8206,24 @@
                 ${this.sIco(`<path d="M12 2c2 3 5 5 5 9a5 5 0 1 1-10 0c0-2 1-4 3-5.5.2 1.5 1.3 2.5 2 2.5.8 0 1.2-1 0-6z"/>`)}
                 <div class="set-meta"><div class="set-title">Contador de Racha Diaria</div><div class="set-sub">Muestra tus días consecutivos de estudio</div></div>
                 <button class="pill-switch ${s.showStreak ? 'on' : ''}" onclick="app.state.settings.showStreak=!app.state.settings.showStreak; app.saveState(); app.render();"></button>
+              </div>
+              <div class="settings-row settings-row-tap" onclick="app.openLearningProfileModal()">
+                ${this.sIco(`<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>`)}
+                <div class="set-meta">
+                  <div class="set-title">Perfil de Edad Neuro-Andragógico (+18 a 80)</div>
+                  <div class="set-sub">Actual: ${esc((AGE_PROFILES[this.state.learning.ageProfile || '26-40'] || AGE_PROFILES['26-40']).label)} · Toca para calibrar</div>
+                </div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
+              <div class="settings-row">
+                ${this.sIco(`<path d="M2 8l10-5 10 5-10 5-10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>`)}
+                <div class="set-meta"><div class="set-title">Panel Docente (+18 · 4 Grados)</div><div class="set-sub">Guiones para enseñar Primaria, Secundaria, Prepa y Licenciatura</div></div>
+                <button class="pill-switch ${this.state.learning.teacherMode ? 'on' : ''}" onclick="app.toggleTeacherMode()"></button>
+              </div>
+              <div class="settings-row">
+                ${this.sIco(`<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>`)}
+                <div class="set-meta"><div class="set-title">Modo Foco Inmersivo en Lecciones</div><div class="set-sub">Despeja la interfaz al estudiar o presentar examen</div></div>
+                <button class="pill-switch ${s.focusMode ? 'on' : ''}" onclick="app.toggleFocusMode()"></button>
               </div>
             </div>
           `;

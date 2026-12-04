@@ -1,4 +1,4 @@
-const CACHE_NAME = 'losenos-r8-5-twa-v5.2.5';
+const CACHE_NAME = 'losenos-r8-6-twa-v5.2.6';
 const CORE_ASSETS = [
   './',
   './index.html',
