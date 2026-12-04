@@ -1,63 +1,81 @@
-const CACHE_NAME = 'maroh-resen-r7-v5.1.0';
+const CACHE_NAME = 'losenos-r8-0-twa-v5.2.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './version.json',
+  './privacidad.html',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-192-maskable.png',
+  './icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
 
-  if (url.pathname.endsWith('version.json')) {
+  const url = new URL(req.url);
+  // Jamás interceptar peticiones externas (Firebase Auth, Firestore, Google, Gemini API)
+  if (url.origin !== self.location.origin) return;
+
+  // Sonda anti-caché (?t=TIMESTAMP) siempre directo a red sin cachear
+  if (url.searchParams.has('t')) {
     event.respondWith(
-      fetch(req, { cache: 'no-store' }).catch(() => caches.match(req))
+      fetch(req, { cache: 'no-store' }).catch(() => caches.match(url.pathname))
     );
     return;
   }
 
-  if (req.mode === 'navigate' || url.pathname.endsWith('index.html')) {
+  // Network-First para núcleo HTML y metadatos JSON
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
     );
     return;
   }
 
+  // Stale-While-Revalidate para estáticos locales (íconos)
   event.respondWith(
     caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && url.origin === location.origin) {
+      const net = fetch(req).then((res) => {
+        if (res && res.status === 200) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }
         return res;
       }).catch(() => cached);
+      return cached || net;
     })
   );
 });

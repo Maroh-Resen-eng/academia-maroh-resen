@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1224" id="meta-theme-color" />
+  <meta name="theme-color" content="#eef3fb" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Academia Maroh Rēsen · LösenOS 1.0</title>
+  <title>Academia Maroh Rēsen · LösenOS 2.0</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -54,107 +54,199 @@
 
     body.dark.amoled {
       --bg: #000000;
-      --bg-grad: radial-gradient(circle at 25% 15%, #070d1f 0%, #000000 65%, #000000 100%);
+      --bg-grad: radial-gradient(circle at 25% 15%, #060b16 0%, #000000 65%, #000000 100%);
       --surface: rgba(8, 12, 22, 0.88);
       --surface-solid: #050811;
       --surface-2: rgba(16, 23, 38, 0.92);
     }
 
-    /* ESTILO 4: NOKIA SYMBIAN BELLE (ORGÁNICO + METÁLICO CLÁSICO) */
-    body.style-symbian {
-      --radius: 18px;
-      --radius-sm: 12px;
-      --accent: #0284c7;
-      --accent-2: #10b981;
-    }
-    body.style-symbian .card,
-    body.style-symbian .top-bar,
-    body.style-symbian .bottom-dock {
-      border: 1px solid rgba(2, 132, 199, 0.35);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 18px rgba(2, 132, 199, 0.14);
-    }
-    body.style-symbian .ico-wrap {
-      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.35), rgba(16, 185, 129, 0.2));
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      border-radius: 50%;
-    }
-
-    /* ESTILO 1: LIQUID GLASS (PREDETERMINADO) */
-    body.style-glass {
+    /* SKIN 1: LÖSEN CRISTAL (PREDETERMINADO) */
+    body.style-cristal {
       --radius: 22px;
       --radius-sm: 14px;
     }
-    body.style-glass .card,
-    body.style-glass .top-bar,
-    body.style-glass .bottom-dock,
-    body.style-glass .modal-sheet {
+    body.style-cristal .card,
+    body.style-cristal .top-bar,
+    body.style-cristal .bottom-dock,
+    body.style-cristal .modal-sheet {
       backdrop-filter: blur(18px) saturate(165%);
       -webkit-backdrop-filter: blur(18px) saturate(165%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--shadow);
     }
-    body.dark.style-glass .card,
-    body.dark.style-glass .top-bar,
-    body.dark.style-glass .bottom-dock,
-    body.dark.style-glass .modal-sheet {
+    body.dark.style-cristal .card,
+    body.dark.style-cristal .top-bar,
+    body.dark.style-cristal .bottom-dock,
+    body.dark.style-cristal .modal-sheet {
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--shadow);
     }
-    body.style-glass .ico-wrap {
+    body.style-cristal .ico-wrap {
       background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.14));
       border: 1px solid rgba(255, 255, 255, 0.45);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(37, 99, 235, 0.16);
       border-radius: 15px;
     }
 
-    /* ESTILO 2: GAMING PRO (HUD NEÓN MULTICOLOR) */
-    body.style-gaming {
+    /* SKIN 2: NÚCLEO ORGÁNICO (FLUJO CIRCULAR SUAVE) */
+    body.style-organico {
+      --radius: 26px;
+      --radius-sm: 18px;
+      --accent: #0284c7;
+      --accent-2: #10b981;
+    }
+    body.style-organico .card,
+    body.style-organico .top-bar,
+    body.style-organico .bottom-dock {
+      border: 1px solid rgba(2, 132, 199, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 22px rgba(2, 132, 199, 0.12);
+    }
+    body.style-organico .ico-wrap {
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.34), rgba(16, 185, 129, 0.18));
+      border: 1.5px solid rgba(56, 189, 248, 0.52);
+      border-radius: 50%;
+    }
+
+    /* SKIN 3: HUD TÁCTICO (ALTO CONTRASTE NEÓN) */
+    body.style-hud {
       --radius: 14px;
       --radius-sm: 10px;
-      --accent: #00f5d4;
+      --accent: #06b6d4;
       --accent-2: #a855f7;
     }
-    body.style-gaming .card {
-      border: 1px solid rgba(0, 245, 212, 0.38);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.16), inset 0 0 12px rgba(0, 245, 212, 0.06);
+    body.dark.style-hud {
+      --accent: #00f5d4;
+    }
+    body.style-hud .card {
+      border: 1px solid rgba(6, 182, 212, 0.42);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.16), inset 0 0 12px rgba(6, 182, 212, 0.06);
       clip-path: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px));
     }
-    body.style-gaming .ico-wrap {
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(168, 85, 247, 0.28), rgba(244, 63, 94, 0.2));
-      border: 1px solid #00f5d4;
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+    body.style-hud .ico-wrap {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(168, 85, 247, 0.28), rgba(244, 63, 94, 0.18));
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.32);
       border-radius: 10px;
-      animation: gamingPulse 2.8s ease-in-out infinite;
+      animation: hudPulse 2.8s ease-in-out infinite;
     }
-    body.style-gaming .dock-btn.active .ico-wrap {
-      animation: gamingSpinGlow 3.5s linear infinite;
+    body.style-hud .dock-btn.active .ico-wrap {
+      animation: hudSpinGlow 3.5s linear infinite;
     }
-    @keyframes gamingPulse {
-      0%, 100% { box-shadow: 0 0 8px rgba(0, 245, 212, 0.3); }
-      50% { box-shadow: 0 0 16px rgba(168, 85, 247, 0.55); }
+    @keyframes hudPulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(6, 182, 212, 0.28); }
+      50% { box-shadow: 0 0 16px rgba(168, 85, 247, 0.5); }
     }
-    @keyframes gamingSpinGlow {
-      0%, 100% { transform: scale(1.04); filter: drop-shadow(0 0 6px #00f5d4); }
+    @keyframes hudSpinGlow {
+      0%, 100% { transform: scale(1.04); filter: drop-shadow(0 0 6px var(--accent)); }
       50% { transform: scale(1.1); filter: drop-shadow(0 0 10px #f43f5e); }
     }
 
-    /* ESTILO 3: PROFESIONAL · ESTILO WINDOWS (FLUENT / METRO RECTO) */
-    body.style-windows {
-      --radius: 6px;
+    /* SKIN 4: RETÍCULA EJECUTIVA (PANELES RECTOS DE ALTA DENSIDAD) */
+    body.style-reticula {
+      --radius: 7px;
       --radius-sm: 4px;
       --trans: 0.14s ease-out;
     }
-    body.style-windows .card,
-    body.style-windows .top-bar,
-    body.style-windows .bottom-dock,
-    body.style-windows .modal-sheet {
+    body.style-reticula .card,
+    body.style-reticula .top-bar,
+    body.style-reticula .bottom-dock,
+    body.style-reticula .modal-sheet {
       background: var(--surface-solid);
       border: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    body.style-windows .ico-wrap {
+    body.style-reticula .ico-wrap {
       background: linear-gradient(180deg, rgba(37, 99, 235, 0.14), rgba(37, 99, 235, 0.06));
       border: 1px solid rgba(37, 99, 235, 0.32);
       border-radius: 5px;
       box-shadow: none;
+    }
+
+    /* ERGONOMÍA TECLADO MÓVIL TWA */
+    body.kbd-open .bottom-dock,
+    body.kbd-open #resen-orb {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 140%);
+    }
+    body.kbd-open #resen-orb { transform: translateX(120px); }
+
+    /* DOBLE ANILLO ORBITAL AVATAR */
+    .orbit-avatar-wrap {
+      position: relative; width: 88px; height: 88px; display: grid; place-items: center;
+    }
+    .orbit-ring-a {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px dashed var(--accent); opacity: 0.72;
+      animation: orbitSpin 12s linear infinite;
+    }
+    .orbit-ring-b {
+      position: absolute; inset: 6px; border-radius: 50%;
+      border: 2px solid transparent; border-top-color: var(--accent-2); border-right-color: var(--accent);
+      animation: orbitSpin 7s linear infinite reverse;
+    }
+
+    /* CONSTELACIONES SVG TRANSPARENTES */
+    .constellation-stage {
+      width: 100%; height: 112px; background: transparent;
+      display: grid; place-items: center; margin: 6px 0;
+    }
+    .constellation-beam {
+      stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round;
+      stroke-dasharray: 260; stroke-dashoffset: 260;
+      animation: beamSweep 3.4s ease-in-out infinite;
+    }
+    @keyframes beamSweep {
+      0% { stroke-dashoffset: 260; opacity: 0.3; }
+      70% { stroke-dashoffset: 0; opacity: 1; }
+      90% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -260; opacity: 0.2; }
+    }
+
+    /* HÁBITAT KŌRA · HUEVO ASTRAL CON NEBULOSA MULTICOLOR */
+    .kora-astral-card {
+      position: relative; overflow: hidden; border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px; color: #f8fafc;
+      background: linear-gradient(145deg, #0f172a, #1e1b4b);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+    .kora-nebula {
+      position: absolute; inset: -30%; pointer-events: none;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(56, 189, 248, 0.42), transparent 48%),
+        radial-gradient(circle at 75% 35%, rgba(168, 85, 247, 0.38), transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.34), transparent 52%);
+      filter: blur(18px);
+      animation: nebulaFloat 12s ease-in-out infinite alternate;
+    }
+    @keyframes nebulaFloat {
+      0% { transform: translate(-4%, -3%) rotate(0deg) scale(1); }
+      100% { transform: translate(5%, 4%) rotate(12deg) scale(1.08); }
+    }
+    .egg-orb-btn {
+      width: 72px; height: 88px; border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
+      transition: transform 0.16s ease;
+    }
+    .egg-orb-btn:active { transform: scale(0.92) rotate(-3deg); }
+    .egg-perla { background: linear-gradient(160deg, #ffffff, #cbd5e1); color: #0f172a; }
+    .egg-cielo { background: linear-gradient(160deg, #bae6fd, #0284c7); color: #ffffff; }
+    .egg-lavanda { background: linear-gradient(160deg, #ede9fe, #7c3aed); color: #ffffff; }
+    .egg-oro { background: linear-gradient(160deg, #fef08a, #d97706); color: #0f172a; }
+    .egg-obsidiana { background: linear-gradient(160deg, #334155, #020617); color: #38bdf8; }
+
+    /* BARRA SEGMENTADA DE ALMACENAMIENTO */
+    .seg-bar {
+      display: flex; width: 100%; height: 10px; border-radius: 999px;
+      overflow: hidden; background: var(--surface-2); border: 1px solid var(--border);
+      margin: 8px 0;
+    }
+    /* MINI CHASIS LIVE PREVIEW */
+    .live-preview-box {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 12px; margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
     }
 
     /* REGLA CRÍTICA: NUNCA filter/transform/backdrop-filter en body o .app-shell */
@@ -579,7 +671,7 @@
     }
   </style>
 </head>
-<body class="style-glass">
+<body class="style-cristal">
   <canvas id="cyber-bg-canvas"></canvas>
 
   <!-- TOAST NO BLOQUEANTE -->
@@ -632,7 +724,7 @@
       </svg>
     </div>
     <div style="margin-top:22px; text-align:center; padding:0 24px;">
-      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#38bdf8; font-weight:800;">LösenOS 1.0 · Salto Dimensional</div>
+      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#38bdf8; font-weight:800;">LösenOS 2.0 · Salto Dimensional</div>
       <h2 id="portal-welcome-text" style="margin:8px 0 4px; font-size:24px; font-weight:900; background:linear-gradient(135deg,#fff,#93c5fd); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Bienvenido</h2>
       <div style="font-size:12.5px; color:#94a3b8;">Academia Maroh Rēsen · Entorno Cognitivo +18</div>
     </div>
@@ -646,7 +738,7 @@
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       </div>
       <h3 style="margin:0 0 6px;">Bóveda Protegida por PIN</h3>
-      <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">Ingresa tu PIN de 4 dígitos para desbloquear LösenOS 1.0.</p>
+      <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">Ingresa tu PIN de 4 dígitos para desbloquear LösenOS 2.0.</p>
       <input id="pin-unlock-input" type="password" inputmode="numeric" maxlength="4" class="input" style="text-align:center; font-size:22px; letter-spacing:0.4em; font-weight:800; margin-bottom:12px;" placeholder="••••" />
       <button class="btn btn-primary btn-block" onclick="app.verifyPinGate()">Desbloquear</button>
       <div id="pin-gate-err" style="color:var(--danger); font-size:12px; margin-top:8px; min-height:16px;"></div>
@@ -661,7 +753,7 @@
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><polygon points="12 5 13.8 10.2 19 12 13.8 13.8 12 19 10.2 13.8 5 12 10.2 10.2" fill="#fff"/></svg>
         </div>
         <h2 style="margin:0; font-size:20px; font-weight:900;">Academia Maroh Rēsen</h2>
-        <div style="font-size:12px; color:var(--muted);">Acceso Verificado +18 · Control Adulto · LösenOS 1.0</div>
+        <div style="font-size:12px; color:var(--muted);">Acceso Verificado +18 · Control Adulto · LösenOS 2.0</div>
       </div>
 
       <!-- AVISO DE REPARACIÓN / MIGRACIÓN DE CUENTA LOCAL ANTIGUA -->
@@ -849,7 +941,7 @@
         <div style="min-width:0;">
           <div class="brand-title">Academia Maroh Rēsen</div>
           <div class="brand-sub">
-            <span>LösenOS 1.0</span>
+            <span>LösenOS 2.0</span>
             <span class="hz-pill" id="top-hz-badge">120 HZ</span>
             <span id="top-coins-pill" style="font-weight:800; color:var(--warn);">0 ◈</span>
           </div>
@@ -928,6 +1020,11 @@
       db: null,
       user: null,
       config: FIREBASE_CONFIG,
+      _unsubConns: null,
+      _unsubChats: null,
+      _unsubPosts: null,
+      _unsubRoom: null,
+
       async init() {
         try {
           const [{ initializeApp }, authMod, fsMod] = await Promise.all([
@@ -938,6 +1035,8 @@
           const fbApp = initializeApp(FIREBASE_CONFIG);
           const auth = authMod.getAuth(fbApp);
           const db = fsMod.getFirestore(fbApp);
+          await authMod.setPersistence(auth, authMod.browserLocalPersistence).catch(() => {});
+
           this.auth = auth;
           this.db = db;
           this.authMod = authMod;
@@ -945,13 +1044,25 @@
           this.ready = true;
           this.online = true;
 
-          // Resolver resultado si regresó de signInWithRedirect en TWA
-          authMod.getRedirectResult(auth).catch(() => {});
+          // Resolver retorno de signInWithRedirect en Android TWA
+          authMod.getRedirectResult(auth)
+            .then((res) => {
+              if (res && res.user && window.app && window.app.onFirebaseAuthChanged) {
+                window.app.onFirebaseAuthChanged(res.user, true);
+              }
+            })
+            .catch(() => {});
 
           authMod.onAuthStateChanged(auth, async (fbUser) => {
             this.user = fbUser || null;
-            if (window.app && window.app.onFirebaseAuthChanged) {
-              window.app.onFirebaseAuthChanged(fbUser);
+            if (fbUser) {
+              if (window.app && window.app.onFirebaseAuthChanged) {
+                const gateOpen = document.getElementById('auth-gate') && !document.getElementById('auth-gate').classList.contains('hidden');
+                window.app.onFirebaseAuthChanged(fbUser, gateOpen);
+              }
+              this.startCoreListeners(fbUser.uid);
+            } else {
+              this.stopAllListeners();
             }
           });
         } catch (err) {
@@ -959,15 +1070,219 @@
           this.online = false;
         }
       },
+
+      stopAllListeners() {
+        [this._unsubConns, this._unsubChats, this._unsubPosts, this._unsubRoom].forEach((u) => {
+          if (typeof u === 'function') try { u(); } catch (_) {}
+        });
+        this._unsubConns = this._unsubChats = this._unsubPosts = this._unsubRoom = null;
+      },
+
+      stopFeedListener() {
+        if (typeof this._unsubPosts === 'function') {
+          try { this._unsubPosts(); } catch (_) {}
+          this._unsubPosts = null;
+        }
+      },
+
+      stopRoomListener() {
+        if (typeof this._unsubRoom === 'function') {
+          try { this._unsubRoom(); } catch (_) {}
+          this._unsubRoom = null;
+        }
+      },
+
+      startCoreListeners(uid) {
+        if (!this.ready || !uid) return;
+        this.stopAllListeners();
+        const { collection, query, where, limit, onSnapshot } = this.fsMod;
+
+        // 1. Solicitudes y amistades (bajo consumo: solo docs donde participa uid)
+        try {
+          const qConn = query(collection(this.db, 'connections'), where('participants', 'array-contains', uid), limit(60));
+          this._unsubConns = onSnapshot(qConn, (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            if (window.app && window.app.onCloudConnections) window.app.onCloudConnections(list);
+          }, () => {});
+        } catch (_) {}
+
+        // 2. Chats activos del usuario (para alertas heads-up en tiempo real)
+        try {
+          const qChats = query(collection(this.db, 'chats'), where('participants', 'array-contains', uid), limit(30));
+          this._unsubChats = onSnapshot(qChats, (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            if (window.app && window.app.onCloudChatsMeta) window.app.onCloudChatsMeta(list);
+          }, () => {});
+        } catch (_) {}
+
+        // 3. Carga inicial del directorio de usuarios (paginada, sin listener permanente)
+        this.fetchDirectory();
+      },
+
+      async fetchDirectory() {
+        if (!this.ready || !this.user) return;
+        try {
+          const { collection, query, limit, getDocs } = this.fsMod;
+          const snap = await getDocs(query(collection(this.db, 'users'), limit(60)));
+          const map = {};
+          snap.forEach((d) => {
+            const data = d.data() || {};
+            map[d.id] = { uid: d.id, ...data };
+          });
+          if (window.app && window.app.onCloudDirectory) window.app.onCloudDirectory(map);
+        } catch (_) {}
+      },
+
+      subscribeFeed() {
+        if (!this.ready || !this.user || this._unsubPosts) return;
+        try {
+          const { collection, query, orderBy, limit, onSnapshot } = this.fsMod;
+          const qPosts = query(collection(this.db, 'posts'), orderBy('ts', 'desc'), limit(20));
+          this._unsubPosts = onSnapshot(qPosts, (snap) => {
+            const posts = [];
+            snap.forEach((d) => posts.push({ id: d.id, ...d.data() }));
+            if (window.app && window.app.onCloudPosts) window.app.onCloudPosts(posts);
+          }, () => {});
+        } catch (_) {}
+      },
+
+      async fetchPostInteractions(postId) {
+        if (!this.ready || !this.user) return null;
+        try {
+          const { collection, query, orderBy, limit, getDocs } = this.fsMod;
+          const [cSnap, rSnap] = await Promise.all([
+            getDocs(query(collection(this.db, 'posts', postId, 'comments'), orderBy('ts', 'asc'), limit(30))),
+            getDocs(query(collection(this.db, 'posts', postId, 'reactions'), limit(100)))
+          ]);
+          const comments = [];
+          cSnap.forEach((d) => comments.push({ id: d.id, ...d.data() }));
+          const reactions = { pulso: 0, dopamina: 0, neurona: 0, fuego: 0, escudo: 0 };
+          let myReaction = null;
+          rSnap.forEach((d) => {
+            const t = d.data() && d.data().type;
+            if (t && reactions[t] !== undefined) reactions[t]++;
+            if (d.id === this.user.uid) myReaction = t || null;
+          });
+          return { comments, reactions, userReaction: myReaction };
+        } catch (_) { return null; }
+      },
+
+      async addPostComment(postId, commentObj) {
+        if (!this.ready || !this.user) return;
+        try {
+          const ref = this.fsMod.doc(this.db, 'posts', postId, 'comments', commentObj.id);
+          await this.fsMod.setDoc(ref, {
+            uid: this.user.uid,
+            alias: commentObj.alias,
+            text: commentObj.text,
+            ts: commentObj.ts
+          });
+        } catch (_) {}
+      },
+
+      async setPostReaction(postId, rxKey) {
+        if (!this.ready || !this.user) return;
+        try {
+          const ref = this.fsMod.doc(this.db, 'posts', postId, 'reactions', this.user.uid);
+          if (!rxKey) {
+            await this.fsMod.deleteDoc(ref);
+          } else {
+            await this.fsMod.setDoc(ref, { type: rxKey, ts: Date.now() });
+          }
+        } catch (_) {}
+      },
+
+      chatIdFor(uidA, uidB) {
+        return [uidA, uidB].sort().join('_');
+      },
+
+      subscribeChatRoom(peerUid) {
+        this.stopRoomListener();
+        if (!this.ready || !this.user || !peerUid) return;
+        const chatId = this.chatIdFor(this.user.uid, peerUid);
+        try {
+          const { collection, query, orderBy, limit, onSnapshot } = this.fsMod;
+          const qMsgs = query(collection(this.db, 'chats', chatId, 'messages'), orderBy('ts', 'asc'), limit(50));
+          this._unsubRoom = onSnapshot(qMsgs, (snap) => {
+            const msgs = [];
+            snap.forEach((d) => msgs.push({ id: d.id, ...d.data() }));
+            if (window.app && window.app.onCloudRoomMessages) window.app.onCloudRoomMessages(peerUid, msgs);
+          }, () => {});
+        } catch (_) {}
+      },
+
+      async sendDirectMessageCloud(peerUid, msgObj) {
+        if (!this.ready || !this.user || !peerUid) return;
+        const chatId = this.chatIdFor(this.user.uid, peerUid);
+        const participants = [this.user.uid, peerUid].sort();
+        try {
+          const chatRef = this.fsMod.doc(this.db, 'chats', chatId);
+          await this.fsMod.setDoc(chatRef, {
+            participants,
+            lastText: msgObj.text || '[Imagen]',
+            lastFrom: this.user.uid,
+            updatedAt: msgObj.ts
+          }, { merge: true });
+          const msgRef = this.fsMod.doc(this.db, 'chats', chatId, 'messages', msgObj.id);
+          await this.fsMod.setDoc(msgRef, {
+            from: this.user.uid,
+            text: msgObj.text || '',
+            image: msgObj.image || '',
+            ts: msgObj.ts
+          });
+        } catch (_) {}
+      },
+
+      async sendConnection(toUid) {
+        if (!this.ready || !this.user || !toUid) return;
+        const connId = [this.user.uid, toUid].sort().join('__');
+        try {
+          const ref = this.fsMod.doc(this.db, 'connections', connId);
+          await this.fsMod.setDoc(ref, {
+            fromUid: this.user.uid,
+            toUid,
+            participants: [this.user.uid, toUid].sort(),
+            status: 'pending',
+            ts: Date.now()
+          });
+        } catch (_) {}
+      },
+
+      async acceptConnection(fromUid) {
+        if (!this.ready || !this.user || !fromUid) return;
+        const connId = [this.user.uid, fromUid].sort().join('__');
+        try {
+          const ref = this.fsMod.doc(this.db, 'connections', connId);
+          await this.fsMod.setDoc(ref, { status: 'accepted', acceptedAt: Date.now() }, { merge: true });
+        } catch (_) {}
+      },
+
+      async removeConnection(otherUid) {
+        if (!this.ready || !this.user || !otherUid) return;
+        const connId = [this.user.uid, otherUid].sort().join('__');
+        try {
+          await this.fsMod.deleteDoc(this.fsMod.doc(this.db, 'connections', connId));
+        } catch (_) {}
+      },
+
       async signInGoogle() {
         if (!this.ready) throw new Error('Sin conexión a Firebase SDK. Usa Modo Local o revisa tu red.');
         const provider = new this.authMod.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
         try {
+          if (isStandalone) {
+            await this.authMod.signInWithRedirect(this.auth, provider);
+            return null;
+          }
           return await this.authMod.signInWithPopup(this.auth, provider);
         } catch (e) {
-          if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
-            return await this.authMod.signInWithRedirect(this.auth, provider);
+          if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/popup-closed-by-user' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+            if (e.code === 'auth/popup-closed-by-user') throw e;
+            await this.authMod.signInWithRedirect(this.auth, provider);
+            return null;
           }
           throw e;
         }
@@ -990,11 +1305,13 @@
         await this.authMod.sendPasswordResetEmail(this.auth, email);
       },
       async signOut() {
+        this.stopAllListeners();
         if (this.ready && this.auth) {
           await this.authMod.signOut(this.auth).catch(() => {});
         }
       },
       async deleteCloudAccount() {
+        this.stopAllListeners();
         if (this.ready && this.auth && this.auth.currentUser) {
           const uid = this.auth.currentUser.uid;
           try {
@@ -1014,7 +1331,22 @@
         if (!this.ready || !this.user) return;
         try {
           const ref = this.fsMod.doc(this.db, 'posts', post.id);
-          await this.fsMod.setDoc(ref, post);
+          await this.fsMod.setDoc(ref, {
+            id: post.id,
+            uid: this.user.uid,
+            name: post.name,
+            alias: post.alias,
+            tag: post.tag,
+            text: post.text,
+            image: post.image || '',
+            ts: post.ts
+          });
+        } catch (_) {}
+      },
+      async deletePostCloud(postId) {
+        if (!this.ready || !this.user) return;
+        try {
+          await this.fsMod.deleteDoc(this.fsMod.doc(this.db, 'posts', postId));
         } catch (_) {}
       },
       async sendReport(report) {
@@ -1037,10 +1369,51 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R7.0-TWA';
-    const APP_VERSION = '5.1.0';
-    const STORAGE_KEY = 'maroh_resen_r7_state';
-    const LEGACY_KEYS = ['maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
+    const APP_BUILD = 'MR26.1204.R8.0-TWA';
+    const APP_VERSION = '5.2.0';
+    const STORAGE_KEY = 'maroh_resen_r8_state';
+    const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
+
+    const ZODIAC_PATHS = {
+      Aries: [[24,80],[72,42],[132,30],[182,66]],
+      Tauro: [[32,34],[72,64],[118,60],[162,34],[94,94]],
+      'Géminis': [[44,24],[66,64],[50,96],[138,24],[158,64],[142,96],[66,64],[158,64]],
+      'Cáncer': [[34,54],[86,44],[138,68],[182,54],[86,94]],
+      Leo: [[34,88],[66,48],[108,30],[148,44],[178,78]],
+      Virgo: [[28,64],[70,38],[106,70],[148,40],[186,74]],
+      Libra: [[34,74],[86,34],[138,34],[182,74],[110,94]],
+      Escorpio: [[28,58],[74,44],[116,74],[150,46],[180,86],[196,72]],
+      Sagitario: [[38,94],[86,66],[138,38],[186,20],[162,20],[186,20],[186,46]],
+      Capricornio: [[30,44],[80,86],[136,56],[176,84],[146,98]],
+      Acuario: [[24,44],[66,34],[106,50],[146,34],[186,46],[66,80],[146,80]],
+      Piscis: [[34,30],[76,60],[116,60],[158,30],[76,90],[158,90]]
+    };
+
+    function shuffleQuestionItem(item) {
+      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      for (let i = indexed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = indexed[i];
+        indexed[i] = indexed[j];
+        indexed[j] = tmp;
+      }
+      return {
+        ...item,
+        opts: indexed.map(x => x.text),
+        ans: indexed.findIndex(x => x.isCorrect)
+      };
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
 
     /* =========================================================================
        DICCIONARIO DE ÍCONOS VECTORIALES MULTICAPA (ZERO EMOJIS SUELTOS)
@@ -1339,9 +1712,11 @@
         sabias:'Dominar estos 5 puntos críticos resuelve más del 85 % de los reactivos donde suelen fallar los sustentantes del Módulo 22.',
         preQ:{ q:'En una hoja de cálculo, ¿para qué sirve escribir $D$1 en lugar de D1 antes de arrastrar una fórmula?', opts:['Fija la fila y la columna como referencia absoluta para que no cambie al copiarla','Convierte el número en pesos mexicanos','Borra el contenido de D1'], ans:0, exp:'El signo $ ancla la celda exacta durante el autorrelleno.' },
         quiz:[
-          { q:'En un diagrama de flujo estándar, ¿qué figura geométrica representa una decisión lógica (Sí / No)?', opts:['Rombo','Óvalo','Paralelogramo'], ans:0, exp:'El rombo bifurca el flujo según se cumpla o no una condición.' },
-          { q:'¿Cuál es la diferencia exacta en presentaciones digitales entre Transición y Animación?', opts:['Transición es el efecto al cambiar entre diapositivas; Animación es el movimiento de elementos dentro de una diapositiva','Son exactamente lo mismo','La transición solo aplica a audios'], ans:0, exp:'Transición gobierna la diapositiva completa; animación gobierna objetos individuales.' },
-          { q:'Selecciona la secuencia correcta de dispositivos (Entrada → Salida → Almacenamiento no volátil):', opts:['Escáner → Monitor → Unidad SSD','Monitor → Teclado → Memoria RAM','Impresora → Micrófono → Procesador'], ans:0, exp:'El escáner captura datos (entrada), el monitor los muestra (salida) y el SSD los conserva sin energía (no volátil).' }
+          { q:'En Excel, ¿qué resultado devuelve la fórmula =10+5*2^2 respetando la jerarquía de operadores?', opts:['30','60','100','20'], ans:0, exp:'Primero potencia (2^2 = 4), luego multiplicación (5*4 = 20) y al final suma (10+20 = 30).' },
+          { q:'Al copiar la fórmula =A2*$D$1 una fila hacia abajo (fila 3), ¿cómo queda escrita?', opts:['=A3*$D$1','=A3*$D$2','=A2*$D$1','=B2*$E$1'], ans:0, exp:'A2 es relativa y avanza a A3; $D$1 es absoluta y permanece fija.' },
+          { q:'En un diagrama de flujo estándar, ¿qué figura geométrica representa una decisión lógica (Sí / No)?', opts:['Rombo','Óvalo','Paralelogramo','Rectángulo'], ans:0, exp:'El rombo bifurca el flujo según se cumpla o no una condición.' },
+          { q:'¿Cuál es la diferencia exacta en presentaciones digitales entre Transición y Animación?', opts:['Transición es el efecto al cambiar entre diapositivas; Animación es el movimiento de elementos dentro de una diapositiva','Son exactamente lo mismo','La transición solo aplica a audios','La animación cambia el archivo'], ans:0, exp:'Transición gobierna la diapositiva completa; animación gobierna objetos individuales.' },
+          { q:'Selecciona la secuencia correcta de dispositivos (Entrada → Salida → Almacenamiento no volátil):', opts:['Escáner → Monitor → Unidad SSD','Monitor → Teclado → Memoria RAM','Impresora → Micrófono → Procesador','Bocinas → Ratón → Caché'], ans:0, exp:'El escáner captura datos (entrada), el monitor los muestra (salida) y el SSD los conserva sin energía (no volátil).' }
         ]
       }
     ];
@@ -1607,9 +1982,15 @@
       settingsSearch: '',
       settingsCat: null,
       buildTapCount: 0,
+      orbitTapCount: 0,
       masterUnlocked: false,
       masterLastAct: 0,
+      lastBackTs: 0,
       audioCtx: null,
+      cloudUsers: {},
+      cloudPosts: [],
+      cloudChatsMeta: [],
+      userSearch: '',
       regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Preparatoria SEP'] },
 
       getDefaultState() {
@@ -1619,13 +2000,13 @@
           onboarded: false,
           user: {
             uid: 'local_' + Date.now(),
-            name: 'Mao',
-            alias: '@mao.resen',
+            name: 'Estudiante',
+            alias: '@nuevo.resen',
             email: '',
             provider: 'local',
             zodiac: 'Libra',
             bio: 'Aprendizaje continuo, neurociencia aplicada y proyectos digitales.',
-            interests: ['Neurociencia', 'Psicología', 'Programación', 'Música Synth-Pop'],
+            interests: ['Neurociencia', 'Psicología', 'Programación', 'Preparatoria SEP'],
             avatar: '',
             coverPreset: 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #4f46e5 100%)',
             coverImage: '',
@@ -1651,9 +2032,18 @@
           kora: {
             owned: ['sh_visor_cyber'],
             equipped: { head: null, visor: 'sh_visor_cyber', outfit: null, relic: null, aura: null, util: null },
-            personality: 'reto', // 'reto' | 'directo' | 'sereno' | 'tactico'
-            eggProgress: 45,
-            eggHatched: false
+            personality: 'reto',
+            eggClicks: 0,
+            eggHatched: false,
+            eggFinish: 'cielo',
+            lastPulseDate: ''
+          },
+          metrics: {
+            ttsUsed: false,
+            backupExported: false,
+            explorerReads: [],
+            reactionsGiven: 0,
+            arcadeBest: 0
           },
           social: {
             friends: ['u_ariel', 'u_sora'],
@@ -1675,9 +2065,9 @@
             ]
           },
           settings: {
-            darkMode: true,
+            darkMode: false, // INAMOVIBLE: Arranque por defecto en Modo Claro (Claro Cristal)
             amoled: false,
-            iconPack: 'glass', // 'glass' | 'gaming' | 'windows' | 'symbian'
+            iconPack: 'cristal', // 'cristal' | 'organico' | 'hud' | 'reticula'
             hz: 120,
             auraIntensity: 'vivas', // 'vivas' | 'sutil' | 'off'
             sound: true,
@@ -1722,9 +2112,14 @@
             economy: { ...def.economy, ...(parsed.economy || {}) },
             learning: { ...def.learning, ...(parsed.learning || {}) },
             kora: { ...def.kora, ...(parsed.kora || {}), equipped: { ...def.kora.equipped, ...((parsed.kora && parsed.kora.equipped) || {}) } },
+            metrics: { ...def.metrics, ...(parsed.metrics || {}) },
             social: { ...def.social, ...(parsed.social || {}) },
             settings: { ...def.settings, ...(parsed.settings || {}) }
           };
+          const packMap = { glass: 'cristal', gaming: 'hud', windows: 'reticula', symbian: 'organico' };
+          if (packMap[this.state.settings.iconPack]) {
+            this.state.settings.iconPack = packMap[this.state.settings.iconPack];
+          }
           if (migratedFromLegacy) {
             this.saveState();
           }
@@ -1746,11 +2141,14 @@
             alias: this.state.user.alias,
             zodiac: this.state.user.zodiac,
             bio: this.state.user.bio,
+            avatar: this.state.user.avatar || '',
             interests: this.state.user.interests,
             publicProfile: this.state.user.publicProfile,
             xp: this.state.economy.xp,
             coins: this.state.economy.coins,
-            streak: this.state.economy.streak
+            streak: this.state.economy.streak,
+            medals: this.computeUnlockedMedals(),
+            online: true
           });
         }
       },
@@ -1820,7 +2218,28 @@
           u.lang = 'es-MX';
           u.rate = rate;
           window.speechSynthesis.speak(u);
+          if (this.state && this.state.metrics && !this.state.metrics.ttsUsed) {
+            this.state.metrics.ttsUsed = true;
+            this.saveState();
+          }
         } catch (_) {}
+      },
+
+      speakLessonTheory(rate = 1.0) {
+        const m = this.activeModule;
+        if (!m) return;
+        const txt = `${m.title}. Puntos críticos: ${m.critical}. Núcleo evaluable: ${m.official}. Aplicación 2026: ${m.bridge2026}.`;
+        this.speakText(txt, rate);
+      },
+
+      speakExplorerItem(itemId) {
+        const item = EXPLORER_LIBRARY.find(x => x.id === itemId);
+        if (!item) return;
+        if (!this.state.metrics.explorerReads.includes(itemId)) {
+          this.state.metrics.explorerReads.push(itemId);
+          this.saveState();
+        }
+        this.speakText(`${item.title}. ${item.summary}`, 1.0);
       },
 
       showToast(msg, icon = '◈') {
@@ -1906,48 +2325,83 @@
 
       initPopState() {
         history.replaceState({ layer: 'root', tab: 'cursos' }, '');
+        history.pushState({ layer: 'guard' }, '');
         window.addEventListener('popstate', () => {
+          const picker = document.getElementById('reaction-picker');
+          if (picker && picker.classList.contains('show')) {
+            picker.classList.remove('show');
+            history.pushState({ layer: 'guard' }, '');
+            return;
+          }
           const lb = document.getElementById('lightbox-root');
           if (lb && !lb.classList.contains('hidden')) {
             this.closeLightbox();
-            history.pushState({ layer: 'keep' }, '');
+            history.pushState({ layer: 'guard' }, '');
             return;
           }
           const mr = document.getElementById('modal-root');
           if (mr && !mr.classList.contains('hidden')) {
             this.closeModal();
-            history.pushState({ layer: 'keep' }, '');
+            history.pushState({ layer: 'guard' }, '');
             return;
           }
           if (this.subview === 'settings' && this.settingsCat) {
             this.settingsCat = null;
             this.render();
-            history.pushState({ layer: 'settings' }, '');
+            history.pushState({ layer: 'guard' }, '');
             return;
           }
           if (this.subview) {
             if (this.subview === 'lesson') {
               if (window.speechSynthesis) window.speechSynthesis.cancel();
-              this.subview = (this.lessonState && this.lessonState.isSpacedReview) ? null : 'branch';
+              this.subview = this.lessonState && this.lessonState.isSpacedReview ? null : 'branch';
             } else if (this.subview === 'chat_room') {
+              if (window.FirebaseBridge) window.FirebaseBridge.stopRoomListener();
               this.subview = null;
               this.tab = 'red';
               this.redSubTab = 'chats';
-            } else if (this.subview === 'visit_profile') {
-              this.subview = null;
-              this.tab = 'red';
             } else {
               this.subview = null;
             }
             this.render();
-            history.pushState({ layer: 'sub' }, '');
+            history.pushState({ layer: 'guard' }, '');
             return;
           }
           if (this.tab !== 'cursos') {
             this.tab = 'cursos';
             this.render();
-            history.pushState({ layer: 'root' }, '');
+            history.pushState({ layer: 'guard' }, '');
+            return;
           }
+          const now = Date.now();
+          if (now - this.lastBackTs > 2000) {
+            this.lastBackTs = now;
+            this.showToast('Presiona Atrás otra vez para salir de LösenOS.', '‹');
+            history.pushState({ layer: 'guard' }, '');
+          }
+        });
+
+        // Cerrar cápsula de reacciones al tocar fuera
+        document.addEventListener('pointerdown', (ev) => {
+          const picker = document.getElementById('reaction-picker');
+          if (picker && picker.classList.contains('show') && !picker.contains(ev.target)) {
+            picker.classList.remove('show');
+          }
+        });
+
+        // Ocultar dock y orbe al enfocar teclado móvil
+        document.addEventListener('focusin', (ev) => {
+          if (ev.target && ev.target.matches('input:not([type="checkbox"]):not([type="file"]):not([type="range"]), textarea')) {
+            document.body.classList.add('kbd-open');
+          }
+        });
+        document.addEventListener('focusout', () => {
+          setTimeout(() => {
+            const ae = document.activeElement;
+            if (!ae || !ae.matches('input:not([type="checkbox"]):not([type="file"]):not([type="range"]), textarea')) {
+              document.body.classList.remove('kbd-open');
+            }
+          }, 120);
         });
       },
 
@@ -1955,29 +2409,31 @@
         try { history.pushState({ layer: name }, ''); } catch (_) {}
       },
 
-      async applyHotUpdate() {
-        this.saveState();
-        try {
-          if ('caches' in window) {
-            const keys = await caches.keys();
-            await Promise.all(keys.map(k => caches.delete(k)));
-          }
-          if ('serviceWorker' in navigator) {
-            const regs = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(regs.map(r => r.update()));
-          }
-        } catch (_) {}
-        location.reload();
-      },
-
       checkRemoteVersion() {
+        let reloading = false;
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!reloading) {
+              reloading = true;
+              location.reload();
+            }
+          });
+        }
         const probe = () => {
           fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' })
             .then(r => r.ok ? r.json() : null)
             .then(data => {
               if (data && data.buildNumber && data.buildNumber !== APP_BUILD) {
-                this.remoteUpdateInfo = data;
-                this.showToast(`Parche ${data.buildNumber} listo (sin cerrar sesión).`, '⚡');
+                this.showToast(`Aplicando actualización ${data.buildNumber} sin cerrar sesión...`, '⚡');
+                if ('serviceWorker' in navigator) {
+                  navigator.serviceWorker.getRegistration().then(reg => {
+                    if (reg) {
+                      reg.update().then(() => {
+                        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                      }).catch(() => {});
+                    }
+                  });
+                }
               }
             })
             .catch(() => {});
@@ -2029,7 +2485,9 @@
         const clean = val.trim().toLowerCase();
         if (!clean) { st.textContent = ''; return; }
         const ok = /^@?[a-z0-9._]{3,20}$/.test(clean);
-        const taken = Object.values(DEMO_USERS).some(u => u.alias.toLowerCase() === (clean.startsWith('@') ? clean : '@' + clean));
+        const targetAl = clean.startsWith('@') ? clean : '@' + clean;
+        const allMap = this.getAllUsersMap();
+        const taken = Object.values(allMap).some(u => u.uid !== this.state.user.uid && (u.alias || '').toLowerCase() === targetAl);
         if (!ok) {
           st.style.color = 'var(--warn)';
           st.textContent = '3-20 letras/números';
@@ -2050,7 +2508,7 @@
           const adult = document.getElementById('reg-adult-check').checked;
           if (!name) return this.showToast('Escribe tu nombre visible.', '!');
           if (!email || !email.includes('@')) return this.showToast('Ingresa un correo válido.', '!');
-          if (pass.length < 8) return this.showToast('La contraseña debe tener al menos 8 caracteres.', '!');
+          if (pass.length < 8 || !/[a-zA-Z]/.test(pass) || !/\d/.test(pass)) return this.showToast('La contraseña requiere mínimo 8 caracteres combinando letras y al menos un número.', '!');
           if (!adult) return this.showToast('Debes confirmar mayoría de edad (+18) para continuar.', '!');
         }
         [1, 2, 3].forEach(s => {
@@ -2067,11 +2525,10 @@
       async handleRegAvatar(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
-        this.openImageCropperModal(file, 'avatar', (dataUrl) => {
-          this.regData.avatar = dataUrl;
-          const prev = document.getElementById('reg-avatar-preview');
-          if (prev) prev.src = dataUrl;
-        });
+        const dataUrl = await this.compressImage(file, 260, 0.78);
+        this.regData.avatar = dataUrl;
+        const prev = document.getElementById('reg-avatar-preview');
+        if (prev) prev.src = dataUrl;
       },
 
       async requestNotifPermission() {
@@ -2119,7 +2576,14 @@
             this.onFirebaseAuthChanged(res.user, true);
           }
         } catch (err) {
-          this.showToast('Credenciales incorrectas o sin conexión: ' + (err.code || err.message), '!');
+          const msgMap = {
+            'auth/invalid-credential': 'Correo o contraseña incorrectos. Verifica tus datos o usa "¿Olvidaste tu contraseña?".',
+            'auth/wrong-password': 'Contraseña incorrecta.',
+            'auth/user-not-found': 'No encontramos una cuenta con ese correo.',
+            'auth/too-many-requests': 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.',
+            'auth/network-request-failed': 'Sin conexión a internet. Puedes entrar en Modo Local Offline.'
+          };
+          this.showToast(msgMap[err.code] || ('Error de acceso: ' + (err.code || err.message)), '!');
         }
       },
 
@@ -2184,8 +2648,11 @@
       onFirebaseAuthChanged(fbUser, forceEnter = false) {
         if (!fbUser) return;
         this.state.user.uid = fbUser.uid;
-        if (fbUser.displayName && (!this.state.onboarded || this.state.user.name === 'Mao')) {
+        if (fbUser.displayName && (!this.state.onboarded || this.state.user.name === 'Estudiante')) {
           this.state.user.name = fbUser.displayName;
+        }
+        if (this.state.user.alias === '@nuevo.resen' && fbUser.email) {
+          this.state.user.alias = '@' + fbUser.email.split('@')[0].toLowerCase().replace(/[^a-z0-9._]/g, '').slice(0, 18);
         }
         if (fbUser.email) this.state.user.email = fbUser.email;
         if (fbUser.photoURL && !this.state.user.avatar) {
@@ -2212,14 +2679,17 @@
         this.showToast('Sesión cerrada. Tu progreso en nube sigue a salvo.');
       },
 
-      async deleteAccountPermanent() {
-        if (!confirm('¿Eliminar permanentemente tu cuenta y todos los datos locales y en la nube? Esta acción no se puede deshacer.')) return;
-        try {
-          await window.FirebaseBridge.deleteCloudAccount();
-        } catch (_) {}
-        localStorage.removeItem(STORAGE_KEY);
-        LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
-        location.reload();
+      deleteAccountPermanent() {
+        this.losenConfirm(
+          'Eliminar Cuenta Definitivamente',
+          'Se borrarán tu perfil en la nube, tus avances locales y tu sesión actual. Esta acción no se puede deshacer.',
+          async () => {
+            try { await window.FirebaseBridge.deleteCloudAccount(); } catch (_) {}
+            localStorage.removeItem(STORAGE_KEY);
+            LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+            location.reload();
+          }
+        );
       },
 
       openPrivacyModal() {
@@ -2229,7 +2699,7 @@
             <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
           </div>
           <div style="font-size:12.5px; line-height:1.55; color:var(--text);">
-            <p><strong>Responsable:</strong> Academia Maroh Rēsen · LösenOS 1.0 (Entorno Educativo y Cognitivo +18).</p>
+            <p><strong>Responsable:</strong> Academia Maroh Rēsen · LösenOS 2.0 (Entorno Educativo y Cognitivo +18).</p>
             <p><strong>1. Minimización de Datos:</strong> Únicamente almacenamos tu identificador de sesión, alias público, progreso académico, configuración visual y las publicaciones que tú decidas compartir en @Red. Jamás solicitamos ni accedemos a tus llamadas, contactos ni geolocalización GPS.</p>
             <p><strong>2. Procesamiento Local de Imágenes:</strong> Las fotografías de perfil, portada o capturas en @Red se comprimen localmente en tu dispositivo (&lt;140 KB) antes de guardarse.</p>
             <p><strong>3. Derechos ARCO y Borrado Definitivo:</strong> Puedes exportar una copia completa de tus datos en JSON o eliminar definitivamente tu cuenta y registros desde <em>Configuración → Cuenta y Seguridad</em> en cualquier momento.</p>
@@ -2255,12 +2725,12 @@
       applyThemeAndStyle() {
         const s = this.state.settings;
         document.body.classList.toggle('dark', !!s.darkMode);
-        document.body.classList.toggle('amoled', !!(s.darkMode && s.amoled));
-        document.body.classList.remove('style-glass', 'style-gaming', 'style-windows', 'style-symbian');
-        document.body.classList.add('style-' + (s.iconPack || 'glass'));
+        document.body.classList.toggle('amoled', !!s.darkMode && !!s.amoled);
+        document.body.classList.remove('style-cristal', 'style-organico', 'style-hud', 'style-reticula');
+        document.body.classList.add('style-' + (s.iconPack || 'cristal'));
 
         const metaTheme = document.getElementById('meta-theme-color');
-        if (metaTheme) metaTheme.setAttribute('content', s.darkMode ? '#060b19' : '#eef3fb');
+        if (metaTheme) metaTheme.setAttribute('content', s.darkMode ? (s.amoled ? '#000000' : '#060b19') : '#eef3fb');
 
         const hzBadge = document.getElementById('top-hz-badge');
         if (hzBadge) hzBadge.textContent = `${s.hz || 120} HZ`;
@@ -2365,6 +2835,15 @@
       ========================================================================= */
       switchTab(t) {
         this.playTone('tap');
+        if (window.FirebaseBridge) {
+          window.FirebaseBridge.stopRoomListener();
+          if (t === 'red') {
+            window.FirebaseBridge.subscribeFeed();
+            window.FirebaseBridge.fetchDirectory();
+          } else {
+            window.FirebaseBridge.stopFeedListener();
+          }
+        }
         this.tab = t;
         this.subview = null;
         this.pushLayer('tab_' + t);
@@ -2584,38 +3063,16 @@
       /* =========================================================================
          MOTOR PEDAGÓGICO OBLIGATORIO EN 5 FASES (CERO XP CON 1 CLIC)
       ========================================================================= */
-      shuffleArray(arr) {
-        const copy = [...arr];
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-      },
-
-      shuffleQuestionItem(qItem) {
-        const indexed = qItem.opts.map((opt, idx) => ({ opt, isCorrect: idx === qItem.ans }));
-        const mixed = this.shuffleArray(indexed);
-        return {
-          ...qItem,
-          opts: mixed.map(x => x.opt),
-          ans: mixed.findIndex(x => x.isCorrect)
-        };
-      },
-
       openModule(branchId, modCode, level = 'basico') {
         const mods = this.getBranchModules(branchId);
-        const rawMod = mods.find(m => m.code === modCode) || mods[0];
-        if (!rawMod) return;
-        const shuffledQuiz = this.shuffleArray(rawMod.quiz).map(q => this.shuffleQuestionItem(q));
-        const shuffledPreQ = this.shuffleQuestionItem(rawMod.preQ);
-        const mod = {
-          ...rawMod,
-          preQ: shuffledPreQ,
-          quiz: shuffledQuiz
-        };
+        const mod = mods.find(m => m.code === modCode) || mods[0];
+        if (!mod) return;
         this.activeBranch = branchId;
-        this.activeModule = mod;
+        this.activeModule = {
+          ...mod,
+          preQ: shuffleQuestionItem(mod.preQ),
+          quiz: shuffleArray(mod.quiz.map(shuffleQuestionItem))
+        };
         this.activeLevel = level;
         this.state.learning.lastVisited = { branchId, modCode: mod.code };
         this.saveState();
@@ -2642,7 +3099,6 @@
         if (!qList.length) {
           return this.showToast('Tu cola de Repaso Espaciado está al día ✓');
         }
-        const shuffledSpaced = this.shuffleArray(qList).map(x => this.shuffleQuestionItem(x.qObj));
         this.activeModule = {
           code: 'REP',
           title: 'Sesión de Repaso Espaciado (Active Recall)',
@@ -2652,8 +3108,8 @@
           official: 'Recuperación sin pistas.',
           bridge2026: 'Consolidación sináptica.',
           sabias: 'Recordar justo antes de olvidar fortalece la mielinización.',
-          preQ: shuffledSpaced[0],
-          quiz: shuffledSpaced
+          preQ: shuffleQuestionItem(qList[0].qObj),
+          quiz: shuffleArray(qList.map(x => shuffleQuestionItem(x.qObj)))
         };
         this.lessonState = {
           phase: 3,
@@ -2716,14 +3172,13 @@
 
         // FASE 2: SÍNTESIS ESTRUCTURADA + ESQUEMA + TTS + PUENTE 2026
         if (ls.phase === 2) {
-          const fullSpeech = `${m.title}. Puntos críticos: ${m.critical}. Núcleo evaluable: ${m.official}. Aplicación 2026: ${m.bridge2026}.`;
           bodyHtml = `
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
                 <span class="chip">Fase 2 · Tesis → Fundamento → Matiz</span>
                 <div style="display:flex; gap:6px;">
-                  <button class="btn btn-primary btn-sm" onclick="app.speakText(${JSON.stringify(fullSpeech)}, 1.0)">Escuchar teoría</button>
-                  <button class="btn btn-ghost btn-sm" onclick="app.speakText(${JSON.stringify(fullSpeech)}, 1.3)">1.3x</button>
+                  <button class="btn btn-primary btn-sm" onclick="app.speakLessonTheory(1.0)">Escuchar teoría</button>
+                  <button class="btn btn-ghost btn-sm" onclick="app.speakLessonTheory(1.3)">1.3x</button>
                 </div>
               </div>
               <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">${esc(paceNote)}</div>
@@ -2865,12 +3320,10 @@
         if (isCorrect) {
           if (mode === 'directo') return `Correcto. ${exp}`;
           if (mode === 'sereno') return `Excelente razonamiento. ${exp}`;
-          if (mode === 'tactico') return `[TELEMETRÍA OK] Patrón validado sin latencia. ${exp}`;
           return `¡Precisión quirúrgica! No caíste en la trampa. ${exp}`;
         } else {
           if (mode === 'directo') return `Incorrecto. Este reactivo pasa a tu cola de Repaso Espaciado. Fundamento: ${exp}`;
           if (mode === 'sereno') return `Buen intento; guardamos este concepto en Repaso Espaciado para consolidarlo. ${exp}`;
-          if (mode === 'tactico') return `[DESVIACIÓN DETECTADA] Nodo enviado a cola de Repaso Espaciado para desfragmentación. ${exp}`;
           return `Aquí es donde la mayoría tropieza, pero ya lo atrapamos para Repaso Espaciado: ${exp}`;
         }
       },
@@ -3022,7 +3475,7 @@
               <div style="font-weight:800; font-size:14px; margin-bottom:4px;">${esc(item.title)}</div>
               <div style="font-size:12px; color:var(--muted); line-height:1.45; margin-bottom:8px;">${esc(item.summary)}</div>
               <div style="display:flex; gap:8px;">
-                <button class="btn btn-ghost btn-sm" onclick="app.speakText(${JSON.stringify(item.title + '. ' + item.summary)}, 1.0)">Escuchar ficha</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.speakExplorerItem('${esc(item.id)}')">Escuchar ficha</button>
                 ${item.cat === 'Bienestar (+18)' ? `<button class="btn btn-primary btn-sm" onclick="app.triggerTccPauseModal()">Ejecutar Protocolo</button>` : ''}
               </div>
             </div>
@@ -3159,6 +3612,69 @@
         setTimeout(() => this.triggerMagicBurst(), 20);
       },
 
+      setEggFinish(fn) {
+        this.state.kora.eggFinish = fn;
+        this.saveState();
+        this.playTone('magic');
+        this.render();
+      },
+
+      pulseKoraEgg() {
+        const today = new Date().toISOString().slice(0, 10);
+        this.state.kora.eggClicks = (this.state.kora.eggClicks || 0) + 1;
+        this.playTone('magic');
+        this.haptic(18);
+        if (this.state.kora.lastPulseDate !== today) {
+          this.state.kora.lastPulseDate = today;
+          this.state.economy.xp += 5;
+          if (this.state.kora.eggClicks >= 5 && !this.state.kora.eggHatched) {
+            this.state.kora.eggHatched = true;
+            this.state.economy.coins += 50;
+            this.showToast('¡Huevo Astral eclosionó! Vínculo Kōra activo (+50 ◈)', '★');
+          } else {
+            this.showToast('Pulso diario de vínculo registrado (+5 XP).', '✦');
+          }
+        } else {
+          if (this.state.kora.eggClicks >= 5 && !this.state.kora.eggHatched) {
+            this.state.kora.eggHatched = true;
+            this.showToast('¡Huevo Astral eclosionó! Vínculo Kōra activo.', '★');
+          } else {
+            this.showToast('Kōra respondió al pulso (XP diario ya acreditado hoy).', '✦');
+          }
+        }
+        this.saveState();
+        this.render();
+        setTimeout(() => this.triggerMagicBurst(), 20);
+      },
+
+      buildShopCardsHtml(items, sel) {
+        return items.map(it => {
+          const own = this.state.kora.owned.includes(it.id);
+          const eq = this.state.kora.equipped[it.slot] === it.id;
+          return `
+            <div class="card" style="margin:0; padding:10px; cursor:pointer; border-color:${sel && sel.id === it.id ? 'var(--accent)' : 'var(--border)'};" onclick="app.selectShopItem('${it.id}')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                ${this.renderShopThumb(it)}
+                <span style="font-size:11px; font-weight:800; color:${own ? 'var(--ok)' : 'var(--warn)'};">${eq ? 'EQUIPADO' : (own ? 'EN MOCHILA' : it.price + ' ◈')}</span>
+              </div>
+              <div style="font-weight:800; font-size:12px;">${esc(it.name)}</div>
+              <div style="font-size:10.5px; color:var(--muted);">${esc(it.cat)}</div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      filterShopGrid() {
+        const grid = document.getElementById('shop-items-grid');
+        if (!grid) return;
+        const sel = SHOP_CATALOG.find(x => x.id === this.shopSelectedId) || SHOP_CATALOG[0];
+        const items = SHOP_CATALOG.filter(x =>
+          (this.shopCat === 'Todo' || x.cat === this.shopCat) &&
+          (!this.shopSearch || x.name.toLowerCase().includes(this.shopSearch.toLowerCase()))
+        );
+        grid.innerHTML = this.buildShopCardsHtml(items, sel);
+      },
+
       renderShopView(vp) {
         const sel = SHOP_CATALOG.find(x => x.id === this.shopSelectedId) || SHOP_CATALOG[0];
         const isOwned = this.state.kora.owned.includes(sel.id);
@@ -3199,26 +3715,31 @@
 
             <!-- CATÁLOGO INFERIOR DESPLAZABLE -->
             <div class="shop-scroll">
-              <input class="input" style="padding:8px 11px; font-size:12px; margin-bottom:8px;" placeholder="Buscar artículo para Kōra..." value="${esc(this.shopSearch)}" oninput="app.shopSearch=this.value; app.render();" />
+              <!-- HÁBITAT CÓSMICO HUEVO ASTRAL (5 ACABADOS + PULSO DIARIO SIN EXPLOIT) -->
+              <div class="kora-astral-card">
+                <div class="kora-nebula"></div>
+                <div style="position:relative; z-index:2; display:flex; align-items:center; gap:12px;">
+                  <button class="egg-orb-btn egg-${esc(this.state.kora.eggFinish || 'cielo')}" onclick="app.pulseKoraEgg()" aria-label="Pulso Huevo Astral">
+                    <span style="font-size:22px; font-weight:900;">${this.state.kora.eggHatched ? '★' : '✦'}</span>
+                  </button>
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-size:10px; font-weight:800; letter-spacing:0.08em; color:#38bdf8;">HÁBITAT CÓSMICO · ${this.state.kora.eggHatched ? 'VÍNCULO ACTIVO' : 'FASE 1 · HUEVO ASTRAL'}</div>
+                    <div style="font-size:12px; margin:3px 0 6px; color:#e2e8f0;">Vínculo: <strong>${this.state.kora.eggClicks}/5</strong> · Pulso diario (+5 XP, máx. 1/día)</div>
+                    <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
+                      ${['perla','cielo','lavanda','oro','obsidiana'].map(fn => `<button class="btn btn-sm" style="padding:3px 8px; font-size:10px; background:${this.state.kora.eggFinish===fn?'#38bdf8':'rgba(255,255,255,0.14)'}; color:#fff;" onclick="app.setEggFinish('${fn}')">${fn}</button>`).join('')}
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="app.pulseKoraEgg()">Acariciar / Pulso (+5 XP)</button>
+                  </div>
+                </div>
+              </div>
+
+              <input class="input" style="padding:8px 11px; font-size:12px; margin-bottom:8px;" placeholder="Buscar artículo para Kōra..." value="${esc(this.shopSearch)}" oninput="app.shopSearch=this.value; app.filterShopGrid();" />
               <div class="pill-row">
                 ${cats.map(c => `<button class="pill-tab ${this.shopCat === c ? 'active' : ''}" onclick="app.shopCat='${c}'; app.render();">${esc(c)}</button>`).join('')}
               </div>
 
-              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
-                ${items.map(it => {
-                  const own = this.state.kora.owned.includes(it.id);
-                  const eq = this.state.kora.equipped[it.slot] === it.id;
-                  return `
-                    <div class="card" style="margin:0; padding:10px; cursor:pointer; border-color:${sel.id === it.id ? 'var(--accent)' : 'var(--border)'};" onclick="app.selectShopItem('${it.id}')">
-                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        ${this.renderShopThumb(it)}
-                        <span style="font-size:11px; font-weight:800; color:${own ? 'var(--ok)' : 'var(--warn)'};">${eq ? 'EQUIPADO' : (own ? 'EN MOCHILA' : it.price + ' ◈')}</span>
-                      </div>
-                      <div style="font-weight:800; font-size:12px;">${esc(it.name)}</div>
-                      <div style="font-size:10.5px; color:var(--muted);">${esc(it.cat)}</div>
-                    </div>
-                  `;
-                }).join('')}
+              <div id="shop-items-grid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
+                ${this.buildShopCardsHtml(items, sel)}
               </div>
 
               <div class="card" style="margin-top:10px; background:var(--surface-2);">
@@ -3240,7 +3761,7 @@
          3. @RED COMUNIDAD ADULTA + REACCIONES LONG-PRESS + SOLICITUDES + MESSENGER
       ========================================================================= */
       getAllUsersMap() {
-        const map = { ...DEMO_USERS };
+        const map = { ...DEMO_USERS, ...(this.cloudUsers || {}) };
         map[this.state.user.uid] = {
           ...this.state.user,
           online: true,
@@ -3249,6 +3770,99 @@
           medals: this.computeUnlockedMedals()
         };
         return map;
+      },
+
+      onCloudDirectory(map) {
+        this.cloudUsers = map || {};
+        if (this.tab === 'red' || this.subview === 'visit_profile' || this.subview === 'chat_room') {
+          this.render();
+        }
+      },
+
+      onCloudConnections(list) {
+        const myUid = this.state.user.uid;
+        const cloudFriends = [];
+        const cloudSent = [];
+        const cloudIn = [];
+        (list || []).forEach(c => {
+          const other = c.fromUid === myUid ? c.toUid : c.fromUid;
+          if (!other || other === myUid) return;
+          if (c.status === 'accepted') cloudFriends.push(other);
+          else if (c.fromUid === myUid) cloudSent.push(other);
+          else cloudIn.push(other);
+        });
+        const keepDemoFriends = (this.state.social.friends || []).filter(u => !!DEMO_USERS[u]);
+        this.state.social.friends = Array.from(new Set([...cloudFriends, ...keepDemoFriends]));
+        this.state.social.sentRequests = Array.from(new Set(cloudSent));
+        const prevIn = new Set(this.state.social.incomingRequests || []);
+        this.state.social.incomingRequests = Array.from(new Set([...cloudIn, ...(this.state.social.incomingRequests || []).filter(u => !!DEMO_USERS[u])]));
+        cloudIn.forEach(uid => {
+          if (!prevIn.has(uid)) {
+            const peer = this.cloudUsers[uid] || { alias: '@' + uid.slice(0, 6) };
+            this.state.social.notifications.unshift({
+              id: 'n_conn_' + uid,
+              type: 'friend_req',
+              fromUid: uid,
+              text: `${peer.alias || peer.name || 'Un estudiante'} te envió una solicitud de amistad.`,
+              ts: Date.now(),
+              read: false
+            });
+          }
+        });
+        this.saveState();
+        this.updateBadges();
+        if (this.tab === 'red' && this.redSubTab === 'amigos') this.render();
+      },
+
+      async onCloudPosts(posts) {
+        if (!Array.isArray(posts)) return;
+        const enriched = await Promise.all(posts.map(async (p) => {
+          const inter = await window.FirebaseBridge.fetchPostInteractions(p.id);
+          return {
+            ...p,
+            reactions: (inter && inter.reactions) || { pulso: 0, dopamina: 0, neurona: 0, fuego: 0, escudo: 0 },
+            userReaction: (inter && inter.userReaction) || null,
+            comments: (inter && inter.comments) || []
+          };
+        }));
+        this.cloudPosts = enriched;
+        if (this.tab === 'red' && this.redSubTab === 'muro') this.render();
+      },
+
+      onCloudChatsMeta(list) {
+        const myUid = this.state.user.uid;
+        const prevMap = {};
+        (this.cloudChatsMeta || []).forEach(c => { prevMap[c.id] = c.updatedAt || 0; });
+        this.cloudChatsMeta = list || [];
+        (list || []).forEach(c => {
+          const peerUid = (c.participants || []).find(u => u !== myUid);
+          if (!peerUid || !c.lastFrom || c.lastFrom === myUid) return;
+          const isNewer = (c.updatedAt || 0) > (prevMap[c.id] || 0) && prevMap[c.id] !== undefined;
+          if (!this.state.social.chats[peerUid]) this.state.social.chats[peerUid] = [];
+          const inRoom = this.subview === 'chat_room' && this.activeChatUid === peerUid;
+          if (isNewer && !inRoom) {
+            const peer = this.getAllUsersMap()[peerUid] || { uid: peerUid, name: 'Estudiante', alias: '@' + peerUid.slice(0, 6) };
+            this.state.social.notifications.unshift({
+              id: 'n_chat_' + c.updatedAt,
+              type: 'chat',
+              fromUid: peerUid,
+              text: `${peer.alias || peer.name}: ${c.lastText || 'Nuevo mensaje'}`,
+              ts: c.updatedAt || Date.now(),
+              read: false
+            });
+            this.triggerHeadsUpBanner(peer, c.lastText || 'Nuevo mensaje');
+            this.updateBadges();
+          }
+        });
+        if (this.tab === 'red' && this.redSubTab === 'chats') this.render();
+      },
+
+      onCloudRoomMessages(peerUid, msgs) {
+        this.state.social.chats[peerUid] = (msgs || []).map(m => ({ ...m, read: true }));
+        this.updateBadges();
+        if (this.subview === 'chat_room' && this.activeChatUid === peerUid) {
+          this.render();
+        }
       },
 
       renderAvatarCircle(userObj, size = 40) {
@@ -3266,9 +3880,19 @@
         const draftPost = localStorage.getItem('draft_red_post') || '';
         const draftTag = localStorage.getItem('draft_red_tag') || 'Aporte';
 
-        const visiblePosts = this.state.social.posts.filter(p =>
+        const mergedPostsMap = {};
+        [...(this.cloudPosts || []), ...(this.state.social.posts || [])].forEach(p => {
+          if (!mergedPostsMap[p.id]) mergedPostsMap[p.id] = p;
+        });
+        const mergedPosts = Object.values(mergedPostsMap).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        const visiblePosts = mergedPosts.filter(p =>
           !blocked.includes(p.uid) &&
           (this.redFilter === 'Todos' || p.tag === this.redFilter)
+        );
+        const dirUsers = Object.values(usersMap).filter(u =>
+          u.uid !== this.state.user.uid &&
+          !blocked.includes(u.uid) &&
+          (!this.userSearch || (u.name || '').toLowerCase().includes(this.userSearch.toLowerCase()) || (u.alias || '').toLowerCase().includes(this.userSearch.toLowerCase()))
         );
 
         vp.innerHTML = `
@@ -3339,8 +3963,13 @@
             ` : ''}
 
             <div class="card">
-              <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Comunidad Verificada (+18)</div>
-              ${Object.values(DEMO_USERS).filter(u => !blocked.includes(u.uid)).map(u => {
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-weight:800; font-size:13px;">Directorio Comunidad (+18)</span>
+                <button class="btn btn-ghost btn-sm" onclick="window.FirebaseBridge && window.FirebaseBridge.fetchDirectory(); app.showToast('Directorio actualizado ✓');">Actualizar</button>
+              </div>
+              <input class="input" style="padding:8px 11px; font-size:12px; margin-bottom:8px;" placeholder="Buscar estudiante por nombre o @alias..." value="${esc(this.userSearch)}" oninput="app.userSearch=this.value; app.filterDirList();" />
+              <div id="red-dir-list">
+              ${dirUsers.map(u => {
                 const isFriend = this.state.social.friends.includes(u.uid);
                 const isSent = this.state.social.sentRequests.includes(u.uid);
                 return `
@@ -3364,13 +3993,15 @@
                   </div>
                 `;
               }).join('')}
+              </div>
             </div>
           ` : ''}
 
           ${this.redSubTab === 'chats' ? `
             <div class="card">
-              <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">Mensajes Directos · Messenger</div>
-              ${Object.values(DEMO_USERS).filter(u => !blocked.includes(u.uid)).map(u => {
+              <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">Mensajes Directos · Messenger en Vivo</div>
+              ${Object.values(usersMap).filter(u => u.uid !== this.state.user.uid && !blocked.includes(u.uid)).map(u => {
+                const chatMeta = (this.cloudChatsMeta || []).find(c => (c.participants || []).includes(u.uid));
                 const msgs = this.state.social.chats[u.uid] || [];
                 const lastMsg = msgs[msgs.length - 1];
                 const unread = msgs.filter(m => m.from !== this.state.user.uid && !m.read).length;
@@ -3384,7 +4015,7 @@
                           ${u.online ? '<span class="online-dot"></span>' : ''}
                         </div>
                         <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                          ${lastMsg ? esc(lastMsg.text || '[Imagen]') : 'Toca para iniciar conversación'}
+                          ${chatMeta && chatMeta.lastText ? esc(chatMeta.lastText) : (lastMsg ? esc(lastMsg.text || '[Imagen]') : 'Toca para iniciar conversación')}
                         </div>
                       </div>
                     </div>
@@ -3395,6 +4026,42 @@
             </div>
           ` : ''}
         `;
+      },
+
+      filterDirList() {
+        const box = document.getElementById('red-dir-list');
+        if (!box) return;
+        const usersMap = this.getAllUsersMap();
+        const blocked = this.state.social.blocked || [];
+        const q = (this.userSearch || '').toLowerCase();
+        const list = Object.values(usersMap).filter(u =>
+          u.uid !== this.state.user.uid && !blocked.includes(u.uid) &&
+          (!q || (u.name || '').toLowerCase().includes(q) || (u.alias || '').toLowerCase().includes(q))
+        );
+        box.innerHTML = list.map(u => {
+          const isFriend = this.state.social.friends.includes(u.uid);
+          const isSent = this.state.social.sentRequests.includes(u.uid);
+          return `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
+              <div style="display:flex; align-items:center; gap:9px; cursor:pointer;" onclick="app.visitUserProfile('${esc(u.uid)}')">
+                ${this.renderAvatarCircle(u, 38)}
+                <div>
+                  <div style="font-weight:800; font-size:13px; display:flex; align-items:center; gap:5px;">
+                    <span>${esc(u.name || 'Estudiante')}</span>
+                    ${u.online ? '<span class="online-dot"></span>' : ''}
+                  </div>
+                  <div style="font-size:11px; color:var(--muted);">${esc(u.alias || '')} · ${esc(u.zodiac || 'Libra')}</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                ${isFriend
+                  ? `<button class="btn btn-ghost btn-sm" onclick="app.openChatWith('${esc(u.uid)}')">Mensaje</button>`
+                  : `<button class="btn ${isSent ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="app.toggleFriendRequest('${esc(u.uid)}')">${isSent ? 'Enviada ✓' : 'Agregar +'}</button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join('') || '<div style="font-size:12px; color:var(--muted); padding:8px 0;">Sin resultados para tu búsqueda.</div>';
       },
 
       renderPostCard(p, usersMap) {
@@ -3487,7 +4154,7 @@
       applyReaction(rxKey) {
         const picker = document.getElementById('reaction-picker');
         if (picker) picker.classList.remove('show');
-        const post = this.state.social.posts.find(x => x.id === this.rxTargetPostId);
+        const post = (this.cloudPosts || []).find(x => x.id === this.rxTargetPostId) || this.state.social.posts.find(x => x.id === this.rxTargetPostId);
         if (!post) return;
         if (!post.reactions) post.reactions = { pulso: 0, dopamina: 0, neurona: 0, fuego: 0, escudo: 0 };
 
@@ -3500,8 +4167,12 @@
           }
           post.reactions[rxKey] = (post.reactions[rxKey] || 0) + 1;
           post.userReaction = rxKey;
+          this.state.metrics.reactionsGiven = (this.state.metrics.reactionsGiven || 0) + 1;
           this.haptic(16);
           this.playTone('tap');
+        }
+        if (window.FirebaseBridge && !post.id.startsWith('post_demo_')) {
+          window.FirebaseBridge.setPostReaction(post.id, post.userReaction);
         }
         this.saveState();
         this.render();
@@ -3567,6 +4238,7 @@
         };
         this.state.social.posts.unshift(post);
         this.saveState();
+        if (window.FirebaseBridge) window.FirebaseBridge.publishPost(post);
         this.subview = null;
         this.tab = 'red';
         this.redSubTab = 'muro';
@@ -3616,16 +4288,21 @@
         if (BAD_WORDS_REGEX.test(text)) {
           return this.showToast('Aegis Firewall: evita lenguaje ofensivo.', '!');
         }
-        const post = this.state.social.posts.find(x => x.id === postId);
+        const post = (this.cloudPosts || []).find(x => x.id === postId) || this.state.social.posts.find(x => x.id === postId);
         if (!post) return;
-        post.comments.push({
+        const cObj = {
           id: 'c_' + Date.now(),
           uid: this.state.user.uid,
           alias: this.state.user.alias,
           text,
           ts: Date.now(),
           liked: false
-        });
+        };
+        if (!post.comments) post.comments = [];
+        post.comments.push(cObj);
+        if (window.FirebaseBridge && !post.id.startsWith('post_demo_')) {
+          window.FirebaseBridge.addPostComment(post.id, cObj);
+        }
         localStorage.removeItem('draft_c_' + postId);
         this.saveState();
         this.render();
@@ -3666,6 +4343,8 @@
 
       deletePost(postId) {
         this.state.social.posts = this.state.social.posts.filter(x => x.id !== postId);
+        this.cloudPosts = (this.cloudPosts || []).filter(x => x.id !== postId);
+        if (window.FirebaseBridge) window.FirebaseBridge.deletePostCloud(postId);
         this.saveState();
         this.closeModal();
         this.showToast('Publicación eliminada.');
@@ -3704,9 +4383,11 @@
         const idx = this.state.social.sentRequests.indexOf(uid);
         if (idx >= 0) {
           this.state.social.sentRequests.splice(idx, 1);
+          if (window.FirebaseBridge && !DEMO_USERS[uid]) window.FirebaseBridge.removeConnection(uid);
           this.showToast('Solicitud cancelada.');
         } else {
           this.state.social.sentRequests.push(uid);
+          if (window.FirebaseBridge && !DEMO_USERS[uid]) window.FirebaseBridge.sendConnection(uid);
           this.showToast('Solicitud de amistad enviada ✓');
         }
         this.saveState();
@@ -3718,6 +4399,7 @@
         if (!this.state.social.friends.includes(uid)) {
           this.state.social.friends.push(uid);
         }
+        if (window.FirebaseBridge && !DEMO_USERS[uid]) window.FirebaseBridge.acceptConnection(uid);
         this.state.social.notifications = this.state.social.notifications.map(n =>
           n.fromUid === uid && n.type === 'friend_req' ? { ...n, read: true } : n
         );
@@ -3729,6 +4411,7 @@
 
       rejectFriendRequest(uid) {
         this.state.social.incomingRequests = this.state.social.incomingRequests.filter(x => x !== uid);
+        if (window.FirebaseBridge && !DEMO_USERS[uid]) window.FirebaseBridge.removeConnection(uid);
         this.saveState();
         this.showToast('Solicitud descartada.');
         this.render();
@@ -3741,6 +4424,9 @@
         this.activeChatUid = uid;
         this.subview = 'chat_room';
         this.pushLayer('chat_room');
+        if (window.FirebaseBridge && !DEMO_USERS[uid]) {
+          window.FirebaseBridge.subscribeChatRoom(uid);
+        }
         const msgs = this.state.social.chats[uid] || [];
         msgs.forEach(m => { m.read = true; });
         this.state.social.notifications.forEach(n => {
@@ -3805,15 +4491,19 @@
         }
         const uid = this.activeChatUid;
         if (!this.state.social.chats[uid]) this.state.social.chats[uid] = [];
-        this.state.social.chats[uid].push({
+        const msgObj = {
           id: 'm_' + Date.now(),
           from: this.state.user.uid,
           text,
           image: imgData,
           ts: Date.now(),
           read: true
-        });
+        };
+        this.state.social.chats[uid].push(msgObj);
         if (inp) inp.value = '';
+        if (window.FirebaseBridge && !DEMO_USERS[uid]) {
+          window.FirebaseBridge.sendDirectMessageCloud(uid, msgObj);
+        }
         this.saveState();
         this.playTone('tap');
         this.render();
@@ -3952,7 +4642,9 @@
 
       computeUnlockedMedals() {
         const u = [];
-        const completedKeys = Object.keys(this.state.learning.completedModules);
+        const completedKeys = Object.keys(this.state.learning.completedModules || {});
+        const mtr = this.state.metrics || {};
+        const prepaUnique = new Set(completedKeys.filter(k => /^M\d+_/.test(k)).map(k => k.split('_')[0])).size;
         if (completedKeys.length >= 1) u.push('m1');
         if (completedKeys.some(k => k.startsWith('N'))) u.push('m2');
         if (completedKeys.some(k => k.startsWith('C'))) u.push('m3');
@@ -3963,11 +4655,41 @@
         if (Object.values(this.state.learning.completedModules).some(x => x.score === 100)) u.push('m8');
         if (this.state.kora.owned.length >= 1) u.push('m9');
         if (Object.values(this.state.kora.equipped).filter(Boolean).length >= 3) u.push('m10');
+        if (mtr.ttsUsed) u.push('m11');
         if (this.state.learning.level0Done) u.push('m12');
-        if (this.state.social.posts.some(p => p.uid === this.state.user.uid)) u.push('m16');
+        if (completedKeys.some(k => k.startsWith('I'))) u.push('m13');
+        if (completedKeys.some(k => k.startsWith('V'))) u.push('m14');
+        if (completedKeys.some(k => k.startsWith('G'))) u.push('m15');
+        if (this.state.social.posts.some(p => p.uid === this.state.user.uid) || (this.cloudPosts || []).some(p => p.uid === this.state.user.uid)) u.push('m16');
         if (this.state.social.friends.length >= 1) u.push('m17');
+        if ((mtr.reactionsGiven || 0) >= 5) u.push('m18');
         if (this.state.settings.pinHash) u.push('m19');
+        if (mtr.backupExported) u.push('m20');
+        if ((mtr.explorerReads || []).length >= 3) u.push('m21');
+        if (prepaUnique >= 5) u.push('m22');
+        if (prepaUnique >= 12) u.push('m23');
+        if (prepaUnique >= 22) u.push('m24');
         return u;
+      },
+
+      renderConstellationSvg(sign) {
+        const pts = ZODIAC_PATHS[sign] || ZODIAC_PATHS.Libra;
+        const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ');
+        const last = pts[pts.length - 1];
+        const stars = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="currentColor" />`).join('');
+        return `
+          <div class="constellation-stage" title="Constelación simbólica decorativa (${esc(sign)})">
+            <svg width="220" height="108" viewBox="0 0 220 112" style="overflow:visible;">
+              <path d="${d}" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5" fill="none" />
+              <path d="${d}" class="constellation-beam" />
+              ${stars}
+              <circle cx="${last[0]}" cy="${last[1]}" r="6" fill="var(--accent)" fill-opacity="0.32">
+                <animate attributeName="r" values="4;11;4" dur="3.4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.95;0.1;0.95" dur="3.4s" repeatCount="indefinite" />
+              </circle>
+            </svg>
+          </div>
+        `;
       },
 
       renderProfileView(vp, targetUid) {
@@ -3990,21 +4712,19 @@
           <div class="card" style="padding:0; overflow:hidden;">
             <div style="height:118px; background:${coverBg}; position:relative;">
               ${isOwn ? `
-                <label class="btn btn-ghost btn-sm" style="position:absolute; right:10px; bottom:10px; background:rgba(15,23,42,0.72); color:#fff; border-color:rgba(255,255,255,0.25); cursor:pointer;">
-                  Cambiar portada
-                  <input type="file" accept="image/*" hidden onchange="app.updateProfileCover(event)" />
-                </label>
+                <button type="button" class="btn btn-ghost btn-sm" style="position:absolute; right:10px; bottom:10px; background:rgba(15,23,42,0.72); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="app.openAvatarCropper('cover')">
+                  Encuadrar portada
+                </button>
               ` : ''}
             </div>
             <div style="padding:0 14px 14px; position:relative;">
               <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:-34px; margin-bottom:8px;">
-                <div style="position:relative;">
-                  ${this.renderAvatarCircle(prof, 72)}
+                <div class="orbit-avatar-wrap">
+                  <div class="orbit-ring-a"></div>
+                  <div class="orbit-ring-b"></div>
+                  <div style="position:relative; z-index:2;">${this.renderAvatarCircle(prof, 66)}</div>
                   ${isOwn ? `
-                    <label style="position:absolute; right:-2px; bottom:-2px; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; cursor:pointer; border:2px solid var(--surface-solid);">
-                      +
-                      <input type="file" accept="image/*" hidden onchange="app.updateProfileAvatar(event)" />
-                    </label>
+                    <button type="button" onclick="app.openAvatarCropper('avatar')" title="Recortar y ajustar foto" style="position:absolute; right:2px; bottom:2px; z-index:3; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; cursor:pointer; border:2px solid var(--surface-solid);">+</button>
                   ` : ''}
                 </div>
                 <div style="display:flex; gap:6px;">
@@ -4027,6 +4747,20 @@
                 ${(prof.interests || []).map(tag => `<span class="chip" style="font-size:10.5px;">${esc(tag)}</span>`).join('')}
               </div>
             </div>
+          </div>
+
+          ${(!isOwn && prof.publicProfile === false && !this.state.social.friends.includes(prof.uid)) ? `
+            <div class="card" style="text-align:center;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:4px;">Perfil Privado</div>
+              <div style="font-size:12px; color:var(--muted);">Solo los amigos confirmados pueden ver las publicaciones y medallas de ${esc(prof.name)}.</div>
+            </div>
+          ` : `
+          <div class="card" style="padding:10px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; font-weight:800; color:var(--accent);">CONSTELACIÓN DECORATIVA · ${esc((prof.zodiac || 'Libra').toUpperCase())}</span>
+              <span style="font-size:10px; color:var(--muted);">Simbólico (no clínico)</span>
+            </div>
+            ${this.renderConstellationSvg(prof.zodiac || 'Libra')}
           </div>
 
           <!-- 3 PESTAÑAS INTERNAS DEL PERFIL -->
@@ -4103,98 +4837,105 @@
               </div>
             ` : ''}
           ` : ''}
+          `}
         `;
       },
 
       async updateProfileAvatar(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
-        this.openImageCropperModal(file, 'avatar', (dataUrl) => {
-          this.state.user.avatar = dataUrl;
-          this.saveState();
-          this.showToast('Foto de perfil ajustada y guardada (<140 KB) ✓');
-          this.render();
-        });
+        this.state.user.avatar = await this.compressImage(file, 280, 0.78);
+        this.saveState();
+        this.showToast('Foto de perfil actualizada (<140 KB) ✓');
+        this.render();
       },
 
       async updateProfileCover(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
-        this.openImageCropperModal(file, 'cover', (dataUrl) => {
-          this.state.user.coverImage = dataUrl;
-          this.saveState();
-          this.showToast('Portada ajustada y guardada ✓');
-          this.render();
-        });
+        this.state.user.coverImage = await this.compressImage(file, 800, 0.72);
+        this.saveState();
+        this.showToast('Portada actualizada ✓');
+        this.render();
       },
 
-      openImageCropperModal(file, kind, onConfirm) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const isAvatar = kind === 'avatar';
-            const outW = isAvatar ? 320 : 800;
-            const outH = isAvatar ? 320 : 280;
-            let zoom = 1.0;
-            let offX = 0;
-            let offY = 0;
-
-            this.openModal(`
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <h3 style="margin:0; font-size:15px;">Ajustar ${isAvatar ? 'Foto de Perfil' : 'Portada'}</h3>
-                <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cancelar</button>
-              </div>
-              <div style="display:flex; justify-content:center; margin:10px 0;">
-                <canvas id="crop-preview-canvas" width="${outW}" height="${outH}" style="width:${isAvatar ? '170px' : '100%'}; height:${isAvatar ? '170px' : '115px'}; border-radius:${isAvatar ? '50%' : '14px'}; border:2px solid var(--accent); background:#0f172a;"></canvas>
-              </div>
-              <div style="font-size:11.5px; font-weight:700; margin-top:6px;">Zoom: <span id="crop-zoom-lbl">1.0x</span></div>
-              <input id="crop-zoom-rng" type="range" min="1" max="2.6" step="0.05" value="1" style="width:100%; margin:4px 0 8px;" />
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
-                <div>
-                  <div style="font-size:11px; color:var(--muted);">Encuadre Horizontal</div>
-                  <input id="crop-x-rng" type="range" min="-100" max="100" step="2" value="0" style="width:100%;" />
-                </div>
-                <div>
-                  <div style="font-size:11px; color:var(--muted);">Encuadre Vertical</div>
-                  <input id="crop-y-rng" type="range" min="-100" max="100" step="2" value="0" style="width:100%;" />
-                </div>
-              </div>
-              <button id="crop-save-btn" class="btn btn-primary btn-block">Aplicar y Guardar Imagen</button>
-            `);
-
-            const canvas = document.getElementById('crop-preview-canvas');
-            const ctx = canvas.getContext('2d');
-            const drawCrop = () => {
-              ctx.clearRect(0, 0, outW, outH);
-              const baseScale = Math.max(outW / img.width, outH / img.height) * zoom;
-              const drawW = img.width * baseScale;
-              const drawH = img.height * baseScale;
-              const maxShiftX = Math.max(0, (drawW - outW) / 2);
-              const maxShiftY = Math.max(0, (drawH - outH) / 2);
-              const dx = (outW - drawW) / 2 + (offX / 100) * maxShiftX;
-              const dy = (outH - drawH) / 2 + (offY / 100) * maxShiftY;
-              ctx.drawImage(img, dx, dy, drawW, drawH);
-            };
-            drawCrop();
-
-            document.getElementById('crop-zoom-rng').oninput = (e) => {
-              zoom = parseFloat(e.target.value);
-              document.getElementById('crop-zoom-lbl').textContent = zoom.toFixed(2) + 'x';
-              drawCrop();
-            };
-            document.getElementById('crop-x-rng').oninput = (e) => { offX = parseInt(e.target.value, 10); drawCrop(); };
-            document.getElementById('crop-y-rng').oninput = (e) => { offY = parseInt(e.target.value, 10); drawCrop(); };
-            document.getElementById('crop-save-btn').onclick = () => {
-              let out = canvas.toDataURL('image/jpeg', 0.78);
-              if (out.length > 185000) out = canvas.toDataURL('image/jpeg', 0.56);
-              this.closeModal();
-              onConfirm(out);
-            };
-          };
-          img.src = reader.result;
+      openAvatarCropper(target = 'avatar') {
+        const isCover = target === 'cover';
+        const cw = isCover ? 280 : 220;
+        const ch = isCover ? 130 : 220;
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">${isCover ? 'Encuadrar Portada' : 'Recortar Foto de Perfil'}</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">Elige tu imagen, ajusta Zoom y posición X/Y. Se comprime localmente (&lt;140 KB).</p>
+          <input type="file" id="crop-file-inp" accept="image/*" class="input" style="padding:7px; margin-bottom:10px;" />
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:10px;">
+            <canvas id="crop-canvas" width="${cw}" height="${ch}" style="border-radius:${isCover ? '14px' : '50%'}; border:2px solid var(--accent); background:#0f172a; max-width:100%;"></canvas>
+            <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11px;">
+              <label>Zoom <input type="range" id="crop-zoom" min="1" max="2.6" step="0.05" value="1" style="width:100%;" /></label>
+              <label>Eje X <input type="range" id="crop-x" min="-120" max="120" step="2" value="0" style="width:100%;" /></label>
+              <label style="grid-column:span 2;">Eje Y <input type="range" id="crop-y" min="-120" max="120" step="2" value="0" style="width:100%;" /></label>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-danger btn-sm" id="crop-clear-btn">Quitar</button>
+            <button class="btn btn-primary btn-sm" style="flex:1;" id="crop-save-btn">Aplicar y Guardar</button>
+          </div>
+        `);
+        const cvs = document.getElementById('crop-canvas');
+        const ctx = cvs.getContext('2d');
+        const fInp = document.getElementById('crop-file-inp');
+        const zInp = document.getElementById('crop-zoom');
+        const xInp = document.getElementById('crop-x');
+        const yInp = document.getElementById('crop-y');
+        let img = new Image();
+        const draw = () => {
+          ctx.clearRect(0, 0, cvs.width, cvs.height);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, cvs.width, cvs.height);
+          if (img.src && img.complete && img.naturalWidth > 0) {
+            const z = parseFloat(zInp.value);
+            const ox = parseFloat(xInp.value);
+            const oy = parseFloat(yInp.value);
+            const sc = Math.max(cvs.width / img.naturalWidth, cvs.height / img.naturalHeight) * z;
+            const dw = img.naturalWidth * sc;
+            const dh = img.naturalHeight * sc;
+            ctx.drawImage(img, (cvs.width - dw) / 2 + ox, (cvs.height - dh) / 2 + oy, dw, dh);
+          } else {
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 42px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText((this.state.user.name || 'U')[0].toUpperCase(), cvs.width / 2, cvs.height / 2);
+          }
         };
-        reader.readAsDataURL(file);
+        const current = isCover ? this.state.user.coverImage : this.state.user.avatar;
+        if (current) { img.onload = draw; img.src = current; } else { draw(); }
+        fInp.addEventListener('change', (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (e) => { img = new Image(); img.onload = draw; img.src = e.target.result; };
+          r.readAsDataURL(f);
+        });
+        [zInp, xInp, yInp].forEach(el => el.addEventListener('input', draw));
+        document.getElementById('crop-save-btn').addEventListener('click', () => {
+          let out = cvs.toDataURL('image/jpeg', 0.8);
+          if (out.length > 180000) out = cvs.toDataURL('image/jpeg', 0.58);
+          if (isCover) this.state.user.coverImage = out; else this.state.user.avatar = out;
+          this.saveState();
+          this.closeModal();
+          this.showToast(isCover ? 'Portada encuadrada y guardada ✓' : 'Foto de perfil recortada ✓');
+          this.render();
+        });
+        document.getElementById('crop-clear-btn').addEventListener('click', () => {
+          if (isCover) this.state.user.coverImage = ''; else this.state.user.avatar = '';
+          this.saveState();
+          this.closeModal();
+          this.showToast('Imagen restablecida.');
+          this.render();
+        });
       },
 
       openEditProfileModal() {
@@ -4237,7 +4978,7 @@
       },
 
       /* =========================================================================
-         5. CONFIGURACIÓN ESTILO ANDROID ONE UI (9 CATEGORÍAS + ACERCA DE LÖSENOS)
+         5. CONFIGURACIÓN A PANTALLA COMPLETA EN 8 CATEGORÍAS + MASTER CONSOLE
       ========================================================================= */
       openSettings() {
         this.playTone('tap');
@@ -4249,111 +4990,73 @@
 
       renderSettingsView(vp) {
         const s = this.state.settings;
-        const u = this.state.user;
-        const groups = [
-          {
-            groupTitle: 'Cuenta y Conectividad',
-            items: [
-              { id: 'cuenta', color: '#2563eb', title: 'Cuenta Maroh Rēsen y Nube', desc: `${esc(u.name)} · ${esc(u.email || 'Modo Local Offline')}` }
-            ]
-          },
-          {
-            groupTitle: 'Apariencia y Experiencia One UI',
-            items: [
-              { id: 'pantalla', color: '#06b6d4', title: 'Pantalla, AMOLED y 60/90/120 Hz', desc: `${s.darkMode ? (s.amoled ? 'AMOLED Negro Puro' : 'Modo Oscuro') : 'Modo Claro'} · Estilo ${esc((s.iconPack || 'glass').toUpperCase())} · ${s.hz} Hz` },
-              { id: 'inicio', color: '#10b981', title: 'Pantalla de Inicio y Widgets', desc: 'Continuidad inmediata, racha diaria e incubadora Kōra' },
-              { id: 'sonido', color: '#a855f7', title: 'Sonido, Vibración y Voz de Kōra', desc: `Audio Web, háptica táctil y personalidad ${esc((this.state.kora.personality || 'reto').toUpperCase())}` }
-            ]
-          },
-          {
-            groupTitle: 'Privacidad, Bóveda y Sistema',
-            items: [
-              { id: 'seguridad', color: '#ef4444', title: 'Seguridad, PIN y Restablecer Clave', desc: `${s.pinHash ? 'PIN SHA-256 Activo ✓' : 'Sin PIN'} · Aviso LFPDPPP 2025` },
-              { id: 'almacenamiento', color: '#f59e0b', title: 'Almacenamiento, Respaldo y Caché', desc: `Respaldo JSON y actualización sin cerrar sesión` },
-              { id: 'codigos', color: '#ec4899', title: 'Expansión, Códigos Beta y Feedback', desc: 'Canjear códigos promocionales y reportar mejoras' },
-              { id: 'prolabs', color: '#6366f1', title: 'Funciones Avanzadas (Pro Labs)', desc: 'Clave API Gemini, telemetría y Consola Master' },
-              { id: 'acerca', color: '#0ea5e9', title: 'Acerca de LösenOS', desc: `LösenOS 1.0 · Kernel v${APP_VERSION} · ${APP_BUILD}` }
-            ]
-          }
+        const cats = [
+          { id: 'cuenta', title: '1. Cuenta, Perfil y Visibilidad', desc: 'Vinculación Google/Correo, cerrar sesión, bloqueo y borrado definitivo.' },
+          { id: 'pantalla', title: '2. Pantalla, Skins Propios y 60/90/120 Hz', desc: 'Claro Cristal, Oscuro Galaxia, AMOLED, 4 paquetes Lösen y aureolas.' },
+          { id: 'inicio', title: '3. Pantalla de Inicio', desc: 'Tarjeta de continuidad inmediata y widget de racha.' },
+          { id: 'sonido', title: '4. Sonido, Vibración y Kōra', desc: 'Audio Web sintetizado, respuesta háptica y tono didáctico de Kōra.' },
+          { id: 'seguridad', title: '5. Seguridad y Privacidad (Aegis)', desc: 'PIN SHA-256 de 4 dígitos, Aviso de Privacidad y escudo léxico.' },
+          { id: 'almacenamiento', title: '6. Almacenamiento y Respaldo JSON', desc: 'Exportar/Importar bóveda completa y limpiar caché del Service Worker.' },
+          { id: 'codigos', title: '7. Expansión y Códigos Beta', desc: 'Canjear códigos promocionales y créditos de prueba.' },
+          { id: 'prolabs', title: '8. Funciones Avanzadas (Pro Labs)', desc: 'Diagnóstico técnico, clave API Gemini y Consola Master.' }
         ];
 
-        const q = (this.settingsSearch || '').trim().toLowerCase();
+        const filteredCats = cats.filter(c =>
+          !this.settingsSearch ||
+          c.title.toLowerCase().includes(this.settingsSearch.toLowerCase()) ||
+          c.desc.toLowerCase().includes(this.settingsSearch.toLowerCase())
+        );
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <button class="btn btn-ghost btn-sm" onclick="if(app.settingsCat){app.settingsCat=null; app.render();}else{app.subview=null; app.render();}">← Atrás</button>
-            <span style="font-weight:900; font-size:15px;">Ajustes</span>
+            <button class="btn btn-ghost btn-sm" onclick="if(app.settingsCat){app.settingsCat=null; app.render();}else{app.subview=null; app.render();}">← Volver</button>
+            <span style="font-weight:900; font-size:14px;">Configuración · LösenOS 2.0</span>
             <span class="hz-pill">${s.hz} HZ</span>
           </div>
 
           ${!this.settingsCat ? `
-            <!-- ENCABEZADO ONE UI -->
-            <div style="padding:8px 4px 12px;">
-              <div style="font-size:24px; font-weight:900; letter-spacing:-0.02em;">LösenOS 1.0</div>
-              <div style="font-size:12px; color:var(--muted);">Configuración del sistema · Academia Maroh Rēsen</div>
-            </div>
+            <input class="input" style="margin-bottom:10px;" placeholder="Buscar ajuste (ej. 120 Hz, PIN, Respaldo, AMOLED)..." value="${esc(this.settingsSearch)}" oninput="app.settingsSearch=this.value; app.filterSettingsList();" />
 
-            <input class="input" style="margin-bottom:12px; border-radius:999px; padding-left:16px;" placeholder="Buscar en Ajustes (ej. AMOLED, PIN, Acerca de, Kōra)..." value="${esc(this.settingsSearch)}" oninput="app.settingsSearch=this.value; app.render();" />
-
-            <!-- TARJETA PROACTIVA LÖSENOS ASSIST -->
+            <!-- LÖSENOS ASSIST PROACTIVO -->
             <div class="card" style="background:linear-gradient(135deg, rgba(37,99,235,0.16), rgba(16,185,129,0.12)); border-color:var(--border-strong);">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div>
-                  <div style="font-size:10px; font-weight:900; color:var(--accent); letter-spacing:0.04em;">LÖSENOS ASSIST · TELEMETRÍA ACTIVA</div>
-                  <div style="font-size:12.5px; font-weight:700; margin-top:3px;">
-                    ${!s.pinHash
-                      ? 'Protege tu bóveda activando un PIN de 4 dígitos cifrado con SHA-256.'
-                      : 'Bóveda protegida ✓ · Todo tu progreso académico está listo offline y en nube.'}
-                  </div>
-                </div>
-                <button class="btn btn-primary btn-sm" onclick="app.settingsCat='${!s.pinHash ? 'seguridad' : 'acerca'}'; app.render();">Abrir</button>
+              <div style="font-size:10.5px; font-weight:900; color:var(--accent);">LÖSENOS ASSIST · SUGERENCIA ACTIVA</div>
+              <div style="font-size:12px; margin:4px 0 8px;">
+                ${!s.pinHash
+                  ? 'Protege tu bóveda activando un PIN de 4 dígitos cifrado con SHA-256.'
+                  : 'Tu bóveda está protegida con PIN SHA-256. Recuerda exportar un respaldo JSON periódicamente.'}
               </div>
+              <button class="btn btn-primary btn-sm" onclick="app.settingsCat='${!s.pinHash ? 'seguridad' : 'almacenamiento'}'; app.render();">Configurar ahora</button>
             </div>
 
-            ${groups.map(grp => {
-              const visibleItems = grp.items.filter(it =>
-                !q || it.title.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q)
-              );
-              if (!visibleItems.length) return '';
-              return `
-                <div style="font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin:12px 6px 6px;">${esc(grp.groupTitle)}</div>
-                <div class="card" style="padding:4px 12px;">
-                  ${visibleItems.map((it, idx) => `
-                    <div onclick="app.settingsCat='${it.id}'; app.render();" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 2px; cursor:pointer; ${idx < visibleItems.length - 1 ? 'border-bottom:1px solid var(--border);' : ''}">
-                      <div style="display:flex; align-items:center; gap:11px; min-width:0;">
-                        <span style="width:12px; height:12px; border-radius:50%; background:${it.color}; flex-shrink:0; box-shadow:0 0 8px ${it.color};"></span>
-                        <div style="min-width:0;">
-                          <div style="font-weight:800; font-size:13.5px;">${esc(it.title)}</div>
-                          <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(it.desc)}</div>
-                        </div>
-                      </div>
-                      <span style="font-weight:900; color:var(--muted); font-size:16px;">›</span>
-                    </div>
-                  `).join('')}
+            <div id="settings-cat-list">
+            ${filteredCats.map(c => `
+              <div class="card" data-skey="${esc((c.title + ' ' + c.desc).toLowerCase())}" style="cursor:pointer;" onclick="app.settingsCat='${c.id}'; app.render();">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                  <div>
+                    <div style="font-weight:800; font-size:13.5px;">${esc(c.title)}</div>
+                    <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(c.desc)}</div>
+                  </div>
+                  <span style="font-weight:900; color:var(--accent);">›</span>
                 </div>
-              `;
-            }).join('')}
+              </div>
+            `).join('')}
+            </div>
           ` : this.renderSettingsDetail(this.settingsCat)}
         `;
       },
 
       renderSettingsDetail(cat) {
         const s = this.state.settings;
-        const u = this.state.user;
         if (cat === 'cuenta') {
           return `
             <div class="card">
-              <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-                ${this.renderAvatarCircle(u, 54)}
-                <div>
-                  <div style="font-weight:900; font-size:15px;">${esc(u.name)}</div>
-                  <div style="font-size:12px; color:var(--muted);">${esc(u.alias)} · ${esc(u.provider)}</div>
-                  <div style="font-size:11.5px; color:var(--accent);">${esc(u.email || 'Sesión local sin correo vinculado')}</div>
-                </div>
+              <h4 style="margin:0 0 8px;">1. Cuenta, Perfil y Visibilidad</h4>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+                Proveedor actual: <strong>${esc(this.state.user.provider)}</strong> · Correo: <strong>${esc(this.state.user.email || 'Modo Local')}</strong>
               </div>
               <div style="display:flex; flex-direction:column; gap:8px;">
                 <button class="btn btn-primary btn-block" onclick="app.authGoogle()">Vincular / Sincronizar con Google</button>
-                <button class="btn btn-ghost btn-block" onclick="app.openEditProfileModal()">Editar Datos y Visibilidad del Perfil</button>
+                <button class="btn btn-ghost btn-block" onclick="app.openEditProfileModal()">Editar Datos del Perfil</button>
                 <button class="btn btn-ghost btn-block" onclick="app.signOutSession()">Cerrar Sesión (Conserva datos en nube)</button>
                 <button class="btn btn-danger btn-block" onclick="app.deleteAccountPermanent()">Eliminar Cuenta Definitivamente</button>
               </div>
@@ -4362,30 +5065,48 @@
         }
         if (cat === 'pantalla') {
           return `
-            <div class="card">
-              <h4 style="margin:0 0 10px;">Pantalla, Tema AMOLED y Fluidez</h4>
-              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; margin-bottom:10px;">
-                <span>Modo Oscuro Nocturno</span>
-                <input type="checkbox" ${s.darkMode ? 'checked' : ''} onchange="app.state.settings.darkMode=this.checked; app.saveState(); app.render();" />
-              </label>
-              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; margin-bottom:12px;">
-                <span>AMOLED Negro Puro (#000000)</span>
-                <input type="checkbox" ${s.amoled ? 'checked' : ''} ${!s.darkMode ? 'disabled' : ''} onchange="app.state.settings.amoled=this.checked; app.saveState(); app.render();" />
-              </label>
+            <div class="live-preview-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:11px; font-weight:900; color:var(--accent);">VISTA PREVIA EN VIVO · MINI-CHASIS</span>
+                <span class="hz-pill">${s.darkMode ? (s.amoled ? 'AMOLED #000' : 'OSCURO') : 'CLARO CRISTAL'} · ${s.hz} HZ</span>
+              </div>
+              <div class="card" style="margin:0; padding:11px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="ico-wrap">${this.getIcon('cursos')}</div>
+                  <div>
+                    <div style="font-weight:800; font-size:13px;">LösenOS 2.0 · ${esc((s.iconPack || 'cristal').toUpperCase())}</div>
+                    <div style="font-size:11px; color:var(--muted);">Arranque de fábrica en Claro Cristal · Conmutación instantánea.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Paquete Visual e Íconos del Sistema:</div>
+            <div class="card">
+              <h4 style="margin:0 0 10px;">2. Pantalla, Skins Propios y Fluidez Hz</h4>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+                <button class="btn ${!s.darkMode ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="app.state.settings.darkMode=false; app.saveState(); app.render();">Claro Cristal</button>
+                <button class="btn ${s.darkMode ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="app.state.settings.darkMode=true; app.saveState(); app.render();">Oscuro Galaxia</button>
+              </div>
+              ${s.darkMode ? `
+                <label style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:700; margin-bottom:12px;">
+                  <span>AMOLED Negro Puro (#000000)</span>
+                  <input type="checkbox" ${s.amoled ? 'checked' : ''} onchange="app.state.settings.amoled=this.checked; app.saveState(); app.render();" />
+                </label>
+              ` : ''}
+
+              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Paquete Visual Nativo (Lösen UI):</div>
               <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:12px;">
                 ${[
-                  { id:'glass', name:'Liquid Glass (One UI)' },
-                  { id:'symbian', name:'Nokia Symbian Belle' },
-                  { id:'gaming', name:'Gaming Pro HUD' },
-                  { id:'windows', name:'Windows Fluent' }
+                  { id:'cristal', name:'Lösen Cristal' },
+                  { id:'organico', name:'Núcleo Orgánico' },
+                  { id:'hud', name:'HUD Táctico' },
+                  { id:'reticula', name:'Retícula Ejecutiva' }
                 ].map(p => `
                   <button class="btn ${s.iconPack === p.id ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="app.state.settings.iconPack='${p.id}'; app.saveState(); app.render();">${p.name}</button>
                 `).join('')}
               </div>
 
-              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Tasa de Refresco del Motor de Aureolas:</div>
+              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Frecuencia del Motor de Aureolas:</div>
               <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px;">
                 ${[60, 90, 120].map(hz => `
                   <button class="btn ${s.hz === hz ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="app.state.settings.hz=${hz}; app.saveState(); app.render();">${hz} Hz</button>
@@ -4404,18 +5125,14 @@
         if (cat === 'inicio') {
           return `
             <div class="card">
-              <h4 style="margin:0 0 10px;">Pantalla de Inicio y Compañero Kōra</h4>
+              <h4 style="margin:0 0 10px;">3. Pantalla de Inicio</h4>
               <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:10px;">
                 <span>Mostrar tarjeta de Continuidad Inmediata</span>
                 <input type="checkbox" ${s.showContinuity ? 'checked' : ''} onchange="app.state.settings.showContinuity=this.checked; app.saveState(); app.render();" />
               </label>
-              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:10px;">
+              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
                 <span>Mostrar contador de Racha Diaria</span>
                 <input type="checkbox" ${s.showStreak ? 'checked' : ''} onchange="app.state.settings.showStreak=this.checked; app.saveState(); app.render();" />
-              </label>
-              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
-                <span>Mostrar Orbe Flotante Rēsen IA</span>
-                <input type="checkbox" ${!s.orbCollapsed ? 'checked' : ''} onchange="app.state.settings.orbCollapsed=!this.checked; app.saveState(); app.render();" />
               </label>
             </div>
           `;
@@ -4423,19 +5140,18 @@
         if (cat === 'sonido') {
           return `
             <div class="card">
-              <h4 style="margin:0 0 10px;">Sonido, Vibración y Personalidad de IA</h4>
+              <h4 style="margin:0 0 10px;">4. Sonido, Vibración y Personalidad de Kōra</h4>
               <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:10px;">
-                <span>Efectos de Audio Web Sintetizado</span>
+                <span>Efectos de Audio Web</span>
                 <input type="checkbox" ${s.sound ? 'checked' : ''} onchange="app.state.settings.sound=this.checked; app.saveState();" />
               </label>
               <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:12px;">
                 <span>Vibración Háptica Táctil</span>
                 <input type="checkbox" ${s.haptics ? 'checked' : ''} onchange="app.state.settings.haptics=this.checked; app.saveState();" />
               </label>
-              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Modo de Personalidad de Kōra y Rēsen IA:</div>
-              <select class="select" onchange="app.state.kora.personality=this.value; app.saveState(); app.showToast('Modo de IA actualizado.');">
+              <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Estilo Didáctico de Kōra (mantiene rigor científico):</div>
+              <select class="select" onchange="app.state.kora.personality=this.value; app.saveState(); app.showToast('Tono de Kōra actualizado.');">
                 <option value="reto" ${this.state.kora.personality==='reto'?'selected':''}>Reto / Humor ligero limpio (Predeterminado)</option>
-                <option value="tactico" ${this.state.kora.personality==='tactico'?'selected':''}>Kernel Táctico (Telemetría directa)</option>
                 <option value="directo" ${this.state.kora.personality==='directo'?'selected':''}>Técnico Directo (Sin rodeos)</option>
                 <option value="sereno" ${this.state.kora.personality==='sereno'?'selected':''}>Empático / Sereno</option>
               </select>
@@ -4443,40 +5159,67 @@
           `;
         }
         if (cat === 'seguridad') {
+          const blockedList = this.state.social.blocked || [];
+          const uMap = this.getAllUsersMap();
           return `
+            <div class="live-preview-box">
+              <div style="font-size:11px; font-weight:900; color:var(--ok);">AEGIS ENFORCING · CONTROL ADULTO (+18)</div>
+              <div style="font-size:12px; color:var(--text); margin-top:4px;">"La paz mental es absolutamente no negociable." · PIN SHA-256: <strong>${s.pinHash ? 'Blindado ✓' : 'Inactivo'}</strong></div>
+            </div>
             <div class="card">
-              <h4 style="margin:0 0 10px;">Seguridad, Bóveda Aegis y Restablecimiento</h4>
-              <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-                Estado PIN SHA-256: <strong>${s.pinHash ? 'Activo ✓' : 'Desactivado'}</strong>
-              </div>
+              <h4 style="margin:0 0 10px;">5. Seguridad, Bloqueos y Privacidad</h4>
               <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <input id="new-pin-input" type="password" inputmode="numeric" maxlength="4" class="input" placeholder="Nuevo PIN 4 dígitos" />
                 <button class="btn btn-primary btn-sm" onclick="app.setSecurityPin()">Guardar PIN</button>
               </div>
-              ${s.pinHash ? `<button class="btn btn-danger btn-sm btn-block" style="margin-bottom:10px;" onclick="app.state.settings.pinHash=''; app.saveState(); app.showToast('PIN restablecido y desactivado.'); app.render();">Restablecer / Quitar PIN de Bóveda</button>` : ''}
+              ${s.pinHash ? `<button class="btn btn-danger btn-sm btn-block" style="margin-bottom:10px;" onclick="app.state.settings.pinHash=''; app.saveState(); app.showToast('PIN desactivado.'); app.render();">Quitar PIN</button>` : ''}
+              <button class="btn btn-ghost btn-block btn-sm" style="margin-bottom:12px;" onclick="app.openPrivacyModal()">Leer Aviso de Privacidad Integral</button>
 
-              <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
-              <div style="font-weight:800; font-size:12.5px; margin-bottom:4px;">Restablecer Contraseña de Cuenta</div>
-              <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">Envía un enlace oficial de restablecimiento a tu correo registrado sin perder tu progreso.</div>
-              <button class="btn btn-ghost btn-block btn-sm" style="margin-bottom:10px;" onclick="app.sendQuickPasswordReset()">Enviar Correo de Restablecimiento</button>
-
-              <button class="btn btn-ghost btn-block btn-sm" onclick="app.openPrivacyModal()">Leer Aviso de Privacidad Integral (LFPDPPP)</button>
+              <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Usuarios Bloqueados (${blockedList.length})</div>
+              ${blockedList.length ? blockedList.map(uid => {
+                const u = uMap[uid] || { name: uid, alias: '' };
+                return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); font-size:12px;">
+                  <span>${esc(u.name)} ${esc(u.alias)}</span>
+                  <button class="btn btn-ghost btn-sm" onclick="app.unblockUser('${esc(uid)}')">Desbloquear</button>
+                </div>`;
+              }).join('') : '<div style="font-size:11.5px; color:var(--muted);">No tienes usuarios bloqueados.</div>'}
             </div>
           `;
         }
         if (cat === 'almacenamiento') {
+          const kbLearn = Math.max(1, Math.round(JSON.stringify(this.state.learning).length / 1024));
+          const kbSocial = Math.max(1, Math.round(JSON.stringify(this.state.social).length / 1024));
+          const kbUser = Math.max(1, Math.round(JSON.stringify(this.state.user).length / 1024));
           const usedKB = Math.round((JSON.stringify(this.state).length) / 1024);
+          const pctL = Math.min(40, Math.max(6, Math.round((kbLearn / 512) * 100)));
+          const pctS = Math.min(40, Math.max(6, Math.round((kbSocial / 512) * 100)));
+          const pctU = Math.min(35, Math.max(6, Math.round((kbUser / 512) * 100)));
           return `
+            <div class="live-preview-box">
+              <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
+                <span>BÓVEDA LOCAL (5.0 MB)</span>
+                <span style="color:var(--accent);">${usedKB} KB usados</span>
+              </div>
+              <div class="seg-bar">
+                <div style="width:${pctL}%; background:#2563eb;" title="Cursos"></div>
+                <div style="width:${pctS}%; background:#10b981;" title="Chats/@Red"></div>
+                <div style="width:${pctU}%; background:#a855f7;" title="Perfil/Fotos"></div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:10.5px; color:var(--muted);">
+                <span>■ Cursos: ${kbLearn} KB</span>
+                <span>■ @Red/Chats: ${kbSocial} KB</span>
+                <span>■ Perfil: ${kbUser} KB</span>
+              </div>
+            </div>
             <div class="card">
-              <h4 style="margin:0 0 8px;">Almacenamiento, Respaldo y Actualizaciones</h4>
-              <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Uso local actual: <strong>${usedKB} KB</strong> / 5,120 KB disponibles.</div>
+              <h4 style="margin:0 0 8px;">6. Almacenamiento y Respaldo JSON</h4>
               <div style="display:flex; flex-direction:column; gap:8px;">
                 <button class="btn btn-primary btn-block" onclick="app.exportBackupJson()">Exportar Copia de Seguridad (.JSON)</button>
                 <label class="btn btn-ghost btn-block" style="cursor:pointer;">
                   Importar Respaldo (.JSON)
                   <input type="file" accept=".json,application/json" hidden onchange="app.importBackupFile(event, false)" />
                 </label>
-                <button class="btn btn-ghost btn-block btn-sm" onclick="app.applyHotUpdate()">Actualizar App y Limpiar Caché (Sin cerrar sesión)</button>
+                <button class="btn btn-ghost btn-block btn-sm" onclick="app.purgeServiceWorkerCache()">Forzar Limpieza de Caché Web (Conserva Progreso)</button>
               </div>
             </div>
           `;
@@ -4484,79 +5227,11 @@
         if (cat === 'codigos') {
           return `
             <div class="card">
-              <h4 style="margin:0 0 8px;">Expansión, Códigos Beta y Auditoría</h4>
-              <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">Canjea códigos oficiales como <strong>LOSENOS2026</strong>, <strong>PREPA100</strong>, <strong>KORA18</strong> o <strong>NEUROPRO</strong>.</p>
-              <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <h4 style="margin:0 0 8px;">7. Expansión y Códigos Beta</h4>
+              <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">Prueba códigos de lanzamiento como <strong>LOSENOS2026</strong> o <strong>PREPA100</strong>.</p>
+              <div style="display:flex; gap:8px;">
                 <input id="promo-code-inp" class="input" placeholder="Ingresa código..." />
                 <button class="btn btn-primary btn-sm" onclick="app.redeemCode()">Canjear</button>
-              </div>
-              <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
-              <div style="font-weight:800; font-size:12.5px; margin-bottom:6px;">Soporte Directo a ClickMaster</div>
-              <button class="btn btn-ghost btn-block btn-sm" onclick="app.openBugReportModal('SISTEMA-R7')">Reportar Error o Sugerencia de Curso</button>
-            </div>
-          `;
-        }
-        if (cat === 'acerca') {
-          const usedKB = Math.round((JSON.stringify(this.state).length) / 1024);
-          const swActive = ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'Activo · Caché Offline R7' : 'Registrando SW...';
-          const fbState = (window.FirebaseBridge && window.FirebaseBridge.ready)
-            ? (window.FirebaseBridge.user ? 'Sincronizado ✓' : 'SDK Listo (Modo Local)')
-            : 'Modo Offline Autónomo';
-          return `
-            <div class="card" style="text-align:center; background:linear-gradient(145deg, rgba(37,99,235,0.18), rgba(6,182,212,0.12)); border-color:var(--border-strong);">
-              <div style="width:56px; height:56px; margin:0 auto 10px; border-radius:16px; background:linear-gradient(135deg, #2563eb, #06b6d4); display:grid; place-items:center; box-shadow:0 8px 20px rgba(37,99,235,0.35);">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/>
-                  <polygon points="12 5.5 13.7 10.3 18.5 12 13.7 13.7 12 18.5 10.3 13.7 5.5 12 10.3 10.3" fill="#fff"/>
-                </svg>
-              </div>
-              <div style="font-size:20px; font-weight:900;">LösenOS 1.0</div>
-              <div style="font-size:12px; color:var(--accent); font-weight:800; margin-top:2px;">Academia Maroh Rēsen · Edición TWA Android</div>
-              <div style="display:flex; justify-content:center; gap:6px; margin-top:8px; flex-wrap:wrap;">
-                <span class="chip">Kernel v${APP_VERSION}</span>
-                <span class="chip">${s.hz} Hz Motor</span>
-                <span class="chip">Offline-First</span>
-              </div>
-            </div>
-
-            <div class="card">
-              <div style="font-size:11px; font-weight:900; color:var(--accent); text-transform:uppercase; margin-bottom:8px;">Información de Software y Telemetría</div>
-              <div style="font-size:12.5px; line-height:1.75;">
-                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:4px 0; cursor:pointer;" onclick="app.tapBuildNumber()">
-                  <span style="color:var(--muted);">Número de compilación</span>
-                  <strong>${APP_BUILD}</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:4px 0;">
-                  <span style="color:var(--muted);">Versión del sistema</span>
-                  <strong>${APP_VERSION} (Estable)</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:4px 0;">
-                  <span style="color:var(--muted);">Service Worker PWA</span>
-                  <strong>${swActive}</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:4px 0;">
-                  <span style="color:var(--muted);">Nube Firebase</span>
-                  <strong>${fbState}</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:4px 0;">
-                  <span style="color:var(--muted);">Bóveda Local</span>
-                  <strong>${usedKB} KB / 5,120 KB</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; padding:4px 0;">
-                  <span style="color:var(--muted);">Resolución / Pantalla</span>
-                  <strong>${window.innerWidth}×${window.innerHeight} @ ${s.hz} Hz</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <div style="font-size:11px; font-weight:900; color:var(--accent); text-transform:uppercase; margin-bottom:6px;">Arquitectura y Privacidad</div>
-              <p style="font-size:12px; color:var(--muted); line-height:1.55; margin:0 0 10px;">
-                Diseñado bajo principios de Diseño Universal para el Aprendizaje (DUA), recuperación activa (Active Recall) y minimización estricta de datos (LFPDPPP 2025). Sin rastreadores publicitarios ni acceso a contactos, llamadas o GPS.
-              </p>
-              <div style="display:flex; gap:8px;">
-                <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="app.openPrivacyModal()">Aviso Legal</button>
-                <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.applyHotUpdate()">Buscar Parches</button>
               </div>
             </div>
           `;
@@ -4567,11 +5242,20 @@
           this.masterUnlocked = false;
         }
         return `
+          <div class="live-preview-box" style="cursor:pointer;" onclick="app.tapLosenOrbit()">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:900; font-size:13.5px; color:var(--accent);">LösenOS 2.0 · Ascension</span>
+              <span class="chip" style="font-size:10px;">${APP_BUILD}</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">
+              Rēsen Kernel 6.0 · Aegis Enforcing · Firebase: <strong>${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado ✓' : 'Offline'}</strong> · Récord Orbit: <strong>${(this.state.metrics && this.state.metrics.arcadeBest) || 0}</strong>
+            </div>
+          </div>
           <div class="card">
-            <h4 style="margin:0 0 8px;">Funciones Avanzadas (Pro Labs)</h4>
+            <h4 style="margin:0 0 8px;">8. Funciones Avanzadas (Pro Labs & Acerca de)</h4>
             <div style="font-size:12px; color:var(--muted); margin-bottom:10px; cursor:pointer;" onclick="app.tapBuildNumber()">
-              Compilación: <strong>${APP_BUILD}</strong> · Versión: <strong>${APP_VERSION}</strong><br/>
-              Firebase Project: <strong>academia-maroh-resen</strong> (${window.FirebaseBridge && window.FirebaseBridge.ready ? 'SDK Conectado ✓' : 'Offline'})
+              Compilación: <strong>${APP_BUILD}</strong> · Versión: <strong>${APP_VERSION}</strong> (7 toques: Consola Master)<br/>
+              Proyecto Nube: <strong>academia-maroh-resen</strong>
             </div>
 
             <label style="font-size:11.5px; font-weight:700;">Clave API Gemini (Opcional para Rēsen IA en vivo)</label>
@@ -4590,17 +5274,6 @@
         `;
       },
 
-      async sendQuickPasswordReset() {
-        const email = this.state.user.email || prompt('Ingresa tu correo electrónico registrado para enviar el enlace:');
-        if (!email || !email.includes('@')) return this.showToast('Correo no válido o no configurado.', '!');
-        try {
-          await window.FirebaseBridge.resetPassword(email.trim());
-          this.showToast('Enlace de restablecimiento enviado a ' + email.trim(), '✓');
-        } catch (err) {
-          this.showToast('No se pudo enviar: ' + (err.code || err.message), '!');
-        }
-      },
-
       async setSecurityPin() {
         const val = (document.getElementById('new-pin-input').value || '').trim();
         if (!/^\d{4}$/.test(val)) return this.showToast('El PIN debe ser de exactamente 4 números.', '!');
@@ -4611,24 +5284,157 @@
         this.render();
       },
 
+      filterSettingsList() {
+        const list = document.getElementById('settings-cat-list');
+        if (!list) return;
+        const q = (this.settingsSearch || '').toLowerCase().trim();
+        list.querySelectorAll('[data-skey]').forEach(el => {
+          el.style.display = (!q || el.getAttribute('data-skey').includes(q)) ? '' : 'none';
+        });
+      },
+
+      unblockUser(uid) {
+        this.state.social.blocked = (this.state.social.blocked || []).filter(x => x !== uid);
+        this.saveState();
+        this.showToast('Usuario desbloqueado.');
+        this.render();
+      },
+
+      losenConfirm(title, message, onConfirm) {
+        this._confirmCb = onConfirm;
+        this.openModal(`
+          <h3 style="margin:0 0 6px;">${esc(title)}</h3>
+          <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin:0 0 14px;">${esc(message)}</p>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="app.closeModal()">Cancelar</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="const cb=app._confirmCb; app.closeModal(); if(cb) cb();">Confirmar</button>
+          </div>
+        `);
+      },
+
+      losenPrompt(title, message, placeholder, onSubmit) {
+        this._promptCb = onSubmit;
+        this.openModal(`
+          <h3 style="margin:0 0 6px;">${esc(title)}</h3>
+          <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">${esc(message)}</p>
+          <input id="losen-prompt-val" type="password" inputmode="numeric" maxlength="6" class="input" placeholder="${esc(placeholder)}" style="margin-bottom:12px;" />
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="app.closeModal()">Cancelar</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="const v=document.getElementById('losen-prompt-val').value; const cb=app._promptCb; app.closeModal(); if(cb) cb(v);">Validar</button>
+          </div>
+        `);
+      },
+
       tapBuildNumber() {
         this.buildTapCount++;
         if (this.buildTapCount >= 7) {
           this.buildTapCount = 0;
-          const pin = prompt('Consola Master · Ingresa clave de acceso:');
-          if (pin) {
-            sha256Hex(pin).then(h => {
-              if (this.state.settings.pinHash && h === this.state.settings.pinHash) {
+          if (!this.state.settings.pinHash) {
+            return this.showToast('Configura primero un PIN SHA-256 en Seguridad para abrir Consola Master.', '!');
+          }
+          this.losenPrompt('Consola Master', 'Ingresa tu PIN de seguridad SHA-256:', '••••', (pin) => {
+            if (!pin) return;
+            sha256Hex(pin.trim()).then(h => {
+              if (h === this.state.settings.pinHash) {
                 this.masterUnlocked = true;
                 this.masterLastAct = Date.now();
                 this.playTone('magic');
                 this.render();
               } else {
-                this.showToast('Configura primero tu PIN de 4 dígitos en Seguridad.', '!');
+                this.showToast('PIN incorrecto.', '!');
               }
             });
-          }
+          });
         }
+      },
+
+      tapLosenOrbit() {
+        this.orbitTapCount++;
+        if (this.orbitTapCount < 5) {
+          this.showToast(`Pulso Lösen Orbit ${this.orbitTapCount}/5`, '✦');
+          return;
+        }
+        this.orbitTapCount = 0;
+        this.openLosenOrbit();
+      },
+
+      openLosenOrbit() {
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">Lösen Orbit · 120 Hz (deltaTime)</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.stopOrbit(); app.closeModal();">Salir</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+            <span id="orbit-score-lbl">Puntos: 0</span>
+            <span id="orbit-best-lbl">Récord: ${(this.state.metrics && this.state.metrics.arcadeBest) || 0}</span>
+          </div>
+          <canvas id="orbit-cvs" width="400" height="220" style="width:100%; height:220px; border-radius:14px; background:#050814; border:1px solid var(--border); touch-action:none;"></canvas>
+        `);
+        const cvs = document.getElementById('orbit-cvs');
+        if (!cvs) return;
+        const ctx = cvs.getContext('2d');
+        let px = 200, score = 0, spawnT = 0, lastT = performance.now();
+        let orbs = [], hazards = [];
+        const move = (e) => {
+          const r = cvs.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          px = Math.max(16, Math.min(cvs.width - 16, ((cx - r.left) / r.width) * cvs.width));
+        };
+        cvs.addEventListener('pointermove', move);
+        cvs.addEventListener('touchmove', move, { passive: true });
+        this._orbitActive = true;
+        const step = (now) => {
+          if (!this._orbitActive || !document.getElementById('orbit-cvs')) return;
+          const dt = Math.min((now - lastT) / 1000, 0.05);
+          lastT = now;
+          if (!document.hidden) {
+            spawnT += dt;
+            if (spawnT >= 0.45) {
+              spawnT = 0;
+              if (Math.random() < 0.62) orbs.push({ x: 20 + Math.random() * 360, y: -10, vy: 155 });
+              else hazards.push({ x: 20 + Math.random() * 360, y: -10, vy: 185 });
+            }
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(px, 194, 12, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#34d399';
+            orbs = orbs.filter(o => {
+              o.y += o.vy * dt;
+              ctx.beginPath(); ctx.arc(o.x, o.y, 7, 0, Math.PI * 2); ctx.fill();
+              if (Math.hypot(o.x - px, o.y - 194) < 20) {
+                score += 10;
+                const sl = document.getElementById('orbit-score-lbl');
+                if (sl) sl.textContent = 'Puntos: ' + score;
+                if (score > (this.state.metrics.arcadeBest || 0)) {
+                  this.state.metrics.arcadeBest = score;
+                  this.saveState();
+                  const bl = document.getElementById('orbit-best-lbl');
+                  if (bl) bl.textContent = 'Récord: ' + score;
+                }
+                return false;
+              }
+              return o.y < 235;
+            });
+            ctx.fillStyle = '#f87171';
+            hazards = hazards.filter(h => {
+              h.y += h.vy * dt;
+              ctx.fillRect(h.x - 7, h.y - 7, 14, 14);
+              if (Math.hypot(h.x - px, h.y - 194) < 19) {
+                score = Math.max(0, score - 15);
+                const sl = document.getElementById('orbit-score-lbl');
+                if (sl) sl.textContent = 'Puntos: ' + score;
+                return false;
+              }
+              return h.y < 235;
+            });
+          }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },
+
+      stopOrbit() {
+        this._orbitActive = false;
       },
 
       redeemCode() {
@@ -4652,6 +5458,7 @@
         a.download = `losenos-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
+        if (this.state.metrics) { this.state.metrics.backupExported = true; this.saveState(); }
         this.showToast('Respaldo JSON descargado ✓');
       },
 
@@ -4679,7 +5486,12 @@
       },
 
       async purgeServiceWorkerCache() {
-        return this.applyHotUpdate();
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        this.showToast('Caché purgado. Recargando...');
+        setTimeout(() => location.reload(), 800);
       },
 
       /* =========================================================================

@@ -1,16 +1,21 @@
 {
-  "version": "4.2.0",
-  "webVersion": "4.2.0",
-  "apkVersion": "1.6.0",
-  "buildNumber": "MR26.1203.R4-TWA",
-  "status": "BETA",
-  "releaseDate": "2026-12-03",
+  "os": "LösenOS 2.0 · Ascension",
+  "kernel": "Rēsen Kernel 6.0-Architect",
+  "version": "5.2.0",
+  "webVersion": "5.2.0",
+  "apkVersion": "1.8.0",
+  "buildNumber": "MR26.1204.R8.0-TWA",
+  "status": "ACTIVE",
+  "releaseDate": "2026-12-04",
+  "defaultTheme": "light",
+  "preserveUserData": true,
+  "packageId": "io.github.maroh_resen_eng.twa",
+  "cacheName": "losenos-r8-0-twa-v5.2.0",
   "notes": [
-    "Layout rígido 100dvh sin filter en body: dock inferior y modales siempre fijos",
-    "Botón Atrás paso a paso (popstate) y cero alertas/selects nativos",
-    "3 paquetes de íconos propios (Estándar, Gaming Pro Beta, Liquid Glass Pro Beta)",
-    "Tienda Kōra tipo escaparate categorizada con prendas dibujadas en capas reales y recarga Beta",
-    "Motor Web Audio reutilizable, onda cromática fluida, orbe Rēsen IA y constelación transparente",
-    "Firebase @Red sin bots con bandeja Messenger/DM, modo Offline-First y 40+ lecciones reales"
+    "Arranque inamovible en Modo Claro (Claro Cristal) + Oscuro Galaxia + AMOLED Negro Puro (#000000)",
+    "4 skins nativos sin marcas externas (Lösen Cristal, Núcleo Orgánico, HUD Táctico, Retícula Ejecutiva)",
+    "Mini-Facebook en vivo sobre Cloud Firestore (directorio real, solicitudes de amistad, muro, comentarios, reacciones long-press y Messenger 1-a-1)",
+    "Barajado Fisher-Yates en RAM, audio TTS reparado, 5 reactivos críticos en M22, 24 medallas desbloqueables y Hábitat Huevo Astral Kōra",
+    "12 constelaciones SVG transparentes, doble anillo orbital, recortador interactivo de avatar/portada (<140 KB), vistas previas vivas en Ajustes y Lösen Orbit 120 Hz"
   ]
 }

@@ -1,11 +1,10 @@
-# Academia Maroh Rēsen · LösenOS 1.0 (`MR26.1203.R5-TWA`)
+# Academia Maroh Rēsen · LösenOS 2.0 (`MR26.1204.R8.0-TWA`)
 
-Plataforma educativa PWA/TWA (+18) de alto rendimiento construida en arquitectura ligera HTML5, CSS3 y JavaScript puro, optimizada para ejecución nativa en Android (TWA) y sincronización Offline-First con Firebase.
+Plataforma educativa y cognitiva PWA/TWA (+18) construida en HTML5, CSS3 y Vanilla JS con sincronización en tiempo real mediante Firebase Authentication y Cloud Firestore.
 
-## Novedades `R5-TWA (v4.5.0)`
-- **Identidad Vectorial Propia:** Paquete de íconos *Lösen Fluent* (con modos *Gaming Pro Beta* y *Liquid Glass Pro Beta*).
-- **Motor Ambiental 120Hz:** Auras luminosas y partículas reactivas en tema claro y oscuro.
-- **7 Ramas Académicas Renovadas:** Escenas vectoriales animadas por curso, incluyendo *Gaming Studio* y los 22 módulos de *Prepa Pro*.
-- **Tienda Kōra Fija de 1 Toque:** Escaparate dividido con renderizado físico en capas, control estricto de saldo y bóveda de recarga (`BETA`).
-- **Comunidad `@Red` (+18):** Perfiles públicos/privados visitables, muro con imágenes comprimidas de logros/soporte, comentarios, reportes y mensajería directa tipo Messenger.
-- **Privacidad y Seguridad:** Cifrado local SHA-256, Firewall Léxico Aegis, cumplimiento LFPDPPP 2025 y verificación TWA mediante `.well-known/assetlinks.json`.
+## Novedades `R8.0-TWA (v5.2.0)`
+- **Arranque inamovible en Claro Cristal** con conmutación persistente a Oscuro Galaxia y AMOLED Negro Puro (`#000000`).
+- **4 Paquetes Visuales Propios:** *Lösen Cristal*, *Núcleo Orgánico*, *HUD Táctico* y *Retícula Ejecutiva*, junto con motor ambiental `60/90/120 Hz` con `deltaTime`.
+- **Motor Pedagógico de 5 Fases:** 22 módulos oficiales de Prepa Pro (incluidos 5 reactivos críticos en M22) + 6 ramas prácticas, barajado **Fisher-Yates** en RAM, audio TTS, Repaso Espaciado y candado de acreditación `>=80 %`.
+- **Comunidad `@Red` y Messenger en Vivo:** Directorio real de usuarios, perfiles visitables con 12 constelaciones SVG transparentes y recortador interactivo de avatar/portada (`<140 KB`), solicitudes de amistad, muro con reacciones *long-press* y mensajería directa en Cloud Firestore.
+- **Ecosistema Kōra y Seguridad Aegis:** Hábitat Huevo Astral (5 acabados), Tienda de capas SVG, 24 medallas desbloqueables, PIN `SHA-256`, respaldo/restauración `.json` y cumplimiento LFPDPPP `+18`.

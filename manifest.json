@@ -1,13 +1,42 @@
 {
-  "app": "Academia Maroh Rēsen · LösenOS 1.0",
-  "version": "5.1.0",
-  "buildNumber": "MR26.1204.R7.0-TWA",
-  "releasedAt": "2026-12-04T09:15:00Z",
-  "features": [
-    "Barajado Fisher-Yates de reactivos y opciones por intento",
-    "Ajustes completos estilo Android One UI + Acerca de LösenOS",
-    "AMOLED Negro Puro + Paquetes Liquid Glass, Symbian Belle, Gaming Pro y Windows",
-    "Recortador interactivo de foto de perfil y portada (<140 KB)",
-    "Hot-update y navegación atrás multicapa sin cierre de sesión"
+  "name": "Academia Maroh Rēsen · LösenOS 2.0",
+  "short_name": "Maroh Rēsen",
+  "description": "Plataforma educativa y cognitiva (+18) bajo LösenOS 2.0: 22 módulos Prepa Pro, Neurociencia, Kōra y comunidad @Red.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef3fb",
+  "theme_color": "#2563eb",
+  "lang": "es-MX",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
