@@ -1,12 +1,32 @@
 {
-  "version": "4.5.2-MAINT",
-  "webVersion": "4.5.2-MAINT",
-  "apkVersion": "1.7.0",
-  "buildNumber": "MR26.1203.MAINT",
-  "status": "MAINTENANCE",
-  "releaseDate": "2026-12-03",
-  "notes": [
-    "Ventana de mantenimiento activa mientras se compila el núcleo R6.0-TWA",
-    "Protección de bóveda local y contención de módulos"
+  "name": "Academia Maroh Rēsen · LösenOS 1.0",
+  "short_name": "LösenOS",
+  "description": "Sistema Operativo Educativo, Neuropsicología y Entorno Táctico de Aprendizaje.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Módulos Preparatoria",
+      "short_name": "Academia",
+      "url": "./index.html#academia"
+    },
+    {
+      "name": "Tienda de Kōra",
+      "short_name": "Kōra",
+      "url": "./index.html#kora"
+    },
+    {
+      "name": "Red Social @Red",
+      "short_name": "@Red",
+      "url": "./index.html#red"
+    }
   ]
 }
