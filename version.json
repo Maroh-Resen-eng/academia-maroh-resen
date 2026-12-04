@@ -1,16 +1,16 @@
 {
-  "version": "5.0.1",
-  "webVersion": "5.0.1",
-  "apkVersion": "1.8.0",
-  "buildNumber": "MR26.1204.R6.0-TWA",
-  "status": "ACTIVE",
-  "releaseDate": "2026-12-04",
-  "packageId": "io.github.maroh_resen_eng.twa",
-  "cacheName": "losenos-r6-0-twa-v5.0.1",
+  "version": "4.2.0",
+  "webVersion": "4.2.0",
+  "apkVersion": "1.6.0",
+  "buildNumber": "MR26.1203.R4-TWA",
+  "status": "BETA",
+  "releaseDate": "2026-12-03",
   "notes": [
-    "Parche forense R6.0: corrección de 4 errores fatales de sintaxis JS, apiKey real de Firebase, eliminación de PIN hardcoded y alineación de reporterUid con Firestore Rules",
-    "Portal galáctico 2.4s, Firebase Auth real (Google + Correo + Recuperación) y Cloud Firestore",
-    "Motor pedagógico de 5 fases, Módulo 0, 3 ritmos DUA, 22 módulos Prepa Pro SEP y 6 ramas",
-    "Perfil social completo, reacciones long-press, solicitudes de amistad, Messenger y 3 estilos visuales"
+    "Layout rígido 100dvh sin filter en body: dock inferior y modales siempre fijos",
+    "Botón Atrás paso a paso (popstate) y cero alertas/selects nativos",
+    "3 paquetes de íconos propios (Estándar, Gaming Pro Beta, Liquid Glass Pro Beta)",
+    "Tienda Kōra tipo escaparate categorizada con prendas dibujadas en capas reales y recarga Beta",
+    "Motor Web Audio reutilizable, onda cromática fluida, orbe Rēsen IA y constelación transparente",
+    "Firebase @Red sin bots con bandeja Messenger/DM, modo Offline-First y 40+ lecciones reales"
   ]
 }

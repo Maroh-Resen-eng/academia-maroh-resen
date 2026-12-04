@@ -1,63 +1,87 @@
-/* LösenOS 4.1.0 - Service Worker (Offline-First + Zero Session Drop) */
-const CACHE_NAME = 'losenos-cache-v4.1.0';
-const CORE_ASSETS = [
+/* Academia Maroh Rēsen · LösenOS 1.0 Service Worker (MR26.1203.R4-TWA) */
+const CACHE_NAME = 'losenos-mr26-1203-r4-twa';
+const APP_SHELL = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
-  './firebase-bridge.js',
-  './manifest.json'
+  './manifest.json',
+  './privacidad.html',
+  './version.json'
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-  );
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(APP_SHELL.map((url) => cache.add(url)))
+    )
+  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((oldKey) => caches.delete(oldKey))
-      )
-    )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING' || event.data.type === 'CHECK_UPDATE') {
+    self.registration.update().catch(() => {});
+    self.skipWaiting();
+  }
+  if (event.data.type === 'CLEAR_CACHE') {
+    caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))));
+  }
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
 
-  // No interceptar llamadas externas de Firebase/Google Auth
+  // Never intercept Firebase, Firestore, Google Auth, or Gemini API traffic
   if (
     url.hostname.includes('googleapis.com') ||
-    url.hostname.includes('firebaseio.com') ||
     url.hostname.includes('gstatic.com') ||
-    url.hostname.includes('google.com')
+    url.hostname.includes('firebaseapp.com') ||
+    url.hostname.includes('google.com') ||
+    url.origin !== self.location.origin
   ) {
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseClone);
-            });
-          }
-          return networkResponse;
-        })
-        .catch(() => cachedResponse);
+  if (url.pathname.endsWith('version.json')) {
+    event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
+    return;
+  }
 
-      return cachedResponse || fetchPromise;
-    })
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then((cached) =>
+      cached ||
+      fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+    )
   );
 });
