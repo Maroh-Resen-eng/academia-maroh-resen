@@ -1,11 +1,13 @@
 {
-  "version": "4.5.0",
-  "webVersion": "4.5.0",
+  "version": "4.5.2",
+  "webVersion": "4.5.2",
   "apkVersion": "1.7.0",
-  "buildNumber": "MR26.1203.R5-TWA",
+  "buildNumber": "MR26.1203.R5.2-TWA",
   "status": "RELEASE-CANDIDATE",
   "releaseDate": "2026-12-03",
   "notes": [
+    "Añadidas estrellas/magia al probar o equipar en Tienda Kōra, comentarios estilo IG con reacciones y distinción visual real por paquete de íconos",
+    "Restaurado ecosistema completo de Configuración (8 categorías + buscador + LösenOS Assist) e íconos únicos en módulos, catálogo y Tienda Kōra",
     "Set vectorial propio Lösen Fluent (+ Gaming Pro Beta y Liquid Glass Pro Beta) en toda la app",
     "Motor de auras luminosas y partículas fluidas a 120Hz restaurado en tema claro y oscuro",
     "7 cursos renombrados con escenas vectoriales animadas (incluye Gaming Studio con personaje jugando)",
