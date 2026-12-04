@@ -1,19 +1,19 @@
-/* Academia Maroh Rēsen · LösenOS 1.0 Service Worker (MR26.1203.R4-TWA) */
-const CACHE_NAME = 'losenos-mr26-1203-r4-twa';
-const APP_SHELL = [
+const CACHE_NAME = 'losenos-r5-twa-v4.5.0';
+const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './version.json',
   './privacidad.html',
-  './version.json'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(APP_SHELL.map((url) => cache.add(url)))
-    )
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -25,45 +25,20 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-self.addEventListener('message', (event) => {
-  if (!event.data) return;
-  if (event.data.type === 'SKIP_WAITING' || event.data.type === 'CHECK_UPDATE') {
-    self.registration.update().catch(() => {});
-    self.skipWaiting();
-  }
-  if (event.data.type === 'CLEAR_CACHE') {
-    caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))));
-  }
-});
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Never intercept Firebase, Firestore, Google Auth, or Gemini API traffic
-  if (
-    url.hostname.includes('googleapis.com') ||
-    url.hostname.includes('gstatic.com') ||
-    url.hostname.includes('firebaseapp.com') ||
-    url.hostname.includes('google.com') ||
-    url.origin !== self.location.origin
-  ) {
-    return;
-  }
-
-  if (url.pathname.endsWith('version.json')) {
-    event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
-    return;
-  }
-
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+  // Network-first for HTML & JSON so APK updates automatically when online
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
           }
           return res;
         })
@@ -72,16 +47,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Cache-first for static assets
   event.respondWith(
-    caches.match(req).then((cached) =>
-      cached ||
-      fetch(req).then((res) => {
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
         if (res && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
         }
         return res;
-      })
-    )
+      }).catch(() => cached);
+    })
   );
 });

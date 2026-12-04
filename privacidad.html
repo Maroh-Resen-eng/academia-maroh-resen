@@ -1,32 +1,49 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aviso Integral de Privacidad · Academia Maroh Rēsen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aviso Integral de Privacidad (+18) · Academia Maroh Rēsen</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f1f5f9; max-width: 760px; margin: 0 auto; padding: 28px 18px; line-height: 1.65; }
-    h1 { color: #38bdf8; font-size: 1.45rem; }
-    h2 { color: #818cf8; font-size: 1.05rem; margin-top: 22px; }
-    .card { background: #131c31; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 18px; margin-top: 14px; }
-    a { color: #38bdf8; }
+    :root { --bg:#f4f8ff; --card:#ffffff; --txt:#0f172a; --mut:#475569; --acc:#2563eb; --bd:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.6; padding:20px 14px 48px; }
+    .wrap { max-width:760px; margin:0 auto; background:var(--card); border:1px solid var(--bd); border-radius:20px; padding:24px 20px; box-shadow:0 12px 32px rgba(15,23,42,.06); }
+    .badge { display:inline-block; background:#dbeafe; color:#1d4ed8; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:22px; }
+    h2 { margin:22px 0 8px; font-size:16px; color:#1e3a8a; }
+    p, li { color:var(--mut); font-size:14px; }
+    ul { padding-left:20px; }
+    .back { display:inline-block; margin-top:20px; text-decoration:none; background:var(--acc); color:#fff; font-weight:600; padding:10px 18px; border-radius:12px; font-size:14px; }
   </style>
 </head>
 <body>
-  <h1>Aviso Integral de Privacidad y Seguridad +18</h1>
-  <p><strong>Academia Maroh Rēsen · LösenOS 1.0 (Compilación MR26.1203.R4-TWA)</strong><br/>Vigencia: 2025–2026 · Emitido conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, México).</p>
-  <div class="card">
-    <h2>1. Identidad y Domicilio del Responsable (Art. 15 LFPDPPP)</h2>
-    <p>System Maroh Rēsen, proyecto educativo independiente con domicilio operativo en Hunucmá, Yucatán, México, es responsable del tratamiento y protección de los datos personales recabados en esta plataforma.</p>
-    <h2>2. Restricción Estricta de Edad (+18 Exclusivo)</h2>
-    <p>El acceso a Academia Maroh Rēsen y a su comunidad @Red está estrictamente reservado para personas mayores de 18 años. Toda cuenta con indicios de pertenecer a un menor de edad será suspendida de forma inmediata y no se realiza perfilamiento comercial.</p>
-    <h2>3. Datos Recabados y Sincronización</h2>
-    <p>El progreso académico, medallas, mascota Kōra y preferencias visuales se almacenan localmente en su dispositivo (arquitectura Offline-First con cifrado SHA-256 en PINes). De forma opcional, al autenticar mediante Google o correo electrónico (Firebase Authentication y Cloud Firestore), se sincronizan únicamente su nombre, @alias, nivel académico y mensajes entre amistades confirmadas.</p>
-    <h2>4. Reglas de Seguridad en @Red (Tolerancia Cero)</h2>
-    <p>Queda estrictamente prohibido compartir números telefónicos, enlaces externos, insultos, acoso, contenido sexual explícito o coordinar encuentros presenciales fuera de la plataforma. El motor Aegis Safe-Guard bloquea automáticamente dichas infracciones y permite el bloqueo y reporte inmediato de usuarios.</p>
-    <h2>5. Derechos ARCO, Eliminación de Cuenta y Autoridad Garante</h2>
-    <p>Usted puede exportar o borrar sus datos locales en cualquier momento desde <em>Configuración → Almacenamiento y Respaldo</em>, así como eliminar definitivamente su cuenta y perfil en la nube desde <em>Configuración → Cuenta → Eliminar cuenta y datos</em>. En México, la autoridad garante competente en materia de protección de datos personales es la <strong>Secretaría Anticorrupción y Buen Gobierno</strong>.</p>
-  </div>
-  <p style="margin-top:20px;"><a href="./index.html">← Volver a Academia Maroh Rēsen</a></p>
+  <main class="wrap">
+    <span class="badge">LösenOS 1.0 · MR26.1203.R5-TWA · Control Adulto (+18)</span>
+    <h1>Aviso Integral de Privacidad y Normas de Comunidad</h1>
+    <p><strong>Responsable:</strong> Academia Maroh Rēsen (Yucatán, México). Última actualización: 3 de diciembre de 2026. Cumplimiento alineado con la LFPDPPP 2025 (Secretaría Anticorrupción y Buen Gobierno) y estándares de seguridad de Google Play.</p>
+
+    <h2>1. Acceso Exclusivo para Mayores de 18 Años</h2>
+    <p>Esta plataforma está diseñada exclusivamente para personas adultas (+18). Al crear o vincular una cuenta declaras contar con mayoría de edad legal.</p>
+
+    <h2>2. Datos Recabados y Finalidad</h2>
+    <ul>
+      <li><strong>Identidad y sincronización:</strong> Nombre visible, alias (@usuario), correo electrónico de Google Auth y estado de privacidad del perfil (Público o Privado).</li>
+      <li><strong>Progreso académico y Kōra:</strong> Avance en cursos, XP, monedas virtuales, medallas, accesorios y preferencias visuales (almacenados localmente y sincronizados en Cloud Firestore cuando vinculas Google).</li>
+      <li><strong>Seguridad local:</strong> Los códigos PIN de bóveda se resguardan mediante hash criptográfico SHA-256 en el dispositivo.</li>
+    </ul>
+
+    <h2>3. Contenido Generado por Usuarios (UGC) e Imágenes en @Red</h2>
+    <ul>
+      <li>Los usuarios verificados pueden publicar tarjetas de logros, capturas de pantalla para soporte técnico y comentarios en el Muro, así como mensajes directos tras aceptación mutua.</li>
+      <li>Todas las imágenes se comprimen localmente antes de transmitirse y están sujetas a moderación. Queda prohibido subir contenido ilícito, acoso, datos sensibles de terceros o material inapropiado.</li>
+      <li>La plataforma incluye <strong>Firewall Léxico Aegis</strong>, botón de <strong>Reportar</strong> en cada publicación/chat y opción inmediata de <strong>Bloquear usuario</strong>.</li>
+    </ul>
+
+    <h2>4. Derechos ARCO y Eliminación de Cuenta</h2>
+    <p>Puedes exportar una copia de respaldo, cambiar la visibilidad de tu perfil a Privado o solicitar la <strong>eliminación definitiva de tu cuenta y datos en la nube</strong> en cualquier momento desde <em>Configuración &rarr; Cuenta, Perfil y Visibilidad</em>.</p>
+
+    <a class="back" href="./index.html">&larr; Volver a Academia Maroh Rēsen</a>
+  </main>
 </body>
 </html>

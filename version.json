@@ -1,16 +1,17 @@
 {
-  "version": "4.2.0",
-  "webVersion": "4.2.0",
-  "apkVersion": "1.6.0",
-  "buildNumber": "MR26.1203.R4-TWA",
-  "status": "BETA",
+  "version": "4.5.0",
+  "webVersion": "4.5.0",
+  "apkVersion": "1.7.0",
+  "buildNumber": "MR26.1203.R5-TWA",
+  "status": "RELEASE-CANDIDATE",
   "releaseDate": "2026-12-03",
   "notes": [
-    "Layout rígido 100dvh sin filter en body: dock inferior y modales siempre fijos",
-    "Botón Atrás paso a paso (popstate) y cero alertas/selects nativos",
-    "3 paquetes de íconos propios (Estándar, Gaming Pro Beta, Liquid Glass Pro Beta)",
-    "Tienda Kōra tipo escaparate categorizada con prendas dibujadas en capas reales y recarga Beta",
-    "Motor Web Audio reutilizable, onda cromática fluida, orbe Rēsen IA y constelación transparente",
-    "Firebase @Red sin bots con bandeja Messenger/DM, modo Offline-First y 40+ lecciones reales"
+    "Set vectorial propio Lösen Fluent (+ Gaming Pro Beta y Liquid Glass Pro Beta) en toda la app",
+    "Motor de auras luminosas y partículas fluidas a 120Hz restaurado en tema claro y oscuro",
+    "7 cursos renombrados con escenas vectoriales animadas (incluye Gaming Studio con personaje jugando)",
+    "Tienda Kōra fija en pantalla dividida con selección de 1 toque, capas físicas y recarga Beta",
+    "Notificación superior corregida (cero bloqueo), Orbe Rēsen IA seguro y conversacional",
+    "@Red estilo Facebook/Instagram: perfiles públicos/privados, muro con imágenes comprimidas y Messenger",
+    "Reparación/vinculación de cuentas con Google y separación limpia de Libros vs Podcasts"
   ]
 }
