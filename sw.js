@@ -1,4 +1,4 @@
-const CACHE_NAME = 'losenos-r8-3-twa-v5.2.3';
+const CACHE_NAME = 'losenos-r8-4-twa-v5.2.4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -76,6 +76,25 @@ self.addEventListener('fetch', (event) => {
         return res;
       }).catch(() => cached);
       return cached || net;
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const data = (event.notification && event.notification.data) || {};
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ('focus' in client) {
+          client.focus();
+          client.postMessage({ type: 'OPEN_NOTIF', ...data });
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow('./index.html');
+      }
     })
   );
 });

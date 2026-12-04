@@ -1560,6 +1560,7 @@
           await this.fsMod.setDoc(msgRef, {
             from: this.user.uid,
             text: msgObj.text || '',
+            replyPreview: msgObj.replyPreview || '',
             image: msgObj.image || '',
             ts: msgObj.ts
           });
@@ -1696,8 +1697,8 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.3-TWA';
-    const APP_VERSION = '5.2.3';
+    const APP_BUILD = 'MR26.1204.R8.4-TWA';
+    const APP_VERSION = '5.2.4';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2570,6 +2571,62 @@
         }, 3100);
       },
 
+      initSwMessageBridge() {
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.addEventListener('message', (ev) => {
+          const d = ev.data;
+          if (!d || d.type !== 'OPEN_NOTIF') return;
+          if (d.kind === 'chat' && d.fromUid) {
+            this.openChatWith(d.fromUid);
+          } else if (d.kind === 'friend_req') {
+            this.subview = null;
+            this.tab = 'red';
+            this.redSubTab = 'amigos';
+            this.render();
+          }
+        });
+      },
+
+      async sendNativeNotification(title, body, data = {}) {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.ready;
+            if (reg && reg.showNotification) {
+              await reg.showNotification(title, {
+                body: body || '',
+                icon: './icon-192.png',
+                badge: './icon-192-maskable.png',
+                tag: data.tag || 'losenos_notif',
+                renotify: true,
+                vibrate: [140, 60, 140],
+                data
+              });
+              return;
+            }
+          }
+          new Notification(title, { body: body || '', icon: './icon-192.png' });
+        } catch (_) {}
+      },
+
+      async enableAndTestNativeNotif() {
+        if (!('Notification' in window)) return this.showToast('Tu navegador no soporta notificaciones nativas.');
+        let perm = Notification.permission;
+        if (perm !== 'granted') {
+          perm = await Notification.requestPermission();
+        }
+        if (perm !== 'granted') {
+          return this.showToast('Permiso denegado. Actívalo en Ajustes de Android → Apps → Academia Maroh Rēsen → Notificaciones.', '!');
+        }
+        await this.sendNativeNotification(
+          'Academia Maroh Rēsen · LösenOS 2.0',
+          'Notificaciones nativas activas. Recibirás avisos de @Red y Messenger en tu barra de Android.',
+          { kind: 'test', tag: 'losenos_test' }
+        );
+        this.showToast('Notificación nativa enviada a tu barra de Android ✓');
+        if (this.subview === 'settings') this.render();
+      },
+
       /* =========================================================================
          PORTAL GALÁCTICO (2.4s) + ENRUTAMIENTO INTELIGENTE + POPSTATE
       ========================================================================= */
@@ -2582,6 +2639,7 @@
         this.initAmbientCanvas();
         this.initPopState();
         this.checkRemoteVersion();
+        this.initSwMessageBridge();
 
         // Saludo en Portal Galáctico
         const welcomeEl = document.getElementById('portal-welcome-text');
@@ -4391,14 +4449,18 @@
         cloudIn.forEach(uid => {
           if (!prevIn.has(uid)) {
             const peer = this.cloudUsers[uid] || { alias: '@' + uid.slice(0, 6) };
+            const reqMsg = `${peer.alias || peer.name || 'Un estudiante'} te envió una solicitud de amistad.`;
             this.state.social.notifications.unshift({
               id: 'n_conn_' + uid,
               type: 'friend_req',
               fromUid: uid,
-              text: `${peer.alias || peer.name || 'Un estudiante'} te envió una solicitud de amistad.`,
+              text: reqMsg,
               ts: Date.now(),
               read: false
             });
+            if (document.hidden) {
+              this.sendNativeNotification('Nueva solicitud en @Red', reqMsg, { kind: 'friend_req', fromUid: uid, tag: 'req_' + uid });
+            }
           }
         });
         this.saveState();
@@ -4442,7 +4504,15 @@
               ts: c.updatedAt || Date.now(),
               read: false
             });
-            this.triggerHeadsUpBanner(peer, c.lastText || 'Nuevo mensaje');
+            if (document.hidden) {
+              this.sendNativeNotification(
+                `Mensaje de ${peer.name || peer.alias || 'Estudiante'}`,
+                c.lastText || 'Nuevo mensaje en Messenger',
+                { kind: 'chat', fromUid: peerUid, tag: 'chat_' + peerUid }
+              );
+            } else {
+              this.triggerHeadsUpBanner(peer, c.lastText || 'Nuevo mensaje');
+            }
             this.updateBadges();
           }
         });
@@ -5519,6 +5589,11 @@
           tmb.textContent = unreadMsgs;
           tmb.classList.toggle('hidden', unreadMsgs === 0);
         }
+        const totalBadge = unreadNotifs + unreadMsgs;
+        if ('setAppBadge' in navigator) {
+          if (totalBadge > 0) navigator.setAppBadge(totalBadge).catch(() => {});
+          else if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
+        }
       },
 
       openNotifications() {
@@ -6386,6 +6461,14 @@
               <div style="font-size:12.5px;">"${esc(sampleKora)}"</div>
             </div>
             <div class="settings-group">
+              <div class="settings-row settings-row-tap" onclick="app.enableAndTestNativeNotif()">
+                ${this.sIco(`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
+                <div class="set-meta">
+                  <div class="set-title">Notificaciones Nativas de Android</div>
+                  <div class="set-sub">${('Notification' in window && Notification.permission === 'granted') ? 'Activas ✓ · Toca para enviar prueba a tu barra' : 'Toca aquí para activar avisos en tu teléfono'}</div>
+                </div>
+                <span class="chip" style="font-size:10px;">${('Notification' in window && Notification.permission === 'granted') ? 'Probar' : 'Activar'}</span>
+              </div>
               <div class="settings-row">
                 ${this.sIco(`<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>`)}
                 <div class="set-meta"><div class="set-title">Efectos de Audio Web</div><div class="set-sub">Tonos limpios de confirmación y logros</div></div>
