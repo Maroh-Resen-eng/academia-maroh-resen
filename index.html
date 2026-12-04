@@ -925,6 +925,84 @@
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
 
+
+    /* ZUMBIDO CLÁSICO MESSENGER (SHAKE SUAVE) */
+    @keyframes chatNudgeShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-7px, 2px) rotate(-0.6deg); }
+      30% { transform: translate(7px, -2px) rotate(0.6deg); }
+      45% { transform: translate(-6px, -2px) rotate(-0.4deg); }
+      60% { transform: translate(6px, 2px) rotate(0.4deg); }
+      75% { transform: translate(-4px, 0); }
+    }
+    .nudge-shaking { animation: chatNudgeShake 0.55s ease-in-out; }
+
+    /* ESTADOS CLÁSICOS DE PRESENCIA */
+    .st-dot-online    { background: #10b981; }
+    .st-dot-estudiando{ background: #3b82f6; }
+    .st-dot-ocupado   { background: #ef4444; }
+    .st-dot-ausente   { background: #f59e0b; }
+    .status-dot-sm {
+      width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+      border: 2px solid var(--surface-solid); flex-shrink: 0;
+    }
+
+    /* CUADRÍCULA DE FOTOS ESTILO INSTAGRAM EN PERFIL */
+    .ig-photo-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    }
+    .ig-photo-cell {
+      aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      background: var(--surface-2); cursor: pointer; position: relative;
+      border: 1px solid var(--border);
+    }
+    .ig-photo-cell img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.2s ease;
+    }
+    .ig-photo-cell:active img { transform: scale(0.95); }
+
+    /* ESCAPARATE KŌRA EN PERFIL */
+    .profile-kora-showcase {
+      position: relative; overflow: hidden; border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px; color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+    }
+
+    /* BOTÓN DE REACCIÓN DIVIDIDO ESTILO FACEBOOK */
+    .rx-split-btn {
+      display: flex; align-items: stretch; border-radius: var(--radius-sm);
+      overflow: hidden; border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .rx-split-main {
+      flex: 1; border: none; background: transparent; color: var(--text);
+      padding: 7px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      user-select: none; -webkit-user-select: none;
+    }
+    .rx-split-pick {
+      border: none; border-left: 1px solid var(--border); background: transparent;
+      color: var(--muted); padding: 0 8px; font-size: 11px; font-weight: 900;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .rx-split-pick:active, .rx-split-main:active { background: var(--accent-soft); }
+
+    /* BANDEJA DE GUIÑOS / STICKERS EN MESSENGER */
+    .wink-tray {
+      display: flex; gap: 8px; overflow-x: auto; padding: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; margin-bottom: 6px; scrollbar-width: none;
+    }
+    .wink-tray::-webkit-scrollbar { display: none; }
+    .wink-btn {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface-2);
+      border-radius: 14px; padding: 6px 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      color: var(--text); font-size: 10px; font-weight: 800;
+    }
+    .wink-btn:active { transform: scale(0.92); }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -1405,8 +1483,13 @@
           email: d.email || '',
           avatar: d.avatar || d.photoURL || '',
           coverImage: d.coverImage || '',
+          coverPreset: d.coverPreset || '',
           zodiac: d.zodiac || 'Libra',
           bio: d.bio || '',
+          statusState: d.statusState || 'online',
+          statusMsg: d.statusMsg || '',
+          kora: d.kora || null,
+          completedCount: Number(d.completedCount || 0),
           interests: Array.isArray(d.interests) ? d.interests : [],
           xp: Number(d.xp || 0),
           streak: Number(d.streak || 1),
@@ -1467,6 +1550,8 @@
                 uid: raw.uid || raw.authorUid || '',
                 name: raw.name || raw.authorName || 'Estudiante',
                 alias: raw.alias || raw.authorAlias || '@usuario',
+                targetUid: raw.targetUid || '',
+                targetName: raw.targetName || '',
                 tag: raw.tag || 'Aporte',
                 text: raw.text || raw.content || '',
                 image: raw.image || '',
@@ -1561,6 +1646,8 @@
             from: this.user.uid,
             text: msgObj.text || '',
             replyPreview: msgObj.replyPreview || '',
+            kind: msgObj.kind || 'text',
+            winkId: msgObj.winkId || '',
             image: msgObj.image || '',
             ts: msgObj.ts
           });
@@ -1664,6 +1751,8 @@
             uid: this.user.uid,
             name: post.name,
             alias: post.alias,
+            targetUid: post.targetUid || '',
+            targetName: post.targetName || '',
             tag: post.tag,
             text: post.text,
             image: post.image || '',
@@ -1697,8 +1786,8 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.4-TWA';
-    const APP_VERSION = '5.2.4';
+    const APP_BUILD = 'MR26.1204.R8.5-TWA';
+    const APP_VERSION = '5.2.5';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2280,6 +2369,9 @@
       postMood: '',
       replyToMsg: null,
       koraShowEggOverride: false,
+      winkTrayOpen: false,
+      lastNudgeTs: 0,
+      lastSeenNudgeId: '',
       profileSubTab: 'muro',
       visitedUid: null,
       activeChatUid: null,
@@ -2319,6 +2411,8 @@
             avatar: '',
             coverPreset: 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #4f46e5 100%)',
             coverImage: '',
+            statusState: 'online',
+            statusMsg: 'Listo para avanzar en LösenOS 2.0 ✦',
             publicProfile: true,
             adultVerified: true
           },
@@ -2460,6 +2554,17 @@
             zodiac: this.state.user.zodiac,
             bio: this.state.user.bio,
             avatar: this.state.user.avatar || '',
+            coverImage: this.state.user.coverImage || '',
+            coverPreset: this.state.user.coverPreset || '',
+            statusState: this.state.user.statusState || 'online',
+            statusMsg: this.state.user.statusMsg || '',
+            kora: {
+              equipped: this.state.kora.equipped,
+              eggFinish: this.state.kora.eggFinish || 'cielo',
+              eggHatched: !!this.state.kora.eggHatched,
+              eggClicks: this.state.kora.eggClicks || 0
+            },
+            completedCount: Object.keys(this.state.learning.completedModules || {}).length,
             interests: this.state.user.interests,
             publicProfile: this.state.user.publicProfile,
             xp: this.state.economy.xp,
@@ -2502,6 +2607,15 @@
             gain.gain.setValueAtTime(0.09, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
             osc.start(now); osc.stop(now + 0.38);
+          } else if (kind === 'nudge') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(195, now);
+            osc.frequency.setValueAtTime(290, now + 0.06);
+            osc.frequency.setValueAtTime(195, now + 0.12);
+            osc.frequency.setValueAtTime(320, now + 0.18);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.start(now); osc.stop(now + 0.35);
           } else if (kind === 'error') {
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(210, now);
@@ -3934,7 +4048,7 @@
         this.render();
       },
 
-      getKoraFinishPalette() {
+      getKoraFinishPalette(finishOverride = null) {
         const map = {
           perla:     { c1: '#ffffff', c2: '#cbd5e1', stroke: '#94a3b8', glow: '#e2e8f0', eye: '#0284c7', bg: 'radial-gradient(circle at 50% 42%, #334155 0%, #0f172a 75%, #020617 100%)' },
           cielo:     { c1: '#e0f2fe', c2: '#38bdf8', stroke: '#0ea5e9', glow: '#38bdf8', eye: '#22d3ee', bg: 'radial-gradient(circle at 50% 42%, #0c4a6e 0%, #082f49 70%, #040711 100%)' },
@@ -3942,14 +4056,16 @@
           oro:       { c1: '#fef9c3', c2: '#f59e0b', stroke: '#fbbf24', glow: '#f59e0b', eye: '#fde047', bg: 'radial-gradient(circle at 50% 42%, #78350f 0%, #27170a 72%, #090603 100%)' },
           obsidiana: { c1: '#475569', c2: '#0f172a', stroke: '#38bdf8', glow: '#6366f1', eye: '#00f5d4', bg: 'radial-gradient(circle at 50% 42%, #111827 0%, #030712 75%, #000000 100%)' }
         };
-        return map[(this.state && this.state.kora && this.state.kora.eggFinish) || 'cielo'] || map.cielo;
+        const key = finishOverride || (this.state && this.state.kora && this.state.kora.eggFinish) || 'cielo';
+        return map[key] || map.cielo;
       },
 
-      renderKoraFigure(previewItem = null) {
-        const eq = { ...this.state.kora.equipped };
+      renderKoraFigure(previewItem = null, customKora = null, sizePx = 152) {
+        const srcKora = customKora || this.state.kora;
+        const eq = { ...((srcKora && srcKora.equipped) || {}) };
         if (previewItem) eq[previewItem.slot] = previewItem.id;
-        const pal = this.getKoraFinishPalette();
-        const uidSuffix = previewItem ? 'prev' : 'main';
+        const pal = this.getKoraFinishPalette(srcKora && srcKora.eggFinish);
+        const uidSuffix = (customKora ? 'fr_' : (previewItem ? 'prev_' : 'main_')) + Math.floor(Math.random() * 9999);
         const hasAura = !!eq.aura;
         const hasCoat = eq.outfit === 'sh_outfit_coat';
         const hasNeon = eq.outfit === 'sh_outfit_neon';
@@ -3961,7 +4077,7 @@
         const hasShield = !!eq.util;
 
         return `
-          <svg width="152" height="152" viewBox="0 0 180 180" fill="none" class="anim-float">
+          <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 180 180" fill="none" class="anim-float">
             <defs>
               <radialGradient id="koraHalo_${uidSuffix}" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="${hasAura ? '#ec4899' : pal.glow}" stop-opacity="${hasAura ? '0.55' : '0.32'}"/>
@@ -4520,10 +4636,17 @@
       },
 
       onCloudRoomMessages(peerUid, msgs) {
-        this.state.social.chats[peerUid] = (msgs || []).map(m => ({ ...m, read: true }));
+        const list = (msgs || []).map(m => ({ ...m, read: true }));
+        const last = list[list.length - 1];
+        const isFreshNudge = last && last.kind === 'nudge' && last.from !== this.state.user.uid && last.id !== this.lastSeenNudgeId && (Date.now() - (last.ts || 0)) < 15000;
+        this.state.social.chats[peerUid] = list;
         this.updateBadges();
         if (this.subview === 'chat_room' && this.activeChatUid === peerUid) {
           this.render();
+          if (isFreshNudge) {
+            this.lastSeenNudgeId = last.id;
+            this.triggerChatShake();
+          }
         }
       },
 
@@ -4718,23 +4841,76 @@
           ` : ''}
 
           ${this.redSubTab === 'chats' ? `
+            <!-- BARRA CLÁSICA DE ESTADO + SUBNICK (ESTILO INBOX NOSTÁLGICO LÖSEN) -->
+            <div class="card" style="background:linear-gradient(135deg, rgba(37,99,235,0.12), rgba(6,182,212,0.10)); border-color:var(--border-strong); padding:12px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                <div style="position:relative;">
+                  ${this.renderAvatarCircle(this.state.user, 42)}
+                  <span class="status-dot-sm st-dot-${esc(this.state.user.statusState || 'online')}" style="position:absolute; right:-1px; bottom:-1px;"></span>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-weight:900; font-size:13.5px;">${esc(this.state.user.name)}</div>
+                  <div style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(this.state.user.statusMsg || 'Sin frase personal')}</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="app.openStatusEditor()">Estado</button>
+              </div>
+              <div style="display:flex; gap:5px; overflow-x:auto;">
+                ${[
+                  { id:'online', label:'En línea', dot:'st-dot-online' },
+                  { id:'estudiando', label:'Estudiando', dot:'st-dot-estudiando' },
+                  { id:'ocupado', label:'Ocupado', dot:'st-dot-ocupado' },
+                  { id:'ausente', label:'Ausente', dot:'st-dot-ausente' }
+                ].map(st => `
+                  <button class="pill-tab ${(this.state.user.statusState || 'online')===st.id ? 'active' : ''}" style="padding:4px 10px; font-size:10.5px;" onclick="app.setClassicStatus('${st.id}')">
+                    <span class="status-dot-sm ${st.dot}" style="width:8px; height:8px; border:none;"></span>${st.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${dirUsers.length ? `
+              <!-- FILA HORIZONTAL DE CONTACTOS ACTIVOS -->
+              <div style="display:flex; gap:12px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none;">
+                ${dirUsers.map(u => `
+                  <div style="flex-shrink:0; width:62px; text-align:center; cursor:pointer;" onclick="app.openChatWith('${esc(u.uid)}')">
+                    <div style="position:relative; display:inline-block;">
+                      ${this.renderAvatarCircle(u, 48)}
+                      <span class="status-dot-sm st-dot-${esc(u.statusState || 'online')}" style="position:absolute; right:0; bottom:0; width:12px; height:12px;"></span>
+                    </div>
+                    <div style="font-size:10.5px; font-weight:700; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc((u.name || 'User').split(' ')[0])}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
             <div class="card">
-              <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">Mensajes Directos · Messenger en Vivo</div>
-              ${dirUsers.length ? dirUsers.map(u => {
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-weight:800; font-size:13.5px;">Bandeja de Entrada · Inbox en Vivo</span>
+                <span class="chip" style="font-size:9.5px;">Zumbidos + Guiños</span>
+              </div>
+              ${dirUsers.length ? [...dirUsers].sort((a, b) => {
+                const ma = (this.cloudChatsMeta || []).find(c => (c.participants || []).includes(a.uid));
+                const mb = (this.cloudChatsMeta || []).find(c => (c.participants || []).includes(b.uid));
+                return ((mb && mb.updatedAt) || 0) - ((ma && ma.updatedAt) || 0);
+              }).map(u => {
                 const chatMeta = (this.cloudChatsMeta || []).find(c => (c.participants || []).includes(u.uid));
                 const msgs = this.state.social.chats[u.uid] || [];
                 const lastMsg = msgs[msgs.length - 1];
                 const unread = msgs.filter(m => m.from !== this.state.user.uid && !m.read).length;
-                const isRecentOnline = u.updatedAt && (Date.now() - u.updatedAt) < 300000;
+                const tsLast = (chatMeta && chatMeta.updatedAt) || (lastMsg && lastMsg.ts) || 0;
                 return `
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="app.openChatWith('${esc(u.uid)}')">
                     <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                      ${this.renderAvatarCircle(u, 44)}
+                      <div style="position:relative;">
+                        ${this.renderAvatarCircle(u, 44)}
+                        <span class="status-dot-sm st-dot-${esc(u.statusState || 'online')}" style="position:absolute; right:-1px; bottom:-1px;"></span>
+                      </div>
                       <div style="min-width:0;">
                         <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:6px;">
                           <span>${esc(u.name || 'Estudiante')}</span>
-                          ${isRecentOnline ? '<span class="online-dot"></span>' : ''}
+                          ${tsLast ? `<span style="font-size:10px; font-weight:600; color:var(--muted);">${fmtRelTime(tsLast)}</span>` : ''}
                         </div>
+                        ${u.statusMsg ? `<div style="font-size:10.5px; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(u.statusMsg)}</div>` : ''}
                         <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                           ${chatMeta && chatMeta.lastText ? esc(chatMeta.lastText) : (lastMsg ? esc(lastMsg.text || '[Imagen]') : 'Toca para iniciar chat en tiempo real')}
                         </div>
@@ -4743,7 +4919,7 @@
                     ${unread ? `<span class="badge-dot" style="position:static;">${unread}</span>` : `<span style="font-size:12px; color:var(--accent); font-weight:800;">›</span>`}
                   </div>
                 `;
-              }).join('') : `<div style="text-align:center; padding:18px 8px; font-size:12px; color:var(--muted);">No hay conversaciones activas aún. Conéctate con un compañero real desde la pestaña Personas.</div>`}
+              }).join('') : `<div style="text-align:center; padding:18px 8px; font-size:12px; color:var(--muted);">No hay conversaciones activas aún. Conéctate con un compañero real desde Radar.</div>`}
             </div>
           ` : ''}
         `;
@@ -4989,7 +5165,10 @@
               <div style="display:flex; align-items:center; gap:9px; cursor:pointer;" onclick="app.visitUserProfile('${esc(p.uid)}')">
                 ${this.renderAvatarCircle(author, 40)}
                 <div>
-                  <div style="font-weight:800; font-size:13.5px;">${esc(author.name)}</div>
+                  <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                    <span>${esc(author.name)}</span>
+                    ${(p.targetUid && p.targetUid !== p.uid) ? `<span style="color:var(--muted); font-weight:700; font-size:12px;">▸ ${esc(p.targetName || 'Muro')}</span>` : ''}
+                  </div>
                   <div style="font-size:11px; color:var(--muted);">${esc(author.alias)} · ${fmtRelTime(p.ts)} · <span style="color:var(--accent); font-weight:700;">${esc(p.tag)}</span></div>
                 </div>
               </div>
@@ -5007,13 +5186,18 @@
               <span>${(p.comments || []).length} comentarios</span>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:7px;">
-              <button class="btn btn-ghost btn-sm" style="color:${p.userReaction ? 'var(--accent)' : 'var(--text)'}; padding:7px 4px; font-size:11px;"
-                onpointerdown="app.startLongPressRx(event, '${esc(p.id)}')"
-                onpointerup="app.endLongPressRx(event, '${esc(p.id)}')"
-                onpointerleave="clearTimeout(app.longPressTimer)">
-                ${activeRxText}
-              </button>
+            <div style="display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:5px; margin-top:7px;">
+              <div class="rx-split-btn" style="border-color:${p.userReaction ? 'var(--accent)' : 'var(--border)'};">
+                <button type="button" class="rx-split-main" style="color:${p.userReaction ? 'var(--accent)' : 'var(--text)'};"
+                  oncontextmenu="event.preventDefault(); return false;"
+                  onpointerdown="app.startLongPressRx(event, '${esc(p.id)}')"
+                  onpointerup="app.endLongPressRx(event, '${esc(p.id)}')"
+                  onpointerleave="clearTimeout(app.longPressTimer)">
+                  ${this.getRxIconSvg(p.userReaction)}
+                  <span>${p.userReaction ? activeRxText : 'Me gusta'}</span>
+                </button>
+                <button type="button" class="rx-split-pick" title="Elegir reacción" onclick="app.openRxPickerNow(event, '${esc(p.id)}')">▾</button>
+              </div>
               <button class="btn btn-ghost btn-sm" style="padding:7px 4px; font-size:11px;" onclick="document.getElementById('cinp_${esc(p.id)}').focus()">Comentar</button>
               <button class="btn btn-ghost btn-sm" style="padding:7px 4px; font-size:11px;" onclick="app.openSharePostModal('${esc(p.id)}')">Compartir</button>
             </div>
@@ -5040,6 +5224,30 @@
             </div>
           </div>
         `;
+      },
+
+      getRxIconSvg(rxKey) {
+        if (rxKey === 'pulso') return `<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2563eb"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+        if (rxKey === 'dopamina') return `<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ec4899"/><path d="M12 17.5s-5-3.2-5-6.8A2.8 2.8 0 0 1 12 9a2.8 2.8 0 0 1 5 1.7c0 3.6-5 6.8-5 6.8z" fill="#fff"/></svg>`;
+        if (rxKey === 'neurona') return `<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8b5cf6"/><polygon points="12 6 13.8 10.2 18 12 13.8 13.8 12 18 10.2 13.8 6 12 10.2 10.2" fill="#fff"/></svg>`;
+        if (rxKey === 'fuego') return `<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f59e0b"/><path d="M12.5 6.5c1.5 2.2 3.5 3.6 3.5 6.2a4 4 0 0 1-8 0c0-1.6.9-3 2-4.1.2 1.2 1.1 1.9 1.8 1.9.7 0 1.1-.8.7-4z" fill="#fff"/></svg>`;
+        if (rxKey === 'escudo') return `<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#10b981"/><path d="M12 6.5l5 2.2v3.8c0 3.2-2.1 5.5-5 6.3-2.9-.8-5-3.1-5-6.3V8.7L12 6.5z" fill="#fff"/></svg>`;
+        return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.3a2 2 0 0 0 2-1.7l1.4-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>`;
+      },
+
+      openRxPickerNow(ev, postId) {
+        ev.stopPropagation();
+        this.rxTargetPostId = postId;
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const x = Math.min(Math.max(rect.left - 80, 12), window.innerWidth - 295);
+        const y = Math.max(rect.top - 68, 56);
+        const picker = document.getElementById('reaction-picker');
+        if (picker) {
+          picker.style.left = x + 'px';
+          picker.style.top = y + 'px';
+          picker.classList.add('show');
+          this.haptic(14);
+        }
       },
 
       startLongPressRx(ev, postId) {
@@ -5372,8 +5580,12 @@
                 </div>
               </div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="app.blockUser('${esc(peer.uid)}')">Bloquear</button>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-ghost btn-sm" title="Enviar Zumbido clásico" onclick="app.sendChatNudge()">⚡ Zumbido</button>
+              <button class="btn btn-danger btn-sm" onclick="app.blockUser('${esc(peer.uid)}')">•••</button>
+            </div>
           </div>
+          ${peer.statusMsg ? `<div style="font-size:11px; color:var(--accent); margin:-4px 0 8px 4px; font-weight:700;">♫ ${esc(peer.statusMsg)}</div>` : ''}
 
           <div id="chat-scroll-box" class="card chat-bg-${esc(this.state.settings.chatBg || 'transparente')}" style="min-height:52dvh; max-height:56dvh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; font-size:${fSize};">
             ${msgs.length ? msgs.map(m => {
@@ -5388,6 +5600,8 @@
                     style="max-width:84%; padding:9px 12px; border-radius:16px; cursor:pointer; background:${mine ? 'linear-gradient(135deg,var(--accent),var(--accent-2))' : 'var(--surface-2)'}; color:${mine ? '#fff' : 'var(--text)'}; line-height:1.4;">
                     <span class="chat-reply-hint">↩</span>
                     ${m.replyPreview ? `<div class="quoted-reply-box">${esc(m.replyPreview)}</div>` : ''}
+                    ${m.kind === 'wink' ? `<div style="margin-bottom:4px; text-align:center;">${this.renderWinkSvg(m.winkId)}</div>` : ''}
+                    ${m.kind === 'nudge' ? `<div style="font-weight:900; font-size:12px; letter-spacing:0.03em;">⚡ ZUMBIDO ENVIADO</div>` : ''}
                     ${m.image ? `<img src="${esc(m.image)}" style="max-width:100%; border-radius:10px; margin-bottom:5px; cursor:pointer;" onclick="event.stopPropagation(); app.openLightbox('${esc(m.image)}')" />` : ''}
                     <div>${esc(m.text)}</div>
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:9.5px; opacity:0.78; margin-top:3px;">
@@ -5407,11 +5621,29 @@
             </div>
           ` : ''}
 
+          ${this.winkTrayOpen ? `
+            <div class="wink-tray">
+              ${[
+                { id:'saludo', label:'Saludo Kōra' },
+                { id:'estrella', label:'Estrella' },
+                { id:'fuego', label:'Fuego' },
+                { id:'rayo', label:'Impulso' },
+                { id:'corona', label:'Logro' }
+              ].map(w => `
+                <button type="button" class="wink-btn" onclick="app.sendChatWink('${w.id}', '${w.label}')">
+                  ${this.renderWinkSvg(w.id, 32)}
+                  <span>${w.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
           <div style="display:flex; gap:6px; align-items:center;">
-            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;" title="Enviar imagen">
               +
               <input type="file" accept="image/*" hidden onchange="app.sendChatImage(event)" />
             </label>
+            <button type="button" class="btn ${this.winkTrayOpen ? 'btn-primary' : 'btn-ghost'} btn-sm" title="Guiños animados" onclick="app.winkTrayOpen=!app.winkTrayOpen; app.render();">✦</button>
             <input id="chat-msg-input" class="input" style="border-radius:999px;" placeholder="Escribe un mensaje directo..." onkeydown="if(event.key==='Enter') app.sendChatMessage()" />
             <button class="btn btn-primary btn-sm" onclick="app.sendChatMessage()">Enviar</button>
           </div>
@@ -5531,6 +5763,103 @@
         }
         this.saveState();
         this.playTone('tap');
+        this.render();
+      },
+
+      setClassicStatus(st) {
+        this.state.user.statusState = st;
+        this.saveState();
+        this.playTone('tap');
+        this.showToast('Estado actualizado ✓');
+        this.render();
+      },
+
+      openStatusEditor() {
+        this.openModal(`
+          <h4 style="margin:0 0 8px;">Frase Personal (Subnick)</h4>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">Aparece debajo de tu nombre en el Inbox y en tu perfil.</p>
+          <input id="subnick-inp" class="input" maxlength="65" value="${esc(this.state.user.statusMsg || '')}" placeholder="Ej. Escuchando música · Estudiando M22 ♫" />
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn btn-ghost" onclick="app.closeModal()">Cancelar</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="app.saveStatusMsg()">Guardar Frase</button>
+          </div>
+        `);
+      },
+
+      saveStatusMsg() {
+        const val = (document.getElementById('subnick-inp')?.value || '').trim();
+        if (BAD_WORDS_REGEX.test(val)) return this.showToast('Aegis Firewall: lenguaje respetuoso (+18).', '!');
+        this.state.user.statusMsg = val;
+        this.saveState();
+        this.closeModal();
+        this.showToast('Frase personal guardada ✓');
+        this.render();
+      },
+
+      renderWinkSvg(id, sz = 52) {
+        const svgs = {
+          saludo: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-float"><circle cx="24" cy="24" r="20" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/><rect x="14" y="16" width="20" height="14" rx="7" fill="#060b19"/><circle cx="20" cy="23" r="2.4" fill="#38bdf8"/><circle cx="28" cy="23" r="2.4" fill="#38bdf8"/><path d="M21 27q3 2.5 6 0" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+          estrella: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-pulse"><polygon points="24 4 29 18 44 24 29 30 24 44 19 30 4 24 19 18" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/></svg>`,
+          fuego: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-pulse"><path d="M25 6c4 7 11 11 11 20a12 12 0 0 1-24 0c0-5 3-9 6-13 .6 3.5 3.4 6 5.5 6 2.1 0 3.3-2.5 1.5-13z" fill="#f97316" stroke="#fde047" stroke-width="1.8"/></svg>`,
+          rayo: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-pulse"><polygon points="27 4 9 27 23 27 20 44 39 21 25 21" fill="#38bdf8" stroke="#fff" stroke-width="1.6"/></svg>`,
+          corona: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-float"><path d="M8 34l4-18 12 9 12-9 4 18H8z" fill="#a855f7" stroke="#f0abfc" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="12" r="3.5" fill="#fde047"/></svg>`
+        };
+        return svgs[id] || svgs.saludo;
+      },
+
+      triggerChatShake() {
+        this.playTone('nudge');
+        this.haptic([90, 40, 90, 40, 120]);
+        const box = document.getElementById('chat-scroll-box');
+        if (box) {
+          box.classList.remove('nudge-shaking');
+          void box.offsetWidth;
+          box.classList.add('nudge-shaking');
+        }
+      },
+
+      sendChatNudge() {
+        const now = Date.now();
+        if (now - this.lastNudgeTs < 15000) {
+          return this.showToast('Espera unos segundos antes de enviar otro zumbido ⚡');
+        }
+        this.lastNudgeTs = now;
+        const uid = this.activeChatUid;
+        if (!uid) return;
+        if (!this.state.social.chats[uid]) this.state.social.chats[uid] = [];
+        const msgObj = {
+          id: 'm_nudge_' + now,
+          from: this.state.user.uid,
+          kind: 'nudge',
+          text: `${this.state.user.name} te envió un zumbido ⚡`,
+          ts: now,
+          read: true
+        };
+        this.state.social.chats[uid].push(msgObj);
+        if (window.FirebaseBridge) window.FirebaseBridge.sendDirectMessageCloud(uid, msgObj);
+        this.saveState();
+        this.render();
+        setTimeout(() => this.triggerChatShake(), 20);
+      },
+
+      sendChatWink(winkId, label) {
+        const uid = this.activeChatUid;
+        if (!uid) return;
+        this.winkTrayOpen = false;
+        if (!this.state.social.chats[uid]) this.state.social.chats[uid] = [];
+        const msgObj = {
+          id: 'm_wink_' + Date.now(),
+          from: this.state.user.uid,
+          kind: 'wink',
+          winkId,
+          text: `Guiño · ${label}`,
+          ts: Date.now(),
+          read: true
+        };
+        this.state.social.chats[uid].push(msgObj);
+        if (window.FirebaseBridge) window.FirebaseBridge.sendDirectMessageCloud(uid, msgObj);
+        this.saveState();
+        this.playTone('magic');
         this.render();
       },
 
@@ -5715,18 +6044,78 @@
         `;
       },
 
+      publishWallPost(targetUid, targetName) {
+        const inp = document.getElementById('wall-post-inp');
+        const text = (inp ? inp.value : '').trim();
+        if (!text) return this.showToast('Escribe un mensaje para publicar en el muro.');
+        if (BAD_WORDS_REGEX.test(text)) {
+          this.playTone('error');
+          return this.showToast('Aegis Firewall: mantengamos lenguaje respetuoso (+18).', '!');
+        }
+        const isOwnWall = targetUid === this.state.user.uid;
+        const post = {
+          id: 'post_' + Date.now(),
+          uid: this.state.user.uid,
+          name: this.state.user.name,
+          alias: this.state.user.alias,
+          targetUid: isOwnWall ? '' : targetUid,
+          targetName: isOwnWall ? '' : targetName,
+          tag: 'Aporte',
+          text,
+          image: '',
+          ts: Date.now(),
+          reactions: { pulso: 1, dopamina: 0, neurona: 0, fuego: 0, escudo: 0 },
+          userReaction: 'pulso',
+          comments: []
+        };
+        this.state.social.posts.unshift(post);
+        this.saveState();
+        if (window.FirebaseBridge) window.FirebaseBridge.publishPost(post);
+        this.playTone('success');
+        this.showToast(isOwnWall ? 'Publicado en tu muro ✓' : `Publicado en el muro de ${targetName} ✓`);
+        this.render();
+      },
+
+      greetFriendKora(friendName) {
+        this.playTone('magic');
+        this.haptic(16);
+        this.showToast(`¡Saludaste a la IA Kōra de ${friendName}! ✦`, '★');
+      },
+
       renderProfileView(vp, targetUid) {
+        if (window.FirebaseBridge && window.FirebaseBridge.user) {
+          window.FirebaseBridge.subscribeFeed();
+        }
         const usersMap = this.getAllUsersMap();
         const isOwn = targetUid === this.state.user.uid;
         const prof = isOwn ? this.state.user : (usersMap[targetUid] || { uid: targetUid, name: 'Estudiante', alias: '@usuario', zodiac: 'Libra', bio: '', interests: [], medals: [], publicProfile: true });
-        const unlocked = isOwn ? this.computeUnlockedMedals() : (prof.medals || ['m1']);
+        const unlocked = isOwn ? this.computeUnlockedMedals() : (prof.medals || []);
         const mergedP = {};
         [...(this.cloudPosts || []), ...(this.state.social.posts || [])].forEach(p => { if (!mergedP[p.id]) mergedP[p.id] = p; });
-        const userPosts = Object.values(mergedP).filter(p => p.uid === prof.uid).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-        const syncPct = Math.min(100, Math.round((Object.keys(this.state.learning.completedModules || {}).length / 22) * 100));
+        // Incluye posts creados por este usuario O escritos en su muro por amigos
+        const userPosts = Object.values(mergedP)
+          .filter(p => p.uid === prof.uid || p.targetUid === prof.uid)
+          .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        const userPhotos = userPosts.filter(p => !!p.image);
+
+        const completedCnt = isOwn
+          ? Object.keys(this.state.learning.completedModules || {}).length
+          : (prof.completedCount || unlocked.length || 0);
+        const syncPct = Math.min(100, Math.round((completedCnt / 22) * 100));
         const coverBg = prof.coverImage
           ? `url('${esc(prof.coverImage)}') center/cover no-repeat`
           : (prof.coverPreset || 'linear-gradient(135deg, #1e3a8a, #0284c7, #6366f1)');
+
+        const isFriend = this.state.social.friends.includes(prof.uid);
+        const isSent = this.state.social.sentRequests.includes(prof.uid);
+        const isIncoming = this.state.social.incomingRequests.includes(prof.uid);
+
+        const profKora = isOwn ? this.state.kora : (prof.kora || { equipped: {}, eggFinish: 'cielo', eggHatched: true, eggClicks: 5 });
+        const koraPal = this.getKoraFinishPalette(profKora.eggFinish);
+        const equippedNames = Object.values(profKora.equipped || {})
+          .filter(Boolean)
+          .map(id => (SHOP_CATALOG.find(x => x.id === id) || {}).name)
+          .filter(Boolean);
 
         const weekDays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
         const weekVals = this.state.economy.weeklyMinutes || [25, 40, 15, 50, 35, 60, 30];
@@ -5734,30 +6123,39 @@
         vp.innerHTML = `
           ${!isOwn ? `<button class="btn btn-ghost btn-sm" style="margin-bottom:8px;" onclick="app.subview=null; app.render();">← Volver</button>` : ''}
 
-          <!-- PORTADA + AVATAR + IDENTIDAD ZODIACAL -->
+          <!-- PORTADA (BANNER REAL) + AVATAR ORBITAL + ACCIONES ESTILO FACEBOOK -->
           <div class="card" style="padding:0; overflow:hidden;">
-            <div style="height:118px; background:${coverBg}; position:relative;">
+            <div style="height:126px; background:${coverBg}; position:relative; cursor:${prof.coverImage ? 'pointer' : 'default'};" ${prof.coverImage ? `onclick="app.openLightbox('${esc(prof.coverImage)}')"` : ''}>
               ${isOwn ? `
-                <button type="button" class="btn btn-ghost btn-sm" style="position:absolute; right:10px; bottom:10px; background:rgba(15,23,42,0.72); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="app.openAvatarCropper('cover')">
-                  Encuadrar portada
+                <button type="button" class="btn btn-ghost btn-sm" style="position:absolute; right:10px; bottom:10px; background:rgba(15,23,42,0.72); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="event.stopPropagation(); app.openAvatarCropper('cover')">
+                  Cambiar portada
                 </button>
               ` : ''}
             </div>
             <div style="padding:0 14px 14px; position:relative;">
-              <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:-34px; margin-bottom:8px;">
-                <div class="orbit-avatar-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:-36px; margin-bottom:8px; gap:8px;">
+                <div class="orbit-avatar-wrap" style="cursor:${prof.avatar ? 'pointer' : 'default'};" ${prof.avatar ? `onclick="app.openLightbox('${esc(prof.avatar)}')"` : ''}>
                   <div class="orbit-ring-a"></div>
                   <div class="orbit-ring-b"></div>
                   <div style="position:relative; z-index:2;">${this.renderAvatarCircle(prof, 66)}</div>
+                  <span class="status-dot-sm st-dot-${esc(prof.statusState || 'online')}" style="position:absolute; left:6px; bottom:6px; z-index:3; width:13px; height:13px;"></span>
                   ${isOwn ? `
-                    <button type="button" onclick="app.openAvatarCropper('avatar')" title="Recortar y ajustar foto" style="position:absolute; right:2px; bottom:2px; z-index:3; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; cursor:pointer; border:2px solid var(--surface-solid);">+</button>
+                    <button type="button" onclick="event.stopPropagation(); app.openAvatarCropper('avatar')" title="Recortar foto" style="position:absolute; right:2px; bottom:2px; z-index:3; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; cursor:pointer; border:2px solid var(--surface-solid);">+</button>
                   ` : ''}
                 </div>
-                <div style="display:flex; gap:6px;">
-                  ${isOwn
-                    ? `<button class="btn btn-ghost btn-sm" onclick="app.openEditProfileModal()">Editar perfil</button>`
-                    : `<button class="btn btn-primary btn-sm" onclick="app.openChatWith('${esc(prof.uid)}')">Mensaje</button>`
-                  }
+                <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                  ${isOwn ? `
+                    <button class="btn btn-primary btn-sm" onclick="app.openEditProfileModal()">Editar perfil</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.openStatusEditor()">Estado</button>
+                  ` : `
+                    ${isFriend
+                      ? `<button class="btn btn-ghost btn-sm" onclick="app.showToast('Ya son amigos en @Red ✓')">Amigos ✓</button>`
+                      : (isIncoming
+                        ? `<button class="btn btn-primary btn-sm" onclick="app.acceptFriendRequest('${esc(prof.uid)}')">Confirmar</button>`
+                        : `<button class="btn ${isSent ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="app.toggleFriendRequest('${esc(prof.uid)}')">${isSent ? 'Enviada ✓' : 'Agregar +'}</button>`)
+                    }
+                    <button class="btn btn-primary btn-sm" onclick="app.openChatWith('${esc(prof.uid)}')">Mensaje</button>
+                  `}
                 </div>
               </div>
 
@@ -5766,7 +6164,8 @@
                 <span class="chip" style="font-size:10px;">+18 VERIFICADO</span>
                 <span class="chip" style="font-size:10px;">${ZODIAC_SVGS[prof.zodiac] || ''} ${esc(prof.zodiac || 'Libra')}</span>
               </div>
-              <div style="font-size:12px; color:var(--muted); margin:2px 0 6px;">${esc(prof.alias)} · ${prof.publicProfile !== false ? 'Perfil Público' : 'Perfil Privado'}</div>
+              <div style="font-size:12px; color:var(--muted); margin:2px 0 4px;">${esc(prof.alias)} · ${prof.publicProfile !== false ? 'Perfil Público' : 'Perfil Privado'}</div>
+              ${prof.statusMsg ? `<div style="font-size:12px; color:var(--accent); font-weight:700; margin-bottom:5px;">♫ ${esc(prof.statusMsg)}</div>` : ''}
               <p style="font-size:12.5px; line-height:1.45; margin:0 0 8px;">${esc(prof.bio || '')}</p>
 
               <div style="display:flex; flex-wrap:wrap; gap:5px;">
@@ -5775,10 +6174,10 @@
             </div>
           </div>
 
-          ${(!isOwn && prof.publicProfile === false && !this.state.social.friends.includes(prof.uid)) ? `
+          ${(!isOwn && prof.publicProfile === false && !isFriend) ? `
             <div class="card" style="text-align:center;">
               <div style="font-weight:800; font-size:14px; margin-bottom:4px;">Perfil Privado</div>
-              <div style="font-size:12px; color:var(--muted);">Solo los amigos confirmados pueden ver las publicaciones y medallas de ${esc(prof.name)}.</div>
+              <div style="font-size:12px; color:var(--muted);">Solo los amigos confirmados pueden ver la IA Kōra, publicaciones y fotos de ${esc(prof.name)}.</div>
             </div>
           ` : `
           <!-- RESUMEN VISUAL DE ESTADÍSTICAS DEL PERFIL -->
@@ -5801,7 +6200,33 @@
             </div>
           </div>
 
-          <!-- CONSTELACIÓN ZODIACAL INTERACTIVA Y 100% TRANSPARENTE (REFERENCIA 51075) -->
+          <!-- ESCAPARATE VIVO DE LA IA KŌRA DEL USUARIO (PROPIO Y DE AMIGOS) -->
+          <div class="profile-kora-showcase" style="background:${koraPal.bg};">
+            <div class="egg-aurora-bg" style="opacity:0.55;"></div>
+            <div style="position:relative; z-index:2; display:flex; align-items:center; gap:12px;">
+              <div style="flex-shrink:0; cursor:pointer;" onclick="${isOwn ? "app.switchTab('kora')" : `app.greetFriendKora('${esc(prof.name)}')`}">
+                ${this.renderKoraFigure(null, profKora, 110)}
+              </div>
+              <div style="flex:1; min-width:0;">
+                <span class="chip" style="background:rgba(255,255,255,0.16); color:#7dd3fc; font-size:9.5px;">
+                  IA KŌRA DE ${esc(prof.name.split(' ')[0].toUpperCase())} · ${esc((profKora.eggFinish || 'cielo').toUpperCase())}
+                </span>
+                <div style="font-size:12px; color:#e2e8f0; margin:5px 0 6px; line-height:1.35;">
+                  ${equippedNames.length
+                    ? `Equipada con: <strong>${esc(equippedNames.join(', '))}</strong>`
+                    : 'Estilo base galáctico · Sin accesorios extra equipados todavía.'}
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  ${isOwn
+                    ? `<button class="btn btn-primary btn-sm" onclick="app.koraSubTab='tienda'; app.switchTab('kora');">Vestir a Kōra ✦</button>`
+                    : `<button class="btn btn-primary btn-sm" onclick="app.greetFriendKora('${esc(prof.name)}')">Saludar a Kōra ✦</button>`
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONSTELACIÓN ZODIACAL INTERACTIVA Y 100% TRANSPARENTE -->
           <div class="constellation-transparent-wrap">
             <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px;">
               <span style="font-size:11px; font-weight:900; color:var(--accent); letter-spacing:0.06em;">CONSTELACIÓN ${esc((prof.zodiac || 'Libra').toUpperCase())}</span>
@@ -5813,32 +6238,46 @@
             </div>
           </div>
 
-          <!-- 3 PESTAÑAS INTERNAS DEL PERFIL -->
+          <!-- 4 PESTAÑAS INTERNAS DEL PERFIL (FACEBOOK + INSTAGRAM) -->
           <div class="pill-row">
-            <button class="pill-tab ${this.profileSubTab === 'muro' ? 'active' : ''}" onclick="app.profileSubTab='muro'; app.render();">Publicaciones (${userPosts.length})</button>
-            <button class="pill-tab ${this.profileSubTab === 'medallas' ? 'active' : ''}" onclick="app.profileSubTab='medallas'; app.render();">Avances y 24 Medallas</button>
+            <button class="pill-tab ${this.profileSubTab === 'muro' ? 'active' : ''}" onclick="app.profileSubTab='muro'; app.render();">Muro (${userPosts.length})</button>
+            <button class="pill-tab ${this.profileSubTab === 'fotos' ? 'active' : ''}" onclick="app.profileSubTab='fotos'; app.render();">Fotos (${userPhotos.length})</button>
+            <button class="pill-tab ${this.profileSubTab === 'medallas' ? 'active' : ''}" onclick="app.profileSubTab='medallas'; app.render();">24 Medallas</button>
             <button class="pill-tab ${this.profileSubTab === 'info' ? 'active' : ''}" onclick="app.profileSubTab='info'; app.render();">Info y Gustos</button>
           </div>
 
           ${this.profileSubTab === 'muro' ? `
-            ${userPosts.length
-              ? userPosts.map(p => this.renderPostCard(p, usersMap)).join('')
-              : `<div class="card" style="text-align:center; color:var(--muted); font-size:12.5px;">Aún no hay publicaciones en este perfil.</div>`
-            }
-          ` : ''}
-
-          ${this.profileSubTab === 'medallas' ? `
-            <div class="card">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                <div>
-                  <div style="font-weight:800; font-size:13.5px;">Vitrina de Progreso y Kōra</div>
-                  <div style="font-size:12px; color:var(--muted);">XP Total: <strong>${isOwn ? this.state.economy.xp : prof.xp}</strong> · Racha: <strong>${isOwn ? this.state.economy.streak : prof.streak} días</strong></div>
-                  <div style="font-size:12px; color:var(--ok); margin-top:3px;">Medallas desbloqueadas: <strong>${unlocked.length}/24</strong></div>
-                </div>
-                ${isOwn ? this.renderKoraFigure() : ''}
+            <!-- COMPOSITOR DIRECTO EN EL MURO DEL PERFIL (PROPIO O DEL AMIGO) -->
+            <div class="card" style="padding:11px;">
+              <div style="display:flex; gap:8px; align-items:center;">
+                ${this.renderAvatarCircle(this.state.user, 34)}
+                <input id="wall-post-inp" class="input" style="border-radius:999px; padding:8px 13px; font-size:12px;" placeholder="${isOwn ? 'Escribe algo en tu muro...' : `Escribe algo en el muro de ${esc(prof.name.split(' ')[0])}...`}" onkeydown="if(event.key==='Enter') app.publishWallPost('${esc(prof.uid)}', '${esc(prof.name)}')" />
+                <button class="btn btn-primary btn-sm" onclick="app.publishWallPost('${esc(prof.uid)}', '${esc(prof.name)}')">Publicar</button>
               </div>
             </div>
 
+            ${userPosts.length
+              ? userPosts.map(p => this.renderPostCard(p, usersMap)).join('')
+              : `<div class="card" style="text-align:center; color:var(--muted); font-size:12.5px;">Aún no hay publicaciones en este muro. ¡Sé el primero en escribir arriba!</div>`
+            }
+          ` : ''}
+
+          ${this.profileSubTab === 'fotos' ? `
+            <div class="card">
+              <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Galería de Fotos (${userPhotos.length})</div>
+              ${userPhotos.length ? `
+                <div class="ig-photo-grid">
+                  ${userPhotos.map(p => `
+                    <div class="ig-photo-cell" onclick="app.openLightbox('${esc(p.image)}')">
+                      <img src="${esc(p.image)}" alt="" />
+                    </div>
+                  `).join('')}
+                </div>
+              ` : '<div style="text-align:center; padding:18px 8px; font-size:12px; color:var(--muted);">Aún no hay fotos publicadas en este perfil.</div>'}
+            </div>
+          ` : ''}
+
+          ${this.profileSubTab === 'medallas' ? `
             <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
               ${MEDALS_24.map(med => {
                 const ok = unlocked.includes(med.id);
@@ -5858,6 +6297,7 @@
               <h4 style="margin:0 0 8px;">Información General y Gustos</h4>
               <div style="font-size:12.5px; line-height:1.6;">
                 <div><strong>Signo Zodiacal:</strong> ${esc(prof.zodiac || 'Libra')}</div>
+                <div><strong>Estado:</strong> ${esc(prof.statusMsg || 'En línea')}</div>
                 <div><strong>Visibilidad:</strong> ${prof.publicProfile !== false ? 'Pública en @Red' : 'Privada'}</div>
                 <div><strong>Gustos e Intereses:</strong> ${(prof.interests || []).join(', ') || 'Sin especificar'}</div>
               </div>
