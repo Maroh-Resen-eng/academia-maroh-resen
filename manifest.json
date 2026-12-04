@@ -1,18 +1,13 @@
 {
+  "app": "Academia Maroh Rēsen · LösenOS 1.0",
   "version": "5.1.0",
-  "webVersion": "5.1.0",
-  "apkVersion": "1.8.0",
   "buildNumber": "MR26.1204.R7.0-TWA",
-  "osName": "LösenOS 1.0",
-  "uiChassis": "One UI 9 + Symbian Core",
-  "status": "ACTIVE",
-  "releaseDate": "2026-12-04",
-  "packageId": "io.github.maroh_resen_eng.twa",
-  "cacheName": "losenos-r7-0-twa-v5.1.0",
-  "notes": [
-    "LösenOS 1.0 (v5.1.0): chasis híbrido One UI 9 + Nokia Symbian con íconos vectoriales multicolor y persistencia de sesión blindada",
-    "Motor pedagógico anti-patrón: barajado dinámico Fisher-Yates en los 22 módulos SEP y 6 ramas (cero respuestas fijas en índice 0) + descarga offline real",
-    "Ciclo completo Kōra: Huevo IA con eclosión animada, auras zodiacales y 4 modos de personalidad (Burlón, Chistoso, Profesional, Reto)",
-    "Configuración nivel Android One UI en 8 bloques, gestor de bloqueados, recorte de avatar, búsqueda global en @Red y Acerca de LösenOS con ClickMaster"
+  "releasedAt": "2026-12-04T09:15:00Z",
+  "features": [
+    "Barajado Fisher-Yates de reactivos y opciones por intento",
+    "Ajustes completos estilo Android One UI + Acerca de LösenOS",
+    "AMOLED Negro Puro + Paquetes Liquid Glass, Symbian Belle, Gaming Pro y Windows",
+    "Recortador interactivo de foto de perfil y portada (<140 KB)",
+    "Hot-update y navegación atrás multicapa sin cierre de sesión"
   ]
 }
