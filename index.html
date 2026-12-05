@@ -2125,8 +2125,8 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.8-TWA';
-    const APP_VERSION = '5.2.8';
+    const APP_BUILD = 'MR26.1204.R8.8.2-TWA';
+    const APP_VERSION = '5.2.8.2';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -4531,17 +4531,7 @@
           }
           if (this.subview) {
             if (this.subview === 'lesson') {
-              if (qObj && qObj.q && this.activeModule && this.activeModule.code) {
-          if (!this.state.learning.seenIds) this.state.learning.seenIds = {};
-          const sc = this.activeModule.code;
-          if (!this.state.learning.seenIds[sc]) this.state.learning.seenIds[sc] = [];
-          const qKey = String(qObj.q).slice(0, 48);
-          if (!this.state.learning.seenIds[sc].includes(qKey)) {
-            this.state.learning.seenIds[sc].push(qKey);
-            if (this.state.learning.seenIds[sc].length > 140) this.state.learning.seenIds[sc].shift();
-          }
-        }
-        this.saveLessonSnapshot();
+              this.saveLessonSnapshot();
               this.clearExamTimer();
               if (window.speechSynthesis) window.speechSynthesis.cancel();
               this.subview = this.lessonState && this.lessonState.isSpacedReview ? null : (this.offlineCoursesOnlyMode ? null : 'course_welcome');
@@ -4906,6 +4896,7 @@
           this.state.user.interests = [...this.regData.interests];
           if (this.regData.avatar) this.state.user.avatar = this.regData.avatar;
           this.state.learning.pace = pace;
+          this.state.user.legalAccepted = { version: LEGAL_VERSION, betaAccepted: true, ts: Date.now() };
           this.state.onboarded = true;
           this.saveState();
           document.getElementById('auth-gate').classList.add('hidden');
@@ -5728,6 +5719,7 @@
           const r = await fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' });
           if (r && r.ok) {
             this.remoteCatalog = await r.json();
+            if (this.subview === 'branch' || this.subview === 'course_welcome') this.render();
           }
         } catch (_) {}
       },
@@ -6280,7 +6272,8 @@
 
           <div class="course-grid-2">
             ${mods.map((m) => {
-              const isGold = !!GOLD_BANKS[m.code];
+              const catMeta = this.remoteCatalog && Array.isArray(this.remoteCatalog.modules) ? this.remoteCatalog.modules.find(x => x.code === m.code) : null;
+              const isGold = !!GOLD_BANKS[m.code] || !!(catMeta && catMeta.gold);
               const isDl = !!dlMap[m.code];
               const isSep = sepList.includes(m.code);
               const summary = this.getModuleStatusSummary(m.code);
@@ -6326,7 +6319,7 @@
         `;
       },
 
-      openModule(branchId, modCode, level = 'basico', forceFresh = false) {
+      async openModule(branchId, modCode, level = 'basico', forceFresh = false) {
         const normLevel = level === 'intermedio' ? 'medio' : level;
         const mods = this.getBranchModules(branchId);
         const mod = mods.find(m => m.code === modCode) || mods[0];
@@ -6340,7 +6333,11 @@
         const nextFormIdx = Math.min(3, cycleAttempts.length);
         const formLetter = EXAM_FORMS[nextFormIdx];
 
-        const remoteMod = this.loadedRemoteModules[mod.code] || null;
+        let remoteMod = this.loadedRemoteModules[mod.code] || null;
+        if (!remoteMod && this.activeBranch === 'prepa') {
+          this.showToast(`Cargando ${mod.code} (Forma ${formLetter})...`, '⚡');
+          remoteMod = await this.fetchCourseModule(mod.code);
+        }
         const variantPack = (remoteMod && remoteMod.variants && (remoteMod.variants[formLetter] || remoteMod.variants.A)) || null;
         const seenList = (this.state.learning.seenIds && this.state.learning.seenIds[mod.code]) || [];
 
@@ -6562,6 +6559,16 @@
             this.showToast(`Nivel ${lvl.label}: excediste el máximo de ${lvl.maxErrors} error permitido.`, '!');
             this.finalizeExamSession();
             return;
+          }
+        }
+        if (qObj && qObj.q && this.activeModule && this.activeModule.code) {
+          if (!this.state.learning.seenIds) this.state.learning.seenIds = {};
+          const sc = this.activeModule.code;
+          if (!this.state.learning.seenIds[sc]) this.state.learning.seenIds[sc] = [];
+          const qKey = String(qObj.q).slice(0, 48);
+          if (!this.state.learning.seenIds[sc].includes(qKey)) {
+            this.state.learning.seenIds[sc].push(qKey);
+            if (this.state.learning.seenIds[sc].length > 140) this.state.learning.seenIds[sc].shift();
           }
         }
         this.saveLessonSnapshot();
@@ -7090,7 +7097,7 @@
                 ${!passed && !freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Volver a presentar · Forma ${nextFormL} (35 reactivos) →</button>` : ''}
                 ${!passed && freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Entrar a Recuperación con Kōra ✦</button>` : ''}
                 <button class="btn btn-ghost btn-block btn-sm" onclick="app.openBugReportModal('${esc(m.code)}')">Reportar error o mejora pedagógica</button>
-                <button class="btn btn-ghost btn-block btn-sm" onclick="app.clearExamTimer(); app.subview='${ls.isSpacedReview ? '' : 'branch'}'; app.render();">Volver al listado de módulos</button>
+                <button class="btn btn-ghost btn-block btn-sm" onclick="app.clearExamTimer(); app.subview='${(ls.isSpacedReview || this.offlineCoursesOnlyMode) ? '' : 'branch'}'; app.render();">Volver al listado de módulos</button>
               </div>
             </div>
           `;
@@ -7098,7 +7105,7 @@
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-            <button class="btn btn-ghost btn-sm" onclick="app.saveLessonSnapshot(); app.clearExamTimer(); window.speechSynthesis && window.speechSynthesis.cancel(); app.subview='${ls.isSpacedReview ? '' : 'branch'}'; app.render();">← Salir</button>
+            <button class="btn btn-ghost btn-sm" onclick="app.saveLessonSnapshot(); app.clearExamTimer(); window.speechSynthesis && window.speechSynthesis.cancel(); app.subview='${(ls.isSpacedReview || this.offlineCoursesOnlyMode) ? '' : 'branch'}'; app.render();">← Salir</button>
             ${formDotsHtml}
             <button class="btn ${this.state.settings.focusMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.toggleFocusMode()">${this.state.settings.focusMode ? 'Foco ON' : 'Foco'}</button>
           </div>
