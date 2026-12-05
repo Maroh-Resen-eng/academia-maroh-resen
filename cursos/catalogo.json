@@ -1,0 +1,473 @@
+{
+  "schemaVersion": "1.0.0",
+  "os": "LösenOS 2.0 · Ascension",
+  "build": "MR26.1204.R8.8-TWA",
+  "updatedAt": "2026-12-04",
+  "totalModules": 22,
+  "auditedGoldCount": 10,
+  "totalDownloadKB": 3256,
+  "modules": [
+    {
+      "code": "M01",
+      "level": 1,
+      "title": "De la información al conocimiento",
+      "area": "Comunicación",
+      "color": "#2563eb",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 154,
+      "path": "./cursos/prepa/M01.json",
+      "cardsPerVariant": 14,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M02",
+      "level": 2,
+      "title": "El lenguaje en la relación del hombre con el mundo",
+      "area": "Comunicación",
+      "color": "#0891b2",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 163,
+      "path": "./cursos/prepa/M02.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M03",
+      "level": 2,
+      "title": "Representaciones simbólicas y algoritmos",
+      "area": "Matemáticas",
+      "color": "#7c3aed",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 126,
+      "path": "./cursos/prepa/M03.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M04",
+      "level": 2,
+      "title": "Ser social y sociedad",
+      "area": "Ciencias Sociales",
+      "color": "#059669",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 169,
+      "path": "./cursos/prepa/M04.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M05",
+      "level": 2,
+      "title": "Mi mundo en otra lengua",
+      "area": "Comunicación",
+      "color": "#2563eb",
+      "auditStatus": "AUDITADO_PARCIAL_DRILL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 114,
+      "path": "./cursos/prepa/M05.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M06",
+      "level": 2,
+      "title": "Tecnología de información y comunicación",
+      "area": "Comunicación",
+      "color": "#0284c7",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 162,
+      "path": "./cursos/prepa/M06.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M07",
+      "level": 3,
+      "title": "Textos y visiones del mundo",
+      "area": "Humanidades",
+      "color": "#9333ea",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 168,
+      "path": "./cursos/prepa/M07.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M08",
+      "level": 3,
+      "title": "Matemáticas y representaciones del sistema natural",
+      "area": "Matemáticas",
+      "color": "#6d28d9",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 132,
+      "path": "./cursos/prepa/M08.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M09",
+      "level": 3,
+      "title": "Universo natural",
+      "area": "Ciencias Experimentales",
+      "color": "#0d9488",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 122,
+      "path": "./cursos/prepa/M09.json",
+      "cardsPerVariant": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M10",
+      "level": 3,
+      "title": "Sociedad mexicana contemporánea",
+      "area": "Ciencias Sociales",
+      "color": "#16a34a",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 152,
+      "path": "./cursos/prepa/M10.json",
+      "cardsPerVariant": 14,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M11",
+      "level": 3,
+      "title": "Transformaciones en el mundo contemporáneo",
+      "area": "Ciencias Sociales",
+      "color": "#15803d",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 176,
+      "path": "./cursos/prepa/M11.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M12",
+      "level": 3,
+      "title": "Mi vida en otra lengua",
+      "area": "Comunicación",
+      "color": "#1d4ed8",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 153,
+      "path": "./cursos/prepa/M12.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M13",
+      "level": 4,
+      "title": "Argumentación",
+      "area": "Humanidades",
+      "color": "#7e22ce",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 168,
+      "path": "./cursos/prepa/M13.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M14",
+      "level": 4,
+      "title": "Variación en procesos sociales",
+      "area": "Matemáticas",
+      "color": "#4f46e5",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 144,
+      "path": "./cursos/prepa/M14.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M15",
+      "level": 4,
+      "title": "Cálculo en fenómenos naturales y procesos sociales",
+      "area": "Matemáticas",
+      "color": "#4338ca",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 116,
+      "path": "./cursos/prepa/M15.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M16",
+      "level": 4,
+      "title": "Hacia un desarrollo sustentable",
+      "area": "Ciencias Experimentales",
+      "color": "#059669",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 157,
+      "path": "./cursos/prepa/M16.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M17",
+      "level": 4,
+      "title": "Evolución y sus repercusiones sociales",
+      "area": "Ciencias Experimentales",
+      "color": "#047857",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 162,
+      "path": "./cursos/prepa/M17.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M18",
+      "level": 4,
+      "title": "Estadística en fenómenos naturales y procesos sociales",
+      "area": "Matemáticas",
+      "color": "#2563eb",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 141,
+      "path": "./cursos/prepa/M18.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M19",
+      "level": 4,
+      "title": "Dinámica en la naturaleza: El movimiento",
+      "area": "Ciencias Experimentales",
+      "color": "#0284c7",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 129,
+      "path": "./cursos/prepa/M19.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M20",
+      "level": 5,
+      "title": "Optimización en sistemas naturales y sociales",
+      "area": "Matemáticas",
+      "color": "#0d9488",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 154,
+      "path": "./cursos/prepa/M20.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M21",
+      "level": 5,
+      "title": "Impacto de la ciencia y la tecnología",
+      "area": "Ciencias Experimentales",
+      "color": "#6366f1",
+      "auditStatus": "ESTRUCTURA_BASE_VERIFICABLE",
+      "gold": false,
+      "version": "5.2.8",
+      "kb": 175,
+      "path": "./cursos/prepa/M21.json",
+      "cardsPerVariant": 12,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "M22",
+      "level": 6,
+      "title": "Informática y Proyectos Aplicados",
+      "area": "Tecnología · Modelo Probado",
+      "color": "#06b6d4",
+      "auditStatus": "AUDITADO_OFICIAL",
+      "gold": true,
+      "version": "5.2.8",
+      "kb": 119,
+      "path": "./cursos/prepa/M22.json",
+      "cardsPerVariant": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ]
+}
