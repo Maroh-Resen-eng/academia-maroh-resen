@@ -1,10 +1,12 @@
-const CACHE_NAME = 'losenos-r8-7-twa-v5.2.7';
+const CACHE_NAME = 'losenos-r8-8-twa-v5.2.8';
+const COURSES_CACHE = 'losenos-cursos-offline-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './version.json',
   './privacidad.html',
+  './terminos.html',
   './icon-192.png',
   './icon-512.png',
   './icon-192-maskable.png',
@@ -22,14 +24,35 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== COURSES_CACHE)
+          .map((k) => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+    return;
+  }
+  if (event.data.type === 'CACHE_COURSE' && event.data.url) {
+    event.waitUntil(
+      caches.open(COURSES_CACHE).then((cache) =>
+        fetch(event.data.url, { cache: 'no-store' }).then((res) => {
+          if (res && res.status === 200) return cache.put(event.data.url, res);
+        }).catch(() => {})
+      )
+    );
+    return;
+  }
+  if (event.data.type === 'DELETE_COURSE' && event.data.url) {
+    event.waitUntil(
+      caches.open(COURSES_CACHE).then((cache) => cache.delete(event.data.url)).catch(() => {})
+    );
   }
 });
 
@@ -41,10 +64,31 @@ self.addEventListener('fetch', (event) => {
   // Jamás interceptar peticiones externas (Firebase Auth, Firestore, Google, Gemini API)
   if (url.origin !== self.location.origin) return;
 
-  // Sonda anti-caché (?t=TIMESTAMP) siempre directo a red sin cachear
+  // Sonda anti-caché (?t=TIMESTAMP) siempre directo a red sin cachear (detector real de red)
   if (url.searchParams.has('t')) {
     event.respondWith(
-      fetch(req, { cache: 'no-store' }).catch(() => caches.match(url.pathname))
+      fetch(req, { cache: 'no-store' })
+    );
+    return;
+  }
+
+  // Módulos modulares online (cursos/*.json): Network-First con respaldo EXCLUSIVO si fue descargado offline
+  if (url.pathname.includes('/cursos/')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.status === 200) {
+            // Actualizar copia offline únicamente si el usuario ya descargó este curso
+            const copy = res.clone();
+            caches.open(COURSES_CACHE).then((c) => {
+              c.match(req).then((existing) => {
+                if (existing) c.put(req, copy);
+              });
+            });
+          }
+          return res;
+        })
+        .catch(() => caches.open(COURSES_CACHE).then((c) => c.match(req)))
     );
     return;
   }

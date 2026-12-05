@@ -1,84 +1,105 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#2563eb" />
-  <title>Aviso de Privacidad · Academia Maroh Rēsen (LösenOS 2.0)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviso de Privacidad Integral · Academia Maroh Rēsen (LösenOS 2.0)</title>
   <style>
     :root {
-      --bg: #eef3fb;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --border: #cbd5e1;
+      --bg: #eef3fb; --surface: #ffffff; --text: #0f172a; --muted: #475569;
+      --accent: #2563eb; --border: #cbd5e1; --ok-bg: #ecfdf5; --ok: #047857;
+      --warn-bg: #fffbeb; --warn: #b45309;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #060b19; --surface: #0f172a; --text: #f1f5f9; --muted: #94a3b8;
+        --accent: #38bdf8; --border: #1e293b; --ok-bg: rgba(16,185,129,0.14); --ok: #34d399;
+        --warn-bg: rgba(245,158,11,0.14); --warn: #fbbf24;
+      }
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 20px 16px 48px;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; padding: 20px 14px 48px;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-    .btn-back {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
-      cursor: pointer; text-decoration: none;
+    .wrap {
+      max-width: 780px; margin: 0 auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 26px 22px;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.08);
     }
-    .badge {
-      background: #dbeafe; color: var(--accent); font-size: 12px; font-weight: 800;
-      padding: 6px 12px; border-radius: 999px;
+    h1 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
+    h2 { margin: 22px 0 8px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+    p, li { font-size: 14px; color: var(--text); }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .box-ok { background: var(--ok-bg); border: 1.5px solid var(--ok); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 13.5px; }
+    .box-warn { background: var(--warn-bg); border: 1.5px solid var(--warn); border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 13.5px; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn {
+      display: inline-block; padding: 8px 14px; border-radius: 10px; text-decoration: none;
+      font-size: 13px; font-weight: 700; border: 1px solid var(--border); color: var(--accent);
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 20px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-    h1 { font-size: 21px; margin-bottom: 6px; }
-    h2 { font-size: 15.5px; color: var(--accent); margin-bottom: 8px; }
-    p, li { font-size: 13.5px; color: var(--muted); }
-    ul { padding-left: 18px; margin-top: 6px; }
-    li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="header">
-      <a href="./index.html" class="btn-back" onclick="if(history.length>1){history.back();return false;}">← Volver a LösenOS 2.0</a>
-      <span class="badge">LFPDPPP · +18 · 2026</span>
+    <div class="nav-links">
+      <a class="btn" href="./index.html">← Volver a la App</a>
+      <a class="btn" href="./terminos.html">Ver Términos, Deslinde SEP y Acuerdo Beta</a>
+    </div>
+    <h1>Aviso de Privacidad Integral</h1>
+    <div class="meta">
+      <strong>Plataforma:</strong> Academia Maroh Rēsen · LösenOS 2.0 (Web PWA y Android TWA <code>io.github.maroh_resen_eng.twa</code>)<br />
+      <strong>Versión legal:</strong> 2026.12.R8.8 · <strong>Última actualización:</strong> 4 de diciembre de 2026
     </div>
 
-    <div class="card">
-      <h1>Aviso de Privacidad Integral</h1>
-      <p><strong>Academia Maroh Rēsen · LösenOS 2.0 (MR26.1204.R8.0-TWA)</strong> — Entorno Educativo y Cognitivo para personas mayores de 18 años. Yucatán, México · Diciembre 2026.</p>
+    <div class="box-warn">
+      <strong>Deslinde Institucional Expreso:</strong> Academia Maroh Rēsen es un proyecto educativo privado e independiente de apoyo al estudio para personas adultas (+18). No tiene afiliación, convenio, aval ni representación oficial de la Secretaría de Educación Pública (SEP), SEGEY, Preparatoria Abierta, Prepa en Línea-SEP, UnADM ni CENEVAL.
     </div>
 
-    <div class="card">
-      <h2>1. Minimización de Datos y Soberanía Local</h2>
-      <p>LösenOS 2.0 opera bajo arquitectura prioritaria local (cuota rápida de 5.0 MB en tu dispositivo) con sincronización voluntaria en la nube mediante Firebase. <strong>Jamás</strong> accedemos a tus llamadas, libreta de contactos ni geolocalización GPS.</p>
+    <h2>1. Identidad y Domicilio del Responsable</h2>
+    <p><strong>Responsable del tratamiento:</strong> Academia Maroh Rēsen (Proyecto Educativo Independiente · LösenOS 2.0), con domicilio convencional para oír y recibir notificaciones en <strong>Hunucmá, Yucatán, México</strong>.</p>
+    <p><strong>Correo oficial de Privacidad y Derechos ARCO:</strong> <a href="mailto:privacidad@academiamarohresen.mx" style="color:var(--accent); font-weight:700;">privacidad@academiamarohresen.mx</a></p>
+
+    <h2>2. Acceso Exclusivo para Mayores de Edad (+18)</h2>
+    <p>Esta plataforma está diseñada exclusivamente para personas mayores de 18 años. No recabamos deliberadamente datos personales de menores de edad. Si detectamos una cuenta creada por un menor, procederemos a su suspensión y eliminación inmediata.</p>
+
+    <h2>3. Principio de Minimización: Qué Datos SÍ Tratamos y Qué Datos NO Recabamos</h2>
+    <p><strong>A) Datos que SÍ recabamos de forma voluntaria:</strong></p>
+    <ul>
+      <li><strong>Identificación y cuenta:</strong> correo electrónico, nombre visible o alias público (<code>@alias</code>), signo decorativo opcional, rango de edad seleccionado (<code>18–25</code> a <code>61–80</code>) y fotografía de perfil o portada que decidas subir (comprimida localmente a menos de 140 KB).</li>
+      <li><strong>Progreso académico y preferencias:</strong> módulos acreditados, puntaje interno, Formas A–D presentadas, tarjetas repasadas, preferencias visuales (tema, skin, ritmo DUA) y registros de aceptación legal.</li>
+      <li><strong>Interacción comunitaria (@Red y Messenger):</strong> publicaciones, comentarios, reacciones, solicitudes de amistad y mensajes directos que decidas enviar.</li>
+      <li><strong>Rol Docente (opcional):</strong> solo si activas el Estudio Docente, el número de Cédula Profesional o Clave de Centro de Trabajo (CCT), nombre de plantel y nivel educativo.</li>
+    </ul>
+
+    <div class="box-ok">
+      <strong>B) Datos que JAMÁS recabamos ni almacenamos (Compromiso de Cero Datos Sensibles):</strong><br />
+      • <strong>Cero datos biométricos ni reconocimiento facial:</strong> si subes una foto de perfil, el sistema lee localmente en tu dispositivo únicamente colores dominantes con fines estéticos, sin biometría.<br />
+      • <strong>Cero fotografías de INE, pasaporte o credenciales oficiales.</strong><br />
+      • <strong>Cero geolocalización GPS, cero acceso a tu agenda de contactos, llamadas o SMS.</strong><br />
+      • <strong>Cero expedientes médicos, clínicos o diagnósticos psicológicos.</strong><br />
+      • <strong>Cero venta o comercialización de bases de datos a terceros.</strong>
     </div>
 
-    <div class="card">
-      <h2>2. Datos Tratados y Finalidad</h2>
-      <ul>
-        <li><strong>Cuenta e Identidad (+18):</strong> Nombre visible, alias (<code>@usuario</code>), correo electrónico opcional y foto de perfil/portada comprimida localmente (&lt;140 KB).</li>
-        <li><strong>Progreso Académico:</strong> Módulos completados, precisión, cola de Repaso Espaciado, medallas y configuración visual.</li>
-        <li><strong>Comunidad @Red y Messenger:</strong> Publicaciones, comentarios, reacciones, solicitudes de amistad y mensajes directos cifrados en tránsito (HTTPS/TLS) y protegidos por Reglas de Seguridad de Cloud Firestore.</li>
-      </ul>
-    </div>
+    <h2>4. Finalidades del Tratamiento</h2>
+    <p><strong>Finalidades primarias (necesarias para el servicio):</strong> autenticar tu cuenta, sincronizar tu avance académico y configuración en la nube, habilitar cursos descargables en modo offline, operar la comunidad @Red y Messenger, habilitar el Estudio Docente y aplicar medidas de seguridad y moderación contra abuso.</p>
+    <p><strong>Finalidades secundarias (opcionales):</strong> enviar notificaciones locales o del sistema sobre mensajes entrantes, solicitudes de amistad o recordatorios de estudio (puedes desactivarlas en cualquier momento desde Ajustes).</p>
 
-    <div class="card">
-      <h2>3. Protección Aegis y Cero Comercialización</h2>
-      <p>No vendemos ni compartimos tus datos con redes publicitarias. Los permisos de Notificaciones, Micrófono o Galería se solicitan únicamente cuando decides activarlos.</p>
-    </div>
+    <h2>5. Infraestructura Tecnológica y Transferencias</h2>
+    <p>Para operar la sincronización en línea, la plataforma utiliza servicios de infraestructura en la nube de <strong>Google Firebase (Authentication y Cloud Firestore)</strong> bajo estándares de cifrado en tránsito (HTTPS/TLS). Cuando se utilicen funciones de asistencia conversacional IA en línea, las consultas pedagógicas se procesan sin adjuntar datos personales identificables como tu correo o contraseña. No vendemos ni cedemos tus datos a terceros con fines publicitarios.</p>
 
-    <div class="card">
-      <h2>4. Derechos ARCO y Eliminación Definitiva</h2>
-      <p>Puedes exportar tu copia completa en <code>.json</code>, ocultar tu perfil público, bloquear usuarios o eliminar permanentemente tu cuenta local y en la nube desde <em>Configuración → Cuenta y Seguridad</em> en cualquier momento.</p>
-    </div>
+    <h2>6. Derechos ARCO, Portabilidad y Eliminación Definitiva de Cuenta</h2>
+    <p>En cumplimiento de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y las políticas de Google Play, puedes ejercer en cualquier momento tus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong>, así como revocar tu consentimiento:</p>
+    <ul>
+      <li><strong>Directo desde la aplicación (autoservicio inmediato):</strong> en <em>Ajustes → Almacenamiento y Respaldo</em> puedes exportar una copia íntegra de tu bóveda en formato <code>.json</code>; y en <em>Ajustes → Cuenta, Perfil y Visibilidad → Eliminar Cuenta Definitivamente</em> puedes borrar de inmediato tu perfil en Firestore, tu usuario en Firebase Auth y tus datos locales.</li>
+      <li><strong>Por correo electrónico:</strong> escribe a <strong>privacidad@academiamarohresen.mx</strong> indicando el correo registrado y tu solicitud. Responderemos dentro de los plazos legales vigentes en México.</li>
+    </ul>
+
+    <h2>7. Seguridad y Almacenamiento Local</h2>
+    <p>El acceso a la aplicación puede protegerse con un PIN local cifrado mediante <code>SHA-256</code>. Los cursos que decidas descargar voluntariamente para estudio sin internet se alojan en la caché del navegador de tu dispositivo y pueden borrarse en cualquier momento desde la app.</p>
+
+    <h2>8. Cambios al Aviso de Privacidad</h2>
+    <p>Cualquier modificación sustancial a este Aviso de Privacidad será notificada dentro de la propia aplicación y publicada con su nueva fecha de actualización en esta misma dirección.</p>
   </div>
 </body>
 </html>

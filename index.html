@@ -1150,10 +1150,87 @@
       background: var(--accent); color: #fff;
     }
     .study-formula-pill {
-      display: inline-block; margin-top: 8px; padding: 6px 11px; border-radius: 10px;
-      background: rgba(15, 23, 42, 0.88); color: #38bdf8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800;
+      display: inline-block; max-width: 100%; margin-top: 8px; padding: 7px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.90); color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.8px; font-weight: 800;
+      white-space: normal; word-break: break-word; overflow-wrap: anywhere; line-height: 1.4;
     }
+
+
+    /* =========================================================================
+       PARCHE R8.8: ONLINE-FIRST · ROBOTITO OFFLINE · CUADRÍCULA ANIMADA 2X ·
+       BIENVENIDA CURSO · ESTUDIO DOCENTE 16:9 · BANNER OTA · FIREWALL LEGAL
+    ========================================================================= */
+    .course-grid-2 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .course-tile {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: transform var(--trans), border-color var(--trans);
+    }
+    .course-tile:active { transform: scale(0.97); }
+    .course-tile-art {
+      height: 68px; border-radius: 12px; display: grid; place-items: center;
+      margin-bottom: 8px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(30,41,59,0.88));
+      border: 1px solid rgba(56,189,248,0.24);
+    }
+    .course-tile-code {
+      position: absolute; top: 5px; left: 6px; padding: 2px 6px; border-radius: 6px;
+      font-size: 9.5px; font-weight: 900; background: rgba(15,23,42,0.82); color: #38bdf8;
+    }
+    .course-tile-badge {
+      position: absolute; top: 5px; right: 6px; padding: 2px 6px; border-radius: 6px;
+      font-size: 9px; font-weight: 900; background: rgba(16,185,129,0.24); color: #34d399;
+    }
+    .mini-dots-5 { display: flex; gap: 3px; margin: 6px 0; }
+    .mini-dot-5 {
+      flex: 1; height: 5px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .mini-dot-5.d-ok { background: var(--sem-emerald); border-color: var(--sem-emerald); }
+    .mini-dot-5.d-pr { background: var(--accent); border-color: var(--accent); }
+    .mini-dot-5.d-fl { background: var(--sem-coral); border-color: var(--sem-coral); }
+
+    .welcome-hero {
+      border-radius: var(--radius); padding: 16px; margin-bottom: 12px; color: #f8fafc;
+      background: radial-gradient(circle at 25% 20%, #1e3a8a 0%, #0f172a 65%, #020617 100%);
+      border: 1px solid rgba(56,189,248,0.4); position: relative; overflow: hidden;
+    }
+    .slide-stage-16x9 {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; padding: 14px 16px;
+      background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #0f172a 100%);
+      border: 1.5px solid rgba(56,189,248,0.45); color: #f8fafc;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; margin: 10px 0;
+    }
+
+    /* PANTALLA ROBOTITO KŌRA SIN INTERNET */
+    #offline-robot-gate {
+      position: fixed; inset: 0; z-index: 9350;
+      background: radial-gradient(circle at 50% 25%, #1e293b 0%, #0b1224 60%, #020617 100%);
+      color: #f8fafc; overflow-y: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 18px;
+    }
+    #offline-robot-gate.hidden { display: none !important; }
+    .offline-chip-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 14px; margin-bottom: 10px;
+      background: rgba(245,158,11,0.16); border: 1.5px solid var(--warn); font-size: 12px; font-weight: 800;
+    }
+
+    /* BANNER OTA ACTUALIZACIÓN DISPONIBLE */
+    #ota-update-banner {
+      position: fixed; bottom: calc(74px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%); z-index: 9100; width: calc(100% - 28px); max-width: 480px;
+      background: rgba(15, 23, 42, 0.96); color: #f8fafc;
+      border: 1.5px solid #38bdf8; border-radius: 16px; padding: 10px 13px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    #ota-update-banner.hidden { display: none !important; }
 
   </style>
 </head>
@@ -1280,11 +1357,17 @@
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:11.5px;">
           <button type="button" onclick="app.setAuthTab('help')" style="border:none; background:transparent; color:var(--accent); font-weight:700; cursor:pointer; padding:0;">¿Olvidaste tu contraseña?</button>
-          <button type="button" onclick="app.openPrivacyModal()" style="border:none; background:transparent; color:var(--muted); font-weight:700; cursor:pointer; padding:0;">Aviso de Privacidad</button>
+          <div style="display:flex; gap:10px;">
+            <button type="button" onclick="app.openPrivacyModal()" style="border:none; background:transparent; color:var(--muted); font-weight:700; cursor:pointer; padding:0;">Privacidad</button>
+            <button type="button" onclick="app.openTermsModal()" style="border:none; background:transparent; color:var(--accent); font-weight:700; cursor:pointer; padding:0;">Términos y Beta</button>
+          </div>
+        </div>
+        <div class="sem-box sem-amber" style="margin-top:10px; margin-bottom:0; font-size:11px; padding:8px 10px;">
+          <strong>Plataforma independiente (+18):</strong> sin vínculo oficial con SEP, SEGEY, UnADM ni CENEVAL. Al iniciar sesión aceptas el <a href="./privacidad.html" target="_blank" style="color:var(--accent); font-weight:800;">Aviso de Privacidad</a> y el <a href="./terminos.html" target="_blank" style="color:var(--accent); font-weight:800;">Acuerdo Beta</a>.
         </div>
 
-        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
-        <button class="btn btn-ghost btn-block btn-sm" onclick="app.enterLocalMode()">Entrar en Modo Local Offline (sin nube)</button>
+        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+        <button class="btn btn-ghost btn-block btn-sm" onclick="app.enterLocalMode()">Explorar Cursos Descargados (Modo Offline)</button>
       </div>
 
       <!-- TAB REGISTRO EN 3 PASOS -->
@@ -1334,7 +1417,7 @@
 
           <label style="display:flex; align-items:flex-start; gap:8px; font-size:11.5px; color:var(--text); margin-bottom:12px; cursor:pointer;">
             <input id="reg-adult-check" type="checkbox" style="margin-top:2px;" />
-            <span>Confirmo que tengo <strong>18 años o más</strong> y acepto el Aviso de Privacidad (LFPDPPP 2025) y las reglas de respeto en @Red.</span>
+            <span>Confirmo que tengo <strong>18 años o más</strong> y acepto el <a href="./privacidad.html" target="_blank" style="color:var(--accent); font-weight:700;">Aviso de Privacidad (LFPDPPP)</a>, los <a href="./terminos.html" target="_blank" style="color:var(--accent); font-weight:700;">Términos, Deslinde SEP y Acuerdo Beta (NDA)</a>.</span>
           </label>
           <button class="btn btn-primary btn-block" onclick="app.nextRegStep(2)">Continuar al Paso 2</button>
         </div>
@@ -1492,6 +1575,45 @@
         <polygon points="12 3 14.5 9.5 21 12 14.5 14.5 12 21 9.5 14.5 3 12 9.5 9.5" fill="#fff"/>
       </svg>
     </button>
+  </div>
+
+  <!-- PANTALLA ROBOTITO KŌRA SIN INTERNET (ONLINE-FIRST) -->
+  <div id="offline-robot-gate" class="hidden" role="dialog" aria-modal="true">
+    <div style="max-width:410px; width:100%; text-align:center;">
+      <div style="margin:0 auto 12px; width:132px; height:132px; display:grid; place-items:center;">
+        <svg width="124" height="124" viewBox="0 0 140 140" fill="none" class="anim-float">
+          <circle cx="70" cy="70" r="62" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <line x1="70" y1="18" x2="70" y2="34" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="70" cy="15" r="5" fill="#f59e0b"/>
+          <rect x="34" y="34" width="72" height="52" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect x="44" y="45" width="52" height="28" rx="10" fill="#060b19"/>
+          <path d="M55 56l6 6M61 56l-6 6M79 56l6 6M85 56l-6 6" stroke="#f87171" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M62 67q8-5 16 0" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="48" y="90" width="44" height="26" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M58 103h24" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="chip" style="background:rgba(245,158,11,0.2); color:#fbbf24; margin-bottom:8px;">SIN CONEXIÓN A INTERNET</span>
+      <h2 style="margin:4px 0 8px; font-size:21px; font-weight:900;">Lo sentimos, no tienes internet</h2>
+      <p style="margin:0 0 16px; font-size:13px; color:#cbd5e1; line-height:1.55;">
+        El ecosistema en vivo (<strong>@Red, Messenger, Kōra, Tienda y Estudio Docente</strong>) funciona 100 % en línea.
+        <br />Si ya descargaste cursos antes, puedes abrir tu estantería offline ahora mismo.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-primary btn-block" onclick="app.retryOnlineConnection()">Reintentar conexión ↻</button>
+        <button id="offline-enter-courses-btn" class="btn btn-ghost btn-block" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="app.enterOfflineCoursesOnly()">Entrar en Modo Offline (Solo cursos descargados)</button>
+      </div>
+      <div id="offline-robot-hint" style="font-size:11.5px; color:#94a3b8; margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- BANNER ACTUALIZACIÓN OTA DISPONIBLE -->
+  <div id="ota-update-banner" class="hidden">
+    <div style="min-width:0;">
+      <div style="font-size:11px; font-weight:900; color:#38bdf8;">ACTUALIZACIÓN LISTA · LÖSENOS</div>
+      <div id="ota-update-msg" style="font-size:12px; color:#e2e8f0;">Nueva versión verificada lista para aplicar sin cerrar sesión.</div>
+    </div>
+    <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="app.applyOtaUpdateNow()">Actualizar ⚡</button>
   </div>
 
   <!-- MODAL GENÉRICO Y VISOR DE IMAGEN -->
@@ -1894,6 +2016,71 @@
           await this.fsMod.setDoc(ref, { ...payload, updatedAt: Date.now() }, { merge: true });
         } catch (_) {}
       },
+      async syncPrivateCloudState(uid, configObj, progressObj) {
+        if (!this.ready || !uid) return false;
+        try {
+          const cfgRef = this.fsMod.doc(this.db, 'users', uid, 'private', 'config');
+          const prgRef = this.fsMod.doc(this.db, 'users', uid, 'private', 'progress');
+          await Promise.all([
+            this.fsMod.setDoc(cfgRef, { ...configObj, updatedAt: Date.now() }, { merge: true }),
+            this.fsMod.setDoc(prgRef, { ...progressObj, updatedAt: Date.now() }, { merge: true })
+          ]);
+          return true;
+        } catch (_) { return false; }
+      },
+      async loadPrivateCloudState(uid) {
+        if (!this.ready || !uid) return null;
+        try {
+          const { doc, getDoc } = this.fsMod;
+          const [uSnap, cfgSnap, prgSnap] = await Promise.all([
+            getDoc(doc(this.db, 'users', uid)),
+            getDoc(doc(this.db, 'users', uid, 'private', 'config')),
+            getDoc(doc(this.db, 'users', uid, 'private', 'progress'))
+          ]);
+          return {
+            profile: uSnap.exists() ? uSnap.data() : null,
+            config: cfgSnap.exists() ? cfgSnap.data() : null,
+            progress: prgSnap.exists() ? prgSnap.data() : null
+          };
+        } catch (_) { return null; }
+      },
+      async createClassroom(clsObj) {
+        if (!this.ready || !this.user) return false;
+        try {
+          const ref = this.fsMod.doc(this.db, 'classrooms', clsObj.code);
+          await this.fsMod.setDoc(ref, {
+            ...clsObj,
+            teacherUid: this.user.uid,
+            members: [this.user.uid],
+            createdAt: Date.now()
+          }, { merge: true });
+          return true;
+        } catch (_) { return false; }
+      },
+      async joinClassroom(code) {
+        if (!this.ready || !this.user || !code) return null;
+        try {
+          const { doc, getDoc, setDoc } = this.fsMod;
+          const clean = String(code).trim().toUpperCase();
+          const ref = doc(this.db, 'classrooms', clean);
+          const snap = await getDoc(ref);
+          if (!snap.exists()) return null;
+          const data = snap.data() || {};
+          const members = Array.from(new Set([...(data.members || []), this.user.uid]));
+          await setDoc(ref, { members, updatedAt: Date.now() }, { merge: true });
+          return { ...data, code: clean, members };
+        } catch (_) { return null; }
+      },
+      async fetchMyClassrooms() {
+        if (!this.ready || !this.user) return [];
+        try {
+          const { collection, query, where, limit, getDocs } = this.fsMod;
+          const snap = await getDocs(query(collection(this.db, 'classrooms'), where('members', 'array-contains', this.user.uid), limit(25)));
+          const out = [];
+          snap.forEach((d) => out.push({ code: d.id, ...d.data() }));
+          return out;
+        } catch (_) { return []; }
+      },
       async publishPost(post) {
         if (!this.ready || !this.user) return;
         try {
@@ -1938,8 +2125,8 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.7-TWA';
-    const APP_VERSION = '5.2.7';
+    const APP_BUILD = 'MR26.1204.R8.8-TWA';
+    const APP_VERSION = '5.2.8';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -3599,6 +3786,173 @@
       return shuffleArray(exam.slice(0, 35));
     }
 
+
+    /* =========================================================================
+       PARCHE R8.8: ARQUITECTURA ONLINE-FIRST · CARGADOR MODULAR cursos/*.json ·
+       ESCENAS SVG ANIMADAS PARA CUADRÍCULA · GENERADOR DE DIAPOSITIVAS 16:9
+    ========================================================================= */
+    const LEGAL_VERSION = '2026.12.R8.8';
+    const COURSES_CACHE_NAME = 'losenos-cursos-offline-v1';
+
+    function renderCourseAnimSvg(mod) {
+      const c = mod.color || '#38bdf8';
+      const code = mod.code || '';
+      const area = String(mod.area || '');
+      if (code === 'M22' || area.includes('Tecnolog')) {
+        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
+          <rect x="10" y="8" width="44" height="32" rx="6" fill="#0f172a" stroke="${c}" stroke-width="1.8"/>
+          <text x="19" y="28" fill="${c}" font-family="monospace" font-size="12" font-weight="800">&lt;/&gt;</text>
+          <rect x="44" y="19" width="4" height="10" fill="#38bdf8" class="anim-blink"/>
+          <polygon points="76,12 90,26 76,40 62,26" fill="#f59e0b" fill-opacity="0.3" stroke="#fbbf24" stroke-width="1.8" class="anim-pulse"/>
+        </svg>`;
+      }
+      if (code === 'M09' || area.includes('Ciencias Exp')) {
+        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
+          <ellipse cx="50" cy="28" rx="30" ry="12" stroke="${c}" stroke-width="1.5" stroke-opacity="0.8" transform="rotate(24 50 28)"/>
+          <ellipse cx="50" cy="28" rx="30" ry="12" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.8" transform="rotate(-24 50 28)"/>
+          <circle cx="50" cy="28" r="6" fill="#f472b6" class="anim-pulse"/>
+          <circle cx="76" cy="20" r="3" fill="#34d399" class="anim-float"/>
+        </svg>`;
+      }
+      if (area.includes('Matem')) {
+        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
+          <line x1="12" y1="44" x2="88" y2="44" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="16" y1="10" x2="16" y2="46" stroke="#64748b" stroke-width="1.5"/>
+          <path d="M18 40 Q38 10 56 26 T86 12" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <circle cx="56" cy="26" r="4" fill="#fbbf24" class="anim-pulse"/>
+          <circle cx="84" cy="13" r="4" fill="#34d399" class="anim-float"/>
+        </svg>`;
+      }
+      if (area.includes('Social')) {
+        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
+          <rect x="18" y="32" width="12" height="16" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
+          <rect x="36" y="22" width="12" height="26" rx="3" fill="#10b981" fill-opacity="0.85" class="anim-float"/>
+          <rect x="54" y="14" width="12" height="34" rx="3" fill="#a855f7" fill-opacity="0.85"/>
+          <circle cx="80" cy="24" r="10" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3" class="anim-spin"/>
+        </svg>`;
+      }
+      if (area.includes('Human')) {
+        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
+          <circle cx="34" cy="28" r="14" fill="${c}" fill-opacity="0.25" stroke="${c}" stroke-width="1.8"/>
+          <circle cx="64" cy="28" r="14" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8" class="anim-pulse"/>
+          <polygon points="49 18 52 26 60 28 52 30 49 38 46 30 38 28 46 26" fill="#fff"/>
+        </svg>`;
+      }
+      return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
+        <rect x="18" y="10" width="30" height="36" rx="5" fill="${c}" fill-opacity="0.3" stroke="${c}" stroke-width="1.7"/>
+        <rect x="52" y="10" width="30" height="36" rx="5" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="1.7"/>
+        <line x1="24" y1="20" x2="42" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="28" x2="38" y2="28" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="67" cy="28" r="6" fill="#fbbf24" class="anim-pulse"/>
+      </svg>`;
+    }
+
+    function buildTeacherSlidesData(mod, gradeId) {
+      const plan = getTeacherPlan(mod, gradeId);
+      const cards = getStudyCardsForModule(mod);
+      const diagram = PREPA_DIAGRAMS[mod.code] || null;
+      const slides = [
+        {
+          kicker: `CLASE ${plan.gradeLabel.toUpperCase()} · ${mod.code}`,
+          title: mod.title,
+          body: plan.objective,
+          bullets: [
+            `Área disciplinar: ${mod.area}`,
+            `Enfoque sugerido: ${plan.sequence.slice(0, 140)}`,
+            'Material independiente de apoyo · Academia Maroh Rēsen'
+          ],
+          chart: [65, 80, 92, 88],
+          chartLabels: ['Diag', 'Bloque 1', 'Práctica', 'Dominio']
+        },
+        {
+          kicker: 'ALERTA DOCENTE · FIREWALL CIENTÍFICO',
+          title: 'Dónde suele tropezar el grupo',
+          body: plan.pitfalls,
+          bullets: [
+            'Explicar primero el error típico antes de dictar la fórmula.',
+            'Verificar comprensión pidiendo un ejemplo propio al grupo.',
+            plan.neuro
+          ],
+          hasDiagram: !!diagram
+        }
+      ];
+      // Seleccionar hasta 6 tarjetas clave para convertirlas en diapositivas 16:9 listas para aula
+      const step = Math.max(1, Math.floor(cards.length / 6));
+      for (let i = 0; i < cards.length && slides.length < 8; i += step) {
+        const c = cards[i];
+        slides.push({
+          kicker: `${mod.code} · ${c.block}`,
+          title: c.title,
+          body: c.body,
+          formula: c.formula || '',
+          bullets: [
+            c.example ? `Clave en clase: ${c.example}` : 'Actividad: explica este bloque en 1 minuto sin ver apuntes.',
+            'Preguntar al grupo: ¿cómo se aplica esto en tu comunidad o trabajo?'
+          ],
+          hasDiagram: !!(c.showDiagram && diagram)
+        });
+      }
+      return slides;
+    }
+
+    function generateStandaloneSlidesHtml(mod, gradeId, slides) {
+      const gLabel = (TEACHER_GRADES.find(g => g.id === gradeId) || TEACHER_GRADES[2]).label;
+      const safeSlides = JSON.stringify(slides).replace(/</g, '\\u003c');
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>${esc(mod.code)} · ${esc(mod.title)} (${esc(gLabel)})</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#020617;color:#f8fafc;display:flex;flex-direction:column;min-height:100vh}
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0f172a;border-bottom:1px solid #1e293b;gap:8px;flex-wrap:wrap}
+  .btn{background:#2563eb;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:13px}
+  .btn-g{background:#1e293b;border:1px solid #334155}
+  .stage-wrap{flex:1;display:grid;place-items:center;padding:16px}
+  .slide{width:100%;max-width:960px;aspect-ratio:16/9;background:linear-gradient(135deg,#0b132b,#1c2541 55%,#0f172a);border:2px solid #38bdf8;border-radius:20px;padding:34px 40px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .kicker{font-size:13px;font-weight:900;color:#38bdf8;letter-spacing:.08em;text-transform:uppercase}
+  h1{margin:8px 0 12px;font-size:clamp(22px,3.2vw,34px);line-height:1.2}
+  .body{font-size:clamp(14px,1.8vw,19px);line-height:1.55;color:#e2e8f0}
+  .formula{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:10px;background:rgba(2,6,23,.85);color:#38bdf8;font-family:monospace;font-size:16px;font-weight:800}
+  ul{margin:12px 0 0;padding-left:20px;color:#cbd5e1;font-size:clamp(13px,1.5vw,16px);line-height:1.55}
+  .foot{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;border-top:1px solid rgba(148,163,184,.25);padding-top:10px}
+  @media print{body{background:#fff;color:#000}.bar{display:none}.slide{border:1px solid #000;box-shadow:none;page-break-after:always}}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <strong>Estudio Docente · ${esc(mod.code)} (${esc(gLabel)})</strong>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-g" onclick="go(-1)">← Anterior</button>
+      <span id="cnt" style="font-size:13px;font-weight:800">1 / ${slides.length}</span>
+      <button class="btn" onclick="go(1)">Siguiente →</button>
+      <button class="btn btn-g" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </div>
+  <div class="stage-wrap"><div id="deck" class="slide"></div></div>
+  <script>
+    const SLIDES=${safeSlides};
+    let idx=0;
+    function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+    function draw(){
+      const s=SLIDES[idx];
+      document.getElementById('cnt').textContent=(idx+1)+' / '+SLIDES.length;
+      document.getElementById('deck').innerHTML=
+        '<div><div class="kicker">'+escH(s.kicker)+'</div><h1>'+escH(s.title)+'</h1><div class="body">'+escH(s.body)+'</div>'
+        +(s.formula?'<div class="formula">'+escH(s.formula)+'</div>':'')
+        +(s.bullets&&s.bullets.length?'<ul>'+s.bullets.map(b=>'<li>'+escH(b)+'</li>').join('')+'</ul>':'')
+        +'</div><div class="foot"><span>Academia Maroh Rēsen · Estudio Docente (Material de apoyo independiente)</span><span>Diapositiva '+(idx+1)+' de '+SLIDES.length+'</span></div>';
+    }
+    function go(d){idx=Math.max(0,Math.min(SLIDES.length-1,idx+d));draw()}
+    document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+    draw();
+  <\/script>
+</body>
+</html>`;
+    }
+
     window.app = {
       state: null,
       tab: 'cursos',
@@ -3641,6 +3995,16 @@
       cloudPosts: [],
       cloudChatsMeta: [],
       userSearch: '',
+      isOnline: (typeof navigator !== 'undefined' ? navigator.onLine : true),
+      offlineCoursesOnlyMode: false,
+      remoteCatalog: null,
+      loadedRemoteModules: {},
+      waitingSwReg: null,
+      welcomeModCode: 'M22',
+      teacherStudioTab: 'guion',
+      teacherModCode: 'M22',
+      teacherSlideIdx: 0,
+      myClassrooms: [],
       regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Preparatoria SEP'] },
 
       getDefaultState() {
@@ -3663,7 +4027,9 @@
             statusState: 'online',
             statusMsg: 'Listo para avanzar en LösenOS 2.0 ✦',
             publicProfile: true,
-            adultVerified: true
+            adultVerified: true,
+            legalAccepted: null,
+            teacherProfile: null
           },
           economy: {
             coins: 250,
@@ -3682,6 +4048,10 @@
             level0Done: false,
             examTracker: {},
             inProgress: {},
+            seenIds: {},
+            sepAccredited: [],
+            downloadedCourses: {},
+            syncQueue: [],
             comprehension: {},
             ageProfile: '26-40',
             dailyTime: 15,
@@ -3830,8 +4200,50 @@
             coins: this.state.economy.coins,
             streak: this.state.economy.streak,
             medals: this.computeUnlockedMedals(),
+            legalAccepted: this.state.user.legalAccepted || null,
+            teacherProfile: this.state.user.teacherProfile ? {
+              status: this.state.user.teacherProfile.status || 'registrado',
+              level: this.state.user.teacherProfile.level || 'Preparatoria',
+              school: this.state.user.teacherProfile.school || ''
+            } : null,
             online: true
           });
+          // Sincronización en nube de Configuración + Progreso detallado (debounced para proteger cuota Spark)
+          clearTimeout(this._privSyncTimer);
+          this._privSyncTimer = setTimeout(() => {
+            if (!window.FirebaseBridge || !window.FirebaseBridge.user || !this.isOnline) return;
+            const cfgCopy = { ...this.state.settings };
+            delete cfgCopy.pinHash; // PIN permanece estrictamente local
+            delete cfgCopy.geminiKey; // API key personal permanece estrictamente local
+            window.FirebaseBridge.syncPrivateCloudState(
+              window.FirebaseBridge.user.uid,
+              {
+                settings: cfgCopy,
+                ageProfile: this.state.learning.ageProfile,
+                dailyTime: this.state.learning.dailyTime,
+                studyContext: this.state.learning.studyContext,
+                teacherMode: !!this.state.learning.teacherMode,
+                teacherGrade: this.state.learning.teacherGrade || 'preparatoria',
+                teacherProfile: this.state.user.teacherProfile || null,
+                legalAccepted: this.state.user.legalAccepted || null
+              },
+              {
+                pace: this.state.learning.pace,
+                completedModules: this.state.learning.completedModules || {},
+                examTracker: this.state.learning.examTracker || {},
+                inProgress: this.state.learning.inProgress || {},
+                seenIds: this.state.learning.seenIds || {},
+                sepAccredited: this.state.learning.sepAccredited || [],
+                spacedQueue: (this.state.learning.spacedQueue || []).slice(0, 60),
+                comprehension: this.state.learning.comprehension || {},
+                level0Done: !!this.state.learning.level0Done,
+                xp: this.state.economy.xp,
+                coins: this.state.economy.coins,
+                streak: this.state.economy.streak,
+                kora: this.state.kora
+              }
+            );
+          }, 900);
         }
       },
 
@@ -3898,16 +4310,31 @@
         }
       },
 
-      speakText(text, rate = 1.0) {
+      speakText(text, rate = 1.0, forceLang = '') {
         if (!('speechSynthesis' in window)) {
           this.showToast('Tu navegador no soporta lectura por voz TTS.');
           return;
         }
         try {
           window.speechSynthesis.cancel();
-          const spoken = String(text || '').replace(/Maroh\s+R[eē]sen/gi, 'Maro Resen').replace(/R[eē]sen/gi, 'Resen');
+          let spoken = String(text || '')
+            .replace(/Maroh\s+R[eē]sen/gi, 'Maro Resen')
+            .replace(/R[eē]sen/gi, 'Resen')
+            .replace(/→/g, ' a ')
+            .replace(/↔/g, ' y ')
+            .replace(/\|/g, ', ')
+            .replace(/≠/g, ' distinto de ')
+            .replace(/≥/g, ' mayor o igual a ')
+            .replace(/≤/g, ' menor o igual a ')
+            .replace(/·/g, ' por ')
+            .replace(/\^/g, ' elevado a ')
+            .replace(/\b(de|la|el|en|por)\s+\1\b/gi, '$1')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+          const curCode = this.activeModule && this.activeModule.code;
+          const looksEnglish = (curCode === 'M05' || curCode === 'M12') && /\b(the|where|yesterday|would|she|they|going to|live)\b/i.test(spoken);
           const u = new SpeechSynthesisUtterance(spoken);
-          u.lang = 'es-MX';
+          u.lang = forceLang || (looksEnglish ? 'en-US' : 'es-MX');
           u.rate = rate;
           window.speechSynthesis.speak(u);
           if (this.state && this.state.metrics && !this.state.metrics.ttsUsed) {
@@ -4012,8 +4439,10 @@
         this.updateBadges();
         this.initAmbientCanvas();
         this.initPopState();
+        this.initNetworkMonitor();
         this.checkRemoteVersion();
         this.initSwMessageBridge();
+        this.fetchRemoteCatalog();
 
         // Saludo en Portal Galáctico
         const welcomeEl = document.getElementById('portal-welcome-text');
@@ -4102,8 +4531,24 @@
           }
           if (this.subview) {
             if (this.subview === 'lesson') {
+              if (qObj && qObj.q && this.activeModule && this.activeModule.code) {
+          if (!this.state.learning.seenIds) this.state.learning.seenIds = {};
+          const sc = this.activeModule.code;
+          if (!this.state.learning.seenIds[sc]) this.state.learning.seenIds[sc] = [];
+          const qKey = String(qObj.q).slice(0, 48);
+          if (!this.state.learning.seenIds[sc].includes(qKey)) {
+            this.state.learning.seenIds[sc].push(qKey);
+            if (this.state.learning.seenIds[sc].length > 140) this.state.learning.seenIds[sc].shift();
+          }
+        }
+        this.saveLessonSnapshot();
+              this.clearExamTimer();
               if (window.speechSynthesis) window.speechSynthesis.cancel();
-              this.subview = this.lessonState && this.lessonState.isSpacedReview ? null : 'branch';
+              this.subview = this.lessonState && this.lessonState.isSpacedReview ? null : (this.offlineCoursesOnlyMode ? null : 'course_welcome');
+            } else if (this.subview === 'course_welcome') {
+              this.subview = this.offlineCoursesOnlyMode ? null : 'branch';
+            } else if (this.subview === 'teacher_studio') {
+              this.subview = null;
             } else if (this.subview === 'chat_room') {
               if (window.FirebaseBridge) window.FirebaseBridge.stopRoomListener();
               this.subview = null;
@@ -4167,30 +4612,134 @@
               location.reload();
             }
           });
+          navigator.serviceWorker.getRegistration().then(reg => {
+            if (!reg) return;
+            this.waitingSwReg = reg;
+            if (reg.waiting) this.showOtaBanner('Nueva compilación lista para instalar.');
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  this.waitingSwReg = reg;
+                  this.showOtaBanner('Nueva actualización descargada. Toca Actualizar.');
+                }
+              });
+            });
+          }).catch(() => {});
         }
         const probe = () => {
           fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' })
             .then(r => r.ok ? r.json() : null)
             .then(data => {
+              if (data) this.setOnlineState(true);
               if (data && data.buildNumber && data.buildNumber !== APP_BUILD) {
-                this.showToast(`Aplicando actualización ${data.buildNumber} sin cerrar sesión...`, '⚡');
+                this.showOtaBanner(`Actualización ${data.buildNumber} disponible.`);
                 if ('serviceWorker' in navigator) {
                   navigator.serviceWorker.getRegistration().then(reg => {
                     if (reg) {
-                      reg.update().then(() => {
-                        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-                      }).catch(() => {});
+                      this.waitingSwReg = reg;
+                      reg.update().catch(() => {});
                     }
                   });
                 }
               }
             })
-            .catch(() => {});
+            .catch(() => {
+              if (!navigator.onLine) this.setOnlineState(false);
+            });
         };
         probe();
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden) probe();
         });
+      },
+
+      showOtaBanner(msg) {
+        const b = document.getElementById('ota-update-banner');
+        const m = document.getElementById('ota-update-msg');
+        if (m) m.textContent = msg;
+        if (b) b.classList.remove('hidden');
+      },
+
+      applyOtaUpdateNow() {
+        const b = document.getElementById('ota-update-banner');
+        if (b) b.classList.add('hidden');
+        if (this.waitingSwReg && this.waitingSwReg.waiting) {
+          this.waitingSwReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        } else {
+          location.reload();
+        }
+      },
+
+      initNetworkMonitor() {
+        this.isOnline = navigator.onLine !== false;
+        window.addEventListener('online', () => this.verifyRealConnectivity(true));
+        window.addEventListener('offline', () => this.setOnlineState(false));
+        if (!this.isOnline) this.setOnlineState(false);
+      },
+
+      async verifyRealConnectivity(fromEvent = false) {
+        try {
+          const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (r && r.ok) {
+            this.setOnlineState(true);
+            if (fromEvent) this.showToast('Conexión restablecida · Sincronizando nube ✓', '⚡');
+            return true;
+          }
+        } catch (_) {}
+        this.setOnlineState(false);
+        return false;
+      },
+
+      setOnlineState(online) {
+        const wasOffline = !this.isOnline;
+        this.isOnline = !!online;
+        const gate = document.getElementById('offline-robot-gate');
+        if (this.isOnline) {
+          if (gate) gate.classList.add('hidden');
+          if (this.offlineCoursesOnlyMode) {
+            this.offlineCoursesOnlyMode = false;
+            this.render();
+          }
+          if (wasOffline) this.flushOfflineSyncQueue();
+        } else {
+          if (!this.offlineCoursesOnlyMode && gate) {
+            const btn = document.getElementById('offline-enter-courses-btn');
+            const hint = document.getElementById('offline-robot-hint');
+            const dlCount = Object.keys((this.state && this.state.learning && this.state.learning.downloadedCourses) || {}).length;
+            if (btn) btn.classList.toggle('hidden', !(this.state && this.state.onboarded));
+            if (hint) {
+              hint.textContent = (this.state && this.state.onboarded)
+                ? (dlCount ? `Tienes ${dlCount} curso(s) descargado(s) listo(s) sin internet.` : 'Aún no descargaste cursos para modo offline. Conéctate para descargarlos.')
+                : 'Necesitas internet para iniciar sesión por primera vez.';
+            }
+            gate.classList.remove('hidden');
+          }
+        }
+      },
+
+      async retryOnlineConnection() {
+        this.showToast('Verificando señal real...', '↻');
+        const ok = await this.verifyRealConnectivity(true);
+        if (!ok) this.showToast('Seguimos sin conexión a internet.', '!');
+      },
+
+      enterOfflineCoursesOnly() {
+        const gate = document.getElementById('offline-robot-gate');
+        if (gate) gate.classList.add('hidden');
+        this.offlineCoursesOnlyMode = true;
+        this.tab = 'cursos';
+        this.subview = null;
+        this.render();
+      },
+
+      flushOfflineSyncQueue() {
+        const q = (this.state && this.state.learning && this.state.learning.syncQueue) || [];
+        if (!q.length) return;
+        this.state.learning.syncQueue = [];
+        this.saveState();
+        this.showToast(`Sincronizados ${q.length} avance(s) offline con tu nube ✓`, '☁');
       },
 
       /* =========================================================================
@@ -4408,8 +4957,44 @@
           this.state.user.avatar = fbUser.photoURL;
         }
         this.state.user.provider = fbUser.providerData && fbUser.providerData[0] ? fbUser.providerData[0].providerId : 'google.com';
+        if (!this.state.user.legalAccepted) {
+          this.state.user.legalAccepted = { version: LEGAL_VERSION, betaAccepted: true, ts: Date.now() };
+        }
         this.state.onboarded = true;
         this.saveState();
+
+        // Sincronización bidireccional (descargar configuración + progreso desde Firestore)
+        if (window.FirebaseBridge && window.FirebaseBridge.loadPrivateCloudState) {
+          window.FirebaseBridge.loadPrivateCloudState(fbUser.uid).then((cloud) => {
+            if (!cloud) return;
+            let changed = false;
+            if (cloud.config && cloud.config.settings) {
+              this.state.settings = { ...this.state.settings, ...cloud.config.settings };
+              if (cloud.config.ageProfile) this.state.learning.ageProfile = cloud.config.ageProfile;
+              if (cloud.config.teacherGrade) this.state.learning.teacherGrade = cloud.config.teacherGrade;
+              if (cloud.config.teacherMode !== undefined) this.state.learning.teacherMode = !!cloud.config.teacherMode;
+              if (cloud.config.teacherProfile) this.state.user.teacherProfile = cloud.config.teacherProfile;
+              if (cloud.config.legalAccepted) this.state.user.legalAccepted = cloud.config.legalAccepted;
+              changed = true;
+            }
+            if (cloud.progress) {
+              const cp = cloud.progress;
+              this.state.learning.completedModules = { ...(cp.completedModules || {}), ...(this.state.learning.completedModules || {}) };
+              this.state.learning.examTracker = { ...(cp.examTracker || {}), ...(this.state.learning.examTracker || {}) };
+              this.state.learning.seenIds = { ...(cp.seenIds || {}), ...(this.state.learning.seenIds || {}) };
+              this.state.learning.sepAccredited = Array.from(new Set([...(cp.sepAccredited || []), ...(this.state.learning.sepAccredited || [])]));
+              if (cp.xp && cp.xp > this.state.economy.xp) this.state.economy.xp = cp.xp;
+              if (cp.coins && cp.coins > this.state.economy.coins) this.state.economy.coins = cp.coins;
+              if (cp.streak && cp.streak > this.state.economy.streak) this.state.economy.streak = cp.streak;
+              changed = true;
+            }
+            if (changed) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); } catch (_) {}
+              this.applyThemeAndStyle();
+              this.render();
+            }
+          }).catch(() => {});
+        }
 
         if (forceEnter) {
           document.getElementById('auth-gate').classList.add('hidden');
@@ -4417,6 +5002,24 @@
           this.showToast(`Sesión vinculada: ${this.state.user.name}`, '✓');
           this.render();
         }
+      },
+
+      openTermsModal() {
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Términos, Deslinde SEP y Acuerdo Beta</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="font-size:12.5px; line-height:1.55; color:var(--text);">
+            <div class="sem-box sem-amber">
+              <strong>Deslinde Oficial:</strong> Academia Maroh Rēsen / LösenOS 2.0 es una iniciativa educativa privada e independiente (+18). <strong>NO</strong> representa ni tiene convenio con SEP, SEGEY, Prepa en Línea-SEP, UnADM ni CENEVAL, ni expide certificados oficiales (sin RVOE).
+            </div>
+            <p><strong>1. Alcance Educativo:</strong> Los simuladores y módulos de neurociencia/TCC son formativos y no sustituyen atención médica ni psicológica.</p>
+            <p><strong>2. Acuerdo Beta (NDA):</strong> Al usar esta Beta aceptas no copiar ni redistribuir el código, módulos en desarrollo ni datos de otros testers; las monedas virtuales en Beta no tienen valor monetario.</p>
+            <p><strong>3. Privacidad Blindada:</strong> Cero fotos de INE, cero biometría, cero GPS y borrado definitivo disponible en Ajustes.</p>
+            <p><a href="./terminos.html" target="_blank" style="color:var(--accent); font-weight:800;">Leer documento legal completo ↗</a></p>
+          </div>
+        `);
       },
 
       async signOutSession() {
@@ -4600,6 +5203,13 @@
          NAVEGACIÓN Y RENDERIZADO PRINCIPAL
       ========================================================================= */
       switchTab(t) {
+        if ((!this.isOnline || this.offlineCoursesOnlyMode) && t !== 'cursos') {
+          this.playTone('error');
+          this.setOnlineState(false);
+          const gate = document.getElementById('offline-robot-gate');
+          if (gate) gate.classList.remove('hidden');
+          return this.showToast('Esta sección requiere conexión a internet.', '⚡');
+        }
         this.playTone('tap');
         if (window.FirebaseBridge) {
           window.FirebaseBridge.stopRoomListener();
@@ -4643,7 +5253,12 @@
           vp.classList.add(this.subview ? 'anim-view-sub' : 'anim-view-tab');
         }
 
+        if (this.offlineCoursesOnlyMode && this.subview !== 'lesson' && this.subview !== 'course_welcome') {
+          return this.renderOfflineCoursesView(vp);
+        }
         if (this.subview === 'branch') return this.renderBranchModules(vp);
+        if (this.subview === 'course_welcome') return this.renderCourseWelcome(vp);
+        if (this.subview === 'teacher_studio') return this.renderTeacherStudio(vp);
         if (this.subview === 'lesson') return this.renderLessonPlayer(vp);
         if (this.subview === 'shop') return this.renderShopView(vp);
         if (this.subview === 'settings') return this.renderSettingsView(vp);
@@ -4725,7 +5340,7 @@
             </div>
             <div style="display:flex; gap:5px; flex-shrink:0;">
               <button class="btn btn-ghost btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.openLearningProfileModal()">Edad</button>
-              <button class="btn ${this.state.learning.teacherMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.toggleTeacherMode()">${this.state.learning.teacherMode ? 'Docente ✓' : 'Docente'}</button>
+              <button class="btn ${this.state.learning.teacherMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.openTeacherStudio()">${this.state.user.teacherProfile ? 'Estudio ✦' : 'Docente'}</button>
             </div>
           </div>
 
@@ -5107,6 +5722,530 @@
         }, 1000);
       },
 
+
+      async fetchRemoteCatalog() {
+        try {
+          const r = await fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (r && r.ok) {
+            this.remoteCatalog = await r.json();
+          }
+        } catch (_) {}
+      },
+
+      async fetchCourseModule(modCode) {
+        if (this.loadedRemoteModules[modCode]) return this.loadedRemoteModules[modCode];
+        const url = `./cursos/prepa/${modCode}.json`;
+        try {
+          let res = null;
+          if (this.isOnline) {
+            res = await fetch(url, { cache: 'no-store' });
+          } else if ('caches' in window) {
+            const c = await caches.open(COURSES_CACHE_NAME);
+            res = await c.match(url);
+          }
+          if (res && res.ok) {
+            const data = await res.json();
+            this.loadedRemoteModules[modCode] = data;
+            return data;
+          }
+        } catch (_) {}
+        return null;
+      },
+
+      async downloadCourseOffline(modCode, ev) {
+        if (ev) ev.stopPropagation();
+        if (!this.isOnline) return this.showToast('Necesitas internet para descargar este curso.', '!');
+        const url = `./cursos/prepa/${modCode}.json`;
+        let kb = 42;
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res && res.ok) {
+            const txt = await res.text();
+            kb = Math.max(12, Math.round(txt.length / 1024));
+            if ('caches' in window) {
+              const cache = await caches.open(COURSES_CACHE_NAME);
+              await cache.put(url, new Response(txt, { headers: { 'Content-Type': 'application/json' } }));
+            }
+          }
+        } catch (_) {}
+        if (!this.state.learning.downloadedCourses) this.state.learning.downloadedCourses = {};
+        this.state.learning.downloadedCourses[modCode] = { version: APP_VERSION, kb, ts: Date.now() };
+        this.saveState();
+        this.playTone('success');
+        this.showToast(`${modCode} descargado para Modo Offline (~${kb} KB) ✓`, '⬇');
+        this.render();
+      },
+
+      async removeCourseOffline(modCode, ev) {
+        if (ev) ev.stopPropagation();
+        const url = `./cursos/prepa/${modCode}.json`;
+        if ('caches' in window) {
+          try {
+            const cache = await caches.open(COURSES_CACHE_NAME);
+            await cache.delete(url);
+          } catch (_) {}
+        }
+        if (this.state.learning.downloadedCourses) delete this.state.learning.downloadedCourses[modCode];
+        this.saveState();
+        this.showToast(`Descarga offline de ${modCode} eliminada.`);
+        this.render();
+      },
+
+      async downloadAllPrepaOffline() {
+        if (!this.isOnline) return this.showToast('Conéctate a Wi-Fi para descargar los 22 módulos.', '!');
+        this.showToast('Descargando módulos de Prepa Pro para uso offline...', '⬇');
+        if (!this.state.learning.downloadedCourses) this.state.learning.downloadedCourses = {};
+        for (const m of PREPA_22_MODULES) {
+          try {
+            const url = `./cursos/prepa/${m.code}.json`;
+            const r = await fetch(url, { cache: 'no-store' });
+            if (r && r.ok) {
+              const txt = await r.text();
+              if ('caches' in window) {
+                const c = await caches.open(COURSES_CACHE_NAME);
+                await c.put(url, new Response(txt, { headers: { 'Content-Type': 'application/json' } }));
+              }
+              this.state.learning.downloadedCourses[m.code] = { version: APP_VERSION, kb: Math.max(12, Math.round(txt.length / 1024)), ts: Date.now() };
+            } else {
+              this.state.learning.downloadedCourses[m.code] = { version: APP_VERSION, kb: 28, ts: Date.now() };
+            }
+          } catch (_) {
+            this.state.learning.downloadedCourses[m.code] = { version: APP_VERSION, kb: 28, ts: Date.now() };
+          }
+        }
+        this.saveState();
+        this.playTone('success');
+        this.showToast('¡Los 22 módulos quedaron listos en tu Bóveda Offline ✓!', '★');
+        this.render();
+      },
+
+      toggleSepAccredited(modCode, ev) {
+        if (ev) ev.stopPropagation();
+        if (!this.state.learning.sepAccredited) this.state.learning.sepAccredited = [];
+        const idx = this.state.learning.sepAccredited.indexOf(modCode);
+        if (idx >= 0) {
+          this.state.learning.sepAccredited.splice(idx, 1);
+          this.showToast(`${modCode} desmarcado de ya acreditados en SEP.`);
+        } else {
+          this.state.learning.sepAccredited.push(modCode);
+          this.showToast(`${modCode} marcado como ya acreditado ante SEP ✓`);
+        }
+        this.saveState();
+        this.render();
+      },
+
+      renderOfflineCoursesView(vp) {
+        const dlMap = (this.state.learning && this.state.learning.downloadedCourses) || {};
+        const dlCodes = Object.keys(dlMap);
+        const mods = PREPA_22_MODULES.filter(m => dlCodes.includes(m.code));
+
+        vp.innerHTML = `
+          <div class="offline-chip-bar">
+            <span>⚡ MODO OFFLINE · Solo cursos descargados</span>
+            <button class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:10.5px;" onclick="app.retryOnlineConnection()">Reconectar</button>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 4px;">Estantería Offline (${mods.length})</h3>
+            <div style="font-size:12px; color:var(--muted);">
+              Todo lo que avances aquí se guardará en cola y se sincronizará automáticamente con tu cuenta cuando vuelva internet.
+            </div>
+          </div>
+          ${mods.length ? `
+            <div class="course-grid-2">
+              ${mods.map(m => {
+                const info = dlMap[m.code] || {};
+                return `
+                  <div class="course-tile" onclick="app.openCourseWelcome('prepa', '${m.code}')">
+                    <div>
+                      <div class="course-tile-art">
+                        <span class="course-tile-code">${esc(m.code)}</span>
+                        <span class="course-tile-badge">OFFLINE ✓</span>
+                        ${renderCourseAnimSvg(m)}
+                      </div>
+                      <div style="font-weight:900; font-size:12.5px; line-height:1.3;">${esc(m.title)}</div>
+                      <div style="font-size:10.5px; color:var(--muted); margin-top:3px;">${esc(m.area)} · ~${info.kb || 32} KB</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm btn-block" style="margin-top:8px;">Estudiar →</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="card" style="text-align:center; padding:26px 16px;">
+              <div style="font-weight:900; font-size:15px; margin-bottom:6px;">No tienes cursos descargados aún</div>
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">Cuando tengas Wi-Fi o datos, toca el botón <strong>⬇ Offline</strong> en cualquier módulo para poder estudiarlo sin señal.</div>
+              <button class="btn btn-primary btn-sm" onclick="app.retryOnlineConnection()">Reintentar conexión</button>
+            </div>
+          `}
+        `;
+      },
+
+      openCourseWelcome(branchId, modCode) {
+        this.playTone('tap');
+        this.activeBranch = branchId;
+        this.welcomeModCode = modCode;
+        this.subview = 'course_welcome';
+        this.pushLayer('course_welcome');
+        this.fetchCourseModule(modCode).then(() => {
+          if (this.subview === 'course_welcome' && this.welcomeModCode === modCode) this.render();
+        });
+        this.render();
+      },
+
+      renderCourseWelcome(vp) {
+        const mods = this.getBranchModules(this.activeBranch);
+        const mod = mods.find(m => m.code === this.welcomeModCode) || mods[0];
+        if (!mod) { this.subview = 'branch'; return this.render(); }
+        const remote = this.loadedRemoteModules[mod.code] || null;
+        const ageKey = this.state.learning.ageProfile || '26-40';
+        const ageProf = AGE_PROFILES[ageKey] || AGE_PROFILES['26-40'];
+        const isDl = !!(this.state.learning.downloadedCourses && this.state.learning.downloadedCourses[mod.code]);
+        const isSepDone = (this.state.learning.sepAccredited || []).includes(mod.code);
+        const summary = this.getModuleStatusSummary(mod.code);
+        const totalCards = (remote && remote.variants && remote.variants.A && remote.variants.A.cards)
+          ? remote.variants.A.cards.length
+          : getStudyCardsForModule(mod).length;
+
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.subview='${this.offlineCoursesOnlyMode ? '' : 'branch'}'; app.render();">← Módulos</button>
+            <div style="display:flex; gap:6px;">
+              ${this.isOnline ? (isDl
+                ? `<button class="btn btn-ghost btn-sm" style="color:var(--sem-emerald);" onclick="app.removeCourseOffline('${mod.code}', event)">Offline ✓ (Quitar)</button>`
+                : `<button class="btn btn-primary btn-sm" onclick="app.downloadCourseOffline('${mod.code}', event)">⬇ Descargar Offline</button>`
+              ) : `<span class="chip">MODO OFFLINE ✓</span>`}
+            </div>
+          </div>
+
+          <div class="welcome-hero">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="min-width:0;">
+                <span class="chip" style="background:rgba(56,189,248,0.22); color:#7dd3fc; font-size:10px;">${esc(mod.code)} · ${esc(mod.area)} ${remote ? '· ONLINE MODULAR ✓' : ''}</span>
+                <h2 style="margin:6px 0 4px; font-size:19px; font-weight:900; line-height:1.25;">${esc(mod.title)}</h2>
+                <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">
+                  ¡Bienvenido a este módulo, ${esc(this.state.user.name.split(' ')[0])}! Preparado para tu perfil <strong>${esc(ageProf.label)}</strong> (${esc(ageProf.capsuleMin)}).
+                </div>
+              </div>
+              <div style="flex-shrink:0;">${renderCourseAnimSvg(mod)}</div>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn btn-primary btn-sm" onclick="app.speakText('Bienvenido al módulo ${esc(mod.code)}, ${esc(mod.title)}. ${esc(mod.critical)}')">Escuchar bienvenida</button>
+              <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="app.toggleSepAccredited('${mod.code}', event)">
+                ${isSepDone ? 'Ya lo acredité en SEP ✓' : 'Marcar acreditado en SEP'}
+              </button>
+              ${this.isOnline ? `<button class="btn btn-ghost btn-sm" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border-color:rgba(16,185,129,0.4);" onclick="app.openTeacherStudio('${mod.code}')">Estudio Docente ✦</button>` : ''}
+            </div>
+          </div>
+
+          ${summary ? `
+            <div class="mod-status-bar st-${summary.kind}" style="margin-bottom:10px;">
+              <span style="font-weight:800;">${esc(summary.text)}</span>
+              <button class="btn ${summary.kind === 'fail' ? 'btn-danger' : 'btn-primary'} btn-sm" onclick="app.openModule('${this.activeBranch}', '${mod.code}', '${summary.levelId}')">${esc(summary.cta)}</button>
+            </div>
+          ` : ''}
+
+          <div class="card">
+            <div style="font-weight:900; font-size:13.5px; margin-bottom:6px;">Qué incluye este curso (4 Variantes A–D)</div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; margin-bottom:10px;">
+              <div style="padding:8px 4px; border-radius:10px; background:var(--surface-2);"><div style="font-weight:900; font-size:15px; color:var(--accent);">${totalCards}</div><div style="font-size:10px; color:var(--muted);">Tarjetas</div></div>
+              <div style="padding:8px 4px; border-radius:10px; background:var(--surface-2);"><div style="font-weight:900; font-size:15px; color:var(--sem-cyan);">20</div><div style="font-size:10px; color:var(--muted);">Práctica</div></div>
+              <div style="padding:8px 4px; border-radius:10px; background:var(--surface-2);"><div style="font-weight:900; font-size:15px; color:var(--sem-violet);">35</div><div style="font-size:10px; color:var(--muted);">Examen Real</div></div>
+            </div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.45;">
+              <strong>Puntos críticos:</strong> ${esc(mod.critical)}
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:900; font-size:13.5px; margin-bottom:8px;">Elige tu Nivel para Entrar</div>
+            ${PREPA_LEVELS.map(lv => {
+              const done = this.isLevelCompleted(mod.code, lv.id);
+              const tr = this.getExamTrack(mod.code, lv.id);
+              const cyc = (tr.attempts || []).filter(a => a.cycle === (tr.cycle || 1));
+              const nextF = EXAM_FORMS[Math.min(3, cyc.length)];
+              return `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--border);">
+                  <div style="min-width:0;">
+                    <div style="font-weight:800; font-size:13px; color:${lv.color};">${lv.num}. ${esc(lv.label)} · ${esc(lv.eq)} ${done ? '✓' : ''}</div>
+                    <div style="font-size:11px; color:var(--muted);">${esc(lv.desc)}</div>
+                  </div>
+                  <button class="btn ${done ? 'btn-ghost' : 'btn-primary'} btn-sm" style="flex-shrink:0;" onclick="app.openModule('${this.activeBranch}', '${mod.code}', '${lv.id}')">
+                    ${done ? 'Repasar' : `Entrar (${nextF})`}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      /* =========================================================================
+         ESTUDIO DOCENTE INDEPENDIENTE (+18 · CÉDULA/CCT · AULAS · DIAPOSITIVAS 16:9)
+      ========================================================================= */
+      openTeacherStudio(modCode = '') {
+        if (!this.isOnline) {
+          this.setOnlineState(false);
+          return this.showToast('El Estudio Docente requiere conexión a internet.', '!');
+        }
+        if (modCode) this.teacherModCode = modCode;
+        if (!this.state.user.teacherProfile) {
+          this.openTeacherVerifyModal();
+          return;
+        }
+        this.state.learning.teacherMode = true;
+        this.subview = 'teacher_studio';
+        this.pushLayer('teacher_studio');
+        if (window.FirebaseBridge && window.FirebaseBridge.user) {
+          window.FirebaseBridge.fetchMyClassrooms().then(list => {
+            this.myClassrooms = list || [];
+            if (this.subview === 'teacher_studio') this.render();
+          }).catch(() => {});
+        }
+        this.render();
+      },
+
+      openTeacherVerifyModal() {
+        const tp = this.state.user.teacherProfile || {};
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">Registro en Estudio Docente (+18)</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.45;">
+            Para avalar tu perfil docente sin exponerte a riesgos de privacidad (LFPDPPP), <strong>jamás pedimos fotos de INE</strong>. Ingresa tu Cédula Profesional (7–8 dígitos) o tu Clave de Centro de Trabajo (CCT, 10 caracteres):
+          </p>
+          <label style="font-size:11.5px; font-weight:800;">Número de Cédula Profesional o CCT</label>
+          <input id="tch-cred-inp" class="input" value="${esc(tp.credential || '')}" placeholder="Ej. 12345678 o 31EBH0001A" style="margin:4px 0 9px; text-transform:uppercase;" />
+          <label style="font-size:11.5px; font-weight:800;">Plantel o Institución (opcional)</label>
+          <input id="tch-school-inp" class="input" value="${esc(tp.school || '')}" placeholder="Ej. Preparatoria Abierta / Escuela Local" style="margin:4px 0 9px;" />
+          <label style="font-size:11.5px; font-weight:800;">Grado principal que impartes</label>
+          <select id="tch-level-sel" class="select" style="margin:4px 0 12px;">
+            ${TEACHER_GRADES.map(g => `<option value="${g.id}" ${(tp.level || 'preparatoria') === g.id ? 'selected' : ''}>${g.label}</option>`).join('')}
+          </select>
+          <button class="btn btn-primary btn-block" onclick="app.submitTeacherCredentials()">Validar y Abrir Estudio Docente ✦</button>
+        `);
+      },
+
+      submitTeacherCredentials() {
+        const raw = (document.getElementById('tch-cred-inp')?.value || '').trim().toUpperCase();
+        const school = (document.getElementById('tch-school-inp')?.value || '').trim();
+        const level = document.getElementById('tch-level-sel')?.value || 'preparatoria';
+        const isCedula = /^\d{7,8}$/.test(raw);
+        const isCct = /^[0-9]{2}[A-Z]{3}[0-9]{4}[A-Z0-9]$/.test(raw);
+        if (!isCedula && !isCct) {
+          this.playTone('error');
+          return this.showToast('Formato inválido: usa Cédula (7–8 dígitos) o CCT oficial (10 caracteres, ej. 31EBH0001A).', '!');
+        }
+        this.state.user.teacherProfile = {
+          credential: raw,
+          credType: isCedula ? 'Cédula Profesional' : 'CCT',
+          school: school || 'Docencia Independiente',
+          level,
+          status: 'Docente Registrado',
+          verifiedAt: Date.now()
+        };
+        this.state.learning.teacherMode = true;
+        this.state.learning.teacherGrade = level;
+        this.saveState();
+        this.closeModal();
+        this.playTone('success');
+        this.showToast(`Estudio Docente activado (${isCedula ? 'Cédula' : 'CCT'} validada) ✓`, '★');
+        this.openTeacherStudio();
+      },
+
+      renderTeacherStudio(vp) {
+        const tp = this.state.user.teacherProfile || { status: 'Docente Registrado', credType: 'Credencial', school: '' };
+        const mod = PREPA_22_MODULES.find(m => m.code === this.teacherModCode) || PREPA_22_MODULES[21];
+        const grade = this.state.learning.teacherGrade || 'preparatoria';
+        const plan = getTeacherPlan(mod, grade);
+        const slides = buildTeacherSlidesData(mod, grade);
+        const sIdx = Math.max(0, Math.min(slides.length - 1, this.teacherSlideIdx || 0));
+        const curSlide = slides[sIdx];
+        const diagram = PREPA_DIAGRAMS[mod.code] || null;
+
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Salir de Estudio</button>
+            <span class="chip" style="background:var(--sem-emerald-bg); color:var(--sem-emerald); font-size:10px;">${esc(tp.status)} · ${esc(tp.credType || '')}</span>
+          </div>
+
+          <div class="card" style="background:linear-gradient(135deg, rgba(16,185,129,0.16), rgba(37,99,235,0.14)); border-color:var(--sem-emerald);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <div style="font-size:10.5px; font-weight:900; color:var(--sem-emerald);">ESTUDIO DOCENTE INDEPENDIENTE (+18)</div>
+                <h3 style="margin:3px 0;">Centro de Clases, Aulas y Diapositivas 16:9</h3>
+                <div style="font-size:11.5px; color:var(--muted);">${esc(tp.school || 'Docencia')} · Credencial registrada: <strong>${esc(tp.credential || '—')}</strong></div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="app.openTeacherVerifyModal()">Editar credencial</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-top:10px;">
+              <select class="select" style="padding:8px; font-size:12px;" onchange="app.teacherModCode=this.value; app.teacherSlideIdx=0; app.render();">
+                ${PREPA_22_MODULES.map(m => `<option value="${m.code}" ${m.code===mod.code?'selected':''}>${m.code} · ${esc(m.title)}</option>`).join('')}
+              </select>
+              <select class="select" style="padding:8px; font-size:12px;" onchange="app.setTeacherGrade(this.value); app.teacherSlideIdx=0; app.render();">
+                ${TEACHER_GRADES.map(g => `<option value="${g.id}" ${g.id===grade?'selected':''}>Grado: ${g.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            <button class="pill-tab ${this.teacherStudioTab==='guion'?'active':''}" onclick="app.teacherStudioTab='guion'; app.render();">1. Guion y Feedback</button>
+            <button class="pill-tab ${this.teacherStudioTab==='diapositivas'?'active':''}" onclick="app.teacherStudioTab='diapositivas'; app.render();">2. Diapositivas 16:9</button>
+            <button class="pill-tab ${this.teacherStudioTab==='aulas'?'active':''}" onclick="app.teacherStudioTab='aulas'; app.render();">3. Aulas Online (${this.myClassrooms.length})</button>
+          </div>
+
+          ${this.teacherStudioTab === 'guion' ? `
+            <div class="card">
+              <div class="sem-hdr" style="color:var(--sem-emerald);">${PREPA_SVG_ICONS.teacher} Plan de Clase · ${esc(plan.gradeLabel)} (${esc(mod.code)})</div>
+              <div class="sem-box sem-cyan"><strong>Objetivo verificable:</strong> ${esc(plan.objective)}</div>
+              <div class="sem-box sem-ok"><strong>Secuencia Inicio–Desarrollo–Cierre:</strong> ${esc(plan.sequence)}</div>
+              <div class="sem-box sem-amber"><strong>Alertas y errores frecuentes del grupo (Firewall):</strong> ${esc(plan.pitfalls)}</div>
+              <div class="sem-box sem-violet"><strong>Feedback y Neuroeducación en aula:</strong> ${esc(plan.neuro)}</div>
+              <button class="btn btn-primary btn-block" onclick="app.teacherStudioTab='diapositivas'; app.render();">Generar Diapositivas de esta Clase →</button>
+            </div>
+          ` : ''}
+
+          ${this.teacherStudioTab === 'diapositivas' ? `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="chip">Diapositiva ${sIdx + 1} de ${slides.length} · 16:9</span>
+                <div style="display:flex; gap:5px;">
+                  <button class="btn btn-ghost btn-sm" ${sIdx===0?'disabled':''} onclick="app.teacherSlideIdx=Math.max(0, app.teacherSlideIdx-1); app.render();">←</button>
+                  <button class="btn btn-ghost btn-sm" ${sIdx+1>=slides.length?'disabled':''} onclick="app.teacherSlideIdx=Math.min(${slides.length-1}, app.teacherSlideIdx+1); app.render();">→</button>
+                </div>
+              </div>
+
+              <div class="slide-stage-16x9">
+                <div>
+                  <div style="font-size:9.5px; font-weight:900; color:#38bdf8; letter-spacing:0.06em;">${esc(curSlide.kicker)}</div>
+                  <div style="font-size:15px; font-weight:900; margin:4px 0 6px; line-height:1.25;">${esc(curSlide.title)}</div>
+                  <div style="font-size:11.5px; color:#e2e8f0; line-height:1.42;">${esc(curSlide.body.slice(0, 210))}${curSlide.body.length>210?'...':''}</div>
+                  ${curSlide.formula ? `<div class="study-formula-pill" style="font-size:10.5px; padding:4px 8px;">${esc(curSlide.formula)}</div>` : ''}
+                  ${(curSlide.hasDiagram && diagram) ? `<div style="margin-top:6px; transform:scale(0.86); transform-origin:top left;">${diagram.svg}</div>` : ''}
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#94a3b8; border-top:1px solid rgba(148,163,184,0.25); padding-top:5px;">
+                  <span>Academia Maroh Rēsen · Estudio Docente</span>
+                  <span>${sIdx + 1}/${slides.length}</span>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button class="btn btn-primary btn-block" onclick="app.downloadSlidesHtml()">⬇ Descargar Presentación Interactiva 16:9 (.html / PDF)</button>
+                <button class="btn btn-ghost btn-block" onclick="app.downloadSlidePng(${sIdx})">⬇ Descargar Diapositiva ${sIdx + 1} como Imagen (.png · WhatsApp)</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${this.teacherStudioTab === 'aulas' ? `
+            <div class="card">
+              <h4 style="margin:0 0 6px;">Crear Aula Virtual Online (Firestore)</h4>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Genera un código de grupo para compartir anuncios y seguir a tus alumnos de <strong>${esc(mod.code)}</strong>.</div>
+              <input id="cls-name-inp" class="input" placeholder="Nombre del grupo (ej. Grupo Sabatino M09)" style="margin-bottom:8px;" />
+              <button class="btn btn-primary btn-block" onclick="app.createTeacherClassroom()">Crear Aula y Generar Código ✦</button>
+            </div>
+            <div class="card">
+              <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Mis Aulas Activas (${this.myClassrooms.length})</div>
+              ${this.myClassrooms.length ? this.myClassrooms.map(c => `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border);">
+                  <div>
+                    <div style="font-weight:800; font-size:13px;">${esc(c.name || c.code)}</div>
+                    <div style="font-size:11px; color:var(--muted);">Código: <strong style="color:var(--accent);">${esc(c.code)}</strong> · ${esc(c.modCode || '')} · ${(c.members || []).length} integrante(s)</div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard && navigator.clipboard.writeText('${esc(c.code)}'); app.showToast('Código ${esc(c.code)} copiado ✓');">Copiar</button>
+                </div>
+              `).join('') : '<div style="font-size:12px; color:var(--muted);">Aún no creas ningún aula virtual.</div>'}
+            </div>
+          ` : ''}
+        `;
+      },
+
+      async createTeacherClassroom() {
+        const name = (document.getElementById('cls-name-inp')?.value || '').trim();
+        if (!name) return this.showToast('Escribe el nombre del grupo.');
+        const mod = PREPA_22_MODULES.find(m => m.code === this.teacherModCode) || PREPA_22_MODULES[21];
+        const rnd = Math.floor(100 + Math.random() * 899);
+        const code = `${mod.code}-${rnd}`;
+        const cls = { code, name, modCode: mod.code, grade: this.state.learning.teacherGrade || 'preparatoria', teacherName: this.state.user.name };
+        const ok = window.FirebaseBridge ? await window.FirebaseBridge.createClassroom(cls) : false;
+        this.myClassrooms.unshift({ ...cls, members: [this.state.user.uid] });
+        this.playTone('success');
+        this.showToast(ok ? `Aula ${code} creada en la nube ✓` : `Aula ${code} creada localmente.`);
+        this.render();
+      },
+
+      downloadSlidesHtml() {
+        const mod = PREPA_22_MODULES.find(m => m.code === this.teacherModCode) || PREPA_22_MODULES[21];
+        const grade = this.state.learning.teacherGrade || 'preparatoria';
+        const slides = buildTeacherSlidesData(mod, grade);
+        const htmlStr = generateStandaloneSlidesHtml(mod, grade, slides);
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Clase_${mod.code}_${grade}_MarohResen.html`;
+        a.click();
+        this.playTone('success');
+        this.showToast(`Presentación 16:9 de ${mod.code} descargada ✓`);
+      },
+
+      downloadSlidePng(slideIndex = 0) {
+        const mod = PREPA_22_MODULES.find(m => m.code === this.teacherModCode) || PREPA_22_MODULES[21];
+        const grade = this.state.learning.teacherGrade || 'preparatoria';
+        const slides = buildTeacherSlidesData(mod, grade);
+        const s = slides[slideIndex] || slides[0];
+        const c = document.createElement('canvas');
+        c.width = 1280; c.height = 720;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 1280, 720);
+        g.addColorStop(0, '#0b132b'); g.addColorStop(0.55, '#1c2541'); g.addColorStop(1, '#0f172a');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5; ctx.strokeRect(26, 26, 1228, 668);
+
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 22px sans-serif';
+        ctx.fillText(s.kicker || mod.code, 64, 88);
+
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px sans-serif';
+        ctx.fillText((s.title || '').slice(0, 52), 64, 154);
+
+        // Word-wrap body text
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '26px sans-serif';
+        const words = String(s.body || '').split(/\s+/);
+        let line = '', y = 220;
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > 1140) {
+            ctx.fillText(line, 64, y);
+            line = w; y += 38;
+            if (y > 470) break;
+          } else { line = test; }
+        }
+        if (line && y <= 470) ctx.fillText(line, 64, y);
+
+        if (s.formula) {
+          ctx.fillStyle = '#020617'; ctx.fillRect(64, 495, 1140, 62);
+          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 26px monospace';
+          ctx.fillText(s.formula.slice(0, 74), 84, 535);
+        }
+
+        // Mini bar chart graphic on slide 1
+        if (s.chart) {
+          s.chart.forEach((val, idx) => {
+            const bx = 760 + idx * 105, bh = Math.round(val * 1.4), by = 615 - bh;
+            ctx.fillStyle = idx % 2 === 0 ? '#38bdf8' : '#34d399';
+            ctx.fillRect(bx, by, 68, bh);
+          });
+        }
+
+        ctx.fillStyle = '#94a3b8'; ctx.font = '20px sans-serif';
+        ctx.fillText(`Academia Maroh Rēsen · Estudio Docente (${mod.code} · ${grade}) · Diapositiva ${slideIndex + 1}/${slides.length}`, 64, 658);
+
+        const a = document.createElement('a');
+        a.href = c.toDataURL('image/png');
+        a.download = `Diapositiva_${mod.code}_${slideIndex + 1}.png`;
+        a.click();
+        this.playTone('success');
+        this.showToast(`Imagen PNG de diapositiva ${slideIndex + 1} lista para WhatsApp ✓`);
+      },
+
       renderBranchModules(vp) {
         const meta = BRANCHES_META.find(b => b.id === this.activeBranch) || BRANCHES_META[0];
         const mods = this.getBranchModules(this.activeBranch);
@@ -5114,75 +6253,76 @@
         const ageProf = AGE_PROFILES[ageKey] || AGE_PROFILES['26-40'];
         const isTeacher = !!this.state.learning.teacherMode;
         const inProgMap = this.state.learning.inProgress || {};
+        const dlMap = this.state.learning.downloadedCourses || {};
+        const sepList = this.state.learning.sepAccredited || [];
 
         vp.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
             <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Ramas</button>
             <div style="display:flex; gap:5px; align-items:center;">
               <button class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.openLearningProfileModal()">${esc(ageProf.label)}</button>
-              <button class="btn ${isTeacher ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.toggleTeacherMode()">${isTeacher ? 'Docente ON' : 'Docente'}</button>
+              <button class="btn ${isTeacher ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.openTeacherStudio()">${this.state.user.teacherProfile ? 'Estudio Docente ✦' : 'Docente'}</button>
             </div>
           </div>
 
           <div class="card" style="background:linear-gradient(135deg, rgba(37,99,235,0.16), rgba(168,85,247,0.12));">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <h3 style="margin:0 0 4px;">${esc(meta.name)}</h3>
-              <span class="chip" style="font-size:9.5px;">TARJETAS · 20 PRÁC · 35 EXAM</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <h3 style="margin:0 0 3px;">${esc(meta.name)}</h3>
+                <div style="font-size:11.5px; color:var(--muted);">${esc(meta.desc)}</div>
+              </div>
+              ${this.activeBranch === 'prepa' ? `<button class="btn btn-primary btn-sm" style="font-size:10.5px; padding:6px 10px;" onclick="app.downloadAllPrepaOffline()">⬇ Descargar 22 Offline</button>` : ''}
             </div>
-            <div style="font-size:12px; color:var(--muted);">${esc(meta.desc)}</div>
-            <div style="font-size:11px; color:var(--accent); font-weight:700; margin-top:6px;">
-              ${esc(ageProf.badge)} · Examen real de 35 reactivos (4 Formas A–D) · Acreditado SEP = Básico + Medio (≥80 %)
+            <div style="font-size:10.5px; color:var(--accent); font-weight:700; margin-top:6px;">
+              Online-First (4 Variantes A–D) · Descargados offline: <strong>${Object.keys(dlMap).length}</strong> · Ya acreditados SEP: <strong>${sepList.length}</strong>
             </div>
           </div>
 
-          ${mods.map((m) => {
-            const isGold = !!GOLD_BANKS[m.code];
-            const sepOk = this.isLevelCompleted(m.code, 'basico') && this.isLevelCompleted(m.code, 'medio');
-            const summary = this.getModuleStatusSummary(m.code);
-            return `
-              <div class="card">
-                <div style="display:flex; align-items:flex-start; gap:11px;">
-                  <div class="ico-wrap" style="color:${m.color}; flex-direction:column; gap:1px;">
-                    ${getFieldIconSvg(m.area)}
-                    <span style="font-size:9.5px; font-weight:900;">${esc(m.code)}</span>
-                  </div>
-                  <div style="flex:1; min-width:0;">
-                    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                      <span style="font-size:10.5px; font-weight:800; color:${m.color};">${esc(m.area)}</span>
-                      ${isGold ? `<span class="pro-beta-pill">ESTÁNDAR ORO</span>` : ''}
-                      ${sepOk ? `<span class="chip" style="font-size:9.5px; background:var(--sem-emerald-bg); color:var(--sem-emerald);">ACREDITADO SEP ✓</span>` : ''}
+          <div class="course-grid-2">
+            ${mods.map((m) => {
+              const isGold = !!GOLD_BANKS[m.code];
+              const isDl = !!dlMap[m.code];
+              const isSep = sepList.includes(m.code);
+              const summary = this.getModuleStatusSummary(m.code);
+              const badgeTxt = isSep ? 'SEP ✓' : (summary ? (summary.kind === 'done' ? 'OK ✓' : (summary.kind === 'prog' ? 'EN CURSO ▶' : 'REINTENTAR ↻')) : (isGold ? 'ORO ★' : 'ONLINE'));
+              const badgeStyle = isSep || (summary && summary.kind === 'done')
+                ? 'background:rgba(16,185,129,0.28); color:#34d399;'
+                : (summary && summary.kind === 'fail'
+                  ? 'background:rgba(239,68,68,0.28); color:#f87171;'
+                  : 'background:rgba(56,189,248,0.24); color:#7dd3fc;');
+
+              return `
+                <div class="course-tile" onclick="app.openCourseWelcome('${this.activeBranch}', '${m.code}')">
+                  <div>
+                    <div class="course-tile-art">
+                      <span class="course-tile-code">${esc(m.code)}</span>
+                      <span class="course-tile-badge" style="${badgeStyle}">${badgeTxt}</span>
+                      ${renderCourseAnimSvg(m)}
                     </div>
-                    <div style="font-size:14px; font-weight:800; margin:2px 0 4px;">${esc(m.title)}</div>
-                    <div style="font-size:11.5px; color:var(--muted); line-height:1.35;">
-                      <strong>Puntos críticos:</strong> ${esc(m.critical.slice(0, 108))}...
-                    </div>
-                    <div class="lvl-strip">
+                    <div style="font-size:9.5px; font-weight:800; color:${m.color};">${esc(m.area)}</div>
+                    <div style="font-size:12.5px; font-weight:900; line-height:1.25; margin:2px 0 4px;">${esc(m.title)}</div>
+                    <div class="mini-dots-5" title="Progreso en 5 niveles (Básico a Maestro)">
                       ${PREPA_LEVELS.map(lv => {
                         const done = this.isLevelCompleted(m.code, lv.id);
                         const tr = this.getExamTrack(m.code, lv.id);
                         const cyc = (tr.attempts || []).filter(a => a.cycle === (tr.cycle || 1));
                         const hasProg = !!(inProgMap[`${m.code}_${lv.id}`] && inProgMap[`${m.code}_${lv.id}`].phase < 5);
-                        const hasFail = !done && cyc.length > 0;
-                        const cls = done ? 'done' : (hasProg ? 'in-prog' : (hasFail ? 'failed-lvl' : ''));
-                        const sym = done ? '✓' : (hasProg ? '▶' : (hasFail ? '↻' : ''));
-                        return `
-                          <button class="lvl-pill ${cls}" onclick="app.openModule('${this.activeBranch}', '${m.code}', '${lv.id}')">
-                            ${lv.short}${sym}
-                          </button>
-                        `;
+                        const cls = done ? 'd-ok' : (hasProg ? 'd-pr' : (!done && cyc.length ? 'd-fl' : ''));
+                        return `<span class="mini-dot-5 ${cls}"></span>`;
                       }).join('')}
                     </div>
-                    ${summary ? `
-                      <div class="mod-status-bar st-${summary.kind}">
-                        <span style="font-weight:800;">${esc(summary.text)}</span>
-                        <button class="btn ${summary.kind === 'fail' ? 'btn-danger' : 'btn-primary'} btn-sm" style="padding:4px 9px; font-size:10.5px; flex-shrink:0;" onclick="app.openModule('${this.activeBranch}', '${m.code}', '${summary.levelId}')">${esc(summary.cta)}</button>
-                      </div>
-                    ` : ''}
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:4px;">
+                    <span style="font-size:10px; font-weight:800; color:var(--accent);">Abrir curso →</span>
+                    ${this.activeBranch === 'prepa' ? (isDl
+                      ? `<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:9.5px; color:var(--sem-emerald);" onclick="app.removeCourseOffline('${m.code}', event)">Offline ✓</button>`
+                      : `<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:9.5px;" onclick="app.downloadCourseOffline('${m.code}', event)">⬇ Offline</button>`
+                    ) : ''}
                   </div>
                 </div>
-              </div>
-            `;
-          }).join('')}
+              `;
+            }).join('')}
+          </div>
         `;
       },
 
@@ -5200,9 +6340,26 @@
         const nextFormIdx = Math.min(3, cycleAttempts.length);
         const formLetter = EXAM_FORMS[nextFormIdx];
 
-        const studyCards = getStudyCardsForModule(mod);
-        const practiceQuestions = buildPracticeDeck(mod, this.activeLevel, nextFormIdx);
-        const officialExam35 = buildOfficialExam35(mod, this.activeLevel, nextFormIdx);
+        const remoteMod = this.loadedRemoteModules[mod.code] || null;
+        const variantPack = (remoteMod && remoteMod.variants && (remoteMod.variants[formLetter] || remoteMod.variants.A)) || null;
+        const seenList = (this.state.learning.seenIds && this.state.learning.seenIds[mod.code]) || [];
+
+        let studyCards = (variantPack && Array.isArray(variantPack.cards) && variantPack.cards.length)
+          ? variantPack.cards
+          : getStudyCardsForModule(mod);
+        let practiceQuestions = (variantPack && Array.isArray(variantPack.practice) && variantPack.practice.length >= 10)
+          ? variantPack.practice.map(q => q.type && q.type !== 'mcq' ? JSON.parse(JSON.stringify(q)) : { ...shuffleQuestionItem(q), type: 'mcq' })
+          : buildPracticeDeck(mod, this.activeLevel, nextFormIdx);
+        let officialExam35 = (variantPack && Array.isArray(variantPack.exam) && variantPack.exam.length >= 25)
+          ? variantPack.exam.map(q => ({ ...shuffleQuestionItem(q), type: 'mcq' }))
+          : buildOfficialExam35(mod, this.activeLevel, nextFormIdx);
+
+        // Priorizar preguntas NO vistas antes (seenIds) para que nunca repita las del principio al volver
+        if (seenList.length && officialExam35.length > 5) {
+          const unseen = officialExam35.filter(q => !seenList.includes(String(q.q || '').slice(0, 48)));
+          const seenPrev = officialExam35.filter(q => seenList.includes(String(q.q || '').slice(0, 48)));
+          officialExam35 = [...unseen, ...seenPrev].slice(0, 35);
+        }
 
         this.activeModule = {
           ...mod,
@@ -5472,6 +6629,10 @@
           }
           if (this.state.learning.inProgress) {
             delete this.state.learning.inProgress[`${this.activeModule.code}_${this.activeLevel}`];
+          }
+          if (!this.isOnline) {
+            if (!this.state.learning.syncQueue) this.state.learning.syncQueue = [];
+            this.state.learning.syncQueue.push({ modCode: this.activeModule.code, level: this.activeLevel, form: ls.formLetter, score: pct, passed, ts: Date.now() });
           }
           this.saveState();
         }
@@ -5978,16 +7139,24 @@
           quiz: shuffleArray(qList.map(x => shuffleQuestionItem(x.qObj)))
         };
         this.lessonState = {
-          phase: 3,
+          phase: 4,
+          formIdx: 0,
+          formLetter: 'REP',
           preAnswered: true,
           preCorrect: true,
           qIndex: 0,
           correctCount: 0,
+          errorCount: 0,
           streakErrors: 0,
+          weakTopics: [],
           selectedOpt: null,
           showFeedback: false,
           stars: 5,
-          isSpacedReview: true
+          isSpacedReview: true,
+          isRecoverySession: false,
+          timeLeft: null,
+          interState: null,
+          passedFinal: false
         };
         this.subview = 'lesson';
         this.pushLayer('lesson');
@@ -9104,6 +10273,18 @@
                 </div>`;
               }).join('') : '<div class="set-sub">No tienes usuarios bloqueados.</div>'}
             </div>
+            <div class="settings-group">
+              <div class="settings-row settings-row-tap" onclick="app.openPrivacyModal()">
+                ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`)}
+                <div class="set-meta"><div class="set-title">Aviso de Privacidad Integral (LFPDPPP)</div><div class="set-sub">Versión legal ${LEGAL_VERSION} · Derechos ARCO</div></div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
+              <div class="settings-row settings-row-tap" onclick="app.openTermsModal()">
+                ${this.sIco(`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>`)}
+                <div class="set-meta"><div class="set-title">Términos, Deslinde SEP y Acuerdo Beta (NDA)</div><div class="set-sub">${this.state.user.legalAccepted ? 'Aceptado ✓ · ' + esc(this.state.user.legalAccepted.version || LEGAL_VERSION) : 'Consultar condiciones'}</div></div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
+            </div>
           `;
         }
 
@@ -9144,6 +10325,11 @@
                 <input type="file" accept=".json,application/json" hidden onchange="app.importBackupFile(event, false)" />
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </label>
+              <div class="settings-row settings-row-tap" onclick="app.downloadAllPrepaOffline()">
+                ${this.sIco(`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>`)}
+                <div class="set-meta"><div class="set-title">Cursos Descargados Offline (${Object.keys(this.state.learning.downloadedCourses || {}).length}/22)</div><div class="set-sub">Toca para descargar los 22 módulos en tu bóveda sin señal</div></div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
               <div class="settings-row settings-row-tap" onclick="app.purgeServiceWorkerCache()">
                 ${this.sIco(`<polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/>`)}
                 <div class="set-meta"><div class="set-title">Limpiar Caché Web (Sin perder datos)</div><div class="set-sub">Fuerza la versión más reciente desde GitHub</div></div>

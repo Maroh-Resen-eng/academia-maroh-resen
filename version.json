@@ -1,17 +1,18 @@
 {
   "os": "LösenOS 2.0 · Ascension",
   "kernel": "Rēsen Kernel 6.0-Architect",
-  "version": "5.2.7",
-  "webVersion": "5.2.7",
+  "version": "5.2.8",
+  "webVersion": "5.2.8",
   "apkVersion": "1.8.0",
-  "buildNumber": "MR26.1204.R8.7-TWA",
+  "buildNumber": "MR26.1204.R8.8-TWA",
   "status": "ACTIVE",
   "releaseDate": "2026-12-04",
   "defaultTheme": "light",
   "preserveUserData": true,
   "packageId": "io.github.maroh_resen_eng.twa",
-  "cacheName": "losenos-r8-7-twa-v5.2.7",
+  "cacheName": "losenos-r8-8-twa-v5.2.8",
   "notes": [
+    "Parche R8.8 (Producción Online-First + Legal + Estudio Docente): 8 correcciones auditadas de R8.7 (Repaso Espaciado, popstate, lectura bidireccional Firestore getDoc, respaldo en nube de Ajustes/Progreso, OTA updatefound, limpiador fonético TTS + en-US en M05/M12 y fórmulas responsivas), Arquitectura 100% Online-First con pantalla Robotito Kōra sin internet + Modo Offline exclusivo para cursos descargados + cola syncQueue, Cuadrícula animada 2x + Pantalla de Bienvenida del curso + Cargador modular cursos/*.json con 4 variantes (A-D), seenIds y checklist SEP, Estudio Docente independiente (validación Cédula/CCT, Aulas Online con código y Generador de Diapositivas 16:9 descargables en HTML/PNG), y Firewall Legal de 4 Escudos (privacidad.html + terminos.html + aceptación Beta con sello de tiempo en Firestore)",
     "Parche R8.7 (Producción): Explicación paso a paso por Tarjetas Didácticas (16 tarjetas completas en M09 y M22, 12 en resto de módulos) con audio TTS por tarjeta, Práctica Guiada de 20 preguntas antes del examen, Examen Oficial obligatorio de 35 reactivos de opción múltiple (Formas A/B/C/D con banco ampliado de M09 y M22 + generador paramétrico), auto-guardado En Curso al salir y barras de estado visibles en el listado (Continuar / No acreditado · Volver a presentar / Te quedan 3 oportunidades)",
     "Parche R8.6 (Producción): Motor Pedagógico Pro en 5 niveles (Básico → Maestro) + 4 exámenes exclusivos sin repetición (Formas A/B/C/D) + Modo Recuperación con Kōra al agotar 4/4, bancos Estándar Oro auditados (M22 50 reactivos + M09 Firewall Científico) + generador paramétrico (M03, M08, M09, M14, M15, M18, M19), 5 formatos interactivos reales (MCQ, relación, clasificación, ordenamiento, Encuentra el error y respuesta tecleada), Capa Neuro-Andragógica por edad (+18 a 80), Doble Etiqueta 2026, Panel Docente en 4 grados (Primaria → Licenciatura) y Piel UX semántica con Modo Foco y TTS fonético 'Maro Resen'",
     "Parche R8.5: Perfil completo estilo red social (Escaparate vivo de IA Kōra con su ropa y acabado real en perfiles propios y de amigos, portada sincronizada en nube, publicación directa en muro de amigos, botón de amistad y galería de Fotos 3x3), botones de reacción expresivos con íconos SVG + selector instantáneo ▾ e Inbox clásico con estado personal, subnick, guiños vectoriales y Zumbido ⚡",
@@ -24,5 +25,7 @@
     "Mini-Facebook en vivo sobre Cloud Firestore (directorio real, solicitudes de amistad, muro, comentarios, reacciones long-press y Messenger 1-a-1)",
     "Barajado Fisher-Yates en RAM, audio TTS reparado, 5 reactivos críticos en M22, 24 medallas desbloqueables y Hábitat Huevo Astral Kōra",
     "12 constelaciones SVG transparentes, doble anillo orbital, recortador interactivo de avatar/portada (<140 KB), vistas previas vivas en Ajustes y Lösen Orbit 120 Hz"
-  ]
+  ],
+  "coursesCache": "losenos-cursos-offline-v1",
+  "legalVersion": "2026.12.R8.8"
 }
