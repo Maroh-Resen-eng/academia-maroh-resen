@@ -1232,6 +1232,51 @@
     }
     #ota-update-banner.hidden { display: none !important; }
 
+
+    /* =========================================================================
+       PARCHE R8.8.3: ACERCA DE LÖSENOS INTERACTIVO · ORBE VIVO · LÖSEN PULSE
+    ========================================================================= */
+    .about-orb-stage {
+      position: relative; width: 100%; height: 220px; border-radius: 24px;
+      overflow: hidden; margin-bottom: 12px; cursor: pointer;
+      background: radial-gradient(circle at 50% 45%, rgba(37,99,235,0.16), rgba(15,23,42,0.04) 70%);
+      border: 1px solid var(--border);
+      display: grid; place-items: center; touch-action: manipulation;
+    }
+    body.dark .about-orb-stage {
+      background: radial-gradient(circle at 50% 45%, rgba(56,189,248,0.18), rgba(2,6,23,0.72) 72%);
+    }
+    .about-orb-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    .about-orb-overlay {
+      position: relative; z-index: 2; text-align: center; pointer-events: none; padding: 0 16px;
+    }
+    .about-float-chip {
+      position: absolute; z-index: 3; font-size: 10px; font-weight: 800;
+      padding: 4px 9px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      color: var(--accent); box-shadow: 0 4px 12px rgba(15,23,42,0.12);
+      pointer-events: none; animation: floatSlow 3.4s ease-in-out infinite;
+    }
+    .upd-menu-pop {
+      position: absolute; top: 44px; right: 12px; z-index: 60;
+      min-width: 195px; background: var(--surface-solid);
+      border: 1px solid var(--border-strong); border-radius: 16px;
+      padding: 6px; box-shadow: 0 14px 32px rgba(0,0,0,0.28);
+    }
+    .upd-menu-item {
+      width: 100%; text-align: left; border: none; background: transparent;
+      color: var(--text); padding: 9px 11px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; display: block;
+    }
+    .upd-menu-item:active { background: var(--accent-soft); }
+    .pulse-game-canvas {
+      width: 100%; height: 340px; border-radius: 18px; display: block;
+      background: radial-gradient(circle at 50% 50%, #0f172a 0%, #030712 100%);
+      border: 1.5px solid rgba(56,189,248,0.45); touch-action: none;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2125,8 +2170,8 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.8.2-TWA';
-    const APP_VERSION = '5.2.8.2';
+    const APP_BUILD = 'MR26.1204.R8.8.3-TWA';
+    const APP_VERSION = '5.2.8.3';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -4005,6 +4050,14 @@
       teacherModCode: 'M22',
       teacherSlideIdx: 0,
       myClassrooms: [],
+      aboutSubTab: 'hub',
+      aboutMenuOpen: false,
+      aboutOrbTaps: 0,
+      aboutScanState: 'idle',
+      aboutScanMsg: 'Tu sistema está actualizado.',
+      sessionStartTs: Date.now(),
+      _aboutOrbRaf: null,
+      _pulseGameRaf: null,
       regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Preparatoria SEP'] },
 
       getDefaultState() {
@@ -10380,43 +10433,540 @@
         if (this.masterUnlocked && now - this.masterLastAct > 180000) {
           this.masterUnlocked = false;
         }
-        return `
-          <div class="live-preview-box" style="cursor:pointer;" onclick="app.tapLosenOrbit()">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-weight:900; font-size:14px; color:var(--accent);">LösenOS 2.0 · Ascension</span>
-              <span class="chip" style="font-size:10px;">${APP_BUILD}</span>
-            </div>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">
-              Rēsen Kernel 6.0 · Aegis Enforcing · Firebase: <strong>${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado ✓' : 'Offline'}</strong> · Récord Orbit: <strong>${(this.state.metrics && this.state.metrics.arcadeBest) || 0}</strong>
-            </div>
-          </div>
-          <div class="settings-group" style="padding:14px;">
-            <div class="settings-row settings-row-tap" onclick="app.tapBuildNumber()">
-              ${this.sIco(`<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>`)}
-              <div class="set-meta">
-                <div class="set-title">Compilación del Sistema</div>
-                <div class="set-sub">${APP_BUILD} · v${APP_VERSION} (7 toques: Consola Master)</div>
+        const sub = this.aboutSubTab || 'hub';
+        const dlCount = Object.keys((this.state.learning && this.state.learning.downloadedCourses) || {}).length;
+        const upSec = Math.max(1, Math.floor((Date.now() - (this.sessionStartTs || Date.now())) / 1000));
+        const upStr = `${String(Math.floor(upSec / 3600)).padStart(2,'0')}:${String(Math.floor((upSec % 3600) / 60)).padStart(2,'0')}:${String(upSec % 60).padStart(2,'0')}`;
+        const bestScore = (this.state.metrics && this.state.metrics.arcadeBest) || 0;
+
+        setTimeout(() => this.initAboutOrbCanvas(), 40);
+
+        if (sub === 'update') {
+          return `
+            <div style="position:relative;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.aboutMenuOpen=false; app.render();">← Acerca de</button>
+                <span style="font-weight:900; font-size:13.5px;">Actualización de Software</span>
+                <button class="icon-btn" style="width:34px; height:34px;" onclick="app.aboutMenuOpen=!app.aboutMenuOpen; app.render();" aria-label="Menú">⋮</button>
               </div>
-              <span class="chip">TWA</span>
-            </div>
-            <div style="padding-top:10px;">
-              <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-                ${this.sIco(`<path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>`)}
-                <div class="set-title">Clave API Gemini (Opcional)</div>
-              </div>
-              <input type="password" class="input" placeholder="AIza..." value="${esc(s.geminiKey || '')}" onchange="app.state.settings.geminiKey=this.value.trim(); app.saveState(); app.showToast('Clave Gemini guardada localmente.');" />
-            </div>
-            ${this.masterUnlocked ? `
-              <div class="card" style="background:rgba(16,185,129,0.1); border-color:var(--ok); margin-top:10px;">
-                <div style="font-weight:900; font-size:12px; color:var(--ok); margin-bottom:6px;">CONSOLA MASTER PRIVADA ACTIVA</div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" onclick="app.state.economy.coins+=500; app.saveState(); app.showToast('+500 monedas acreditadas'); app.render();">+500 ◈</button>
-                  <button class="btn btn-ghost btn-sm" onclick="app.masterUnlocked=false; app.render();">Bloquear Consola</button>
+              ${this.aboutMenuOpen ? `
+                <div class="upd-menu-pop">
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.aboutSubTab='software'; app.render();">Información de software</button>
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Descarga automática OTA activa en Wi-Fi ✓');">Descarga automática (Wi-Fi ✓)</button>
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Última actualización: ${APP_BUILD} (v${APP_VERSION})');">Última actualización</button>
+                </div>
+              ` : ''}
+
+              <div class="about-orb-stage" style="height:260px;" onclick="app.handleAboutOrbTap(event)">
+                <canvas id="about-orb-canvas" class="about-orb-canvas"></canvas>
+                <span class="about-float-chip" style="top:14px; left:14px;">${s.hz || 120} HZ · VIVO</span>
+                <span class="about-float-chip" style="bottom:14px; right:14px; animation-delay:0.8s;">Toca 3× → Minijuego ✦</span>
+                <div class="about-orb-overlay">
+                  <div style="font-size:24px; font-weight:900; letter-spacing:-0.02em; text-shadow:0 2px 14px rgba(37,99,235,0.35);">LösenOS 2.0</div>
+                  <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-top:4px;">${APP_BUILD}</div>
+                  <div id="about-orb-pulse-msg" style="font-size:12px; font-weight:800; color:var(--accent); margin-top:6px;">${esc(this.aboutScanMsg)}</div>
                 </div>
               </div>
-            ` : ''}
+
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button class="btn btn-primary btn-block" onclick="app.runLiveUpdateScan()">
+                  ${this.aboutScanState === 'scanning' ? 'Escaneando servidor...' : 'Buscar actualizaciones ↻'}
+                </button>
+                <button class="btn btn-ghost btn-block" onclick="app.openLosenPulseGame()">
+                  Jugar Lösen Pulse · Defensor del Núcleo (Récord: ${bestScore}) ✦
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (sub === 'status') {
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.render();">← Acerca de</button>
+              <span style="font-weight:900; font-size:13.5px;">Información de Estado</span>
+              <span class="chip">${this.isOnline ? 'ONLINE ✓' : 'OFFLINE'}</span>
+            </div>
+            <div class="settings-group" style="padding:8px 14px;">
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Modo de Red</div><div class="set-sub">${this.isOnline ? 'Online-First conectado a nube' : 'Modo Offline (solo cursos descargados)'}</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Servicios Firebase (Auth / Firestore)</div><div class="set-sub">${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado y sincronizando ✓' : 'En espera de conexión'}</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline de Cursos</div><div class="set-sub">${dlCount} de 22 módulos descargados en dispositivo</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Tiempo de Conexión de Sesión</div><div class="set-sub">${upStr} · Motor ${s.hz || 120} Hz deltaTime</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad</div><div class="set-sub">Aegis Enforcing · Control Adulto (+18) · Oficial</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Arquitectura</div><div class="set-sub">Diseñado y desarrollado por Academia Maroh Rēsen</div></div></div>
+            </div>
+          `;
+        }
+
+        if (sub === 'software') {
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.render();">← Acerca de</button>
+              <span style="font-weight:900; font-size:13.5px;">Información de Software</span>
+              <span class="chip">v${APP_VERSION}</span>
+            </div>
+            <div class="settings-group" style="padding:8px 14px;">
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de LösenOS</div><div class="set-sub">2.0 · Ascension (PWA / Android TWA)</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de Kernel</div><div class="set-sub">Rēsen Kernel 6.0-Architect</div></div></div>
+              <div class="settings-row settings-row-tap" onclick="app.tapBuildNumber()">
+                <div class="set-meta"><div class="set-title">Número de Compilación</div><div class="set-sub">${APP_BUILD} (7 toques: Consola Master)</div></div>
+                <span class="chip">TWA</span>
+              </div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogo Modular Online</div><div class="set-sub">${this.remoteCatalog ? `v${esc(this.remoteCatalog.schemaVersion || '2.0')} · ${this.remoteCatalog.totalModules || 22} módulos` : '22 módulos Prepa Pro (4 Variantes A–D)'}</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad Aegis</div><div class="set-sub">Enforcing · PIN SHA-256 · LFPDPPP</div></div></div>
+              <div style="padding:10px 0;">
+                <div class="set-title" style="margin-bottom:5px;">Clave API Gemini (Opcional · Local)</div>
+                <input type="password" class="input" placeholder="AIza..." value="${esc(s.geminiKey || '')}" onchange="app.state.settings.geminiKey=this.value.trim(); app.saveState(); app.showToast('Clave Gemini guardada localmente.');" />
+              </div>
+              ${this.masterUnlocked ? `
+                <div class="card" style="background:rgba(16,185,129,0.1); border-color:var(--ok); margin-top:8px;">
+                  <div style="font-weight:900; font-size:12px; color:var(--ok); margin-bottom:6px;">CONSOLA MASTER PRIVADA ACTIVA</div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="app.state.economy.coins+=500; app.saveState(); app.showToast('+500 monedas acreditadas'); app.render();">+500 ◈</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.masterUnlocked=false; app.render();">Bloquear Consola</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        if (sub === 'legal') {
+          const leg = this.state.user.legalAccepted;
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.render();">← Acerca de</button>
+              <span style="font-weight:900; font-size:13.5px;">Información Legal</span>
+              <span class="chip">+18</span>
+            </div>
+            <div class="settings-group" style="padding:8px 14px;">
+              <div class="settings-row settings-row-tap" onclick="app.openPrivacyModal()">
+                <div class="set-meta"><div class="set-title">Política de Privacidad Integral (LFPDPPP)</div><div class="set-sub">Cero biometría · Cero INE · Derechos ARCO</div></div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
+              <div class="settings-row settings-row-tap" onclick="app.openTermsModal()">
+                <div class="set-meta"><div class="set-title">Términos, Deslinde SEP y Acuerdo Beta (NDA)</div><div class="set-sub">Plataforma privada e independiente · Sin RVOE</div></div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
+              <div class="settings-row">
+                <div class="set-meta">
+                  <div class="set-title">Versiones de Documentos Legales</div>
+                  <div class="set-sub">Versión vigente: ${LEGAL_VERSION} · ${leg ? 'Aceptada ✓' : 'Activa en sesión'}</div>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="set-meta">
+                  <div class="set-title">Declaración Reglamentaria</div>
+                  <div class="set-sub">Academia Maroh Rēsen · Entorno Educativo Independiente (México)</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // HUB PRINCIPAL: ACERCA DE LÖSENOS (CON ORBE VIVO INTERACTIVO + ACCESO A SUB-VISTAS)
+        return `
+          <div class="about-orb-stage" onclick="app.handleAboutOrbTap(event)">
+            <canvas id="about-orb-canvas" class="about-orb-canvas"></canvas>
+            <span class="about-float-chip" style="top:12px; left:12px;">${APP_VERSION} · ${this.isOnline ? 'ONLINE' : 'OFFLINE'}</span>
+            <span class="about-float-chip" style="bottom:12px; right:12px; animation-delay:0.9s;">Toca el orbe ✦</span>
+            <div class="about-orb-overlay">
+              <div style="font-size:21px; font-weight:900;">LösenOS 2.0</div>
+              <div style="font-size:11px; color:var(--muted); margin-top:2px;">${APP_BUILD}</div>
+              <div id="about-orb-pulse-msg" style="font-size:11.5px; font-weight:800; color:var(--accent); margin-top:5px;">Rēsen Kernel 6.0 · Pulso Óptimo</div>
+            </div>
+          </div>
+
+          <div class="settings-group" style="padding:6px 14px;">
+            <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='update'; app.render();">
+              ${this.sIco(`<polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
+              <div class="set-meta"><div class="set-title">Actualización de software</div><div class="set-sub">Buscar paquetes OTA y abrir orbe interactivo</div></div>
+              <span style="color:var(--accent); font-weight:800;">›</span>
+            </div>
+            <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='status'; app.render();">
+              ${this.sIco(`<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>`, 'linear-gradient(135deg,#10b981,#059669)')}
+              <div class="set-meta"><div class="set-title">Información de estado</div><div class="set-sub">Red en vivo, Firebase, bóveda offline (${dlCount}/22)</div></div>
+              <span style="color:var(--accent); font-weight:800;">›</span>
+            </div>
+            <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='software'; app.render();">
+              ${this.sIco(`<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>`, 'linear-gradient(135deg,#6366f1,#4f46e5)')}
+              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 6.0, compilación, API Gemini y Master</div></div>
+              <span style="color:var(--accent); font-weight:800;">›</span>
+            </div>
+            <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='legal'; app.render();">
+              ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`, 'linear-gradient(135deg,#f59e0b,#d97706)')}
+              <div class="set-meta"><div class="set-title">Información legal y reglamentaria</div><div class="set-sub">Privacidad LFPDPPP, Deslinde SEP y Acuerdo Beta</div></div>
+              <span style="color:var(--accent); font-weight:800;">›</span>
+            </div>
+            <div class="settings-row settings-row-tap" onclick="app.openLosenPulseGame()">
+              ${this.sIco(`<circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/>`, 'linear-gradient(135deg,#ec4899,#8b5cf6)')}
+              <div class="set-meta"><div class="set-title">Lösen Pulse · Defensor del Núcleo</div><div class="set-sub">Minijuego interactivo 120 Hz · Récord: <strong>${bestScore}</strong></div></div>
+              <span class="chip">Jugar ✦</span>
+            </div>
           </div>
         `;
+      },
+
+      initAboutOrbCanvas() {
+        const cvs = document.getElementById('about-orb-canvas');
+        if (!cvs) {
+          if (this._aboutOrbRaf) { cancelAnimationFrame(this._aboutOrbRaf); this._aboutOrbRaf = null; }
+          return;
+        }
+        if (this._aboutOrbRaf) cancelAnimationFrame(this._aboutOrbRaf);
+        const ctx = cvs.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = cvs.getBoundingClientRect();
+        const W = Math.max(260, rect.width || 340);
+        const H = Math.max(200, rect.height || 220);
+        cvs.width = W * dpr; cvs.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const sparks = Array.from({ length: 18 }, (_, i) => ({
+          ang: (i / 18) * Math.PI * 2,
+          rad: 52 + (i % 4) * 14,
+          spd: (i % 2 === 0 ? 0.55 : -0.42) + (i % 3) * 0.12,
+          sz: 2 + (i % 3),
+          hue: i % 3 === 0 ? 198 : (i % 3 === 1 ? 262 : 162)
+        }));
+        this._aboutRipples = this._aboutRipples || [];
+        let t = 0;
+
+        const draw = () => {
+          if (!document.getElementById('about-orb-canvas')) { this._aboutOrbRaf = null; return; }
+          this._aboutOrbRaf = requestAnimationFrame(draw);
+          t += 0.022;
+          ctx.clearRect(0, 0, W, H);
+          const cx = W / 2, cy = H / 2;
+          const scanning = this.aboutScanState === 'scanning';
+          const pulseR = 64 + Math.sin(t * (scanning ? 5 : 2)) * (scanning ? 10 : 5);
+
+          // Nebulosa viva multicapa en movimiento
+          const blobs = [
+            { x: cx + Math.cos(t * 0.9) * 22, y: cy + Math.sin(t * 1.1) * 16, r: pulseR * 1.35, c: 'rgba(56,189,248,0.45)' },
+            { x: cx + Math.cos(t * 1.2 + 2.1) * 24, y: cy + Math.sin(t * 0.8 + 1.4) * 18, r: pulseR * 1.25, c: 'rgba(139,92,246,0.42)' },
+            { x: cx + Math.cos(t * 0.7 + 4.2) * 18, y: cy + Math.sin(t * 1.3 + 3.0) * 16, r: pulseR * 1.1, c: 'rgba(16,185,129,0.34)' }
+          ];
+          for (const b of blobs) {
+            const g = ctx.createRadialGradient(b.x, b.y, 4, b.x, b.y, b.r);
+            g.addColorStop(0, b.c);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Anillo orbital giratorio
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * (scanning ? 2.4 : 0.45));
+          ctx.strokeStyle = scanning ? 'rgba(56,189,248,0.85)' : 'rgba(56,189,248,0.42)';
+          ctx.lineWidth = scanning ? 2.4 : 1.4;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.arc(0, 0, pulseR + 10, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Partículas satelitales interactivas
+          for (const p of sparks) {
+            p.ang += p.spd * (scanning ? 0.045 : 0.015);
+            const px = cx + Math.cos(p.ang) * (p.rad + Math.sin(t * 2 + p.ang) * 5);
+            const py = cy + Math.sin(p.ang) * (p.rad * 0.72);
+            ctx.fillStyle = `hsla(${p.hue}, 90%, 66%, 0.85)`;
+            ctx.beginPath();
+            ctx.arc(px, py, p.sz, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Ondas al tocar
+          for (let i = this._aboutRipples.length - 1; i >= 0; i--) {
+            const rp = this._aboutRipples[i];
+            rp.r += 3.2;
+            rp.a -= 0.03;
+            if (rp.a <= 0) { this._aboutRipples.splice(i, 1); continue; }
+            ctx.strokeStyle = `rgba(56,189,248,${rp.a.toFixed(2)})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        };
+        this._aboutOrbRaf = requestAnimationFrame(draw);
+      },
+
+      handleAboutOrbTap(ev) {
+        this.playTone('magic');
+        this.haptic(16);
+        const cvs = document.getElementById('about-orb-canvas');
+        if (cvs && ev) {
+          const r = cvs.getBoundingClientRect();
+          this._aboutRipples = this._aboutRipples || [];
+          this._aboutRipples.push({ x: ev.clientX - r.left, y: ev.clientY - r.top, r: 10, a: 0.95 });
+        }
+        this.aboutOrbTaps = (this.aboutOrbTaps || 0) + 1;
+        const msgs = [
+          'Pulso sináptico sincronizado ✦',
+          'Núcleo Kōra respondiendo · 1 toque más para jugar...',
+          '¡Abriendo Lösen Pulse · Defensor del Núcleo!'
+        ];
+        const msgEl = document.getElementById('about-orb-pulse-msg');
+        if (msgEl) msgEl.textContent = msgs[Math.min(2, this.aboutOrbTaps - 1)];
+        if (this.aboutOrbTaps >= 3) {
+          this.aboutOrbTaps = 0;
+          setTimeout(() => this.openLosenPulseGame(), 180);
+        }
+      },
+
+      async runLiveUpdateScan() {
+        if (!this.isOnline) {
+          this.aboutScanMsg = 'Sin internet. Conéctate para verificar actualizaciones.';
+          this.render();
+          return;
+        }
+        this.aboutScanState = 'scanning';
+        this.aboutScanMsg = 'Escaneando compilación y catálogo en nube...';
+        this.playTone('tap');
+        this.render();
+        try {
+          const [vr, cr] = await Promise.all([
+            fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
+            fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+          ]);
+          if (cr) this.remoteCatalog = cr;
+          this.aboutScanState = 'done';
+          if (vr && vr.buildNumber && vr.buildNumber !== APP_BUILD) {
+            this.aboutScanMsg = `Nueva versión ${vr.buildNumber} lista para aplicar ⚡`;
+            this.showOtaBanner(`Actualización ${vr.buildNumber} disponible.`);
+          } else {
+            this.aboutScanMsg = `Tu sistema está actualizado (${APP_VERSION} · 22 cursos OK ✓)`;
+            this.playTone('success');
+          }
+        } catch (_) {
+          this.aboutScanState = 'idle';
+          this.aboutScanMsg = 'No se pudo consultar el servidor ahora.';
+        }
+        this.render();
+      },
+
+      openLosenPulseGame() {
+        if (this._pulseGameRaf) { cancelAnimationFrame(this._pulseGameRaf); this._pulseGameRaf = null; }
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div>
+              <div style="font-size:10px; font-weight:900; color:var(--accent);">MINIJUEGO INTERACTIVO 120 HZ</div>
+              <h3 style="margin:0; font-size:16px;">Lösen Pulse · Defensor del Núcleo</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeLosenPulseGame()">Salir</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800; margin-bottom:6px;">
+            <span>Puntos: <strong id="lp-score" style="color:var(--accent);">0</strong></span>
+            <span>Combo: <strong id="lp-combo" style="color:var(--warn);">x1</strong></span>
+            <span>Núcleo: <strong id="lp-hp" style="color:var(--ok);">♥♥♥</strong></span>
+          </div>
+          <canvas id="losen-pulse-cvs" class="pulse-game-canvas"></canvas>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+            <div style="font-size:11px; color:var(--muted); line-height:1.3;">
+              Arrastra para girar tu escudo: <strong>bloquea pulsos rojos</strong> y <strong>deja pasar orbes cian/oro</strong>.
+            </div>
+            <button id="lp-nova-btn" class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="app.triggerPulseNova()">Pulso 0%</button>
+          </div>
+        `);
+        setTimeout(() => this.startLosenPulseLoop(), 60);
+      },
+
+      closeLosenPulseGame() {
+        if (this._pulseGameRaf) { cancelAnimationFrame(this._pulseGameRaf); this._pulseGameRaf = null; }
+        this._pulseGame = null;
+        this.closeModal();
+      },
+
+      triggerPulseNova() {
+        const g = this._pulseGame;
+        if (!g || !g.alive || g.nova < 100) return;
+        g.nova = 0;
+        g.waveR = 18;
+        this.playTone('magic');
+        this.haptic([20, 30, 20]);
+        for (let i = g.objs.length - 1; i >= 0; i--) {
+          if (g.objs[i].bad) {
+            g.score += 20;
+            for (let k = 0; k < 6; k++) g.parts.push({ x: g.objs[i].x, y: g.objs[i].y, vx: (Math.random()-0.5)*160, vy: (Math.random()-0.5)*160, a: 1, c: '#38bdf8' });
+            g.objs.splice(i, 1);
+          }
+        }
+      },
+
+      startLosenPulseLoop() {
+        const cvs = document.getElementById('losen-pulse-cvs');
+        if (!cvs) return;
+        const ctx = cvs.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = cvs.getBoundingClientRect();
+        const W = Math.max(280, rect.width || 320);
+        const H = 340;
+        cvs.width = W * dpr; cvs.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const cx = W / 2, cy = H / 2;
+
+        const g = {
+          alive: true, score: 0, combo: 1, hp: 3, nova: 30,
+          shieldAng: -Math.PI / 2, shieldArc: 1.08, shieldRad: 56,
+          objs: [], parts: [], spawnT: 0, diff: 1, waveR: 0
+        };
+        this._pulseGame = g;
+
+        const aimAt = (clientX, clientY) => {
+          const r = cvs.getBoundingClientRect();
+          g.shieldAng = Math.atan2((clientY - r.top) - cy, (clientX - r.left) - cx);
+        };
+        cvs.onpointerdown = (e) => aimAt(e.clientX, e.clientY);
+        cvs.onpointermove = (e) => { if (e.buttons || e.pointerType === 'touch') aimAt(e.clientX, e.clientY); };
+
+        let last = performance.now();
+        const normAng = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+
+        const loop = (now) => {
+          if (!document.getElementById('losen-pulse-cvs') || !this._pulseGame) return;
+          const dt = Math.min((now - last) / 1000, 0.05);
+          last = now;
+
+          if (g.alive) {
+            g.diff += dt * 0.035;
+            g.spawnT -= dt;
+            if (g.spawnT <= 0) {
+              g.spawnT = Math.max(0.36, 0.95 - g.diff * 0.08);
+              const ang = Math.random() * Math.PI * 2;
+              const dist = Math.max(W, H) * 0.62;
+              const bad = Math.random() < 0.62;
+              const gold = !bad && Math.random() < 0.28;
+              const spd = (74 + g.diff * 14) * (bad ? 1.05 : 0.92);
+              g.objs.push({
+                x: cx + Math.cos(ang) * dist,
+                y: cy + Math.sin(ang) * dist,
+                ang, spd, bad, gold, r: bad ? 8 : (gold ? 8 : 7)
+              });
+            }
+
+            for (let i = g.objs.length - 1; i >= 0; i--) {
+              const o = g.objs[i];
+              const dx = cx - o.x, dy = cy - o.y;
+              const d = Math.hypot(dx, dy) || 1;
+              o.x += (dx / d) * o.spd * dt;
+              o.y += (dy / d) * o.spd * dt;
+
+              // Colisión con escudo orbital
+              if (d <= g.shieldRad + o.r && d >= g.shieldRad - 10) {
+                const objAng = Math.atan2(o.y - cy, o.x - cx);
+                if (Math.abs(normAng(objAng - g.shieldAng)) <= g.shieldArc * 0.54) {
+                  if (o.bad) {
+                    g.score += 15 * g.combo;
+                    g.combo = Math.min(8, g.combo + 1);
+                    g.nova = Math.min(100, g.nova + 14);
+                    this.playTone('tap');
+                    for (let k = 0; k < 7; k++) g.parts.push({ x: o.x, y: o.y, vx: (Math.random()-0.5)*150, vy: (Math.random()-0.5)*150, a: 1, c: '#f87171' });
+                    g.objs.splice(i, 1);
+                    continue;
+                  }
+                }
+              }
+
+              // Llegada al núcleo central
+              if (d <= 24) {
+                if (o.bad) {
+                  g.hp--;
+                  g.combo = 1;
+                  this.playTone('error');
+                  this.haptic([35, 30, 35]);
+                  for (let k = 0; k < 10; k++) g.parts.push({ x: cx, y: cy, vx: (Math.random()-0.5)*190, vy: (Math.random()-0.5)*190, a: 1, c: '#ef4444' });
+                  if (g.hp <= 0) {
+                    g.alive = false;
+                    const best = (this.state.metrics && this.state.metrics.arcadeBest) || 0;
+                    if (g.score > best) this.state.metrics.arcadeBest = g.score;
+                    const rewardXp = Math.min(60, Math.max(5, Math.floor(g.score / 25)));
+                    const rewardCoins = Math.min(35, Math.max(3, Math.floor(g.score / 45)));
+                    this.state.economy.xp += rewardXp;
+                    this.state.economy.coins += rewardCoins;
+                    this.saveState();
+                    this.showToast(`Partida terminada: +${rewardXp} XP y +${rewardCoins} ◈`, '★');
+                  }
+                } else {
+                  g.score += (o.gold ? 25 : 10) * g.combo;
+                  g.nova = Math.min(100, g.nova + (o.gold ? 20 : 10));
+                  this.playTone('success');
+                  for (let k = 0; k < 6; k++) g.parts.push({ x: cx, y: cy, vx: (Math.random()-0.5)*120, vy: (Math.random()-0.5)*120, a: 1, c: o.gold ? '#fbbf24' : '#38bdf8' });
+                }
+                g.objs.splice(i, 1);
+              }
+            }
+          }
+
+          // Dibujar escena
+          ctx.clearRect(0, 0, W, H);
+          ctx.strokeStyle = 'rgba(56,189,248,0.14)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(cx, cy, g.shieldRad, 0, Math.PI * 2); ctx.stroke();
+
+          if (g.waveR > 0) {
+            g.waveR += 260 * dt;
+            ctx.strokeStyle = 'rgba(56,189,248,0.65)';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(cx, cy, g.waveR, 0, Math.PI * 2); ctx.stroke();
+            if (g.waveR > Math.max(W, H)) g.waveR = 0;
+          }
+
+          // Núcleo Kōra
+          const cg = ctx.createRadialGradient(cx, cy, 3, cx, cy, 26);
+          cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.45, '#38bdf8'); cg.addColorStop(1, 'rgba(37,99,235,0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill();
+
+          // Escudo Orbital 360°
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(cx, cy, g.shieldRad, g.shieldAng - g.shieldArc / 2, g.shieldAng + g.shieldArc / 2);
+          ctx.stroke();
+
+          // Objetos
+          for (const o of g.objs) {
+            ctx.fillStyle = o.bad ? '#ef4444' : (o.gold ? '#fbbf24' : '#38bdf8');
+            ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Partículas
+          for (let i = g.parts.length - 1; i >= 0; i--) {
+            const p = g.parts[i];
+            p.x += p.vx * dt; p.y += p.vy * dt; p.a -= dt * 2.2;
+            if (p.a <= 0) { g.parts.splice(i, 1); continue; }
+            ctx.globalAlpha = p.a;
+            ctx.fillStyle = p.c;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+
+          if (!g.alive) {
+            ctx.fillStyle = 'rgba(2,6,23,0.72)';
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Núcleo en pausa · ${g.score} pts`, cx, cy - 8);
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 13px sans-serif';
+            ctx.fillText('Toca "Salir" o vuelve a entrar para superar tu récord', cx, cy + 18);
+          }
+
+          const scEl = document.getElementById('lp-score'); if (scEl) scEl.textContent = g.score;
+          const cbEl = document.getElementById('lp-combo'); if (cbEl) cbEl.textContent = 'x' + g.combo;
+          const hpEl = document.getElementById('lp-hp'); if (hpEl) hpEl.textContent = '♥'.repeat(Math.max(0, g.hp)) || '0';
+          const nvEl = document.getElementById('lp-nova-btn'); if (nvEl) nvEl.textContent = g.nova >= 100 ? '¡PULSO 100%!' : `Pulso ${Math.floor(g.nova)}%`;
+
+          this._pulseGameRaf = requestAnimationFrame(loop);
+        };
+        this._pulseGameRaf = requestAnimationFrame(loop);
       },
 
       handleGoogleSettingsTap() {
