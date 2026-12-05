@@ -2170,8 +2170,8 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.8.3-TWA';
-    const APP_VERSION = '5.2.8.3';
+    const APP_BUILD = 'MR26.1204.R8.8.4-TWA';
+    const APP_VERSION = '5.2.8.4';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -4576,9 +4576,8 @@
             history.pushState({ layer: 'guard' }, '');
             return;
           }
-          if (this.subview === 'settings' && this.settingsCat) {
-            this.settingsCat = null;
-            this.render();
+          if (this.subview === 'settings') {
+            this.navigateSettingsBack();
             history.pushState({ layer: 'guard' }, '');
             return;
           }
@@ -7732,7 +7731,7 @@
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div>
                   <div style="font-weight:800; font-size:12.5px;">Gemini Cloud API (Beta)</div>
-                  <div style="font-size:11px; color:var(--muted);">${this.state.settings.geminiKey ? 'Clave API conectada ✓ (Modo Nube activo)' : 'Motor local offline activo gratis · Puedes vincular tu API Key en Ajustes → Pro Labs.'}</div>
+                  <div style="font-size:11px; color:var(--muted);">${this.state.settings.geminiKey ? 'Clave API conectada ✓ (Modo Nube activo)' : 'Motor local offline activo gratis · Puedes vincular tu API Key en Ajustes → Acerca de LösenOS.'}</div>
                 </div>
                 <button class="btn btn-ghost btn-sm" onclick="app.openSettings(); app.settingsCat='prolabs'; app.render();">Ajustar</button>
               </div>
@@ -9929,6 +9928,8 @@
         this.playTone('tap');
         this.subview = 'settings';
         this.settingsCat = null;
+        this.aboutSubTab = 'hub';
+        this.aboutMenuOpen = false;
         this.pushLayer('settings');
         this.render();
       },
@@ -9949,14 +9950,37 @@
           { id: 'seguridad', title: 'Privacidad y Seguridad (Aegis)', desc: 'PIN SHA-256, última conexión, bloqueos y LFPDPPP', bg: 'linear-gradient(135deg,#10b981,#059669)', ico: `<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>` },
           { id: 'almacenamiento', title: 'Almacenamiento y Respaldo', desc: 'Bóveda local 5 MB, copia .json y limpieza de caché', bg: 'linear-gradient(135deg,#f59e0b,#d97706)', ico: `<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>` },
           { id: 'codigos', title: 'Suscripción Beta y Códigos', desc: 'Acceso gratuito Beta Tester y canje de créditos', bg: 'linear-gradient(135deg,#ec4899,#db2777)', ico: `<polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/>` },
-          { id: 'prolabs', title: 'Acerca de LösenOS y Pro Labs', desc: 'Telemetría viva, Gemini API, Lösen Orbit y Master', bg: 'linear-gradient(135deg,#334155,#0f172a)', ico: `<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r="0.8" fill="#fff"/>` }
+          { id: 'prolabs', title: 'Acerca de LösenOS', desc: 'Actualizaciones OTA, estado, software, legal y Lösen Pulse', bg: 'linear-gradient(135deg,#334155,#0f172a)', ico: `<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r="0.8" fill="#fff"/>` }
         ];
 
+        const curCatObj = cats.find(c => c.id === this.settingsCat);
+        const inAboutSub = (this.settingsCat === 'prolabs' && this.aboutSubTab && this.aboutSubTab !== 'hub');
+        const aboutTitles = {
+          update: 'Actualización de Software',
+          status: 'Información de Estado',
+          software: 'Información de Software',
+          legal: 'Información Legal'
+        };
+        const navBackLabel = inAboutSub ? '← Acerca de' : (this.settingsCat ? '← Ajustes' : '← Volver');
+        const navTitle = inAboutSub ? (aboutTitles[this.aboutSubTab] || 'Acerca de LösenOS') : (curCatObj ? curCatObj.title : 'Ajustes · LösenOS 2.0');
+        let navRight = `<span class="hz-pill">${s.hz} HZ</span>`;
+        if (inAboutSub) {
+          if (this.aboutSubTab === 'update') {
+            navRight = `<button class="icon-btn" style="width:34px; height:34px;" onclick="app.aboutMenuOpen=!app.aboutMenuOpen; app.render();" aria-label="Menú">⋮</button>`;
+          } else if (this.aboutSubTab === 'status') {
+            navRight = `<span class="chip">${this.isOnline ? 'ONLINE ✓' : 'OFFLINE'}</span>`;
+          } else if (this.aboutSubTab === 'software') {
+            navRight = `<span class="chip">v${APP_VERSION}</span>`;
+          } else if (this.aboutSubTab === 'legal') {
+            navRight = `<span class="chip">+18</span>`;
+          }
+        }
+
         vp.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <button class="btn btn-ghost btn-sm" onclick="if(app.settingsCat){app.settingsCat=null; app.render();}else{app.subview=null; app.render();}">← Volver</button>
-            <span style="font-weight:900; font-size:14.5px;">Ajustes · LösenOS 2.0</span>
-            <span class="hz-pill">${s.hz} HZ</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" style="flex-shrink:0;" onclick="app.navigateSettingsBack()">${navBackLabel}</button>
+            <span style="font-weight:900; font-size:14px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(navTitle)}</span>
+            <div style="flex-shrink:0;">${navRight}</div>
           </div>
 
           ${!this.settingsCat ? `
@@ -10444,13 +10468,8 @@
         if (sub === 'update') {
           return `
             <div style="position:relative;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.aboutMenuOpen=false; app.render();">← Acerca de</button>
-                <span style="font-weight:900; font-size:13.5px;">Actualización de Software</span>
-                <button class="icon-btn" style="width:34px; height:34px;" onclick="app.aboutMenuOpen=!app.aboutMenuOpen; app.render();" aria-label="Menú">⋮</button>
-              </div>
               ${this.aboutMenuOpen ? `
-                <div class="upd-menu-pop">
+                <div class="upd-menu-pop" style="top:2px; right:0;">
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.aboutSubTab='software'; app.render();">Información de software</button>
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Descarga automática OTA activa en Wi-Fi ✓');">Descarga automática (Wi-Fi ✓)</button>
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Última actualización: ${APP_BUILD} (v${APP_VERSION})');">Última actualización</button>
@@ -10463,7 +10482,7 @@
                 <span class="about-float-chip" style="bottom:14px; right:14px; animation-delay:0.8s;">Toca 3× → Minijuego ✦</span>
                 <div class="about-orb-overlay">
                   <div style="font-size:24px; font-weight:900; letter-spacing:-0.02em; text-shadow:0 2px 14px rgba(37,99,235,0.35);">LösenOS 2.0</div>
-                  <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-top:4px;">${APP_BUILD}</div>
+                  <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:4px;">${APP_BUILD}</div>
                   <div id="about-orb-pulse-msg" style="font-size:12px; font-weight:800; color:var(--accent); margin-top:6px;">${esc(this.aboutScanMsg)}</div>
                 </div>
               </div>
@@ -10482,11 +10501,6 @@
 
         if (sub === 'status') {
           return `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.render();">← Acerca de</button>
-              <span style="font-weight:900; font-size:13.5px;">Información de Estado</span>
-              <span class="chip">${this.isOnline ? 'ONLINE ✓' : 'OFFLINE'}</span>
-            </div>
             <div class="settings-group" style="padding:8px 14px;">
               <div class="settings-row"><div class="set-meta"><div class="set-title">Modo de Red</div><div class="set-sub">${this.isOnline ? 'Online-First conectado a nube' : 'Modo Offline (solo cursos descargados)'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Servicios Firebase (Auth / Firestore)</div><div class="set-sub">${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado y sincronizando ✓' : 'En espera de conexión'}</div></div></div>
@@ -10500,16 +10514,11 @@
 
         if (sub === 'software') {
           return `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.render();">← Acerca de</button>
-              <span style="font-weight:900; font-size:13.5px;">Información de Software</span>
-              <span class="chip">v${APP_VERSION}</span>
-            </div>
             <div class="settings-group" style="padding:8px 14px;">
               <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de LösenOS</div><div class="set-sub">2.0 · Ascension (PWA / Android TWA)</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de Kernel</div><div class="set-sub">Rēsen Kernel 6.0-Architect</div></div></div>
-              <div class="settings-row settings-row-tap" onclick="app.tapBuildNumber()">
-                <div class="set-meta"><div class="set-title">Número de Compilación</div><div class="set-sub">${APP_BUILD} (7 toques: Consola Master)</div></div>
+              <div class="settings-row" onclick="app.tapBuildNumber()" style="cursor:default;">
+                <div class="set-meta"><div class="set-title">Número de Compilación</div><div class="set-sub">${APP_BUILD}</div></div>
                 <span class="chip">TWA</span>
               </div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogo Modular Online</div><div class="set-sub">${this.remoteCatalog ? `v${esc(this.remoteCatalog.schemaVersion || '2.0')} · ${this.remoteCatalog.totalModules || 22} módulos` : '22 módulos Prepa Pro (4 Variantes A–D)'}</div></div></div>
@@ -10534,11 +10543,6 @@
         if (sub === 'legal') {
           const leg = this.state.user.legalAccepted;
           return `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <button class="btn btn-ghost btn-sm" onclick="app.aboutSubTab='hub'; app.render();">← Acerca de</button>
-              <span style="font-weight:900; font-size:13.5px;">Información Legal</span>
-              <span class="chip">+18</span>
-            </div>
             <div class="settings-group" style="padding:8px 14px;">
               <div class="settings-row settings-row-tap" onclick="app.openPrivacyModal()">
                 <div class="set-meta"><div class="set-title">Política de Privacidad Integral (LFPDPPP)</div><div class="set-sub">Cero biometría · Cero INE · Derechos ARCO</div></div>
@@ -10572,7 +10576,7 @@
             <span class="about-float-chip" style="bottom:12px; right:12px; animation-delay:0.9s;">Toca el orbe ✦</span>
             <div class="about-orb-overlay">
               <div style="font-size:21px; font-weight:900;">LösenOS 2.0</div>
-              <div style="font-size:11px; color:var(--muted); margin-top:2px;">${APP_BUILD}</div>
+              <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:2px;">${APP_BUILD}</div>
               <div id="about-orb-pulse-msg" style="font-size:11.5px; font-weight:800; color:var(--accent); margin-top:5px;">Rēsen Kernel 6.0 · Pulso Óptimo</div>
             </div>
           </div>
@@ -10590,7 +10594,7 @@
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='software'; app.render();">
               ${this.sIco(`<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>`, 'linear-gradient(135deg,#6366f1,#4f46e5)')}
-              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 6.0, compilación, API Gemini y Master</div></div>
+              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 6.0, compilación, catálogo y API Gemini</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='legal'; app.render();">
@@ -11053,23 +11057,51 @@
         `);
       },
 
+      navigateSettingsBack() {
+        this.playTone('tap');
+        if (this.aboutMenuOpen) {
+          this.aboutMenuOpen = false;
+          this.render();
+          return;
+        }
+        if (this.settingsCat === 'prolabs' && this.aboutSubTab && this.aboutSubTab !== 'hub') {
+          this.aboutSubTab = 'hub';
+          this.aboutMenuOpen = false;
+          this.render();
+          return;
+        }
+        if (this.settingsCat) {
+          this.settingsCat = null;
+          this.aboutSubTab = 'hub';
+          this.aboutMenuOpen = false;
+          this.render();
+          return;
+        }
+        this.subview = null;
+        this.aboutSubTab = 'hub';
+        this.aboutMenuOpen = false;
+        this.render();
+      },
+
       tapBuildNumber() {
         this.buildTapCount++;
+        clearTimeout(this._buildTapReset);
+        this._buildTapReset = setTimeout(() => { this.buildTapCount = 0; }, 3500);
         if (this.buildTapCount >= 7) {
           this.buildTapCount = 0;
-          if (!this.state.settings.pinHash) {
-            return this.showToast('Configura primero un PIN SHA-256 en Seguridad para abrir Consola Master.', '!');
-          }
-          this.losenPrompt('Consola Master', 'Ingresa tu PIN de seguridad SHA-256:', '••••', (pin) => {
-            if (!pin) return;
-            sha256Hex(pin.trim()).then(h => {
-              if (h === this.state.settings.pinHash) {
+          const MASTER_HASH = '1cea17d5d3c24fd403c9460e7d542c8968a0b0f595d98e97845f6f835db217d7';
+          this.losenPrompt('Acceso Privado', 'Ingresa la clave de verificación:', '••••••', (code) => {
+            if (!code) return;
+            sha256Hex(String(code).trim()).then(hash => {
+              if (hash === MASTER_HASH) {
                 this.masterUnlocked = true;
                 this.masterLastAct = Date.now();
                 this.playTone('magic');
+                this.showToast('Acceso privado concedido ✓', '✦');
                 this.render();
               } else {
-                this.showToast('PIN incorrecto.', '!');
+                this.playTone('error');
+                this.showToast('Clave incorrecta.', '!');
               }
             });
           });
@@ -11307,6 +11339,11 @@
       },
 
       closeModal() {
+        if (this._pulseGameRaf) {
+          cancelAnimationFrame(this._pulseGameRaf);
+          this._pulseGameRaf = null;
+        }
+        this._pulseGame = null;
         const root = document.getElementById('modal-root');
         if (root) {
           root.classList.add('hidden');
