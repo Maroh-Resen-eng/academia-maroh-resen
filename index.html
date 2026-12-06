@@ -1326,6 +1326,64 @@
       white-space: pre-wrap; word-break: break-word; user-select: text; margin: 8px 0 0;
     }
 
+
+    /* =========================================================================
+       PARCHE R8.8.6: POLÍGLOTA GLOBAL PRO (4 ACADEMIAS · VOZ · CANCIONES · DIAG)
+    ========================================================================= */
+    .lang-target-box {
+      margin-top: 10px; padding: 11px 12px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(6,182,212,0.12));
+      border: 1.5px solid var(--border-strong);
+    }
+    .lang-phonetic {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: var(--muted); margin-top: 4px; word-break: break-word;
+    }
+    .listen-box {
+      padding: 12px; border-radius: 14px; margin: 8px 0 10px;
+      background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(30,58,138,0.88));
+      border: 1.5px solid rgba(56,189,248,0.45); color: #f8fafc;
+    }
+    .song-line-card {
+      padding: 10px 12px; border-radius: 13px; margin-bottom: 7px;
+      border: 1.5px solid var(--border); background: var(--surface-2);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      cursor: pointer;
+    }
+    .song-line-card.active-verse {
+      border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01);
+      box-shadow: 0 4px 14px rgba(37,99,235,0.16);
+    }
+    .cloze-blank {
+      display: inline-block; min-width: 64px; padding: 1px 8px; border-radius: 7px;
+      border: 1.5px dashed var(--accent); background: var(--surface); color: var(--accent);
+      font-weight: 900; text-align: center;
+    }
+    .cloze-blank.solved {
+      border-style: solid; border-color: var(--sem-emerald);
+      background: var(--sem-emerald-bg); color: var(--sem-emerald);
+    }
+    .voice-rec-pulse {
+      width: 62px; height: 62px; border-radius: 50%; margin: 6px auto;
+      display: grid; place-items: center; font-size: 22px; font-weight: 900;
+      background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff;
+      border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(37,99,235,0.35);
+    }
+    .voice-rec-pulse.recording {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      animation: pulseGlow 0.9s ease-in-out infinite;
+    }
+    .roadmap-pill-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px;
+    }
+    .roadmap-cell {
+      padding: 7px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 10px; line-height: 1.25;
+    }
+    .roadmap-cell.is-live {
+      border-color: var(--sem-emerald); background: var(--sem-emerald-bg);
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2278,10 +2336,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.5 iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.6 iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1204.R8.8.5-TWA';
-    const APP_VERSION = '5.2.8.5';
+    const APP_BUILD = 'MR26.1205.R8.8.6-TWA';
+    const APP_VERSION = '5.2.8.6';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2732,16 +2790,52 @@
         }
       ],
       idiomas: [
-        { code:'I01', title:'Estructuras Funcionales, Hangul Base y Escucha Activa', area:'Inglés · Coreano · Francés', color:'#2563eb',
-          critical:'Dominar bloques funcionales de alta frecuencia en lugar de listas aisladas; fonética básica de Hangul (한글) y cortesía en francés.',
-          official:'Comprensión auditiva, lectura funcional, pronunciación guiada por voz y comunicación situacional.',
-          bridge2026:'Práctica oral inmediata con síntesis de voz (TTS) y reconocimiento contextual.',
-          sabias:'El alfabeto coreano Hangul fue diseñado científicamente en 1443 imitando la forma de los órganos vocales al pronunciar cada consonante.',
-          preQ:{ q:'¿Cómo se dice "Gracias" en cortesía estándar en coreano (Hangul)?', opts:['감사합니다 (Gamsahamnida)','안녕하세요 (Annyeonghaseyo)','사랑해 (Saranghae)'], ans:0, exp:'감사합니다 (Gamsahamnida) es la forma estándar y respetuosa de agradecer.' },
+        { code:'EN01', lang:'en', langCode:'en-US', level:'A1.1', title:'Inglés A1.1 · Primer Contacto Real', area:'Inglés · Estándar Oro', color:'#2563eb', gold:true, hasSong:true,
+          critical:'Firewall L1→L2: edad y hambre con TO BE (I am 30, jamás I have); sujeto obligatorio (It is hot); a/an por SONIDO (a university / an hour); auxiliar does sin doble -s; vocal larga /iː/ (leave, beach) vs corta /ɪ/ (live).',
+          official:'Saludos por horario, verbo to be y contracciones, profesiones, preguntas WH, presente simple, auxiliares do/does, posesivos, presente continuo y frases salvavidas auditivas.',
+          bridge2026:'Entrenamiento de 4 habilidades (Listening real sin texto previo, Reading, Writing sin pistas, Espejo de Voz en RAM y Canción Original Sincronizada 85 BPM).',
+          sabias:'Practicar 15 minutos al día repitiendo en voz alta activa el bucle fonológico y eleva la comprensión auditiva hasta 3× más rápido que solo leer traducciones.',
+          preQ:{ q:'Firewall L1→L2: ¿Cómo se expresa correctamente la edad en inglés?', opts:['I am thirty years old.','I have thirty years.','Am thirty years old.','I am have thirty.'], ans:0, exp:'En inglés la edad, el hambre, la sed y el frío siempre se expresan con el verbo TO BE, nunca con HAVE.' },
           quiz:[
-            { q:'En francés, ¿cuál es la forma educada para pedir algo diciendo "Por favor"?', opts:["S'il vous plaît","Merci beaucoup","Au revoir"], ans:0, exp:'"S\'il vous plaît" es esencial en cualquier interacción cortés.' },
-            { q:'En inglés profesional, "¿Podrías ayudarme con esto?" se expresa de forma natural como:', opts:['Could you help me with this?','Can you helping me this?','You help me must'], ans:0, exp:'"Could you + verbo base" es claro y profesional.' },
-            { q:'La forma más efectiva de mejorar comprensión auditiva en otro idioma es:', opts:['Escuchar frases reales en contexto y repetir en voz alta (shadowing)','Memorizar diccionarios sin audio','Traducir palabra por palabra sin escuchar'], ans:0, exp:'El shadowing sincroniza oído y articulación motora.' }
+            { q:'Llegas a un taller en línea a las 8:00 p.m. ¿Cuál es el saludo correcto?', opts:['Good evening!','Good night!','Good morning!'], ans:0, exp:'Good evening es saludo de llegada nocturna; Good night es despedida.' },
+            { q:'Firewall: elige la única pregunta correcta en tercera persona:', opts:['Does she work online?','Does she works online?','Do she work online?'], ans:0, exp:'Cuando aparece does, el verbo principal vuelve a su forma base sin -s.' },
+            { q:'Elige el par correcto de artículos según el SONIDO inicial:', opts:['a university / an hour','an university / a hour','a hour / an book'], ans:0, exp:'University suena /juː/ (consonante → a) y hour tiene h muda (vocal → an).' }
+          ]
+        },
+        { code:'KR01', lang:'kr', langCode:'ko-KR', level:'Hangul 1', title:'Coreano · Hangul Base y Cortesía', area:'Coreano · Voz ko-KR', color:'#ec4899',
+          critical:'El Hangul (한글) se agrupa en bloques silábicos (Consonante + Vocal + opcional Batchim), no se lee letra por letra aislada; distinguir niveles de cortesía formal (-ㅂ니다) y estándar (-아요/어요).',
+          official:'Vocales básicas (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ), consonantes científicas, saludos cotidianos, agradecimiento y presentación personal.',
+          bridge2026:'Lectura directa de Hangul sin depender de romanización engañosa + escucha nativa ko-KR y Espejo de Voz.',
+          sabias:'El rey Sejong diseñó el alfabeto Hangul en 1443 imitando la forma real de la lengua, los labios y la garganta al pronunciar cada consonante.',
+          preQ:{ q:'¿Cómo se dice "Gracias" en cortesía estándar formal en coreano?', opts:['감사합니다 (Gamsahamnida)','안녕하세요 (Annyeonghaseyo)','안녕히 가세요 (Annyeonghi gaseyo)'], ans:0, exp:'감사합니다 (Gamsahamnida) es la forma respetuosa universal para agradecer.' },
+          quiz:[
+            { q:'¿Qué significa el saludo respetuoso 안녕하세요 (Annyeonghaseyo)?', opts:['Hola / ¿Estás en paz?','Adiós (al que se queda)','Muchas gracias'], ans:0, exp:'Es el saludo estándar educado para cualquier momento del día.' },
+            { q:'¿Cómo se forma cada unidad visual en la escritura coreana Hangul?', opts:['En bloques silábicos compactos (ej. 한 = ㅎ+ㅏ+ㄴ)','En filas largas sin agrupar','Con ideogramas sin fonética'], ans:0, exp:'Cada bloque representa exactamente una sílaba.' },
+            { q:'¿Cómo te presentas diciendo "Soy [nombre]" en estilo cortés estándar?', opts:['저는 [nombre]이에요 / 예요','감사합니다','미안해요'], ans:0, exp:'저는 (Jeoneun) introduce "Yo" de forma humilde y cortés.' }
+          ]
+        },
+        { code:'ZH01', lang:'zh', langCode:'zh-CN', level:'HSK 1.1', title:'Chino Mandarín · Pinyin y 4 Tonos', area:'Chino · Voz zh-CN', color:'#f59e0b',
+          critical:'En chino mandarín el TONO cambia por completo el significado: mā (1° alto plano = mamá), má (2° ascendente = cáñamo), mǎ (3° baja-sube = caballo), mà (4° descendente seco = regañar).',
+          official:'Sistema fonético Pinyin, los 4 tonos + tono neutro, saludos HSK 1 (你好 Nǐ hǎo, 谢谢 Xièxie), pronombres (我 wǒ, 你 nǐ, 他 tā) y números 1–10.',
+          bridge2026:'Entrenamiento auditivo tonal con voz zh-CN y Espejo de Voz para comprobar la curva tonal antes de memorizar trazos.',
+          sabias:'El chino mandarín no conjuga verbos por persona ni tiempo (我吃 / 你吃 usan exactamente el mismo verbo 吃); el orden y las partículas de tiempo hacen el trabajo.',
+          preQ:{ q:'En Pinyin tonal, ¿cuál es la diferencia entre mā (1er tono) y mǎ (3er tono)?', opts:['mā significa mamá (tono alto plano) y mǎ significa caballo (tono descendente-ascendente)','Son la misma palabra con acento regional','El tono solo decora la escritura'], ans:0, exp:'Dominar los 4 tonos es el núcleo de la inteligibilidad en mandarín.' },
+          quiz:[
+            { q:'¿Cómo se dice "Hola" en chino mandarín con Pinyin correcto?', opts:['你好 (Nǐ hǎo)','谢谢 (Xièxie)','再见 (Zàijiàn)'], ans:0, exp:'你好 (Nǐ hǎo) significa literalmente "tú bien" y equivale a Hola.' },
+            { q:'¿Qué significa 谢谢 (Xièxie) en mandarín?', opts:['Gracias','Por favor','Hasta mañana'], ans:0, exp:'谢谢 (Xièxie) es la forma estándar de agradecer.' },
+            { q:'Para decir "Me llamo..." en chino HSK 1 se utiliza la estructura:', opts:['我叫... (Wǒ jiào...)','你是... (Nǐ shì...)','再见... (Zàijiàn...)'], ans:0, exp:'我 (yo) + 叫 (me llamo) + nombre.' }
+          ]
+        },
+        { code:'FR01', lang:'fr', langCode:'fr-FR', level:'A1.1', title:'Francés A1.1 · Saludos y Fonética', area:'Francés · Voz fr-FR', color:'#6366f1',
+          critical:'Firewall Francés: muchas consonantes finales son MUDAS (parle, petit, merci beaucoup → la "p" no suena); la "h" nunca suena como "j" española; diferenciar tu (informal) vs vous (formal/usted).',
+          official:'Saludos (Bonjour, Bonsoir, Merci, S\'il vous plaît), verbo être (je suis, tu es, il/elle est), artículos le/la/un/une y presentación personal A1.1.',
+          bridge2026:'Escucha nativa fr-FR con foco en enlace entre palabras (liaison: vous_êtes) y práctica oral en Espejo de Voz.',
+          sabias:'Cerca del 75 % del vocabulario del francés comparte raíz latina con el español, pero la clave real está en dominar su fonética nasal y sus terminaciones mudas.',
+          preQ:{ q:'En francés, ¿cuál es la expresión correcta para pedir algo con cortesía ("Por favor")?', opts:["S'il vous plaît","Au revoir","Bonne nuit"], ans:0, exp:"S'il vous plaît (formal) o S'il te plaît (informal) es esencial en toda interacción." },
+          quiz:[
+            { q:'¿Cómo dices "Me llamo Marco y soy estudiante" en francés?', opts:["Je m'appelle Marco et je suis étudiant.","Je suis s'appelle Marco.","Tu m'appelle Marco."], ans:0, exp:"Je m'appelle + nombre y je suis + ocupación (sin artículo)." },
+            { q:'Al saludar a alguien por la tarde-noche al llegar, en francés dices:', opts:['Bonsoir','Bonne nuit','Bonjour demain'], ans:0, exp:'Bonsoir saluda al llegar de tarde/noche; Bonne nuit es solo al despedirse para dormir.' },
+            { q:'Firewall fonético: en la palabra "beaucoup" (mucho), ¿cómo suena la "p" final?', opts:['Es muda (suena /boku/)','Suena fuerte como "pe"','Suena como "f"'], ans:0, exp:'Las consonantes finales p, t, s, d, x suelen ser mudas en francés.' }
           ]
         }
       ]
@@ -2754,7 +2848,7 @@
       { id:'gaming', name:'Gaming Studio · Crea tu Mundo', desc:'Game loops 120 Hz, físicas 2D, colisiones AABB y Web Audio.', badge:'GAME DEV' },
       { id:'ventas', name:'Ventas & Marca Magnética', desc:'Psicología de decisión, merchandising visual y cierre consultivo.', badge:'COMERCIAL' },
       { id:'social', name:'Social Media & Tráfico Pro', desc:'Retención en 2 segundos, embudos orgánicos y SEO local.', badge:'CRECIMIENTO' },
-      { id:'idiomas', name:'Políglota Global · Voz IA', desc:'Inglés funcional, coreano Hangul y francés práctico con TTS.', badge:'VOZ IA' }
+      { id:'idiomas', name:'Políglota Global · 4 Idiomas', desc:'Academias separadas: Inglés (A1–B1), Coreano, Chino Mandarín y Francés.', badge:'4 IDIOMAS' }
     ];
 
     const EXPLORER_LIBRARY = [
@@ -4176,9 +4270,19 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS Master Shell v5.2.8.5] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS Master Shell v5.2.8.6] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
+      activeLangTab: 'en',
+      remoteLangCatalog: null,
+      remoteDiagEn: null,
+      diagState: null,
+      songState: null,
+      _songTimer: null,
+      _voiceRec: null,
+      _voiceChunks: [],
+      _voiceBlobUrl: null,
+      _voiceStream: null,
       regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Preparatoria SEP'] },
 
       getDefaultState() {
@@ -4225,6 +4329,7 @@
             seenIds: {},
             sepAccredited: [],
             downloadedCourses: {},
+            langDiagHistory: [],
             syncQueue: [],
             comprehension: {},
             ageProfile: '26-40',
@@ -4408,6 +4513,7 @@
                 inProgress: this.state.learning.inProgress || {},
                 seenIds: this.state.learning.seenIds || {},
                 sepAccredited: this.state.learning.sepAccredited || [],
+                langDiagHistory: (this.state.learning.langDiagHistory || []).slice(0, 20),
                 spacedQueue: (this.state.learning.spacedQueue || []).slice(0, 60),
                 comprehension: this.state.learning.comprehension || {},
                 level0Done: !!this.state.learning.level0Done,
@@ -4506,7 +4612,7 @@
             .replace(/\s{2,}/g, ' ')
             .trim();
           const curCode = this.activeModule && this.activeModule.code;
-          const looksEnglish = (curCode === 'M05' || curCode === 'M12') && /\b(the|where|yesterday|would|she|they|going to|live)\b/i.test(spoken);
+          const looksEnglish = (curCode === 'M05' || curCode === 'M12' || String(curCode || '').startsWith('EN')) && /\b(the|where|yesterday|would|she|they|going to|live|am|is|are|hello|morning)\b/i.test(spoken);
           const u = new SpeechSynthesisUtterance(spoken);
           u.lang = forceLang || (looksEnglish ? 'en-US' : 'es-MX');
           u.rate = rate;
@@ -4714,6 +4820,14 @@
               this.closeMasterConsole();
               history.pushState({ layer: 'guard' }, '');
               return;
+            } else if (this.subview === 'song_studio') {
+              this.closeSongStudio();
+              history.pushState({ layer: 'guard' }, '');
+              return;
+            } else if (this.subview === 'lang_diag') {
+              if (window.speechSynthesis) window.speechSynthesis.cancel();
+              this.subview = 'branch';
+              this.activeBranch = 'idiomas';
             } else if (this.subview === 'teacher_studio') {
               this.subview = null;
             } else if (this.subview === 'chat_room') {
@@ -5151,6 +5265,9 @@
               this.state.learning.examTracker = { ...(cp.examTracker || {}), ...(this.state.learning.examTracker || {}) };
               this.state.learning.seenIds = { ...(cp.seenIds || {}), ...(this.state.learning.seenIds || {}) };
               this.state.learning.sepAccredited = Array.from(new Set([...(cp.sepAccredited || []), ...(this.state.learning.sepAccredited || [])]));
+              if (Array.isArray(cp.langDiagHistory) && cp.langDiagHistory.length > (this.state.learning.langDiagHistory || []).length) {
+                this.state.learning.langDiagHistory = cp.langDiagHistory;
+              }
               if (cp.xp && cp.xp > this.state.economy.xp) this.state.economy.xp = cp.xp;
               if (cp.coins && cp.coins > this.state.economy.coins) this.state.economy.coins = cp.coins;
               if (cp.streak && cp.streak > this.state.economy.streak) this.state.economy.streak = cp.streak;
@@ -5428,6 +5545,8 @@
         if (this.subview === 'course_welcome') return this.renderCourseWelcome(vp);
         if (this.subview === 'teacher_studio') return this.renderTeacherStudio(vp);
         if (this.subview === 'master_console') return this.renderMasterConsole(vp);
+        if (this.subview === 'lang_diag') return this.renderLangDiagnostic(vp);
+        if (this.subview === 'song_studio') return this.renderSongStudio(vp);
         if (this.subview === 'lesson') return this.renderLessonPlayer(vp);
         if (this.subview === 'shop') return this.renderShopView(vp);
         if (this.subview === 'settings') return this.renderSettingsView(vp);
@@ -5892,19 +6011,30 @@
       },
 
 
+      getCourseRemoteUrl(modCode) {
+        const c = String(modCode || '').toUpperCase();
+        if (c.startsWith('EN')) return `./cursos/idiomas/en/${c}.json`;
+        if (c.startsWith('KR')) return `./cursos/idiomas/kr/${c}.json`;
+        if (c.startsWith('ZH')) return `./cursos/idiomas/zh/${c}.json`;
+        if (c.startsWith('FR')) return `./cursos/idiomas/fr/${c}.json`;
+        return `./cursos/prepa/${c}.json`;
+      },
+
       async fetchRemoteCatalog() {
         try {
-          const r = await fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (r && r.ok) {
-            this.remoteCatalog = await r.json();
-            if (this.subview === 'branch' || this.subview === 'course_welcome') this.render();
-          }
+          const [rPrepa, rLang] = await Promise.all([
+            fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+            fetch(`./cursos/idiomas/catalogo_idiomas.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+          ]);
+          if (rPrepa && rPrepa.ok) this.remoteCatalog = await rPrepa.json();
+          if (rLang && rLang.ok) this.remoteLangCatalog = await rLang.json();
+          if (this.subview === 'branch' || this.subview === 'course_welcome') this.render();
         } catch (_) {}
       },
 
       async fetchCourseModule(modCode) {
         if (this.loadedRemoteModules[modCode]) return this.loadedRemoteModules[modCode];
-        const url = `./cursos/prepa/${modCode}.json`;
+        const url = this.getCourseRemoteUrl(modCode);
         try {
           let res = null;
           if (this.isOnline) {
@@ -5925,7 +6055,7 @@
       async downloadCourseOffline(modCode, ev) {
         if (ev) ev.stopPropagation();
         if (!this.isOnline) return this.showToast('Necesitas internet para descargar este curso.', '!');
-        const url = `./cursos/prepa/${modCode}.json`;
+        const url = this.getCourseRemoteUrl(modCode);
         let kb = 42;
         try {
           const res = await fetch(url, { cache: 'no-store' });
@@ -5939,7 +6069,8 @@
           }
         } catch (_) {}
         if (!this.state.learning.downloadedCourses) this.state.learning.downloadedCourses = {};
-        this.state.learning.downloadedCourses[modCode] = { version: APP_VERSION, kb, ts: Date.now() };
+        const bId = /^(EN|KR|ZH|FR)/i.test(modCode) ? 'idiomas' : 'prepa';
+        this.state.learning.downloadedCourses[modCode] = { version: APP_VERSION, branchId: bId, kb, ts: Date.now() };
         this.saveState();
         this.playTone('success');
         this.showToast(`${modCode} descargado para Modo Offline (~${kb} KB) ✓`, '⬇');
@@ -5948,7 +6079,7 @@
 
       async removeCourseOffline(modCode, ev) {
         if (ev) ev.stopPropagation();
-        const url = `./cursos/prepa/${modCode}.json`;
+        const url = this.getCourseRemoteUrl(modCode);
         if ('caches' in window) {
           try {
             const cache = await caches.open(COURSES_CACHE_NAME);
@@ -6007,7 +6138,11 @@
       renderOfflineCoursesView(vp) {
         const dlMap = (this.state.learning && this.state.learning.downloadedCourses) || {};
         const dlCodes = Object.keys(dlMap);
-        const mods = PREPA_22_MODULES.filter(m => dlCodes.includes(m.code));
+        const allPool = [
+          ...PREPA_22_MODULES.map(m => ({ ...m, _branchId: 'prepa' })),
+          ...(BRANCH_MODULES.idiomas || []).map(m => ({ ...m, _branchId: 'idiomas' }))
+        ];
+        const mods = allPool.filter(m => dlCodes.includes(m.code));
 
         vp.innerHTML = `
           <div class="offline-chip-bar">
@@ -6025,7 +6160,7 @@
               ${mods.map(m => {
                 const info = dlMap[m.code] || {};
                 return `
-                  <div class="course-tile" onclick="app.openCourseWelcome('prepa', '${m.code}')">
+                  <div class="course-tile" onclick="app.openCourseWelcome('${m._branchId || 'prepa'}', '${m.code}')">
                     <div>
                       <div class="course-tile-art">
                         <span class="course-tile-code">${esc(m.code)}</span>
@@ -6104,6 +6239,8 @@
                 ${isSepDone ? 'Ya lo acredité en SEP ✓' : 'Marcar acreditado en SEP'}
               </button>
               ${this.isOnline ? `<button class="btn btn-ghost btn-sm" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border-color:rgba(16,185,129,0.4);" onclick="app.openTeacherStudio('${mod.code}')">Estudio Docente ✦</button>` : ''}
+              ${(remote && remote.song) || mod.hasSong ? `<button class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);" onclick="app.openSongStudio('${mod.code}')">♪ Canción Sincronizada</button>` : ''}
+              ${mod.langCode ? `<button class="btn btn-ghost btn-sm" style="background:rgba(56,189,248,0.2); color:#bae6fd; border-color:rgba(56,189,248,0.45);" onclick="app.openVoiceMirrorModal('${esc(mod.code === 'EN01' ? 'Hello! I am learning real English step by step.' : (mod.code === 'KR01' ? '안녕하세요. 감사합니다.' : (mod.code === 'ZH01' ? '你好，谢谢。' : 'Bonjour! Je suis étudiant.')))}', '${esc(mod.langCode)}')">🎙 Espejo de Voz</button>` : ''}
             </div>
           </div>
 
@@ -6448,8 +6585,10 @@
             </div>
           </div>
 
+          ${this.activeBranch === 'idiomas' ? this.renderPolyglotAcademyHeader() : ''}
+
           <div class="course-grid-2">
-            ${mods.map((m) => {
+            ${(this.activeBranch === 'idiomas' ? mods.filter(m => m.lang === (this.activeLangTab || 'en')) : mods).map((m) => {
               const catMeta = this.remoteCatalog && Array.isArray(this.remoteCatalog.modules) ? this.remoteCatalog.modules.find(x => x.code === m.code) : null;
               const isGold = !!GOLD_BANKS[m.code] || !!(catMeta && catMeta.gold);
               const isDl = !!dlMap[m.code];
@@ -6485,7 +6624,7 @@
                   </div>
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:4px;">
                     <span style="font-size:10px; font-weight:800; color:var(--accent);">Abrir curso →</span>
-                    ${this.activeBranch === 'prepa' ? (isDl
+                    ${(this.activeBranch === 'prepa' || m.gold) ? (isDl
                       ? `<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:9.5px; color:var(--sem-emerald);" onclick="app.removeCourseOffline('${m.code}', event)">Offline ✓</button>`
                       : `<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:9.5px;" onclick="app.downloadCourseOffline('${m.code}', event)">⬇ Offline</button>`
                     ) : ''}
@@ -6494,6 +6633,7 @@
               `;
             }).join('')}
           </div>
+          ${(this.activeBranch === 'idiomas' && (this.activeLangTab || 'en') === 'en') ? this.renderEnglishRoadmapCard() : ''}
         `;
       },
 
@@ -6512,7 +6652,7 @@
         const formLetter = EXAM_FORMS[nextFormIdx];
 
         let remoteMod = this.loadedRemoteModules[mod.code] || null;
-        if (!remoteMod && this.activeBranch === 'prepa') {
+        if (!remoteMod && (this.activeBranch === 'prepa' || this.activeBranch === 'idiomas')) {
           this.showToast(`Cargando ${mod.code} (Forma ${formLetter})...`, '⚡');
           remoteMod = await this.fetchCourseModule(mod.code);
         }
@@ -6538,6 +6678,9 @@
 
         this.activeModule = {
           ...mod,
+          song: (remoteMod && remoteMod.song) || mod.song || null,
+          langCode: (remoteMod && remoteMod.langCode) || mod.langCode || '',
+          firewallAlert: (remoteMod && remoteMod.firewallAlert) || mod.firewallAlert || '',
           preQ: shuffleQuestionItem(mod.preQ),
           studyCards,
           practiceQuiz: practiceQuestions,
@@ -7005,6 +7148,19 @@
                 <div>
                   <h3 style="margin:0 0 8px; font-size:16px; font-weight:900; color:var(--accent); line-height:1.3;">${esc(card.title)}</h3>
                   <div style="font-size:13.2px; line-height:1.58; color:var(--text);">${esc(card.body)}</div>
+                  ${card.targetText ? `
+                    <div class="lang-target-box">
+                      <div style="font-size:10px; font-weight:900; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em;">Frase Real (${esc(card.targetLang || m.langCode || 'en-US')})</div>
+                      <div style="font-size:14px; font-weight:900; margin-top:3px; line-height:1.35;">${esc(card.targetText)}</div>
+                      ${card.phonetic ? `<div class="lang-phonetic">${esc(card.phonetic)}</div>` : ''}
+                      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                        <button class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:11px;" onclick="app.speakCurrentTarget(1.0)">▶ Nativo 1.0x</button>
+                        <button class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:11px;" onclick="app.speakCurrentTarget(0.78)">🐢 Lento 0.8x</button>
+                        <button class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:11px;" onclick="app.openCurrentCardVoiceMirror()">🎙 Espejo de Voz</button>
+                        ${m.song ? `<button class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:11px; color:var(--accent);" onclick="app.openSongStudio('${m.code}')">♪ Canción</button>` : ''}
+                      </div>
+                    </div>
+                  ` : ''}
                   ${card.formula ? `<div class="study-formula-pill">${esc(card.formula)}</div>` : ''}
                   ${(card.showDiagram && diagram) ? `
                     <div class="diag-svg-box" style="margin-top:10px;">
@@ -7196,6 +7352,16 @@
               <div class="progress-track" style="margin-bottom:9px;">
                 <div class="progress-fill" style="width:${Math.round(((curIdx + 1) / totalQ) * 100)}%;"></div>
               </div>
+              ${(qObj && qObj.audioText) ? `
+                <div class="listen-box">
+                  <div style="font-size:10.5px; font-weight:900; color:#38bdf8; margin-bottom:6px;">🎧 COMPRENSIÓN AUDITIVA (LISTENING · GUION OCULTO HASTA RESPONDER)</div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="app.speakActiveQuizAudio(1.0)">▶ Escuchar Audio (Normal)</button>
+                    <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="app.speakActiveQuizAudio(0.78)">🐢 Escuchar Lento (0.8x)</button>
+                  </div>
+                  ${ls.showFeedback ? `<div style="margin-top:8px; font-size:11.5px; color:#bae6fd; border-top:1px solid rgba(56,189,248,0.28); padding-top:6px;"><strong>Transcripción revelada:</strong> "${esc(qObj.audioText)}"</div>` : ''}
+                </div>
+              ` : ''}
               <p style="font-size:14px; font-weight:800; line-height:1.45; margin-top:4px;">${esc(qObj ? qObj.q : '')}</p>
               ${qWidgetHtml}
 
@@ -11239,6 +11405,688 @@
       /* =========================================================================
          CONSOLA MASTER PRIVADA REAL (DIAGNÓSTICO · LOGS · NUBE · ESTADO · TERMINAL)
       ========================================================================= */
+
+      /* =========================================================================
+         PARCHE R8.8.6: POLÍGLOTA GLOBAL PRO (4 ACADEMIAS · VOZ RAM · CANCIONES ·
+         DIAGNÓSTICO ADAPTATIVO 2 ETAPAS + FILTRO B1 + PROTOCOLO PRUEBA PATTY)
+      ========================================================================= */
+      renderPolyglotAcademyHeader() {
+        const langs = [
+          { id:'en', label:'Inglés', badge:'A1.1–B1.3', color:'#2563eb' },
+          { id:'kr', label:'Coreano', badge:'Hangul', color:'#ec4899' },
+          { id:'zh', label:'Chino', badge:'4 Tonos', color:'#f59e0b' },
+          { id:'fr', label:'Francés', badge:'A1.1', color:'#6366f1' }
+        ];
+        const cur = this.activeLangTab || 'en';
+        const hist = (this.state.learning && this.state.learning.langDiagHistory) || [];
+        const latest = hist[0] || null;
+        const first = hist.length >= 2 ? hist[hist.length - 1] : null;
+        const gain = (latest && first) ? (latest.pct - first.pct) : null;
+
+        return `
+          <div class="pill-row" style="margin-bottom:10px;">
+            ${langs.map(l => `
+              <button class="pill-tab ${cur === l.id ? 'active' : ''}" onclick="app.activeLangTab='${l.id}'; app.playTone('tap'); app.render();">
+                <span>${esc(l.label)}</span>
+                <span style="font-size:9.5px; opacity:0.85;">${esc(l.badge)}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${cur === 'en' ? `
+            <div class="card" style="border-color:var(--accent); background:linear-gradient(135deg, rgba(37,99,235,0.14), rgba(16,185,129,0.10)); margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div style="min-width:0;">
+                  <span class="chip" style="font-size:9.5px;">COMPROBACIÓN REAL · 2 ETAPAS + ANTI-AZAR</span>
+                  <div style="font-weight:900; font-size:14px; margin:5px 0 2px;">Diagnóstico Adaptativo de Inglés (A1.1–B1.3)</div>
+                  <div style="font-size:11.5px; color:var(--muted); line-height:1.4;">
+                    ${latest
+                      ? `Último resultado: <strong>${esc(latest.estimatedLevel)}</strong> (${latest.pct}% · Use ${latest.skills.use}% · Read ${latest.skills.reading}% · List ${latest.skills.listening}%)${gain !== null ? ` · <strong style="color:${gain >= 0 ? 'var(--sem-emerald)' : 'var(--sem-coral)'};">Ganancia real: ${gain >= 0 ? '+' : ''}${gain}%</strong>` : ''}`
+                      : 'Ubica tu nivel real sin inflar por azar (botón "No la sé") y mide tu ganancia Pre-test vs Post-test.'}
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
+                <button class="btn btn-primary btn-sm" onclick="app.startLangDiagnostic()">${latest ? 'Repetir Post-Test ↻' : 'Iniciar Diagnóstico →'}</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.openSongStudio('EN01')">♪ Canción A1.1</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('Hello! I am learning real English step by step.', 'en-US')">🎙 Espejo de Voz</button>
+              </div>
+            </div>
+          ` : `
+            <div class="card" style="padding:11px 13px; margin-bottom:10px; border-color:var(--border-strong);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="min-width:0;">
+                  <div style="font-weight:900; font-size:13px;">Academia Independiente de ${cur==='kr'?'Coreano (ko-KR)':(cur==='zh'?'Chino Mandarín (zh-CN)':'Francés (fr-FR)')}</div>
+                  <div style="font-size:11px; color:var(--muted);">Ruta separada 100% enfocada en este idioma. Módulo base activo + Espejo de Voz local.</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('${cur==='kr'?'안녕하세요. 감사합니다.':(cur==='zh'?'你好，谢谢。':'Bonjour! Je suis étudiant.')}', '${cur==='kr'?'ko-KR':(cur==='zh'?'zh-CN':'fr-FR')}')">🎙 Probar Voz</button>
+              </div>
+            </div>
+          `}
+        `;
+      },
+
+      renderEnglishRoadmapCard() {
+        const rm = (this.remoteLangCatalog && Array.isArray(this.remoteLangCatalog.roadmapEn)) ? this.remoteLangCatalog.roadmapEn : [
+          { code:'EN01', sub:'A1.1 Inicial', topic:'Primer Contacto Real (LIVE ORO ★)' },
+          { code:'EN02', sub:'A1.2 Desarrollo', topic:'Rutinas, Familia y Horarios' },
+          { code:'EN03', sub:'A1.3 Consolidación', topic:'Ciudad, Compras y Direcciones' },
+          { code:'EN04', sub:'A2.1 Inicial', topic:'Pasado Simple y Experiencias' },
+          { code:'EN05', sub:'A2.2 Desarrollo', topic:'Planes, Preferencias y Futuros' },
+          { code:'EN06', sub:'A2.3 Consolidación', topic:'Viajes, Servicios y Comunidad' },
+          { code:'EN07', sub:'B1.1 Inicial', topic:'Opiniones y Conversación Fluida' },
+          { code:'EN08', sub:'B1.2 Desarrollo', topic:'Vida Académica y Profesional' },
+          { code:'EN09', sub:'B1.3 Consolidación', topic:'Problemas, Decisiones y Proyecto' }
+        ];
+        return `
+          <div class="card" style="margin-top:12px;">
+            <div style="font-weight:900; font-size:13px; margin-bottom:2px;">Mapa Completo de Inglés (9 Subniveles MCER)</div>
+            <div style="font-size:11px; color:var(--muted);">Validamos primero <strong>EN01 (A1.1 Oro)</strong> en campo real y luego liberamos EN02–EN09 bajo el mismo estándar.</div>
+            <div class="roadmap-pill-grid">
+              ${rm.map(r => `
+                <div class="roadmap-cell ${r.code === 'EN01' ? 'is-live' : ''}">
+                  <div style="font-weight:900; color:${r.code === 'EN01' ? 'var(--sem-emerald)' : 'var(--accent)'};">${esc(r.sub)}</div>
+                  <div style="color:var(--text); margin-top:2px;">${esc(r.topic)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      speakCurrentTarget(rate = 1.0) {
+        const m = this.activeModule;
+        const ls = this.lessonState;
+        if (!m || !ls) return;
+        const c = (m.studyCards || [])[ls.cardIndex || 0];
+        if (!c || !c.targetText) return;
+        this.speakText(c.targetText, rate, c.targetLang || m.langCode || 'en-US');
+      },
+
+      openCurrentCardVoiceMirror() {
+        const m = this.activeModule;
+        const ls = this.lessonState;
+        if (!m || !ls) return;
+        const c = (m.studyCards || [])[ls.cardIndex || 0];
+        const phrase = (c && (c.voicePrompt || c.targetText)) || 'Hello! I am learning real English.';
+        const lang = (c && c.targetLang) || m.langCode || 'en-US';
+        this.openVoiceMirrorModal(phrase, lang);
+      },
+
+      speakActiveQuizAudio(rate = 1.0) {
+        const qObj = this.getActiveQuestionObj();
+        if (!qObj || !qObj.audioText) return;
+        this.speakText(qObj.audioText, rate, qObj.audioLang || (this.activeModule && this.activeModule.langCode) || 'en-US');
+      },
+
+      /* --- ESPEJO DE VOZ LOCAL EN RAM (LFPDPPP: CERO SUBIDA A SERVIDOR) --- */
+      cleanupVoiceMirror() {
+        try {
+          if (this._voiceRec && this._voiceRec.state === 'recording') this._voiceRec.stop();
+        } catch (_) {}
+        if (this._voiceStream) {
+          try { this._voiceStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+          this._voiceStream = null;
+        }
+        if (this._voiceBlobUrl) {
+          try { URL.revokeObjectURL(this._voiceBlobUrl); } catch (_) {}
+          this._voiceBlobUrl = null;
+        }
+        this._voiceRec = null;
+        this._voiceChunks = [];
+      },
+
+      openVoiceMirrorModal(phrase, langCode = 'en-US') {
+        this.cleanupVoiceMirror();
+        this._voiceTargetPhrase = String(phrase || 'Hello! Nice to meet you.');
+        this._voiceTargetLang = String(langCode || 'en-US');
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">🎙 Espejo de Voz Local</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="font-size:11px; color:var(--sem-emerald); font-weight:800; margin-bottom:8px;">
+            Privacidad LFPDPPP: tu audio vive solo en RAM temporal y se borra al cerrar esta ventana.
+          </div>
+          <div class="lang-target-box" style="margin-top:0; margin-bottom:10px;">
+            <div style="font-size:10px; font-weight:900; color:var(--accent);">FRASE OBJETIVO (${esc(this._voiceTargetLang)})</div>
+            <div style="font-size:15px; font-weight:900; margin:4px 0 8px;">${esc(this._voiceTargetPhrase)}</div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-primary btn-sm" onclick="app.speakText(app._voiceTargetPhrase, 1.0, app._voiceTargetLang)">▶ Referencia 1.0x</button>
+              <button class="btn btn-ghost btn-sm" onclick="app.speakText(app._voiceTargetPhrase, 0.78, app._voiceTargetLang)">🐢 Lento 0.8x</button>
+            </div>
+          </div>
+          <div style="text-align:center; padding:8px 0;">
+            <button id="vm-rec-btn" class="voice-rec-pulse" onclick="app.toggleVoiceMirrorRec()">🎙</button>
+            <div id="vm-status" style="font-size:12px; font-weight:800; color:var(--muted); margin-top:6px;">Toca el micrófono para grabarte (máx. 12 s)</div>
+          </div>
+          <div id="vm-playback-box" class="hidden" style="margin-top:10px; padding:10px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+            <audio id="vm-audio-el" controls style="width:100%; height:36px;"></audio>
+            <button class="btn btn-primary btn-block btn-sm" style="margin-top:8px;" onclick="app.compareVoiceMirror()">Comparar: Nativo → Mi Voz ✦</button>
+          </div>
+        `);
+      },
+
+      async toggleVoiceMirrorRec() {
+        const btn = document.getElementById('vm-rec-btn');
+        const st = document.getElementById('vm-status');
+        if (this._voiceRec && this._voiceRec.state === 'recording') {
+          this._voiceRec.stop();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          if (st) st.textContent = 'Este navegador no soporta grabación local MediaRecorder.';
+          return;
+        }
+        try {
+          this.cleanupVoiceMirror();
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          this._voiceStream = stream;
+          this._voiceChunks = [];
+          const rec = new MediaRecorder(stream);
+          this._voiceRec = rec;
+          rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) this._voiceChunks.push(ev.data); };
+          rec.onstop = () => {
+            if (btn) btn.classList.remove('recording');
+            try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            this._voiceStream = null;
+            if (!this._voiceChunks.length) return;
+            const blob = new Blob(this._voiceChunks, { type: rec.mimeType || 'audio/webm' });
+            this._voiceBlobUrl = URL.createObjectURL(blob);
+            const aud = document.getElementById('vm-audio-el');
+            const pb = document.getElementById('vm-playback-box');
+            if (aud) aud.src = this._voiceBlobUrl;
+            if (pb) pb.classList.remove('hidden');
+            if (st) st.textContent = 'Grabación lista en RAM ✓ Escúchate y compárate.';
+            this.playTone('success');
+          };
+          rec.start();
+          if (btn) btn.classList.add('recording');
+          if (st) st.textContent = 'Grabando... toca de nuevo para detener.';
+          setTimeout(() => {
+            if (this._voiceRec && this._voiceRec.state === 'recording') this._voiceRec.stop();
+          }, 12000);
+        } catch (_) {
+          if (st) st.textContent = 'Permiso de micrófono denegado o no disponible.';
+        }
+      },
+
+      compareVoiceMirror() {
+        const aud = document.getElementById('vm-audio-el');
+        if (!aud || !this._voiceBlobUrl) return;
+        this.speakText(this._voiceTargetPhrase, 0.95, this._voiceTargetLang);
+        setTimeout(() => {
+          try { aud.currentTime = 0; aud.play(); } catch (_) {}
+        }, 2300);
+      },
+
+      /* --- ESTUDIO DE CANCIONES ORIGINALES SINCRONIZADAS (3 MODOS) --- */
+      async openSongStudio(modCode = 'EN01') {
+        this.playTone('tap');
+        let modData = this.loadedRemoteModules[modCode] || null;
+        if (!modData) {
+          this.showToast('Cargando canción sincronizada...', '♪');
+          modData = await this.fetchCourseModule(modCode);
+        }
+        const song = (modData && modData.song) || {
+          id: 'SONG_EN01',
+          title: 'Morning Step (My First Day)',
+          artist: 'Academia Maroh Rēsen · Original A1.1',
+          bpm: 85,
+          lang: 'en-US',
+          grammarFocus: 'Verbo To Be, Presente Simple, Rutina y Presente Continuo (A1.1)',
+          lines: [
+            { t:0,  en:'Good morning sun, I wake up right at six', es:'Buenos días sol, me despierto justo a las seis', cloze:'wake' },
+            { t:4,  en:"I'm from Yucatán, my focus is fixed", es:'Soy de Yucatán, mi enfoque está firme', cloze:'from' },
+            { t:8,  en:'I drink black coffee, it is hot and strong', es:'Tomo café negro, está caliente y fuerte', cloze:'hot' },
+            { t:12, en:'I am learning English, singing along', es:'Estoy aprendiendo inglés, cantando al ritmo', cloze:'learning' },
+            { t:16, en:'Hi, my name is Maya, nice to meet you here', es:'Hola, mi nombre es Maya, mucho gusto conocerte aquí', cloze:'meet' },
+            { t:20, en:"I'm an adult student, my goal is clear", es:'Soy estudiante adulto, mi meta es clara', cloze:'clear' }
+          ]
+        };
+        const clozeBank = shuffleArray(song.lines.map(l => l.cloze).filter(Boolean));
+        this.songState = {
+          modCode,
+          song,
+          mode: 'decode', // 'decode' | 'shadow' | 'cloze'
+          activeIdx: 0,
+          playing: false,
+          solved: {},
+          clozeBank,
+          rewarded: false
+        };
+        this.subview = 'song_studio';
+        this.pushLayer('song_studio');
+        this.render();
+      },
+
+      closeSongStudio() {
+        this.stopSongPlayback();
+        this.subview = 'branch';
+        this.activeBranch = 'idiomas';
+        this.render();
+      },
+
+      stopSongPlayback() {
+        clearTimeout(this._songTimer);
+        this._songTimer = null;
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        if (this.songState) this.songState.playing = false;
+      },
+
+      toggleSongPlayback() {
+        const ss = this.songState;
+        if (!ss) return;
+        if (ss.playing) {
+          this.stopSongPlayback();
+          this.render();
+          return;
+        }
+        ss.playing = true;
+        this.playSongVerseStep(ss.activeIdx || 0);
+      },
+
+      playSongVerseStep(idx) {
+        const ss = this.songState;
+        if (!ss || !ss.playing) return;
+        const lines = ss.song.lines || [];
+        if (idx >= lines.length) {
+          ss.playing = false;
+          ss.activeIdx = 0;
+          this.playTone('success');
+          this.render();
+          return;
+        }
+        ss.activeIdx = idx;
+        this.render();
+        const ln = lines[idx];
+        this.playTone('tap');
+        const rate = ss.mode === 'shadow' ? 0.92 : 0.85;
+        this.speakText(ln.en, rate, ss.song.lang || 'en-US');
+        const waitMs = Math.max(3200, Math.round((60 / (ss.song.bpm || 85)) * 4 * 1000 * 1.45));
+        this._songTimer = setTimeout(() => {
+          this.playSongVerseStep(idx + 1);
+        }, waitMs);
+      },
+
+      pickSongCloze(word) {
+        const ss = this.songState;
+        if (!ss) return;
+        const lines = ss.song.lines || [];
+        let targetIdx = ss.activeIdx;
+        if (ss.solved[targetIdx]) {
+          const nextOpen = lines.findIndex((_, i) => !ss.solved[i]);
+          if (nextOpen === -1) return;
+          targetIdx = nextOpen;
+        }
+        const ln = lines[targetIdx];
+        if (!ln) return;
+        if (String(word).toLowerCase() === String(ln.cloze).toLowerCase()) {
+          ss.solved[targetIdx] = true;
+          this.playTone('success');
+          this.haptic(14);
+          const nextOpen = lines.findIndex((_, i) => !ss.solved[i]);
+          if (nextOpen !== -1) {
+            ss.activeIdx = nextOpen;
+          } else if (!ss.rewarded) {
+            ss.rewarded = true;
+            this.state.economy.xp += 35;
+            this.state.economy.coins += 20;
+            this.saveState();
+            this.playTone('magic');
+            this.showToast('¡Canción completada! +35 XP · +20 ◈ ♪', '★');
+          }
+          this.render();
+        } else {
+          this.playTone('error');
+          this.showToast(`Pista: escucha el verso ${targetIdx + 1} de nuevo.`, '♪');
+          this.speakText(ln.en, 0.82, ss.song.lang || 'en-US');
+        }
+      },
+
+      renderSongStudio(vp) {
+        const ss = this.songState;
+        if (!ss) { this.subview = 'branch'; return this.render(); }
+        const s = ss.song;
+        const solvedCount = Object.keys(ss.solved).length;
+        const totalLines = (s.lines || []).length;
+
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.closeSongStudio()">← Idiomas</button>
+            <span style="font-weight:900; font-size:14px;">Estudio de Canciones ♪</span>
+            <span class="chip">${s.bpm || 85} BPM</span>
+          </div>
+
+          <div class="welcome-hero" style="background:linear-gradient(135deg,#1e1b4b,#312e81 50%,#0f172a);">
+            <span class="chip" style="background:rgba(236,72,153,0.28); color:#fbcfe8; font-size:10px;">PRODUCCIÓN PROPIA · CERO COPYRIGHT</span>
+            <h2 style="margin:6px 0 3px; font-size:18px; font-weight:900;">${esc(s.title)}</h2>
+            <div style="font-size:11.5px; color:#cbd5e1;">${esc(s.artist)} · Foco: ${esc(s.grammarFocus)}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:11px;">
+              <button class="btn btn-primary btn-sm" onclick="app.toggleSongPlayback()">${ss.playing ? '⏸ Pausar Ritmo' : '▶ Reproducir Sincronizado'}</button>
+              <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="app.openVoiceMirrorModal(app.songState.song.lines[app.songState.activeIdx].en, '${esc(s.lang || 'en-US')}')">🎙 Cantar / Espejo</button>
+            </div>
+          </div>
+
+          <div class="pill-row" style="margin-bottom:10px;">
+            <button class="pill-tab ${ss.mode==='decode'?'active':''}" onclick="app.songState.mode='decode'; app.render();">1. Decodificar</button>
+            <button class="pill-tab ${ss.mode==='shadow'?'active':''}" onclick="app.songState.mode='shadow'; app.render();">2. Shadowing / Karaoke</button>
+            <button class="pill-tab ${ss.mode==='cloze'?'active':''}" onclick="app.songState.mode='cloze'; app.render();">3. Reto Cloze (${solvedCount}/${totalLines})</button>
+          </div>
+
+          ${ss.mode === 'cloze' ? `
+            <div class="card" style="padding:11px; margin-bottom:10px; border-color:var(--accent);">
+              <div style="font-size:11.5px; font-weight:800; margin-bottom:7px;">Toca la palabra que completa el verso activo (#${ss.activeIdx + 1}):</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${ss.clozeBank.map(w => {
+                  const usedIdx = (s.lines || []).findIndex((ln, i) => ss.solved[i] && ln.cloze === w);
+                  return `<button class="btn ${usedIdx !== -1 ? 'btn-ghost' : 'btn-primary'} btn-sm" style="padding:5px 10px; font-size:11.5px; ${usedIdx !== -1 ? 'opacity:0.45;' : ''}" ${usedIdx !== -1 ? 'disabled' : ''} onclick="app.pickSongCloze('${esc(w)}')">${esc(w)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div>
+            ${(s.lines || []).map((ln, idx) => {
+              const isAct = idx === ss.activeIdx;
+              const isSolved = !!ss.solved[idx];
+              let lineHtml = esc(ln.en);
+              if (ss.mode === 'cloze' && ln.cloze) {
+                const reWord = new RegExp(`\\b${ln.cloze.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+                lineHtml = esc(ln.en).replace(reWord, isSolved
+                  ? `<span class="cloze-blank solved">${esc(ln.cloze)} ✓</span>`
+                  : `<span class="cloze-blank">_____</span>`);
+              }
+              return `
+                <div class="song-line-card ${isAct ? 'active-verse' : ''}" onclick="app.songState.activeIdx=${idx}; app.speakText(app.songState.song.lines[${idx}].en, 0.85, '${esc(s.lang || 'en-US')}'); app.render();">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div style="font-size:13.5px; font-weight:800; line-height:1.4;">${lineHtml}</div>
+                    <span style="font-size:11px; color:var(--accent); font-weight:900; flex-shrink:0;">▶</span>
+                  </div>
+                  ${ss.mode === 'decode' ? `<div style="font-size:11.5px; color:var(--muted); margin-top:3px;">${esc(ln.es)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      /* --- DIAGNÓSTICO ADAPTATIVO 2 ETAPAS + ANTI-AZAR + FILTRO ANTI-FALSO B1 --- */
+      async startLangDiagnostic() {
+        this.playTone('tap');
+        let diag = this.remoteDiagEn;
+        if (!diag) {
+          this.showToast('Cargando Diagnóstico Adaptativo...', '⚡');
+          try {
+            const r = await fetch(`./cursos/idiomas/diagnostico_en.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (r && r.ok) {
+              diag = await r.json();
+              this.remoteDiagEn = diag;
+            }
+          } catch (_) {}
+        }
+        if (!diag || !Array.isArray(diag.stage1)) {
+          return this.showToast('No se encontró cursos/idiomas/diagnostico_en.json. Verifica conexión.', '!');
+        }
+        this.diagState = {
+          step: 'audio_check', // 'audio_check' | 'stage1' | 'stage2' | 'writing_b1' | 'result'
+          diag,
+          s1Items: diag.stage1.map(q => shuffleQuestionItem(q)),
+          s2Items: [],
+          branch: 'low',
+          idx: 0,
+          answers: [],
+          audioPlays: 0,
+          writingText: '',
+          result: null
+        };
+        this.subview = 'lang_diag';
+        this.pushLayer('lang_diag');
+        this.render();
+      },
+
+      diagBeginStage1() {
+        if (!this.diagState) return;
+        this.diagState.step = 'stage1';
+        this.diagState.idx = 0;
+        this.diagState.audioPlays = 0;
+        this.playTone('success');
+        this.render();
+      },
+
+      diagPlayAudio(rate = 1.0) {
+        const ds = this.diagState;
+        if (!ds) return;
+        const list = ds.step === 'stage1' ? ds.s1Items : ds.s2Items;
+        const q = list[ds.idx];
+        if (!q || !q.audioText) return;
+        if (ds.audioPlays >= 2) {
+          return this.showToast('Límite diagnóstico: máximo 2 reproducciones por audio.', '!');
+        }
+        ds.audioPlays++;
+        this.speakText(q.audioText, rate, q.audioLang || 'en-US');
+        this.render();
+      },
+
+      diagAnswer(optIdx) {
+        const ds = this.diagState;
+        if (!ds) return;
+        const list = ds.step === 'stage1' ? ds.s1Items : ds.s2Items;
+        const q = list[ds.idx];
+        if (!q) return;
+        const idk = (optIdx === -1);
+        const ok = !idk && (optIdx === q.ans);
+        ds.answers.push({ id: q.id, skill: q.skill, band: q.band, ok, idk, stage: ds.step });
+        this.playTone(idk ? 'tap' : (ok ? 'tap' : 'tap'));
+
+        if (ds.idx + 1 < list.length) {
+          ds.idx++;
+          ds.audioPlays = 0;
+          this.render();
+          return;
+        }
+
+        if (ds.step === 'stage1') {
+          const s1Ok = ds.answers.filter(a => a.stage === 'stage1' && a.ok).length;
+          ds.branch = s1Ok <= 4 ? 'low' : (s1Ok <= 8 ? 'mid' : 'high');
+          const rawS2 = (ds.diag.stage2 && ds.diag.stage2[ds.branch]) || [];
+          ds.s2Items = rawS2.map(item => shuffleQuestionItem(item));
+          ds.step = 'stage2';
+          ds.idx = 0;
+          ds.audioPlays = 0;
+          this.showToast(`Etapa 1 lista (${s1Ok}/12) → Ajustando bloque adaptativo...`, '⚡');
+          this.render();
+          return;
+        }
+
+        // Terminó Etapa 2: evaluar si amerita candado anti-falso B1
+        const s2Ok = ds.answers.filter(a => a.stage === 'stage2' && a.ok).length;
+        const s2Pct = Math.round((s2Ok / Math.max(1, ds.s2Items.length)) * 100);
+        if (ds.branch === 'high' && s2Pct >= 55 && ds.diag.b1WritingCheck) {
+          ds.step = 'writing_b1';
+          this.render();
+        } else {
+          this.finalizeLangDiagnostic(false);
+        }
+      },
+
+      submitDiagB1Writing() {
+        const ds = this.diagState;
+        if (!ds) return;
+        const txt = (document.getElementById('diag-b1-writing')?.value || '').trim();
+        const words = txt.split(/\s+/).filter(Boolean);
+        const signals = (ds.diag.b1WritingCheck && ds.diag.b1WritingCheck.rubricSignals) || [];
+        const low = txt.toLowerCase();
+        const hits = signals.filter(sg => low.includes(sg)).length;
+        const confirmedB1 = words.length >= ((ds.diag.b1WritingCheck && ds.diag.b1WritingCheck.minWords) || 20) && hits >= 3;
+        ds.writingText = txt;
+        this.finalizeLangDiagnostic(confirmedB1);
+      },
+
+      finalizeLangDiagnostic(b1Confirmed) {
+        const ds = this.diagState;
+        if (!ds) return;
+        const ans = ds.answers;
+        const total = Math.max(1, ans.length);
+        const totalOk = ans.filter(a => a.ok).length;
+        const idkCount = ans.filter(a => a.idk).length;
+        const pct = Math.round((totalOk / total) * 100);
+
+        const skillPct = (sk) => {
+          const sub = ans.filter(a => a.skill === sk);
+          return sub.length ? Math.round((sub.filter(a => a.ok).length / sub.length) * 100) : 0;
+        };
+        const skills = { use: skillPct('use'), reading: skillPct('reading'), listening: skillPct('listening') };
+
+        const s2Ans = ans.filter(a => a.stage === 'stage2');
+        const s2Pct = s2Ans.length ? Math.round((s2Ans.filter(a => a.ok).length / s2Ans.length) * 100) : 0;
+        let est = 'A1.1 · Inicial';
+        if (ds.branch === 'low') {
+          est = s2Pct < 35 ? 'Pre-A1 / A1.1 · Inicial' : (s2Pct < 68 ? 'A1.2 · En desarrollo' : 'A1.3 · Consolidación');
+        } else if (ds.branch === 'mid') {
+          est = s2Pct < 45 ? 'A2.1 · Inicial' : (s2Pct < 75 ? 'A2.2 · En desarrollo' : 'A2.3 · Consolidación');
+        } else {
+          if (!b1Confirmed) est = 'A2.3 · Consolidación (Refuerzo de producción antes de B1)';
+          else est = s2Pct < 65 ? 'B1.1 · Inicial' : (s2Pct < 85 ? 'B1.2 · En desarrollo' : 'B1.3 · Consolidación');
+        }
+
+        const record = {
+          ts: Date.now(),
+          estimatedLevel: est,
+          branch: ds.branch,
+          pct,
+          totalOk,
+          total,
+          idkCount,
+          skills,
+          b1Confirmed: !!b1Confirmed
+        };
+        if (!this.state.learning.langDiagHistory) this.state.learning.langDiagHistory = [];
+        this.state.learning.langDiagHistory.unshift(record);
+        if (this.state.learning.langDiagHistory.length > 20) this.state.learning.langDiagHistory.length = 20;
+        this.state.economy.xp += 40;
+        this.saveState();
+        ds.result = record;
+        ds.step = 'result';
+        this.playTone('magic');
+        this.render();
+      },
+
+      renderLangDiagnostic(vp) {
+        const ds = this.diagState;
+        if (!ds) { this.subview = 'branch'; return this.render(); }
+
+        if (ds.step === 'audio_check') {
+          vp.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <button class="btn btn-ghost btn-sm" onclick="app.subview='branch'; app.activeBranch='idiomas'; app.render();">← Cancelar</button>
+              <span style="font-weight:900; font-size:14px;">Paso 0 · Prueba de Audio</span>
+              <span class="chip">DUA</span>
+            </div>
+            <div class="card">
+              <span class="chip" style="margin-bottom:6px;">DIAGNÓSTICO ADAPTATIVO · SIN PRESIÓN</span>
+              <h3 style="margin:4px 0 6px;">${esc(ds.diag.title)}</h3>
+              <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">
+                1) Primero probamos el volumen de tu dispositivo.<br/>
+                2) Consta de <strong>2 etapas (30 preguntas)</strong> adaptadas a tu nivel real.<br/>
+                3) Si no sabes una respuesta, usa <strong>"No la sé"</strong> sin pena: así tu diagnóstico será 100 % exacto y no te colocará en un nivel más difícil por azar.
+              </p>
+              <button class="btn btn-ghost btn-block" style="margin:10px 0;" onclick="app.speakText(app.diagState.diag.audioCheckPhrase, 0.95, 'en-US')">🔊 Probar Audio en Inglés Ahora</button>
+              <button class="btn btn-primary btn-block" onclick="app.diagBeginStage1()">Escucho claro · Comenzar Etapa 1 →</button>
+            </div>
+          `;
+          return;
+        }
+
+        if (ds.step === 'stage1' || ds.step === 'stage2') {
+          const list = ds.step === 'stage1' ? ds.s1Items : ds.s2Items;
+          const q = list[ds.idx];
+          const doneSoFar = ds.answers.length + 1;
+          const totalEst = 30;
+          const skillLbl = q.skill === 'use' ? 'Use of English' : (q.skill === 'reading' ? 'Reading' : 'Listening');
+          vp.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <button class="btn btn-ghost btn-sm" onclick="app.subview='branch'; app.activeBranch='idiomas'; app.render();">← Salir</button>
+              <span class="chip">${ds.step === 'stage1' ? 'Etapa 1 · Filtro' : `Etapa 2 · Rama ${ds.branch.toUpperCase()}`}</span>
+              <span style="font-size:11.5px; font-weight:900; color:var(--accent);">${doneSoFar}/${totalEst}</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:10px;">
+              <div class="progress-fill" style="width:${Math.round((doneSoFar / totalEst) * 100)}%;"></div>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="chip" style="font-size:10px;">${skillLbl}</span>
+                <span style="font-size:10.5px; color:var(--muted); font-weight:700;">Reactivo ${ds.idx + 1}/${list.length}</span>
+              </div>
+              ${q.passage ? `<div class="sem-box sem-cyan" style="margin-top:4px;">${esc(q.passage)}</div>` : ''}
+              ${q.audioText ? `
+                <div class="listen-box">
+                  <div style="font-size:10.5px; font-weight:900; color:#38bdf8; margin-bottom:6px;">🎧 AUDIO DIAGNÓSTICO (Reproducciones usadas: ${ds.audioPlays}/2)</div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn btn-primary btn-sm" ${ds.audioPlays >= 2 ? 'disabled' : ''} onclick="app.diagPlayAudio(1.0)">▶ Escuchar</button>
+                    <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.14); color:#fff;" ${ds.audioPlays >= 2 ? 'disabled' : ''} onclick="app.diagPlayAudio(0.82)">🐢 Lento</button>
+                  </div>
+                </div>
+              ` : ''}
+              <p style="font-size:14px; font-weight:800; line-height:1.45; margin:6px 0 10px;">${esc(q.q)}</p>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${q.opts.map((op, idx) => `
+                  <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35;" onclick="app.diagAnswer(${idx})">
+                    <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(op)}
+                  </button>
+                `).join('')}
+                <button class="btn btn-ghost btn-sm" style="margin-top:4px; border-style:dashed; color:var(--muted);" onclick="app.diagAnswer(-1)">
+                  No la sé / Prefiero no adivinar
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (ds.step === 'writing_b1') {
+          vp.innerHTML = `
+            <div class="card">
+              <span class="chip" style="background:var(--sem-violet-bg); color:var(--sem-violet); margin-bottom:6px;">CANDADO ANTI-FALSO B1 · PRODUCCIÓN ESCRITA</span>
+              <h3 style="margin:4px 0 6px;">Confirmación de Producción B1</h3>
+              <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">${esc(ds.diag.b1WritingCheck.prompt)}</p>
+              <textarea id="diag-b1-writing" class="textarea" rows="5" placeholder="Write 3 original sentences in English here..."></textarea>
+              <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitDiagB1Writing()">Evaluar y Ver Nivel Estimado →</button>
+            </div>
+          `;
+          return;
+        }
+
+        const r = ds.result;
+        const hist = (this.state.learning && this.state.learning.langDiagHistory) || [];
+        const baseline = hist.length >= 2 ? hist[hist.length - 1] : null;
+        const delta = baseline ? (r.pct - baseline.pct) : null;
+
+        vp.innerHTML = `
+          <div class="welcome-hero">
+            <span class="chip" style="background:rgba(16,185,129,0.28); color:#6ee7b7;">NIVEL ESTIMADO DE INGRESO</span>
+            <h2 style="margin:6px 0 4px; font-size:22px; font-weight:900;">${esc(r.estimatedLevel)}</h2>
+            <div style="font-size:12.5px; color:#cbd5e1;">Aciertos globales: <strong>${r.totalOk}/${r.total} (${r.pct}%)</strong> · "No la sé" honestos: ${r.idkCount}</div>
+            ${delta !== null ? `<div style="margin-top:8px; font-size:13px; font-weight:900; color:${delta >= 0 ? '#34d399' : '#fbbf24'};">Protocolo Comprobable (vs Línea Base): ${delta >= 0 ? '+' : ''}${delta} puntos porcentuales</div>` : ''}
+          </div>
+          <div class="card">
+            <div style="font-weight:900; font-size:13.5px; margin-bottom:8px;">Desglose por Habilidad (Sin promedios engañosos)</div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+              <div style="padding:10px 6px; border-radius:12px; background:var(--surface-2);"><div style="font-weight:900; font-size:17px; color:var(--accent);">${r.skills.use}%</div><div style="font-size:10.5px; color:var(--muted);">Use of English</div></div>
+              <div style="padding:10px 6px; border-radius:12px; background:var(--surface-2);"><div style="font-weight:900; font-size:17px; color:var(--sem-cyan);">${r.skills.reading}%</div><div style="font-size:10.5px; color:var(--muted);">Reading</div></div>
+              <div style="padding:10px 6px; border-radius:12px; background:var(--surface-2);"><div style="font-weight:900; font-size:17px; color:var(--sem-emerald);">${r.skills.listening}%</div><div style="font-size:10.5px; color:var(--muted);">Listening</div></div>
+            </div>
+            <div class="sem-box sem-cyan" style="margin-top:10px; margin-bottom:10px;">
+              <strong>Nota transparente:</strong> este resultado estima tu punto de partida en Academia Maroh Rēsen; no sustituye certificación oficial externa.
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;" onclick="app.openCourseWelcome('idiomas', 'EN01')">Entrar a EN01 (A1.1 Oro) →</button>
+              <button class="btn btn-ghost" onclick="app.subview='branch'; app.activeBranch='idiomas'; app.render();">Volver a Idiomas</button>
+            </div>
+          </div>
+        `;
+      },
+
       openMasterConsole() {
         if (!this.masterUnlocked) return;
         this.masterLastAct = Date.now();
@@ -11369,6 +12217,28 @@
           }
         } catch (e) {
           add('Módulos JSON (M09 / M22)', 'err', e.message || String(e), Math.round(performance.now() - t0));
+        }
+
+        // 3b. Políglota Global (cursos/idiomas/)
+        t0 = performance.now();
+        try {
+          const [rc, rd, re1] = await Promise.all([
+            fetch('./cursos/idiomas/catalogo_idiomas.json', { cache: 'no-store' }),
+            fetch('./cursos/idiomas/diagnostico_en.json', { cache: 'no-store' }),
+            fetch('./cursos/idiomas/en/EN01.json', { cache: 'no-store' })
+          ]);
+          const ms = Math.round(performance.now() - t0);
+          if (rc.ok && rd.ok && re1.ok) {
+            const [dCat, dDiag, dEn1] = await Promise.all([rc.json(), rd.json(), re1.json()]);
+            this.remoteLangCatalog = dCat;
+            this.remoteDiagEn = dDiag;
+            const okEn1 = dEn1.variants && Object.keys(dEn1.variants).length === 4 && dEn1.song;
+            add('Políglota cursos/idiomas/', okEn1 ? 'ok' : 'warn', `4 Academias · Diag(${(dDiag.stage1||[]).length}+54 ítems) · EN01(${okEn1 ? '4 Formas+Canción ✓' : 'Parcial'})`, ms);
+          } else {
+            add('Políglota cursos/idiomas/', 'err', `HTTP cat=${rc.status}, diag=${rd.status}, EN01=${re1.status}`, ms);
+          }
+        } catch (e) {
+          add('Políglota cursos/idiomas/', 'err', e.message || String(e), Math.round(performance.now() - t0));
         }
 
         // 4. Service Worker & Cache API
@@ -11518,7 +12388,7 @@
           const kb = (JSON.stringify(this.state).length / 1024).toFixed(1);
           push(`Build=${APP_BUILD} | Online=${this.isOnline} | FPS=${this.mcLiveFps} | State=${kb}KB | UID=${this.state.user.uid}`);
         } else if (cmd === 'audit') {
-          push('Ejecutando auditoría completa de 7 pruebas...');
+          push('Ejecutando auditoría completa de 8 pruebas...');
           await this.runMasterFullAudit();
           this.mcAuditResults.forEach(r => push(`[${r.status.toUpperCase()}] ${r.name}: ${r.detail}`));
         } else if (cmd === 'errors') {
@@ -11604,7 +12474,7 @@
           ${this.mcTab === 'diag' ? `
             <div class="mc-shell">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (7 Pruebas)</strong>
+                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (8 Pruebas)</strong>
                 <button class="btn btn-primary btn-sm" onclick="app.runMasterFullAudit()">${this.mcAuditRunning ? 'Probando...' : 'Auditar ▶'}</button>
               </div>
               ${this.mcAuditResults.length ? this.mcAuditResults.map(r => `
@@ -11981,6 +12851,7 @@
           this._pulseGameRaf = null;
         }
         this._pulseGame = null;
+        this.cleanupVoiceMirror();
         const root = document.getElementById('modal-root');
         if (root) {
           root.classList.add('hidden');
