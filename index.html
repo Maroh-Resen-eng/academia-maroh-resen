@@ -1277,6 +1277,55 @@
       border: 1.5px solid rgba(56,189,248,0.45); touch-action: none;
     }
 
+
+    /* =========================================================================
+       PARCHE R8.8.5: CONSOLA MASTER REAL (TELEMETRÍA · LOGS · AUDITORÍA · TERMINAL)
+    ========================================================================= */
+    .mc-shell {
+      background: #060b16; color: #e2e8f0; border: 1.5px solid rgba(56,189,248,0.42);
+      border-radius: 20px; padding: 13px; margin-bottom: 12px;
+      box-shadow: 0 14px 36px rgba(2,6,23,0.45);
+    }
+    .mc-kpi-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
+    }
+    .mc-kpi {
+      background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.22);
+      border-radius: 13px; padding: 9px 10px;
+    }
+    .mc-kpi-lbl { font-size: 9.5px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .mc-kpi-val { font-size: 14px; font-weight: 900; color: #38bdf8; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .mc-term {
+      background: #020617; border: 1px solid rgba(56,189,248,0.28); border-radius: 14px;
+      padding: 10px; max-height: 290px; overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.48;
+      user-select: text;
+    }
+    .mc-log-row { padding: 4px 0; border-bottom: 1px dashed rgba(148,163,184,0.16); word-break: break-word; }
+    .mc-log-row:last-child { border-bottom: none; }
+    .mc-lvl-error { color: #f87171; font-weight: 800; }
+    .mc-lvl-warn  { color: #fbbf24; font-weight: 800; }
+    .mc-lvl-ok    { color: #34d399; font-weight: 800; }
+    .mc-lvl-info  { color: #38bdf8; font-weight: 800; }
+    .mc-audit-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,0.18); font-size: 11.5px;
+    }
+    .mc-audit-row:last-child { border-bottom: none; }
+    .mc-badge {
+      flex-shrink: 0; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .mc-b-ok   { background: rgba(16,185,129,0.22); color: #34d399; }
+    .mc-b-warn { background: rgba(245,158,11,0.22); color: #fbbf24; }
+    .mc-b-err  { background: rgba(239,68,68,0.22); color: #f87171; }
+    .mc-pre {
+      background: #020617; color: #bae6fd; border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 12px; padding: 10px; max-height: 270px; overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px;
+      white-space: pre-wrap; word-break: break-word; user-select: text; margin: 8px 0 0;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2163,6 +2212,34 @@
           const ref = this.fsMod.doc(this.db, 'support_tickets', ticket.id);
           await this.fsMod.setDoc(ref, ticket);
         } catch (_) {}
+      },
+      async fetchAdminCollection(colName, maxRows = 30) {
+        if (!this.ready || !this.user) return { ok: false, error: 'Firebase no autenticado', items: [] };
+        try {
+          const { collection, query, limit, getDocs } = this.fsMod;
+          const snap = await getDocs(query(collection(this.db, colName), limit(maxRows)));
+          const items = [];
+          snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+          items.sort((a, b) => Number(b.ts || b.updatedAt || b.createdAt || 0) - Number(a.ts || a.updatedAt || a.createdAt || 0));
+          return { ok: true, error: '', items };
+        } catch (err) {
+          return { ok: false, error: (err && (err.code || err.message)) || 'permission-denied', items: [] };
+        }
+      },
+      async adminGrantUserEconomy(targetUid, deltaCoins, deltaXp) {
+        if (!this.ready || !this.user || !targetUid) return { ok: false, error: 'Sin sesión Firebase' };
+        try {
+          const { doc, getDoc, setDoc } = this.fsMod;
+          const ref = doc(this.db, 'users', targetUid);
+          const snap = await getDoc(ref);
+          const cur = snap.exists() ? snap.data() : {};
+          const nextCoins = Math.max(0, Number(cur.coins || 0) + Number(deltaCoins || 0));
+          const nextXp = Math.max(0, Number(cur.xp || 0) + Number(deltaXp || 0));
+          await setDoc(ref, { coins: nextCoins, xp: nextXp, updatedAt: Date.now() }, { merge: true });
+          return { ok: true, coins: nextCoins, xp: nextXp };
+        } catch (err) {
+          return { ok: false, error: (err && (err.code || err.message)) || 'permission-denied' };
+        }
       }
     };
 
@@ -2170,8 +2247,41 @@
   </script>
 
   <script>
-    const APP_BUILD = 'MR26.1204.R8.8.4-TWA';
-    const APP_VERSION = '5.2.8.4';
+    /* INTERCEPTOR EN VIVO DE FALLOS Y TELEMETRÍA DEL SISTEMA (CONSOLA MASTER) */
+    window.__RESEN_LOGS__ = window.__RESEN_LOGS__ || [];
+    window.__resenPushLog = function(level, tag, msg) {
+      try {
+        const d = new Date();
+        const ts = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+        window.__RESEN_LOGS__.unshift({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 6), ts, level: String(level || 'info'), tag: String(tag || 'SYS'), msg: String(msg || '').slice(0, 420) });
+        if (window.__RESEN_LOGS__.length > 150) window.__RESEN_LOGS__.length = 150;
+      } catch (_) {}
+    };
+    window.addEventListener('error', (ev) => {
+      const loc = ev.filename ? `${String(ev.filename).split('/').pop()}:${ev.lineno || 0}` : 'runtime';
+      window.__resenPushLog('error', 'JS_ERROR', `${ev.message || 'Error desconocido'} (${loc})`);
+    });
+    window.addEventListener('unhandledrejection', (ev) => {
+      const r = ev.reason;
+      const txt = r && (r.message || r.code) ? (r.code ? `${r.code}: ${r.message || ''}` : r.message) : String(r || 'Promise rechazada');
+      window.__resenPushLog('error', 'PROMISE', txt);
+    });
+    (function() {
+      const origErr = console.error;
+      const origWarn = console.warn;
+      console.error = function() {
+        try { window.__resenPushLog('error', 'CONSOLE', Array.from(arguments).map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')); } catch (_) {}
+        return origErr.apply(console, arguments);
+      };
+      console.warn = function() {
+        try { window.__resenPushLog('warn', 'CONSOLE', Array.from(arguments).map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')); } catch (_) {}
+        return origWarn.apply(console, arguments);
+      };
+    })();
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.5 iniciado · Monitor de sistema activo');
+
+    const APP_BUILD = 'MR26.1204.R8.8.5-TWA';
+    const APP_VERSION = '5.2.8.5';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -4058,6 +4168,17 @@
       sessionStartTs: Date.now(),
       _aboutOrbRaf: null,
       _pulseGameRaf: null,
+      mcTab: 'diag',
+      mcLogFilter: 'all',
+      mcStateKey: 'learning',
+      mcAuditResults: [],
+      mcAuditRunning: false,
+      mcCacheSummary: [],
+      mcCloudReports: null,
+      mcCloudTickets: null,
+      mcTermLines: ['[LösenOS Master Shell v5.2.8.5] Escribe "help" o toca un comando rápido.'],
+      mcLiveFps: 0,
+      _mcFpsRaf: null,
       regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Preparatoria SEP'] },
 
       getDefaultState() {
@@ -4589,6 +4710,10 @@
               this.subview = this.lessonState && this.lessonState.isSpacedReview ? null : (this.offlineCoursesOnlyMode ? null : 'course_welcome');
             } else if (this.subview === 'course_welcome') {
               this.subview = this.offlineCoursesOnlyMode ? null : 'branch';
+            } else if (this.subview === 'master_console') {
+              this.closeMasterConsole();
+              history.pushState({ layer: 'guard' }, '');
+              return;
             } else if (this.subview === 'teacher_studio') {
               this.subview = null;
             } else if (this.subview === 'chat_room') {
@@ -5302,6 +5427,7 @@
         if (this.subview === 'branch') return this.renderBranchModules(vp);
         if (this.subview === 'course_welcome') return this.renderCourseWelcome(vp);
         if (this.subview === 'teacher_studio') return this.renderTeacherStudio(vp);
+        if (this.subview === 'master_console') return this.renderMasterConsole(vp);
         if (this.subview === 'lesson') return this.renderLessonPlayer(vp);
         if (this.subview === 'shop') return this.renderShopView(vp);
         if (this.subview === 'settings') return this.renderSettingsView(vp);
@@ -10454,7 +10580,7 @@
         }
 
         const now = Date.now();
-        if (this.masterUnlocked && now - this.masterLastAct > 180000) {
+        if (this.masterUnlocked && now - this.masterLastAct > 900000) {
           this.masterUnlocked = false;
         }
         const sub = this.aboutSubTab || 'hub';
@@ -10528,10 +10654,11 @@
                 <input type="password" class="input" placeholder="AIza..." value="${esc(s.geminiKey || '')}" onchange="app.state.settings.geminiKey=this.value.trim(); app.saveState(); app.showToast('Clave Gemini guardada localmente.');" />
               </div>
               ${this.masterUnlocked ? `
-                <div class="card" style="background:rgba(16,185,129,0.1); border-color:var(--ok); margin-top:8px;">
-                  <div style="font-weight:900; font-size:12px; color:var(--ok); margin-bottom:6px;">CONSOLA MASTER PRIVADA ACTIVA</div>
+                <div class="card" style="background:rgba(16,185,129,0.12); border-color:var(--ok); margin-top:8px;">
+                  <div style="font-weight:900; font-size:12px; color:var(--ok); margin-bottom:4px;">CONSOLA MASTER PRIVADA ACTIVA</div>
+                  <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Diagnóstico en vivo, interceptor de errores, auditoría de cursos, reportes Firestore e inspector de estado.</div>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button class="btn btn-primary btn-sm" onclick="app.state.economy.coins+=500; app.saveState(); app.showToast('+500 monedas acreditadas'); app.render();">+500 ◈</button>
+                    <button class="btn btn-primary btn-sm" onclick="app.openMasterConsole()">Abrir Consola Master ⌘</button>
                     <button class="btn btn-ghost btn-sm" onclick="app.masterUnlocked=false; app.render();">Bloquear Consola</button>
                   </div>
                 </div>
@@ -11097,8 +11224,8 @@
                 this.masterUnlocked = true;
                 this.masterLastAct = Date.now();
                 this.playTone('magic');
-                this.showToast('Acceso privado concedido ✓', '✦');
-                this.render();
+                this.showToast('Consola Master desbloqueada ✓', '⌘');
+                this.openMasterConsole();
               } else {
                 this.playTone('error');
                 this.showToast('Clave incorrecta.', '!');
@@ -11106,6 +11233,516 @@
             });
           });
         }
+      },
+
+
+      /* =========================================================================
+         CONSOLA MASTER PRIVADA REAL (DIAGNÓSTICO · LOGS · NUBE · ESTADO · TERMINAL)
+      ========================================================================= */
+      openMasterConsole() {
+        if (!this.masterUnlocked) return;
+        this.masterLastAct = Date.now();
+        this.subview = 'master_console';
+        this.pushLayer('master_console');
+        this.mcInspectCaches();
+        if (!this.mcAuditResults || !this.mcAuditResults.length) {
+          this.runMasterFullAudit();
+        }
+        this.render();
+        this.startMasterFpsMeter();
+      },
+
+      closeMasterConsole() {
+        if (this._mcFpsRaf) {
+          cancelAnimationFrame(this._mcFpsRaf);
+          this._mcFpsRaf = null;
+        }
+        this.subview = 'settings';
+        this.settingsCat = 'prolabs';
+        this.aboutSubTab = 'software';
+        this.render();
+      },
+
+      startMasterFpsMeter() {
+        if (this._mcFpsRaf) cancelAnimationFrame(this._mcFpsRaf);
+        let frames = 0, last = performance.now();
+        const tick = (now) => {
+          if (this.subview !== 'master_console') { this._mcFpsRaf = null; return; }
+          frames++;
+          if (now - last >= 600) {
+            this.mcLiveFps = Math.round((frames * 1000) / (now - last));
+            const el = document.getElementById('mc-live-fps');
+            if (el) el.textContent = `${this.mcLiveFps} FPS`;
+            frames = 0;
+            last = now;
+          }
+          this._mcFpsRaf = requestAnimationFrame(tick);
+        };
+        this._mcFpsRaf = requestAnimationFrame(tick);
+      },
+
+      async mcInspectCaches() {
+        const list = [];
+        if ('caches' in window) {
+          try {
+            const keys = await caches.keys();
+            for (const k of keys) {
+              const c = await caches.open(k);
+              const reqs = await c.keys();
+              list.push({ name: k, count: reqs.length, urls: reqs.map(r => r.url.replace(location.origin, '')) });
+            }
+          } catch (e) {
+            window.__resenPushLog('error', 'CACHE', e.message || String(e));
+          }
+        }
+        this.mcCacheSummary = list;
+        if (this.subview === 'master_console') this.render();
+      },
+
+      async mcDeleteSingleCache(name) {
+        if (!('caches' in window)) return;
+        await caches.delete(name).catch(() => {});
+        window.__resenPushLog('warn', 'CACHE', `Caché eliminada manualmente: ${name}`);
+        this.showToast(`Caché ${name} eliminada.`);
+        await this.mcInspectCaches();
+      },
+
+      async runMasterFullAudit() {
+        this.masterLastAct = Date.now();
+        this.mcAuditRunning = true;
+        this.mcAuditResults = [];
+        if (this.subview === 'master_console') this.render();
+        const res = [];
+        const add = (name, status, detail, ms = null) => {
+          res.push({ name, status, detail, ms });
+        };
+
+        // 1. Ping & JSON ./version.json
+        let t0 = performance.now();
+        try {
+          const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+          const ms = Math.round(performance.now() - t0);
+          if (r.ok) {
+            const d = await r.json();
+            const match = d.buildNumber === APP_BUILD;
+            add('Servidor version.json', match ? 'ok' : 'warn', `Remoto: ${d.buildNumber} | Local: ${APP_BUILD}`, ms);
+          } else {
+            add('Servidor version.json', 'err', `HTTP ${r.status}`, ms);
+          }
+        } catch (e) {
+          add('Servidor version.json', 'err', `Sin conexión o error: ${e.message || e}`, Math.round(performance.now() - t0));
+        }
+
+        // 2. Catálogo Modular ./cursos/catalogo.json
+        t0 = performance.now();
+        try {
+          const r = await fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' });
+          const ms = Math.round(performance.now() - t0);
+          if (r.ok) {
+            const cat = await r.json();
+            this.remoteCatalog = cat;
+            const n = (cat.modules || []).length;
+            const g = (cat.modules || []).filter(x => x.gold).length;
+            add('Catálogo cursos/catalogo.json', n === 22 ? 'ok' : 'warn', `${n} módulos indexados · ${g} Estándar Oro`, ms);
+          } else {
+            add('Catálogo cursos/catalogo.json', 'err', `HTTP ${r.status} (revisa ruta cursos/catalogo.json)`, ms);
+          }
+        } catch (e) {
+          add('Catálogo cursos/catalogo.json', 'err', e.message || String(e), Math.round(performance.now() - t0));
+        }
+
+        // 3. Muestra real de módulos modulares M09 y M22
+        t0 = performance.now();
+        try {
+          const [r9, r22] = await Promise.all([
+            fetch('./cursos/prepa/M09.json', { cache: 'no-store' }),
+            fetch('./cursos/prepa/M22.json', { cache: 'no-store' })
+          ]);
+          const ms = Math.round(performance.now() - t0);
+          if (r9.ok && r22.ok) {
+            const [m9, m22] = await Promise.all([r9.json(), r22.json()]);
+            const ok9 = m9.variants && Object.keys(m9.variants).length === 4;
+            const ok22 = m22.variants && Object.keys(m22.variants).length === 4;
+            add('Módulos JSON (M09 / M22)', (ok9 && ok22) ? 'ok' : 'warn', `M09(${ok9 ? '4 Formas ✓' : 'Incompleto'}) · M22(${ok22 ? '4 Formas ✓' : 'Incompleto'})`, ms);
+          } else {
+            add('Módulos JSON (M09 / M22)', 'err', `HTTP M09=${r9.status}, M22=${r22.status}`, ms);
+          }
+        } catch (e) {
+          add('Módulos JSON (M09 / M22)', 'err', e.message || String(e), Math.round(performance.now() - t0));
+        }
+
+        // 4. Service Worker & Cache API
+        await this.mcInspectCaches();
+        if ('serviceWorker' in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.getRegistration();
+            const active = reg && reg.active ? reg.active.state : 'ninguno';
+            const waiting = reg && reg.waiting ? 'pendiente OTA' : 'al día';
+            const totalC = this.mcCacheSummary.reduce((a, b) => a + b.count, 0);
+            add('Service Worker y Cachés', reg && reg.active ? 'ok' : 'warn', `SW=${active} (${waiting}) · ${this.mcCacheSummary.length} caché(s), ${totalC} archivos`);
+          } catch (e) {
+            add('Service Worker y Cachés', 'err', e.message || String(e));
+          }
+        } else {
+          add('Service Worker y Cachés', 'warn', 'No soportado en este navegador');
+        }
+
+        // 5. Firebase Auth & Firestore
+        const fb = window.FirebaseBridge;
+        if (fb && fb.ready && fb.user) {
+          t0 = performance.now();
+          const probe = await fb.loadPrivateCloudState(fb.user.uid);
+          const ms = Math.round(performance.now() - t0);
+          add('Firebase Auth + Firestore', probe ? 'ok' : 'warn', `UID: ${fb.user.uid.slice(0, 10)}... · Nube privada: ${probe && probe.progress ? 'Sincronizada ✓' : 'Sin doc previo'}`, ms);
+        } else {
+          add('Firebase Auth + Firestore', 'warn', fb && fb.ready ? 'SDK listo pero sesión local (sin login nube)' : 'SDK offline');
+        }
+
+        // 6. Integridad RAM, localStorage y errores capturados
+        const lsKb = (JSON.stringify(this.state || {}).length / 1024).toFixed(1);
+        const errCount = (window.__RESEN_LOGS__ || []).filter(x => x.level === 'error').length;
+        const mCount = Object.keys(this).filter(k => typeof this[k] === 'function').length;
+        add('Núcleo RAM & Errores', errCount === 0 ? 'ok' : 'err', `${mCount} métodos activos · Bóveda ${lsKb} KB · ${errCount} error(es) en sesión`);
+
+        // 7. APIs del dispositivo (Notif, TTS, Audio)
+        const nPerm = ('Notification' in window) ? Notification.permission : 'no-api';
+        const ttsOk = ('speechSynthesis' in window);
+        add('APIs Dispositivo', ttsOk ? 'ok' : 'warn', `Notificaciones=${nPerm} · TTS=${ttsOk ? 'OK' : 'NO'} · Red=${navigator.onLine ? 'Online' : 'Offline'}`);
+
+        this.mcAuditResults = res;
+        this.mcAuditRunning = false;
+        window.__resenPushLog('info', 'AUDIT', `Auditoría completada: ${res.filter(x => x.status === 'ok').length}/${res.length} OK`);
+        if (this.subview === 'master_console') this.render();
+      },
+
+      async mcPullCloudAdmin() {
+        this.masterLastAct = Date.now();
+        if (!window.FirebaseBridge || !window.FirebaseBridge.ready) {
+          this.showToast('Firebase no está conectado en este momento.', '!');
+          return;
+        }
+        this.showToast('Consultando colecciones en Firestore...', '↻');
+        const [reps, tks] = await Promise.all([
+          window.FirebaseBridge.fetchAdminCollection('reports', 30),
+          window.FirebaseBridge.fetchAdminCollection('support_tickets', 30),
+          window.FirebaseBridge.fetchDirectory()
+        ]);
+        this.mcCloudReports = reps;
+        this.mcCloudTickets = tks;
+        window.__resenPushLog(reps.ok ? 'ok' : 'warn', 'CLOUD', `reports: ${reps.ok ? reps.items.length : reps.error} | tickets: ${tks.ok ? tks.items.length : tks.error}`);
+        if (this.subview === 'master_console') this.render();
+      },
+
+      async mcGrantEconomy() {
+        this.masterLastAct = Date.now();
+        const targetUid = document.getElementById('mc-eco-uid')?.value || this.state.user.uid;
+        const dCoins = Number(document.getElementById('mc-eco-coins')?.value || 0);
+        const dXp = Number(document.getElementById('mc-eco-xp')?.value || 0);
+        if (!dCoins && !dXp) return this.showToast('Indica monedas o XP a acreditar.');
+        if (targetUid === this.state.user.uid) {
+          this.state.economy.coins = Math.max(0, (this.state.economy.coins || 0) + dCoins);
+          this.state.economy.xp = Math.max(0, (this.state.economy.xp || 0) + dXp);
+          this.saveState();
+          window.__resenPushLog('ok', 'ECO', `Acreditado a tu cuenta: +${dCoins} ◈, +${dXp} XP`);
+          this.playTone('success');
+          this.showToast(`Aplicado a tu cuenta: +${dCoins} ◈ · +${dXp} XP ✓`);
+          this.render();
+          return;
+        }
+        if (!window.FirebaseBridge || !window.FirebaseBridge.adminGrantUserEconomy) {
+          return this.showToast('Firebase no está disponible para editar otra cuenta.', '!');
+        }
+        const r = await window.FirebaseBridge.adminGrantUserEconomy(targetUid, dCoins, dXp);
+        if (r.ok) {
+          window.__resenPushLog('ok', 'ECO', `Acreditado en Firestore a ${targetUid}: coins=${r.coins}, xp=${r.xp}`);
+          this.playTone('success');
+          this.showToast(`Acreditado en nube ✓ (Total: ${r.coins} ◈ / ${r.xp} XP)`);
+          await window.FirebaseBridge.fetchDirectory();
+          this.render();
+        } else {
+          window.__resenPushLog('warn', 'ECO', `Firestore rechazó editar ${targetUid}: ${r.error}`);
+          this.playTone('error');
+          this.showToast(`Reglas de Firestore bloquearon escritura en otra cuenta (${r.error}).`, '!');
+        }
+      },
+
+      mcExportDiagnosticJson() {
+        const report = {
+          generatedAt: new Date().toISOString(),
+          build: APP_BUILD,
+          version: APP_VERSION,
+          userAgent: navigator.userAgent,
+          online: this.isOnline,
+          audit: this.mcAuditResults,
+          caches: this.mcCacheSummary,
+          logs: window.__RESEN_LOGS__ || [],
+          stats: {
+            stateKB: Number((JSON.stringify(this.state || {}).length / 1024).toFixed(2)),
+            methodsCount: Object.keys(this).filter(k => typeof this[k] === 'function').length,
+            downloadedCourses: Object.keys((this.state.learning && this.state.learning.downloadedCourses) || {}),
+            completedModules: Object.keys((this.state.learning && this.state.learning.completedModules) || {}).length
+          }
+        };
+        const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Diagnostico_LosenOS_${APP_VERSION}_${Date.now()}.json`;
+        a.click();
+        this.showToast('Reporte técnico .json exportado ✓');
+      },
+
+      mcCopyText(txt, okMsg = 'Copiado al portapapeles ✓') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(String(txt || '')).then(() => this.showToast(okMsg)).catch(() => this.showToast('No se pudo copiar.'));
+        } else {
+          this.showToast('Portapapeles no disponible.');
+        }
+      },
+
+      async mcRunTerminalCmd(rawCmd = '') {
+        this.masterLastAct = Date.now();
+        const inp = document.getElementById('mc-term-inp');
+        const cmd = String(rawCmd || (inp ? inp.value : '') || '').trim().toLowerCase();
+        if (inp && !rawCmd) inp.value = '';
+        if (!cmd) return;
+        const push = (line) => {
+          this.mcTermLines.push(line);
+          if (this.mcTermLines.length > 80) this.mcTermLines.shift();
+        };
+        push(`> ${cmd}`);
+        if (cmd === 'help') {
+          push('Comandos: help | status | audit | errors | caches | sw | users | reports | test_offline | force_ota | clear');
+        } else if (cmd === 'clear') {
+          this.mcTermLines = ['[Terminal limpia]'];
+        } else if (cmd === 'status') {
+          const kb = (JSON.stringify(this.state).length / 1024).toFixed(1);
+          push(`Build=${APP_BUILD} | Online=${this.isOnline} | FPS=${this.mcLiveFps} | State=${kb}KB | UID=${this.state.user.uid}`);
+        } else if (cmd === 'audit') {
+          push('Ejecutando auditoría completa de 7 pruebas...');
+          await this.runMasterFullAudit();
+          this.mcAuditResults.forEach(r => push(`[${r.status.toUpperCase()}] ${r.name}: ${r.detail}`));
+        } else if (cmd === 'errors') {
+          const errs = (window.__RESEN_LOGS__ || []).filter(x => x.level === 'error' || x.level === 'warn');
+          if (!errs.length) push('0 errores o avisos registrados en esta sesión ✓');
+          else errs.slice(0, 10).forEach(e => push(`[${e.ts} ${e.level.toUpperCase()}] ${e.tag}: ${e.msg}`));
+        } else if (cmd === 'caches') {
+          await this.mcInspectCaches();
+          if (!this.mcCacheSummary.length) push('Sin cachés abiertas.');
+          else this.mcCacheSummary.forEach(c => push(`• ${c.name} (${c.count} archivos)`));
+        } else if (cmd === 'sw') {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            push(reg ? `SW scope=${reg.scope} active=${reg.active ? reg.active.state : 'no'} waiting=${reg.waiting ? 'SÍ' : 'no'}` : 'Sin Service Worker registrado.');
+          } else push('Sin soporte SW.');
+        } else if (cmd === 'users') {
+          const uCount = Object.keys(this.getAllUsersMap()).length;
+          push(`Usuarios visibles en directorio: ${uCount} (Nube cargada: ${Object.keys(this.cloudUsers || {}).length})`);
+        } else if (cmd === 'reports') {
+          await this.mcPullCloudAdmin();
+          const rc = this.mcCloudReports ? (this.mcCloudReports.ok ? this.mcCloudReports.items.length : this.mcCloudReports.error) : 'N/A';
+          const tc = this.mcCloudTickets ? (this.mcCloudTickets.ok ? this.mcCloudTickets.items.length : this.mcCloudTickets.error) : 'N/A';
+          push(`Firestore -> reports: ${rc} | support_tickets: ${tc}`);
+        } else if (cmd === 'test_offline') {
+          push('Simulando caída de red (Robotito Kōra)...');
+          this.setOnlineState(false);
+        } else if (cmd === 'force_ota') {
+          push('Forzando búsqueda de actualización SW...');
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) await reg.update().catch(() => {});
+          }
+          await this.runLiveUpdateScan();
+          push(`Resultado: ${this.aboutScanMsg}`);
+        } else {
+          push(`Comando no reconocido: "${cmd}". Escribe "help".`);
+        }
+        if (this.subview === 'master_console') this.render();
+      },
+
+      renderMasterConsole(vp) {
+        this.masterLastAct = Date.now();
+        const logs = window.__RESEN_LOGS__ || [];
+        const errCnt = logs.filter(x => x.level === 'error').length;
+        const warnCnt = logs.filter(x => x.level === 'warn').length;
+        const lsKb = (JSON.stringify(this.state || {}).length / 1024).toFixed(1);
+        const dlCnt = Object.keys((this.state.learning && this.state.learning.downloadedCourses) || {}).length;
+        const usersMap = this.getAllUsersMap();
+        const usersList = Object.values(usersMap);
+        const filtLogs = this.mcLogFilter === 'all' ? logs : logs.filter(l => l.level === this.mcLogFilter);
+
+        const stateBranch = this.mcStateKey === 'remoteCatalog' ? (this.remoteCatalog || { info: 'Catálogo aún no cargado' }) : (this.state[this.mcStateKey] || {});
+        const stateJsonStr = JSON.stringify(stateBranch, null, 2);
+
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.closeMasterConsole()">← Software</button>
+            <span style="font-weight:900; font-size:14px; color:var(--accent);">Consola Master · Arquitecto</span>
+            <button class="btn btn-danger btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.masterUnlocked=false; app.closeMasterConsole(); app.showToast('Consola Master bloqueada.');">Bloquear</button>
+          </div>
+
+          <div class="mc-shell">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:10.5px; font-weight:900; color:#34d399; font-family:monospace;">● KERNEL 6.0 · ${APP_BUILD}</span>
+              <span id="mc-live-fps" style="font-size:11px; font-weight:900; color:#38bdf8; font-family:monospace;">${this.mcLiveFps || this.state.settings.hz} FPS</span>
+            </div>
+            <div class="mc-kpi-grid">
+              <div class="mc-kpi"><div class="mc-kpi-lbl">Fallos / Avisos</div><div class="mc-kpi-val" style="color:${errCnt ? '#f87171' : '#34d399'};">${errCnt} err · ${warnCnt} warn</div></div>
+              <div class="mc-kpi"><div class="mc-kpi-lbl">Bóveda Local / Offline</div><div class="mc-kpi-val">${lsKb} KB · ${dlCnt}/22</div></div>
+              <div class="mc-kpi"><div class="mc-kpi-lbl">Nube Firebase</div><div class="mc-kpi-val" style="color:${window.FirebaseBridge && window.FirebaseBridge.user ? '#34d399' : '#fbbf24'};">${window.FirebaseBridge && window.FirebaseBridge.user ? 'ACTIVA ✓' : 'LOCAL'}</div></div>
+              <div class="mc-kpi"><div class="mc-kpi-lbl">Cachés / Usuarios</div><div class="mc-kpi-val">${this.mcCacheSummary.length} cachés · ${usersList.length} usr</div></div>
+            </div>
+
+            <div class="pill-row" style="margin-bottom:4px;">
+              <button class="pill-tab ${this.mcTab==='diag'?'active':''}" onclick="app.mcTab='diag'; app.render();">Diagnóstico</button>
+              <button class="pill-tab ${this.mcTab==='logs'?'active':''}" onclick="app.mcTab='logs'; app.render();">Fallos (${errCnt})</button>
+              <button class="pill-tab ${this.mcTab==='cloud'?'active':''}" onclick="app.mcTab='cloud'; app.render();">Nube y Usuarios</button>
+              <button class="pill-tab ${this.mcTab==='state'?'active':''}" onclick="app.mcTab='state'; app.render();">Estado y Cachés</button>
+              <button class="pill-tab ${this.mcTab==='term'?'active':''}" onclick="app.mcTab='term'; app.render();">Terminal</button>
+            </div>
+          </div>
+
+          ${this.mcTab === 'diag' ? `
+            <div class="mc-shell">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (7 Pruebas)</strong>
+                <button class="btn btn-primary btn-sm" onclick="app.runMasterFullAudit()">${this.mcAuditRunning ? 'Probando...' : 'Auditar ▶'}</button>
+              </div>
+              ${this.mcAuditResults.length ? this.mcAuditResults.map(r => `
+                <div class="mc-audit-row">
+                  <div style="min-width:0;">
+                    <div style="font-weight:800; color:#f8fafc;">${esc(r.name)} ${r.ms !== null ? `<span style="color:#94a3b8; font-weight:600;">(${r.ms} ms)</span>` : ''}</div>
+                    <div style="color:#94a3b8; font-size:11px; margin-top:2px;">${esc(r.detail)}</div>
+                  </div>
+                  <span class="mc-badge ${r.status==='ok'?'mc-b-ok':(r.status==='warn'?'mc-b-warn':'mc-b-err')}">${r.status==='ok'?'OK ✓':(r.status==='warn'?'WARN':'ERR ✕')}</span>
+                </div>
+              `).join('') : '<div style="font-size:12px; color:#94a3b8; padding:10px 0;">Toca Auditar ▶ para verificar servidor, 22 módulos, SW, Firebase y cachés.</div>'}
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.mcExportDiagnosticJson()">⬇ Exportar Reporte .json</button>
+                <button class="btn btn-ghost btn-sm" style="background:#1e293b; color:#e2e8f0; border-color:#334155;" onclick="app.mcCopyText(JSON.stringify(app.mcAuditResults, null, 2), 'Auditoría copiada ✓')">Copiar</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${this.mcTab === 'logs' ? `
+            <div class="mc-shell">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                <div style="display:flex; gap:4px;">
+                  <button class="btn btn-sm ${this.mcLogFilter==='all'?'btn-primary':'btn-ghost'}" style="padding:4px 8px; font-size:10.5px;" onclick="app.mcLogFilter='all'; app.render();">Todos (${logs.length})</button>
+                  <button class="btn btn-sm ${this.mcLogFilter==='error'?'btn-danger':'btn-ghost'}" style="padding:4px 8px; font-size:10.5px;" onclick="app.mcLogFilter='error'; app.render();">Errores (${errCnt})</button>
+                  <button class="btn btn-sm ${this.mcLogFilter==='warn'?'btn-primary':'btn-ghost'}" style="padding:4px 8px; font-size:10.5px;" onclick="app.mcLogFilter='warn'; app.render();">Avisos (${warnCnt})</button>
+                </div>
+                <button class="btn btn-ghost btn-sm" style="padding:4px 8px; font-size:10.5px; background:#1e293b; color:#e2e8f0;" onclick="window.__RESEN_LOGS__=[]; app.render();">Limpiar</button>
+              </div>
+              <div class="mc-term">
+                ${filtLogs.length ? filtLogs.map(l => `
+                  <div class="mc-log-row">
+                    <span style="color:#64748b;">[${esc(l.ts)}]</span>
+                    <span class="mc-lvl-${esc(l.level)}">[${esc(l.level.toUpperCase())}]</span>
+                    <span style="color:#cbd5e1; font-weight:700;">${esc(l.tag)}:</span>
+                    <span>${esc(l.msg)}</span>
+                  </div>
+                `).join('') : '<div style="color:#64748b;">Sin eventos en este filtro. El interceptor sigue escuchando JS, Promises y console.error en tiempo real.</div>'}
+              </div>
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <button class="btn btn-ghost btn-sm" style="flex:1; background:#1e293b; color:#e2e8f0; border-color:#334155;" onclick="window.__resenPushLog('warn','TEST','Prueba manual de captura de log OK'); app.render();">Probar Captura</button>
+                <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.mcCopyText((window.__RESEN_LOGS__||[]).map(x=>x.ts+' ['+x.level+'] '+x.tag+': '+x.msg).join('\\n'), 'Logs copiados ✓')">Copiar Logs</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${this.mcTab === 'cloud' ? `
+            <div class="mc-shell">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <strong style="font-size:13px;">Reportes y Tickets en Firestore</strong>
+                <button class="btn btn-primary btn-sm" onclick="app.mcPullCloudAdmin()">Jalar Nube ↻</button>
+              </div>
+              ${this.mcCloudReports ? `
+                <div style="font-size:11.5px; margin-bottom:8px;">
+                  <div style="font-weight:800; color:#38bdf8; margin-bottom:4px;">Colección reports (${this.mcCloudReports.ok ? this.mcCloudReports.items.length : 'Bloqueado'})</div>
+                  ${this.mcCloudReports.ok
+                    ? (this.mcCloudReports.items.length
+                      ? this.mcCloudReports.items.slice(0, 10).map(it => `<div class="mc-log-row"><strong>${esc(it.modCode || it.postId || it.id)}</strong>: ${esc(it.text || 'Reporte de moderación')} <span style="color:#64748b;">(${fmtRelTime(it.ts)})</span></div>`).join('')
+                      : '<div style="color:#94a3b8;">0 reportes registrados en Firestore.</div>')
+                    : `<div style="color:#fbbf24;">Firestore devolvió: <code>${esc(this.mcCloudReports.error)}</code>. (Si dice permission-denied, habilita lectura para tu UID en Firebase Rules).</div>`}
+                </div>
+                <div style="font-size:11.5px;">
+                  <div style="font-weight:800; color:#34d399; margin-bottom:4px;">Colección support_tickets (${this.mcCloudTickets && this.mcCloudTickets.ok ? this.mcCloudTickets.items.length : 'Bloqueado'})</div>
+                  ${this.mcCloudTickets && this.mcCloudTickets.ok
+                    ? (this.mcCloudTickets.items.length
+                      ? this.mcCloudTickets.items.slice(0, 10).map(it => `<div class="mc-log-row"><strong>${esc(it.subject || it.id)}</strong>: ${esc(it.text || it.message || '')}</div>`).join('')
+                      : '<div style="color:#94a3b8;">0 tickets abiertos.</div>')
+                    : `<div style="color:#fbbf24;">Firestore devolvió: <code>${esc((this.mcCloudTickets && this.mcCloudTickets.error) || 'error')}</code>.</div>`}
+                </div>
+              ` : '<div style="font-size:12px; color:#94a3b8;">Toca <strong>Jalar Nube ↻</strong> para leer reportes de errores, reportes de @Red y tickets desde Firestore.</div>'}
+            </div>
+
+            <div class="mc-shell">
+              <strong style="font-size:13px; display:block; margin-bottom:8px;">Gestión de Usuarios y Economía (${usersList.length})</strong>
+              <label style="font-size:11px; color:#94a3b8;">Cuenta destino:</label>
+              <select id="mc-eco-uid" class="select" style="margin:4px 0 8px; background:#0f172a; color:#f8fafc; border-color:#334155;">
+                ${usersList.map(u => `<option value="${esc(u.uid)}" ${u.uid===this.state.user.uid?'selected':''}>${esc(u.name)} (${esc(u.alias)}) · ${u.xp || 0} XP${u.uid===this.state.user.uid?' [TÚ]':''}</option>`).join('')}
+              </select>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div>
+                  <label style="font-size:11px; color:#94a3b8;">Monedas (◈)</label>
+                  <input id="mc-eco-coins" type="number" class="input" value="500" style="margin-top:3px; background:#0f172a; color:#f8fafc; border-color:#334155;" />
+                </div>
+                <div>
+                  <label style="font-size:11px; color:#94a3b8;">XP</label>
+                  <input id="mc-eco-xp" type="number" class="input" value="0" style="margin-top:3px; background:#0f172a; color:#f8fafc; border-color:#334155;" />
+                </div>
+              </div>
+              <button class="btn btn-primary btn-block btn-sm" onclick="app.mcGrantEconomy()">Aplicar Ajuste de Economía ✦</button>
+            </div>
+          ` : ''}
+
+          ${this.mcTab === 'state' ? `
+            <div class="mc-shell">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <strong style="font-size:13px;">Inspector de Estado (RAM)</strong>
+                <button class="btn btn-ghost btn-sm" style="padding:4px 9px; font-size:10.5px; background:#1e293b; color:#e2e8f0;" onclick="app.mcCopyText(document.getElementById('mc-state-pre')?.textContent || '', 'JSON copiado ✓')">Copiar JSON</button>
+              </div>
+              <select class="select" style="background:#0f172a; color:#f8fafc; border-color:#334155; font-size:12px; padding:8px;" onchange="app.mcStateKey=this.value; app.render();">
+                ${['learning', 'user', 'economy', 'kora', 'settings', 'social', 'metrics', 'remoteCatalog'].map(k => `<option value="${k}" ${this.mcStateKey===k?'selected':''}>app.state.${k}</option>`).join('')}
+              </select>
+              <pre id="mc-state-pre" class="mc-pre">${esc(stateJsonStr.slice(0, 6500))}${stateJsonStr.length > 6500 ? '\n... (truncado, usa Exportar Reporte para copia completa)' : ''}</pre>
+            </div>
+
+            <div class="mc-shell">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="font-size:13px;">Inspector de Cachés (SW / Offline)</strong>
+                <button class="btn btn-ghost btn-sm" style="padding:4px 9px; font-size:10.5px; background:#1e293b; color:#e2e8f0;" onclick="app.mcInspectCaches()">Refrescar ↻</button>
+              </div>
+              ${this.mcCacheSummary.length ? this.mcCacheSummary.map(c => `
+                <div class="mc-audit-row">
+                  <div style="min-width:0;">
+                    <div style="font-weight:800; color:#38bdf8; font-family:monospace; font-size:11px;">${esc(c.name)}</div>
+                    <div style="color:#94a3b8; font-size:10.5px;">${c.count} recurso(s): ${esc(c.urls.slice(0, 4).join(', '))}${c.urls.length > 4 ? '...' : ''}</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" style="padding:4px 8px; font-size:10px;" onclick="app.mcDeleteSingleCache('${esc(c.name)}')">Purgar</button>
+                </div>
+              `).join('') : '<div style="font-size:12px; color:#94a3b8;">No hay cachés abiertas actualmente.</div>'}
+            </div>
+          ` : ''}
+
+          ${this.mcTab === 'term' ? `
+            <div class="mc-shell">
+              <strong style="font-size:13px; display:block; margin-bottom:6px;">Terminal de Diagnóstico (Segura · Sin eval)</strong>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
+                ${['status', 'audit', 'errors', 'caches', 'sw', 'reports', 'force_ota', 'test_offline', 'clear'].map(c => `
+                  <button class="btn btn-ghost btn-sm" style="padding:4px 8px; font-size:10.5px; font-family:monospace; background:#0f172a; color:#38bdf8; border-color:#334155;" onclick="app.mcRunTerminalCmd('${c}')">${c}</button>
+                `).join('')}
+              </div>
+              <div class="mc-term" style="margin-bottom:8px;">
+                ${this.mcTermLines.map(ln => `<div class="mc-log-row" style="color:${ln.startsWith('>') ? '#38bdf8' : (ln.includes('[ERR') ? '#f87171' : '#e2e8f0')};">${esc(ln)}</div>`).join('')}
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input id="mc-term-inp" class="input" style="background:#0f172a; color:#f8fafc; border-color:#334155; font-family:monospace; font-size:12px;" placeholder="Escribe comando (ej. help, audit, sw)..." onkeydown="if(event.key==='Enter') app.mcRunTerminalCmd()" />
+                <button class="btn btn-primary btn-sm" onclick="app.mcRunTerminalCmd()">Ejecutar</button>
+              </div>
+            </div>
+          ` : ''}
+        `;
       },
 
       tapLosenOrbit() {
