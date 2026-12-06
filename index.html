@@ -1384,6 +1384,162 @@
       border-color: var(--sem-emerald); background: var(--sem-emerald-bg);
     }
 
+
+    /* =========================================================================
+       PARCHE R8.8.7: MENÚ CUADRICULADO + INMERSIÓN TOTAL NIVEL DUOLINGO+
+    ========================================================================= */
+    .branch-grid-2 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .branch-tile {
+      position: relative; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 11px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 0 rgba(15,23,42,0.08), var(--shadow);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.14s ease;
+    }
+    .branch-tile:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(15,23,42,0.08); }
+    .branch-tile.is-ready {
+      border-color: var(--border-strong);
+      background: linear-gradient(155deg, var(--surface), rgba(37,99,235,0.07));
+    }
+    .branch-tile.is-locked {
+      opacity: 0.72; filter: saturate(0.55); border-style: dashed;
+      box-shadow: none;
+    }
+    .branch-tile-stage {
+      height: 66px; border-radius: 13px; margin-bottom: 8px; position: relative;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+      background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(30,41,59,0.88));
+      border: 1px solid rgba(56,189,248,0.25); overflow: hidden;
+    }
+    .branch-tile.is-locked .branch-tile-stage {
+      background: linear-gradient(145deg, rgba(30,41,59,0.72), rgba(51,65,85,0.68));
+    }
+    .beta-lock-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 900;
+      background: rgba(245,158,11,0.18); color: var(--sem-amber); border: 1px solid rgba(245,158,11,0.4);
+    }
+    .ready-live-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 900;
+      background: rgba(16,185,129,0.2); color: var(--sem-emerald); border: 1px solid rgba(16,185,129,0.45);
+    }
+
+    /* ESCENA ILUSTRADA ANIMADA 120 HZ + KŌRA CO-HOST */
+    .imm-scene-stage {
+      width: 100%; height: 112px; border-radius: 16px; margin-bottom: 10px;
+      background: radial-gradient(circle at 25% 25%, #1e3a8a 0%, #0f172a 65%, #020617 100%);
+      border: 1.5px solid rgba(56,189,248,0.38); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .imm-scene-tag {
+      position: absolute; top: 8px; left: 10px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(15,23,42,0.82); color: #7dd3fc; font-size: 9.5px; font-weight: 900;
+      border: 1px solid rgba(56,189,248,0.35);
+    }
+    .imm-combo-pill {
+      position: absolute; top: 8px; right: 10px; padding: 2px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
+      font-size: 10px; font-weight: 900; animation: pulseGlow 1.6s ease-in-out infinite;
+    }
+    .kora-cohost-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+    }
+    .kora-bubble {
+      flex: 1; position: relative; padding: 9px 12px; border-radius: 14px;
+      background: var(--surface-2); border: 1.5px solid var(--border-strong);
+      font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--text);
+    }
+    .kora-bubble.ok { border-color: var(--sem-emerald); background: var(--sem-emerald-bg); }
+    .kora-bubble.err { border-color: var(--sem-coral); background: var(--sem-coral-bg); }
+
+    /* BOTONES 3D TÁCTILES (ESTILO DUOLINGO PRO) */
+    .opt-3d {
+      width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 12px 13px; border-radius: 15px; cursor: pointer;
+      background: var(--surface-solid); color: var(--text);
+      border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border);
+      font-size: 13.5px; font-weight: 800; line-height: 1.35;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .opt-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+    .opt-3d.picked {
+      border-color: var(--accent); background: var(--accent-soft);
+      box-shadow: 0 4px 0 rgba(37,99,235,0.42);
+    }
+    .opt-3d.is-ok {
+      border-color: var(--sem-emerald); background: var(--sem-emerald-bg);
+      box-shadow: 0 4px 0 rgba(16,185,129,0.42);
+    }
+    .opt-3d.is-bad {
+      border-color: var(--sem-coral); background: var(--sem-coral-bg);
+      box-shadow: 0 4px 0 rgba(239,68,68,0.42);
+    }
+    .opt-3d-key {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 11px; font-weight: 900;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
+    }
+    .opt-3d.picked .opt-3d-key { background: var(--accent); color: #fff; border-color: transparent; }
+
+    /* GLOSARIO INTERACTIVO AL TOQUE */
+    .tap-word {
+      display: inline-block; padding: 1px 4px; margin: 1px 1px; border-radius: 7px;
+      border-bottom: 1.8px dotted var(--accent); cursor: pointer;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .tap-word:active, .tap-word.active-gloss {
+      background: var(--accent); color: #fff; transform: scale(1.04);
+    }
+    .gloss-tip-bar {
+      margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(15,23,42,0.92); color: #f8fafc; font-size: 11.5px;
+      border: 1px solid rgba(56,189,248,0.45);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      animation: viewFadeUp 0.18s ease both;
+    }
+
+    /* CONSTRUCTOR DE ORACIONES POR CÁPSULAS */
+    .capsule-tray {
+      min-height: 54px; padding: 8px; border-radius: 14px; margin: 8px 0 10px;
+      background: var(--surface-2); border: 2px dashed var(--border-strong);
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .capsule-bank {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px;
+    }
+    .word-cap {
+      padding: 8px 12px; border-radius: 12px; cursor: pointer;
+      background: var(--surface-solid); color: var(--text);
+      border: 2px solid var(--border); box-shadow: 0 3px 0 var(--border);
+      font-size: 13px; font-weight: 800; transition: transform 0.1s ease;
+    }
+    .word-cap:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+    .word-cap.in-tray {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+      box-shadow: 0 3px 0 rgba(37,99,235,0.35);
+    }
+    .word-cap.ghost-used { opacity: 0.25; pointer-events: none; box-shadow: none; }
+
+    /* BARRA INFERIOR ANCLADA DE COMPROBAR / CONTINUAR */
+    .imm-action-dock {
+      position: sticky; bottom: 0; left: 0; right: 0; margin-top: 12px;
+      padding: 10px 12px; border-radius: 18px;
+      background: var(--surface-solid); border: 1.5px solid var(--border-strong);
+      box-shadow: 0 -6px 24px rgba(15,23,42,0.14); z-index: 15;
+    }
+    .btn-3d-main {
+      width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
+      font-size: 14px; font-weight: 900; letter-spacing: 0.02em; cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff;
+      box-shadow: 0 4px 0 #1d4ed8; transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d-main:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #1d4ed8; }
+    .btn-3d-main:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-3d-ok { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 0 #047857; }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2336,10 +2492,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.6 iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.7 iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1205.R8.8.6-TWA';
-    const APP_VERSION = '5.2.8.6';
+    const APP_BUILD = 'MR26.1205.R8.8.7-TWA';
+    const APP_VERSION = '5.2.8.7';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2842,13 +2998,13 @@
     };
 
     const BRANCHES_META = [
-      { id:'prepa', name:'Prepa Pro · 22 Módulos', desc:'Los 22 módulos oficiales SEP/SEGEY con Puntos Críticos y Puente 2026.', badge:'22 MÓDULOS' },
-      { id:'mente', name:'Mente Maestra · Neurociencia', desc:'Dopamina, regulación autonómica, TCC y hábitos con evidencia científica.', badge:'NEURO + TCC' },
-      { id:'codigo', name:'Código, Apps & Poder IA', desc:'HTML5, CSS, JS, Offline-First PWA, Firebase e integración IA.', badge:'DEV STUDIO' },
-      { id:'gaming', name:'Gaming Studio · Crea tu Mundo', desc:'Game loops 120 Hz, físicas 2D, colisiones AABB y Web Audio.', badge:'GAME DEV' },
-      { id:'ventas', name:'Ventas & Marca Magnética', desc:'Psicología de decisión, merchandising visual y cierre consultivo.', badge:'COMERCIAL' },
-      { id:'social', name:'Social Media & Tráfico Pro', desc:'Retención en 2 segundos, embudos orgánicos y SEO local.', badge:'CRECIMIENTO' },
-      { id:'idiomas', name:'Políglota Global · 4 Idiomas', desc:'Academias separadas: Inglés (A1–B1), Coreano, Chino Mandarín y Francés.', badge:'4 IDIOMAS' }
+      { id:'prepa', ready:true, name:'Prepa Pro · 22 Módulos', desc:'22 módulos completos (4 Formas A–D), Firewall Científico y Offline.', badge:'COMPLETO ★' },
+      { id:'idiomas', ready:true, name:'Políglota Global · Inglés', desc:'Inglés A1.1 Oro completo, Diagnóstico, Canción y Espejo de Voz.', badge:'COMPLETO ★' },
+      { id:'mente', ready:false, name:'Mente Maestra · Neurociencia', desc:'Dopamina, regulación autonómica, TCC y hábitos.', badge:'BETA INCOMPLETA' },
+      { id:'codigo', ready:false, name:'Código, Apps & Poder IA', desc:'HTML5, CSS, JS, PWA Offline-First y Firebase.', badge:'BETA INCOMPLETA' },
+      { id:'gaming', ready:false, name:'Gaming Studio · Crea tu Mundo', desc:'Game loops 120 Hz, físicas 2D y colisiones.', badge:'BETA INCOMPLETA' },
+      { id:'ventas', ready:false, name:'Ventas & Marca Magnética', desc:'Psicología de decisión y cierre consultivo.', badge:'BETA INCOMPLETA' },
+      { id:'social', ready:false, name:'Social Media & Tráfico Pro', desc:'Retención en 2 s, embudos y SEO local.', badge:'BETA INCOMPLETA' }
     ];
 
     const EXPLORER_LIBRARY = [
@@ -4270,7 +4426,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS Master Shell v5.2.8.6] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS Master Shell v5.2.8.7] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -4283,6 +4439,7 @@
       _voiceChunks: [],
       _voiceBlobUrl: null,
       _voiceStream: null,
+      activeGlossTip: null,
       regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Preparatoria SEP'] },
 
       getDefaultState() {
@@ -4431,6 +4588,9 @@
           const packMap = { glass: 'cristal', gaming: 'hud', windows: 'reticula', symbian: 'organico' };
           if (packMap[this.state.settings.iconPack]) {
             this.state.settings.iconPack = packMap[this.state.settings.iconPack];
+          }
+          if (this.state.learning && this.state.learning.lastVisited && this.state.learning.lastVisited.modCode === 'I01') {
+            this.state.learning.lastVisited = { branchId: 'idiomas', modCode: 'EN01' };
           }
           // Purga automática de cuentas/posts/notificaciones falsas heredadas de versiones demo
           const isFake = (uid) => FAKE_DEMO_UIDS.includes(uid);
@@ -5655,28 +5815,35 @@
             </select>
           </div>
 
-          ${BRANCHES_META.map(b => {
-            const mods = this.getBranchModules(b.id);
-            const doneCount = mods.filter(m => ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(l => this.state.learning.completedModules[`${m.code}_${l}`])).length;
-            return `
-              <div class="card" style="cursor:pointer;" onclick="app.openBranch('${b.id}')">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <div class="ico-wrap">${this.getIcon(b.id)}</div>
-                  <div style="flex:1; min-width:0;">
-                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
-                      <span style="font-weight:800; font-size:14px;">${esc(b.name)}</span>
+          <div class="branch-grid-2">
+            ${BRANCHES_META.map(b => {
+              const mods = this.getBranchModules(b.id);
+              const doneCount = mods.filter(m => ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(l => this.state.learning.completedModules[`${m.code}_${l}`])).length;
+              const isOpen = !!b.ready || !!this.masterUnlocked;
+              return `
+                <div class="branch-tile ${b.ready ? 'is-ready' : 'is-locked'}" onclick="app.openBranch('${b.id}')">
+                  <div>
+                    <div class="branch-tile-stage">
+                      <div class="ico-wrap" style="width:36px; height:36px; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.22);">${this.getIcon(b.id)}</div>
+                      <div style="transform:scale(0.88); transform-origin:right center;">${this.renderHeroScene(b.id)}</div>
                     </div>
-                    <div style="font-size:11.5px; color:var(--muted); line-height:1.35;">${esc(b.desc)}</div>
-                    <div style="margin-top:6px; display:flex; align-items:center; gap:8px;">
-                      <span class="chip" style="font-size:10px;">${b.badge}</span>
-                      <span style="font-size:11px; font-weight:700; color:var(--ok);">${doneCount}/${mods.length} dominados</span>
+                    <div style="margin-bottom:4px;">
+                      ${b.ready
+                        ? `<span class="ready-live-badge">✓ ${esc(b.badge)}</span>`
+                        : `<span class="beta-lock-badge">🔒 Beta incompleta · Próximamente</span>`}
                     </div>
+                    <div style="font-weight:900; font-size:13px; line-height:1.25;">${esc(b.name)}</div>
+                    <div style="font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:3px;">${esc(b.desc)}</div>
                   </div>
-                  ${this.renderHeroScene(b.id)}
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:6px; border-top:1px solid var(--border); font-size:10.5px; font-weight:800;">
+                    ${b.ready
+                      ? `<span style="color:var(--ok);">${doneCount}/${mods.length} dom.</span><span style="color:var(--accent);">Entrar →</span>`
+                      : `<span style="color:var(--muted);">${isOpen ? 'Vista Master ⌘' : 'Próximamente'}</span><span style="color:var(--muted);">🔒</span>`}
+                  </div>
                 </div>
-              </div>
-            `;
-          }).join('')}
+              `;
+            }).join('')}
+          </div>
         `;
       },
 
@@ -5713,6 +5880,13 @@
       },
 
       openBranch(branchId) {
+        const meta = BRANCHES_META.find(b => b.id === branchId);
+        if (meta && !meta.ready && !this.masterUnlocked) {
+          this.playTone('error');
+          this.haptic(18);
+          this.showToast(`${meta.name}: Beta incompleta · Próximamente. Por ahora explora Prepa Pro e Inglés A1.1.`, '🔒');
+          return;
+        }
         this.playTone('tap');
         this.activeBranch = branchId;
         this.subview = 'branch';
@@ -5803,7 +5977,7 @@
       prevStudyCard() {
         if (!this.lessonState) return;
         if (this.lessonState.cardIndex > 0) {
-          this.lessonState.cardIndex--;
+          this.lessonState.cardIndex--; this.activeGlossTip = null;
           this.playTone('tap');
           this.saveLessonSnapshot();
           this.render();
@@ -5815,7 +5989,7 @@
         const cards = (this.activeModule && this.activeModule.studyCards) || [];
         if (!ls) return;
         if (ls.cardIndex + 1 < cards.length) {
-          ls.cardIndex++;
+          ls.cardIndex++; this.activeGlossTip = null;
           this.playTone('tap');
           this.saveLessonSnapshot();
           this.render();
@@ -6588,7 +6762,7 @@
           ${this.activeBranch === 'idiomas' ? this.renderPolyglotAcademyHeader() : ''}
 
           <div class="course-grid-2">
-            ${(this.activeBranch === 'idiomas' ? mods.filter(m => m.lang === (this.activeLangTab || 'en')) : mods).map((m) => {
+            ${(this.activeBranch === 'idiomas' ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || this.masterUnlocked)) : mods).map((m) => {
               const catMeta = this.remoteCatalog && Array.isArray(this.remoteCatalog.modules) ? this.remoteCatalog.modules.find(x => x.code === m.code) : null;
               const isGold = !!GOLD_BANKS[m.code] || !!(catMeta && catMeta.gold);
               const isDl = !!dlMap[m.code];
@@ -6757,7 +6931,7 @@
           if (shuf.every((x, i) => x.origIdx === i) && shuf.length > 1) {
             const t = shuf[0]; shuf[0] = shuf[1]; shuf[1] = t;
           }
-          return { items: shuf };
+          return { items: shuf, bank: shuf, picked: [] };
         }
         if (qObj.type === 'bug') return { picked: null };
         if (qObj.type === 'input') return { val: '' };
@@ -6832,7 +7006,12 @@
           if (Object.keys(st.assigns).length < qObj.items.length) return this.showToast('Clasifica todos los elementos antes de validar.');
           ok = qObj.items.every((it, i) => st.assigns[i] === it.group);
         } else if (qObj.type === 'order') {
-          ok = st.items.every((it, i) => it.origIdx === i);
+          if (st.bank && st.picked) {
+            if (st.picked.length < st.bank.length) return this.showToast('Coloca todas las cápsulas en orden antes de comprobar.');
+            ok = st.picked.every((bIdx, pos) => st.bank[bIdx].origIdx === pos);
+          } else {
+            ok = st.items.every((it, i) => it.origIdx === i);
+          }
         } else if (qObj.type === 'bug') {
           if (st.picked === null) return this.showToast('Selecciona la línea que contiene el error.');
           ok = st.picked === qObj.bugIdx;
@@ -6857,6 +7036,7 @@
           if (isPractice) ls.practiceCorrect = (ls.practiceCorrect || 0) + 1;
           else ls.correctCount++;
           ls.streakErrors = 0;
+          ls.comboCount = (ls.comboCount || 0) + 1;
           this.playTone('success');
           this.haptic(14);
           if (ls.isSpacedReview) {
@@ -6866,6 +7046,15 @@
         } else {
           if (!isPractice) ls.errorCount = (ls.errorCount || 0) + 1;
           ls.streakErrors++;
+          ls.comboCount = 0;
+          // Repetición inteligente en vivo (3 turnos después en Práctica Guiada, máx 1 re-inyección)
+          if (isPractice && qObj && !qObj._requeued && this.activeModule && Array.isArray(this.activeModule.practiceQuiz) && this.activeModule.practiceQuiz.length < 25) {
+            const copyQ = JSON.parse(JSON.stringify(qObj));
+            copyQ._requeued = true;
+            copyQ.ref = (copyQ.ref || 'Práctica') + ' · Refuerzo';
+            const insertAt = Math.min(this.activeModule.practiceQuiz.length, (ls.practiceIndex || 0) + 3);
+            this.activeModule.practiceQuiz.splice(insertAt, 0, copyQ);
+          }
           if (qObj.topic && !ls.weakTopics.includes(qObj.topic)) ls.weakTopics.push(qObj.topic);
           this.playTone('error');
           this.haptic([25, 35, 25]);
@@ -7149,9 +7338,18 @@
                   <h3 style="margin:0 0 8px; font-size:16px; font-weight:900; color:var(--accent); line-height:1.3;">${esc(card.title)}</h3>
                   <div style="font-size:13.2px; line-height:1.58; color:var(--text);">${esc(card.body)}</div>
                   ${card.targetText ? `
+                    ${this.renderImmersionSceneSvg(card.targetText + ' ' + card.title, card.block)}
                     <div class="lang-target-box">
-                      <div style="font-size:10px; font-weight:900; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em;">Frase Real (${esc(card.targetLang || m.langCode || 'en-US')})</div>
-                      <div style="font-size:14px; font-weight:900; margin-top:3px; line-height:1.35;">${esc(card.targetText)}</div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <span style="font-size:10px; font-weight:900; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em;">Frase Real · Toca cada palabra (${esc(card.targetLang || m.langCode || 'en-US')})</span>
+                      </div>
+                      <div style="font-size:15px; font-weight:900; margin-top:5px; line-height:1.6;">${this.renderInteractiveTargetText(card.targetText, card.targetLang || m.langCode || 'en-US')}</div>
+                      ${this.activeGlossTip ? `
+                        <div class="gloss-tip-bar">
+                          <span><strong style="color:#38bdf8;">${esc(this.activeGlossTip.word)}</strong> → ${esc(this.activeGlossTip.meaning)}</span>
+                          <button type="button" style="border:none; background:transparent; color:#94a3b8; font-weight:900; cursor:pointer;" onclick="app.activeGlossTip=null; app.render();">✕</button>
+                        </div>
+                      ` : ''}
                       ${card.phonetic ? `<div class="lang-phonetic">${esc(card.phonetic)}</div>` : ''}
                       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
                         <button class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:11px;" onclick="app.speakCurrentTarget(1.0)">▶ Nativo 1.0x</button>
@@ -7237,16 +7435,17 @@
           let qWidgetHtml = '';
           if (!qObj || !qObj.type || qObj.type === 'mcq') {
             qWidgetHtml = `
-              <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+              <div style="display:flex; flex-direction:column; gap:9px; margin-top:10px;">
                 ${(qObj ? qObj.opts : []).map((opt, idx) => {
-                  let styleExtra = '';
+                  let clsExtra = '';
                   if (ls.showFeedback) {
-                    if (idx === qObj.ans) styleExtra = 'border-color:var(--sem-emerald); background:var(--sem-emerald-bg);';
-                    else if (idx === ls.selectedOpt) styleExtra = 'border-color:var(--sem-coral); background:var(--sem-coral-bg);';
+                    if (idx === qObj.ans) clsExtra = 'is-ok';
+                    else if (idx === ls.selectedOpt) clsExtra = 'is-bad';
                   }
                   return `
-                    <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35; ${styleExtra}" ${ls.showFeedback ? 'disabled' : ''} onclick="app.submitQuizAnswer(${idx})">
-                      <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(opt)}
+                    <button class="opt-3d ${clsExtra}" ${ls.showFeedback ? 'disabled' : ''} onclick="app.submitQuizAnswer(${idx})">
+                      <span class="opt-3d-key">${String.fromCharCode(65 + idx)}</span>
+                      <span style="flex:1;">${esc(opt)}</span>
                     </button>
                   `;
                 }).join('')}
@@ -7287,20 +7486,22 @@
               ${!ls.showFeedback ? `<button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitInteractiveAnswer()">Validar Clasificación</button>` : ''}
             `;
           } else if (qObj.type === 'order') {
+            const bank = st.bank || st.items || [];
+            const picked = st.picked || [];
             qWidgetHtml = `
-              <div style="font-size:11.5px; color:var(--muted); margin:4px 0 8px;">Usa ↑ / ↓ para dejar la secuencia en el orden exacto:</div>
-              ${st.items.map((it, pos) => `
-                <div class="order-item">
-                  <span><strong>${pos + 1}.</strong> ${esc(it.text)}</span>
-                  ${!ls.showFeedback ? `
-                    <div style="display:flex; gap:4px; flex-shrink:0;">
-                      <button class="btn btn-ghost btn-sm" style="padding:4px 8px;" onclick="app.interOrderMove(${pos}, -1)">↑</button>
-                      <button class="btn btn-ghost btn-sm" style="padding:4px 8px;" onclick="app.interOrderMove(${pos}, 1)">↓</button>
-                    </div>
-                  ` : ''}
-                </div>
-              `).join('')}
-              ${!ls.showFeedback ? `<button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.submitInteractiveAnswer()">Validar Secuencia</button>` : ''}
+              <div style="font-size:11.5px; color:var(--muted); margin:4px 0 6px;">Toca las cápsulas en orden para construir la respuesta (toca una colocada para devolverla):</div>
+              <div class="capsule-tray">
+                ${picked.length ? picked.map((bIdx, pos) => `
+                  <button type="button" class="word-cap in-tray" ${ls.showFeedback ? 'disabled' : ''} onclick="app.interOrderRemoveCap(${pos})">${esc(bank[bIdx].text)}</button>
+                `).join('') : '<span style="font-size:11.5px; color:var(--muted);">Toca las fichas de abajo aquí...</span>'}
+              </div>
+              <div class="capsule-bank">
+                ${bank.map((it, bIdx) => {
+                  const used = picked.includes(bIdx);
+                  return `<button type="button" class="word-cap ${used ? 'ghost-used' : ''}" ${ls.showFeedback || used ? 'disabled' : ''} onclick="app.interOrderPickCap(${bIdx})">${esc(it.text)}</button>`;
+                }).join('')}
+              </div>
+              ${!ls.showFeedback ? `<button class="btn-3d-main" ${picked.length < bank.length ? 'disabled' : ''} onclick="app.submitInteractiveAnswer()">Comprobar Secuencia ✓</button>` : ''}
             `;
           } else if (qObj.type === 'bug') {
             qWidgetHtml = `
@@ -7352,6 +7553,15 @@
               <div class="progress-track" style="margin-bottom:9px;">
                 <div class="progress-fill" style="width:${Math.round(((curIdx + 1) / totalQ) * 100)}%;"></div>
               </div>
+              ${(this.activeBranch === 'idiomas' && qObj) ? `
+                ${this.renderImmersionSceneSvg((qObj.audioText || '') + ' ' + (qObj.q || ''), qObj.topic || 'English', ls.comboCount || 0)}
+                ${this.renderKoraCoHost(
+                  ls.showFeedback ? (isOkAns ? 'ok' : 'err') : 'idle',
+                  ls.showFeedback
+                    ? (isOkAns ? ((ls.comboCount || 0) >= 3 ? `¡Racha x${ls.comboCount}! Tu cerebro ya automatizó este patrón.` : '¡Exacto! Fijaste bien la estructura.') : 'Tranquilo: revisa la clave y vuelve a intentarlo pronto.')
+                    : (qObj.audioText ? 'Escucha primero con calma; luego elige la respuesta.' : 'Visualiza la escena real y elige la forma correcta.')
+                )}
+              ` : ''}
               ${(qObj && qObj.audioText) ? `
                 <div class="listen-box">
                   <div style="font-size:10.5px; font-weight:900; color:#38bdf8; margin-bottom:6px;">🎧 COMPRENSIÓN AUDITIVA (LISTENING · GUION OCULTO HASTA RESPONDER)</div>
@@ -11410,12 +11620,195 @@
          PARCHE R8.8.6: POLÍGLOTA GLOBAL PRO (4 ACADEMIAS · VOZ RAM · CANCIONES ·
          DIAGNÓSTICO ADAPTATIVO 2 ETAPAS + FILTRO B1 + PROTOCOLO PRUEBA PATTY)
       ========================================================================= */
+
+      /* =========================================================================
+         PARCHE R8.8.7: ESCENAS SVG ANIMADAS · KŌRA CO-HOST · GLOSARIO AL TOQUE ·
+         CÁPSULAS DE ORACIONES (ESTILO DUOLINGO PRO)
+      ========================================================================= */
+      renderImmersionSceneSvg(contextText = '', tagLabel = '', combo = 0) {
+        const t = String(contextText || '').toLowerCase();
+        let scene = '';
+        if (/(progreso|beach|playa|celest|ocean|sunny|sun|hot|weather|rain|picnic)/.test(t)) {
+          scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
+            <circle cx="192" cy="24" r="14" fill="#fbbf24" class="anim-pulse"/>
+            <path d="M0 66 Q40 56 80 66 T160 66 T240 66 L240 92 L0 92 Z" fill="#0ea5e9" fill-opacity="0.55"/>
+            <path d="M0 75 Q50 67 100 75 T200 75 T240 75 L240 92 L0 92 Z" fill="#38bdf8" fill-opacity="0.72" class="anim-float"/>
+            <path d="M46 66 L62 34 L78 66 Z" fill="#f8fafc" fill-opacity="0.9"/>
+            <rect x="42" y="66" width="40" height="7" rx="3" fill="#f59e0b"/>
+          </svg>`;
+        } else if (/(coffee|café|morning|wake|six|seven|bakery|breakfast|tea|hungry|dinner|cook)/.test(t)) {
+          scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
+            <circle cx="52" cy="30" r="16" fill="#f59e0b" fill-opacity="0.28" class="anim-pulse"/>
+            <rect x="92" y="38" width="54" height="36" rx="10" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.2"/>
+            <path d="M146 46 h10 a8 8 0 0 1 0 16 h-10" stroke="#38bdf8" stroke-width="2.4" fill="none"/>
+            <path d="M108 30 Q112 20 108 14 M120 30 Q124 18 120 12 M132 30 Q136 20 132 14" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" class="anim-float"/>
+            <rect x="82" y="75" width="76" height="5" rx="2.5" fill="#64748b"/>
+          </svg>`;
+        } else if (/(bus|train|street|park|city|travel|station|route|bike|traffic|mérida|hunucmá|yucatán)/.test(t)) {
+          scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
+            <rect x="18" y="24" width="26" height="48" rx="4" fill="#334155"/>
+            <rect x="196" y="18" width="28" height="54" rx="4" fill="#334155"/>
+            <rect x="66" y="34" width="108" height="34" rx="9" fill="#2563eb" stroke="#7dd3fc" stroke-width="2" class="anim-float"/>
+            <rect x="76" y="41" width="26" height="13" rx="3" fill="#bae6fd"/>
+            <rect x="108" y="41" width="26" height="13" rx="3" fill="#bae6fd"/>
+            <rect x="140" y="41" width="24" height="13" rx="3" fill="#bae6fd"/>
+            <circle cx="88" cy="70" r="7" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
+            <circle cx="152" cy="70" r="7" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
+            <line x1="12" y1="79" x2="228" y2="79" stroke="#64748b" stroke-width="2.5" stroke-dasharray="10 6"/>
+          </svg>`;
+        } else if (/(online|laptop|phone|email|app|code|software|developer|engineer|work|desk|office|study|course|library|meeting)/.test(t)) {
+          scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
+            <rect x="64" y="16" width="112" height="56" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="76" y="26" width="52" height="6" rx="3" fill="#38bdf8"/>
+            <rect x="76" y="38" width="76" height="5" rx="2.5" fill="#818cf8"/>
+            <rect x="76" y="49" width="42" height="5" rx="2.5" fill="#34d399"/>
+            <circle cx="156" cy="50" r="8" fill="#10b981" fill-opacity="0.3" stroke="#34d399" stroke-width="2" class="anim-pulse"/>
+            <path d="M48 74 H192 L182 82 H58 Z" fill="#475569"/>
+          </svg>`;
+        } else if (/(voice|speak|pronun|listen|audio|slowly|repeat|song|sing|record|mic)/.test(t)) {
+          scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
+            <rect x="108" y="18" width="24" height="38" rx="12" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.4"/>
+            <path d="M98 44 a22 22 0 0 0 44 0" stroke="#7dd3fc" stroke-width="2.2" fill="none"/>
+            <line x1="120" y1="66" x2="120" y2="78" stroke="#7dd3fc" stroke-width="2.4"/>
+            <line x1="104" y1="78" x2="136" y2="78" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M62 44 Q74 28 74 44 T86 44" stroke="#f472b6" stroke-width="2.5" fill="none" class="anim-pulse"/>
+            <path d="M154 44 Q166 28 166 44 T178 44" stroke="#34d399" stroke-width="2.5" fill="none" class="anim-pulse"/>
+          </svg>`;
+        } else if (/(name|hello|hi|good evening|meet|neighbor|sister|brother|friend|from|age|years)/.test(t)) {
+          scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
+            <circle cx="76" cy="36" r="14" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M54 74 a22 22 0 0 1 44 0" fill="#2563eb" fill-opacity="0.45" stroke="#60a5fa" stroke-width="2"/>
+            <circle cx="164" cy="36" r="14" fill="#a855f7" fill-opacity="0.35" stroke="#c084fc" stroke-width="2"/>
+            <path d="M142 74 a22 22 0 0 1 44 0" fill="#7c3aed" fill-opacity="0.45" stroke="#c084fc" stroke-width="2"/>
+            <rect x="96" y="16" width="48" height="22" rx="10" fill="#10b981" class="anim-float"/>
+            <text x="120" y="31" fill="#fff" font-size="10.5" font-weight="900" text-anchor="middle">HI! ✦</text>
+          </svg>`;
+        } else {
+          scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
+            <circle cx="120" cy="46" r="30" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="6 4" class="anim-spin"/>
+            <circle cx="120" cy="46" r="18" fill="#2563eb" fill-opacity="0.32" stroke="#7dd3fc" stroke-width="2" class="anim-pulse"/>
+            <polygon points="120 33 124 43 134 46 124 49 120 59 116 49 106 46 116 43" fill="#fff"/>
+            <circle cx="62" cy="30" r="5" fill="#fbbf24" class="anim-float"/>
+            <circle cx="182" cy="60" r="5" fill="#34d399" class="anim-float"/>
+          </svg>`;
+        }
+        return `
+          <div class="imm-scene-stage">
+            ${tagLabel ? `<span class="imm-scene-tag">${esc(tagLabel)}</span>` : ''}
+            ${combo >= 2 ? `<span class="imm-combo-pill">🔥 x${combo}</span>` : ''}
+            ${scene}
+          </div>
+        `;
+      },
+
+      renderKoraCoHost(mood = 'idle', msg = '') {
+        const cls = mood === 'ok' ? 'ok' : (mood === 'err' ? 'err' : '');
+        return `
+          <div class="kora-cohost-row">
+            <div style="flex-shrink:0; width:56px; height:56px; display:grid; place-items:center;">
+              ${this.renderKoraFigure(null, null, 56)}
+            </div>
+            <div class="kora-bubble ${cls}">${esc(msg)}</div>
+          </div>
+        `;
+      },
+
+      renderInteractiveTargetText(sentence, langCode = 'en-US') {
+        const tokens = String(sentence || '').split(/(\s+)/);
+        return tokens.map(tok => {
+          if (/^\s+$/.test(tok)) return tok;
+          const clean = tok.replace(/^[^a-zA-Z'áéíóúÁÉÍÓÚ-]+|[^a-zA-Z'áéíóúÁÉÍÓÚ-]+$/g, '');
+          if (!clean) return esc(tok);
+          const isAct = this.activeGlossTip && this.activeGlossTip.word.toLowerCase() === clean.toLowerCase();
+          return `<span class="tap-word ${isAct ? 'active-gloss' : ''}" onclick="app.tapGlossWord('${esc(clean)}', '${esc(langCode)}')">${esc(tok)}</span>`;
+        }).join('');
+      },
+
+      tapGlossWord(word, langCode = 'en-US') {
+        const dict = {
+          hello:'hola (saludo estándar)', hi:'hola (cercano)', good:'bueno/a', morning:'mañana (AM)',
+          evening:'noche al llegar (PM)', night:'noche al despedirse', everyone:'todos / todas',
+          nice:'gusto / agradable', meet:'conocer / reunirse', you:'tú / usted / ustedes',
+          i:'yo (siempre mayúscula)', am:'soy / estoy (con I)', "i'm":'yo soy / yo estoy',
+          is:'es / está (he/she/it)', are:'eres / son / están', not:'no (negación con to be)',
+          from:'de (origen/procedencia)', adult:'adulto', learner:'aprendiz / estudiante',
+          student:'estudiante', entrepreneur:'emprendedor/a', sister:'hermana', brother:'hermano',
+          manager:'gerente / encargada', busy:'ocupado/a', right:'justo / ahora / derecha',
+          now:'ahora', free:'libre / gratis', study:'estudiar', studies:'estudia (3ª persona)',
+          learning:'aprendiendo (-ing)', real:'real / auténtico', english:'inglés',
+          step:'paso', by:'por / a', online:'en línea', after:'después de', work:'trabajar / trabajo',
+          works:'trabaja (3ª persona)', because:'porque', want:'querer', better:'mejor / mejores',
+          opportunities:'oportunidades', where:'dónde', what:'qué / cuál', "what's":'cuál es / qué es',
+          who:'quién', when:'cuándo', how:'cómo', your:'tu / su (de ti)', main:'principal',
+          goal:'meta / objetivo', this:'este / esta', year:'año', live:'vivir (/ɪ/ corta)',
+          leave:'salir / irse (/iː/ larga)', near:'cerca de', beach:'playa (/iː/ larga)',
+          home:'casa / hogar', at:'en / a las (hora o @)', seven:'siete (7)', wake:'despertar',
+          up:'arriba (wake up = despertar)', early:'temprano', drink:'beber / tomar',
+          black:'negro', coffee:'café', check:'revisar', my:'mi / mis', messages:'mensajes',
+          every:'cada / todos los', do:'auxiliar pregunta (I/you/we/they)', does:'auxiliar pregunta (he/she/it)',
+          "doesn't":'no (negación he/she/it)', "don't":'no (negación I/you/we/they)',
+          speak:'hablar', yes:'sí', no:'no', here:'aquí', email:'correo electrónico',
+          dot:'punto (en correos y URLs)', practicing:'practicando', pronunciation:'pronunciación',
+          building:'construyendo', daily:'diario', habit:'hábito', excuse:'disculpa / con permiso',
+          me:'a mí / me', could:'podrías (cortés)', repeat:'repetir', that:'eso / esa',
+          more:'más', slowly:'despacio / lentamente', please:'por favor', still:'todavía / aún',
+          ready:'listo/a', practice:'practicar', today:'hoy', thirty:'treinta (30)', two:'dos (2)',
+          years:'años', old:'de edad (con to be)', and:'y', an:'un / una (antes de sonido vocal)',
+          a:'un / una (antes de sonido consonante)', the:'el / la / los / las', to:'a / para / infinitivo',
+          in:'en / dentro de', on:'sobre / en (días)', he:'él', she:'ella', it:'eso (sujeto obligatorio)',
+          we:'nosotros', they:'ellos / ellas', his:'su (de él)', her:'su (de ella)'
+        };
+        const low = String(word || '').toLowerCase();
+        const meaning = dict[low] || 'Toca "Nativo 1.0x" para oírla en contexto completo.';
+        this.activeGlossTip = { word, meaning };
+        this.speakText(word, 0.92, langCode);
+        this.render();
+      },
+
+      interOrderPickCap(bankIdx) {
+        const st = this.lessonState && this.lessonState.interState;
+        if (!st || this.lessonState.showFeedback || !st.bank) return;
+        if (!st.picked) st.picked = [];
+        if (st.picked.includes(bankIdx)) return;
+        st.picked.push(bankIdx);
+        this.playTone('tap');
+        this.haptic(10);
+        if (this.activeBranch === 'idiomas' && this.activeModule && this.activeModule.langCode) {
+          this.speakText(st.bank[bankIdx].text, 1.0, this.activeModule.langCode);
+        }
+        this.render();
+      },
+
+      interOrderRemoveCap(pos) {
+        const st = this.lessonState && this.lessonState.interState;
+        if (!st || this.lessonState.showFeedback || !st.picked) return;
+        st.picked.splice(pos, 1);
+        this.playTone('tap');
+        this.render();
+      },
+
+      diagSelectOpt(idx) {
+        if (!this.diagState) return;
+        this.diagState.pendingOpt = idx;
+        this.playTone('tap');
+        this.haptic(10);
+        this.render();
+      },
+
+      diagConfirmSelected() {
+        if (!this.diagState) return;
+        const p = this.diagState.pendingOpt;
+        if (p === null || p === undefined) return;
+        this.diagState.pendingOpt = null;
+        this.diagAnswer(p);
+      },
+
       renderPolyglotAcademyHeader() {
         const langs = [
-          { id:'en', label:'Inglés', badge:'A1.1–B1.3', color:'#2563eb' },
-          { id:'kr', label:'Coreano', badge:'Hangul', color:'#ec4899' },
-          { id:'zh', label:'Chino', badge:'4 Tonos', color:'#f59e0b' },
-          { id:'fr', label:'Francés', badge:'A1.1', color:'#6366f1' }
+          { id:'en', ready:true,  label:'Inglés',  badge:'A1.1 ORO ★', color:'#2563eb' },
+          { id:'kr', ready:false, label:'Coreano', badge:'Beta · Próx.', color:'#ec4899' },
+          { id:'zh', ready:false, label:'Chino',   badge:'Beta · Próx.', color:'#f59e0b' },
+          { id:'fr', ready:false, label:'Francés', badge:'Beta · Próx.', color:'#6366f1' }
         ];
         const cur = this.activeLangTab || 'en';
         const hist = (this.state.learning && this.state.learning.langDiagHistory) || [];
@@ -11453,13 +11846,15 @@
               </div>
             </div>
           ` : `
-            <div class="card" style="padding:11px 13px; margin-bottom:10px; border-color:var(--border-strong);">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <div style="min-width:0;">
-                  <div style="font-weight:900; font-size:13px;">Academia Independiente de ${cur==='kr'?'Coreano (ko-KR)':(cur==='zh'?'Chino Mandarín (zh-CN)':'Francés (fr-FR)')}</div>
-                  <div style="font-size:11px; color:var(--muted);">Ruta separada 100% enfocada en este idioma. Módulo base activo + Espejo de Voz local.</div>
-                </div>
-                <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('${cur==='kr'?'안녕하세요. 감사합니다.':(cur==='zh'?'你好，谢谢。':'Bonjour! Je suis étudiant.')}', '${cur==='kr'?'ko-KR':(cur==='zh'?'zh-CN':'fr-FR')}')">🎙 Probar Voz</button>
+            <div class="card" style="padding:13px; margin-bottom:10px; border-style:dashed; border-color:var(--sem-amber); background:var(--sem-amber-bg);">
+              <span class="beta-lock-badge" style="margin-bottom:6px;">🔒 BETA INCOMPLETA · PRÓXIMAMENTE</span>
+              <div style="font-weight:900; font-size:14px;">Academia Independiente de ${cur==='kr'?'Coreano (Hangul · TOPIK I)':(cur==='zh'?'Chino Mandarín (Pinyin · HSK 1)':'Francés (A1.1–B1 · DELF)')}</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
+                Estamos elevando este idioma al mismo <strong>Estándar Oro</strong> completo de Inglés (16 tarjetas con Firewall fonético, canción original, Espejo de Voz y 4 Formas). Mientras tanto, completa <strong>Inglés A1.1</strong>.
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
+                <button class="btn btn-primary btn-sm" onclick="app.activeLangTab='en'; app.render();">Ir a Inglés A1.1 (Completo ★)</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('${cur==='kr'?'안녕하세요. 감사합니다.':(cur==='zh'?'你好，谢谢。':'Bonjour! Je suis étudiant.')}', '${cur==='kr'?'ko-KR':(cur==='zh'?'zh-CN':'fr-FR')}')">🎙 Probar Voz Nativa</button>
               </div>
             </div>
           `}
@@ -11485,8 +11880,8 @@
             <div class="roadmap-pill-grid">
               ${rm.map(r => `
                 <div class="roadmap-cell ${r.code === 'EN01' ? 'is-live' : ''}">
-                  <div style="font-weight:900; color:${r.code === 'EN01' ? 'var(--sem-emerald)' : 'var(--accent)'};">${esc(r.sub)}</div>
-                  <div style="color:var(--text); margin-top:2px;">${esc(r.topic)}</div>
+                  <div style="font-weight:900; color:${r.code === 'EN01' ? 'var(--sem-emerald)' : 'var(--muted)'};">${r.code === 'EN01' ? '✓ ' : '🔒 '}${esc(r.sub)}</div>
+                  <div style="color:${r.code === 'EN01' ? 'var(--text)' : 'var(--muted)'}; margin-top:2px;">${r.code === 'EN01' ? esc(r.topic) : 'Beta incompleta · Próx.'}</div>
                 </div>
               `).join('')}
             </div>
@@ -11837,6 +12232,7 @@
           idx: 0,
           answers: [],
           audioPlays: 0,
+          pendingOpt: null,
           writingText: '',
           result: null
         };
@@ -11881,7 +12277,7 @@
 
         if (ds.idx + 1 < list.length) {
           ds.idx++;
-          ds.audioPlays = 0;
+          ds.audioPlays = 0; ds.pendingOpt = null;
           this.render();
           return;
         }
@@ -11893,7 +12289,7 @@
           ds.s2Items = rawS2.map(item => shuffleQuestionItem(item));
           ds.step = 'stage2';
           ds.idx = 0;
-          ds.audioPlays = 0;
+          ds.audioPlays = 0; ds.pendingOpt = null;
           this.showToast(`Etapa 1 lista (${s1Ok}/12) → Ajustando bloque adaptativo...`, '⚡');
           this.render();
           return;
@@ -12004,6 +12400,10 @@
           const doneSoFar = ds.answers.length + 1;
           const totalEst = 30;
           const skillLbl = q.skill === 'use' ? 'Use of English' : (q.skill === 'reading' ? 'Reading' : 'Listening');
+          const picked = ds.pendingOpt;
+          const koraMsg = q.audioText
+            ? 'Escucha el audio con atención (máximo 2 veces) y selecciona la respuesta.'
+            : (q.passage ? 'Lee el contexto breve y extrae el dato clave sin prisa.' : 'Imagina la situación real y elige la opción que suena natural.');
           vp.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
               <button class="btn btn-ghost btn-sm" onclick="app.subview='branch'; app.activeBranch='idiomas'; app.render();">← Salir</button>
@@ -12013,12 +12413,14 @@
             <div class="progress-track" style="margin-bottom:10px;">
               <div class="progress-fill" style="width:${Math.round((doneSoFar / totalEst) * 100)}%;"></div>
             </div>
-            <div class="card">
+            <div class="card" style="padding:13px;">
+              ${this.renderImmersionSceneSvg((q.audioText || '') + ' ' + (q.passage || '') + ' ' + (q.q || ''), skillLbl)}
+              ${this.renderKoraCoHost('idle', koraMsg)}
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <span class="chip" style="font-size:10px;">${skillLbl}</span>
                 <span style="font-size:10.5px; color:var(--muted); font-weight:700;">Reactivo ${ds.idx + 1}/${list.length}</span>
               </div>
-              ${q.passage ? `<div class="sem-box sem-cyan" style="margin-top:4px;">${esc(q.passage)}</div>` : ''}
+              ${q.passage ? `<div class="sem-box sem-cyan" style="margin-top:4px; font-size:13px;">${esc(q.passage)}</div>` : ''}
               ${q.audioText ? `
                 <div class="listen-box">
                   <div style="font-size:10.5px; font-weight:900; color:#38bdf8; margin-bottom:6px;">🎧 AUDIO DIAGNÓSTICO (Reproducciones usadas: ${ds.audioPlays}/2)</div>
@@ -12028,17 +12430,21 @@
                   </div>
                 </div>
               ` : ''}
-              <p style="font-size:14px; font-weight:800; line-height:1.45; margin:6px 0 10px;">${esc(q.q)}</p>
-              <div style="display:flex; flex-direction:column; gap:8px;">
+              <p style="font-size:14.5px; font-weight:900; line-height:1.45; margin:6px 0 11px;">${esc(q.q)}</p>
+              <div style="display:flex; flex-direction:column; gap:9px;">
                 ${q.opts.map((op, idx) => `
-                  <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35;" onclick="app.diagAnswer(${idx})">
-                    <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(op)}
+                  <button class="opt-3d ${picked === idx ? 'picked' : ''}" onclick="app.diagSelectOpt(${idx})">
+                    <span class="opt-3d-key">${String.fromCharCode(65 + idx)}</span>
+                    <span style="flex:1;">${esc(op)}</span>
                   </button>
                 `).join('')}
-                <button class="btn btn-ghost btn-sm" style="margin-top:4px; border-style:dashed; color:var(--muted);" onclick="app.diagAnswer(-1)">
-                  No la sé / Prefiero no adivinar
-                </button>
               </div>
+            </div>
+            <div class="imm-action-dock">
+              <button class="btn-3d-main ${picked !== null && picked !== undefined ? 'btn-3d-ok' : ''}" ${picked === null || picked === undefined ? 'disabled' : ''} onclick="app.diagConfirmSelected()">Continuar →</button>
+              <button class="btn btn-ghost btn-block btn-sm" style="margin-top:7px; border-style:dashed; color:var(--muted);" onclick="app.diagAnswer(-1)">
+                No la sé / Prefiero no adivinar (sin penalizar diagnóstico)
+              </button>
             </div>
           `;
           return;
