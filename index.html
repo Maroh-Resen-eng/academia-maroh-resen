@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#eef3fb" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Academia Maroh Rēsen · LösenOS 2.0</title>
+  <title>Academia Maroh Rēsen · LösenOS 3.0</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -1657,7 +1657,7 @@
       </svg>
     </div>
     <div style="margin-top:22px; text-align:center; padding:0 24px;">
-      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#38bdf8; font-weight:800;">LösenOS 2.0 · Salto Dimensional</div>
+      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#38bdf8; font-weight:800;">LösenOS 3.0 · Salto Dimensional</div>
       <h2 id="portal-welcome-text" style="margin:8px 0 4px; font-size:24px; font-weight:900; background:linear-gradient(135deg,#fff,#93c5fd); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Bienvenido</h2>
       <div style="font-size:12.5px; color:#94a3b8;">Academia Maroh Rēsen · Entorno Cognitivo +18</div>
     </div>
@@ -1671,7 +1671,7 @@
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       </div>
       <h3 style="margin:0 0 6px;">Bóveda Protegida por PIN</h3>
-      <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">Ingresa tu PIN de 4 dígitos para desbloquear LösenOS 2.0.</p>
+      <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">Ingresa tu PIN de 4 dígitos para desbloquear LösenOS 3.0.</p>
       <input id="pin-unlock-input" type="password" inputmode="numeric" maxlength="4" class="input" style="text-align:center; font-size:22px; letter-spacing:0.4em; font-weight:800; margin-bottom:12px;" placeholder="••••" />
       <button class="btn btn-primary btn-block" onclick="app.verifyPinGate()">Desbloquear</button>
       <div id="pin-gate-err" style="color:var(--danger); font-size:12px; margin-top:8px; min-height:16px;"></div>
@@ -1686,7 +1686,7 @@
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><polygon points="12 5 13.8 10.2 19 12 13.8 13.8 12 19 10.2 13.8 5 12 10.2 10.2" fill="#fff"/></svg>
         </div>
         <h2 style="margin:0; font-size:20px; font-weight:900;">Academia Maroh Rēsen</h2>
-        <div style="font-size:12px; color:var(--muted);">Acceso Verificado +18 · Control Adulto · LösenOS 2.0</div>
+        <div style="font-size:12px; color:var(--muted);">Acceso Verificado +18 · Control Adulto · LösenOS 3.0</div>
       </div>
 
       <!-- AVISO DE REPARACIÓN / MIGRACIÓN DE CUENTA LOCAL ANTIGUA -->
@@ -1880,7 +1880,7 @@
         <div style="min-width:0;">
           <div class="brand-title">Academia Maroh Rēsen</div>
           <div class="brand-sub">
-            <span>LösenOS 2.0</span>
+            <span>LösenOS 3.0</span>
             <span class="hz-pill" id="top-hz-badge">120 HZ</span>
             <span id="top-coins-pill" style="font-weight:800; color:var(--warn);">0 ◈</span>
           </div>
@@ -2553,10 +2553,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.8 iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.0 · R9.0 Horizon iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1205.R8.8.8-TWA';
-    const APP_VERSION = '5.2.8.8';
+    const APP_BUILD = 'MR26.1205.R9.0-TWA';
+    const APP_VERSION = '6.0.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -4541,7 +4541,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS Master Shell v5.2.8.8] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.0 Master Shell v6.0.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -4575,7 +4575,7 @@
             coverPreset: 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #4f46e5 100%)',
             coverImage: '',
             statusState: 'online',
-            statusMsg: 'Listo para avanzar en LösenOS 2.0 ✦',
+            statusMsg: 'Listo para avanzar en LösenOS 3.0 ✦',
             publicProfile: true,
             adultVerified: true,
             legalAccepted: null,
@@ -4706,6 +4706,9 @@
           }
           if (this.state.learning && this.state.learning.lastVisited && this.state.learning.lastVisited.modCode === 'I01') {
             this.state.learning.lastVisited = { branchId: 'idiomas', modCode: 'EN01' };
+          }
+          if (this.state.user && this.state.user.statusMsg === 'Listo para avanzar en LösenOS 2.0 ✦') {
+            this.state.user.statusMsg = 'Listo para avanzar en LösenOS 3.0 ✦';
           }
           // Purga automática de cuentas/posts/notificaciones falsas heredadas de versiones demo
           const isFake = (uid) => FAKE_DEMO_UIDS.includes(uid);
@@ -4975,7 +4978,7 @@
           return this.showToast('Permiso denegado. Actívalo en Ajustes de Android → Apps → Academia Maroh Rēsen → Notificaciones.', '!');
         }
         await this.sendNativeNotification(
-          'Academia Maroh Rēsen · LösenOS 2.0',
+          'Academia Maroh Rēsen · LösenOS 3.0',
           'Notificaciones nativas activas. Recibirás avisos de @Red y Messenger en tu barra de Android.',
           { kind: 'test', tag: 'losenos_test' }
         );
@@ -5572,7 +5575,7 @@
           </div>
           <div style="font-size:12.5px; line-height:1.55; color:var(--text);">
             <div class="sem-box sem-amber">
-              <strong>Deslinde Oficial:</strong> Academia Maroh Rēsen / LösenOS 2.0 es una iniciativa educativa privada e independiente (+18). <strong>NO</strong> representa ni tiene convenio con instituciones educativas públicas o gubernamentales ni expide certificados oficiales (sin validez RVOE).
+              <strong>Deslinde Oficial:</strong> Academia Maroh Rēsen / LösenOS 3.0 es una iniciativa educativa privada e independiente (+18). <strong>NO</strong> representa ni tiene convenio con instituciones educativas públicas o gubernamentales ni expide certificados oficiales (sin validez RVOE).
             </div>
             <p><strong>1. Alcance Educativo:</strong> Los simuladores y módulos de neurociencia/TCC son formativos y no sustituyen atención médica ni psicológica.</p>
             <p><strong>2. Acuerdo Beta (NDA):</strong> Al usar esta Beta aceptas no copiar ni redistribuir el código, módulos en desarrollo ni datos de otros testers; las monedas virtuales en Beta no tienen valor monetario.</p>
@@ -5611,7 +5614,7 @@
             <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
           </div>
           <div style="font-size:12.5px; line-height:1.55; color:var(--text);">
-            <p><strong>Responsable:</strong> Academia Maroh Rēsen · LösenOS 2.0 (Entorno Educativo y Cognitivo +18).</p>
+            <p><strong>Responsable:</strong> Academia Maroh Rēsen · LösenOS 3.0 (Entorno Educativo y Cognitivo +18).</p>
             <p><strong>1. Minimización de Datos:</strong> Únicamente almacenamos tu identificador de sesión, alias público, progreso académico, configuración visual y las publicaciones que tú decidas compartir en @Red. Jamás solicitamos ni accedemos a tus llamadas, contactos ni geolocalización GPS.</p>
             <p><strong>2. Procesamiento Local de Imágenes:</strong> Las fotografías de perfil, portada o capturas en @Red se comprimen localmente en tu dispositivo (&lt;140 KB) antes de guardarse.</p>
             <p><strong>3. Derechos ARCO y Borrado Definitivo:</strong> Puedes exportar una copia completa de tus datos en JSON o eliminar definitivamente tu cuenta y registros desde <em>Configuración → Cuenta y Seguridad</em> en cualquier momento.</p>
@@ -10685,7 +10688,7 @@
           legal: 'Información Legal'
         };
         const navBackLabel = inAboutSub ? '← Acerca de' : (this.settingsCat ? '← Ajustes' : '← Volver');
-        const navTitle = inAboutSub ? (aboutTitles[this.aboutSubTab] || 'Acerca de LösenOS') : (curCatObj ? curCatObj.title : 'Ajustes · LösenOS 2.0');
+        const navTitle = inAboutSub ? (aboutTitles[this.aboutSubTab] || 'Acerca de LösenOS') : (curCatObj ? curCatObj.title : 'Ajustes · LösenOS 3.0');
         let navRight = `<span class="hz-pill">${s.hz} HZ</span>`;
         if (inAboutSub) {
           if (this.aboutSubTab === 'update') {
@@ -11182,6 +11185,8 @@
         }
         const sub = this.aboutSubTab || 'hub';
         const dlCount = Object.keys((this.state.learning && this.state.learning.downloadedCourses) || {}).length;
+        const totalModularCount = ((this.remoteCatalog && this.remoteCatalog.totalModules) || 22) + 1;
+        const langLiveLabel = this.remoteLangCatalog ? '4 Academias · EN01 Oro + Diagnóstico ✓' : 'Inglés A1.1 Oro + Diagnóstico ✓';
         const upSec = Math.max(1, Math.floor((Date.now() - (this.sessionStartTs || Date.now())) / 1000));
         const upStr = `${String(Math.floor(upSec / 3600)).padStart(2,'0')}:${String(Math.floor((upSec % 3600) / 60)).padStart(2,'0')}:${String(upSec % 60).padStart(2,'0')}`;
         const bestScore = (this.state.metrics && this.state.metrics.arcadeBest) || 0;
@@ -11195,6 +11200,7 @@
                 <div class="upd-menu-pop" style="top:2px; right:0;">
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.aboutSubTab='software'; app.render();">Información de software</button>
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Descarga automática OTA activa en Wi-Fi ✓');">Descarga automática (Wi-Fi ✓)</button>
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.openReleaseNotesModal();">Novedades de LösenOS 3.0 ✦</button>
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Última actualización: ${APP_BUILD} (v${APP_VERSION})');">Última actualización</button>
                 </div>
               ` : ''}
@@ -11204,7 +11210,7 @@
                 <span class="about-float-chip" style="top:14px; left:14px;">${s.hz || 120} HZ · VIVO</span>
                 <span class="about-float-chip" style="bottom:14px; right:14px; animation-delay:0.8s;">Toca 3× → Minijuego ✦</span>
                 <div class="about-orb-overlay">
-                  <div style="font-size:24px; font-weight:900; letter-spacing:-0.02em; text-shadow:0 2px 14px rgba(37,99,235,0.35);">LösenOS 2.0</div>
+                  <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:24px; font-weight:900; letter-spacing:-0.02em; text-shadow:0 2px 14px rgba(37,99,235,0.35);">LösenOS 3.0</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">HORIZON</span></div>
                   <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:4px;">${APP_BUILD}</div>
                   <div id="about-orb-pulse-msg" style="font-size:12px; font-weight:800; color:var(--accent); margin-top:6px;">${esc(this.aboutScanMsg)}</div>
                 </div>
@@ -11227,7 +11233,8 @@
             <div class="settings-group" style="padding:8px 14px;">
               <div class="settings-row"><div class="set-meta"><div class="set-title">Modo de Red</div><div class="set-sub">${this.isOnline ? 'Online-First conectado a nube' : 'Modo Offline (solo cursos descargados)'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Servicios Firebase (Auth / Firestore)</div><div class="set-sub">${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado y sincronizando ✓' : 'En espera de conexión'}</div></div></div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline de Cursos</div><div class="set-sub">${dlCount} de 22 módulos descargados en dispositivo</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline Modular</div><div class="set-sub">${dlCount} de ${totalModularCount} módulos descargados (22 Academia + Inglés A1.1)</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Ecosistema de Idiomas</div><div class="set-sub">${langLiveLabel}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Tiempo de Conexión de Sesión</div><div class="set-sub">${upStr} · Motor ${s.hz || 120} Hz deltaTime</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad</div><div class="set-sub">Aegis Enforcing · Control Adulto (+18) · Oficial</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Arquitectura</div><div class="set-sub">Diseñado y desarrollado por Academia Maroh Rēsen</div></div></div>
@@ -11238,13 +11245,14 @@
         if (sub === 'software') {
           return `
             <div class="settings-group" style="padding:8px 14px;">
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de LösenOS</div><div class="set-sub">2.0 · Ascension (PWA / Android TWA)</div></div></div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de Kernel</div><div class="set-sub">Rēsen Kernel 6.0-Architect</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de LösenOS</div><div class="set-sub">3.0 · Horizon (Online-First PWA / Android TWA)</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de Kernel</div><div class="set-sub">Rēsen Kernel 7.0-Architect</div></div></div>
               <div class="settings-row" onclick="app.tapBuildNumber()" style="cursor:default;">
                 <div class="set-meta"><div class="set-title">Número de Compilación</div><div class="set-sub">${APP_BUILD}</div></div>
                 <span class="chip">TWA</span>
               </div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogo Modular Online</div><div class="set-sub">${this.remoteCatalog ? `v${esc(this.remoteCatalog.schemaVersion || '2.0')} · ${this.remoteCatalog.totalModules || 22} módulos` : '22 módulos Academia Integral (4 Variantes A–D)'}</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogos Modulares Online</div><div class="set-sub">Academia (${(this.remoteCatalog && this.remoteCatalog.totalModules) || 22} módulos) + Idiomas (${langLiveLabel})</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Motor Pedagógico e Inmersión</div><div class="set-sub">4 Formas A–D · Escenas SVG 120 Hz · Canción Sincronizada · Voz local RAM</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad Aegis</div><div class="set-sub">Enforcing · PIN SHA-256 · LFPDPPP</div></div></div>
               <div style="padding:10px 0;">
                 <div class="set-title" style="margin-bottom:5px;">Clave API Gemini (Opcional · Local)</div>
@@ -11299,9 +11307,9 @@
             <span class="about-float-chip" style="top:12px; left:12px;">${APP_VERSION} · ${this.isOnline ? 'ONLINE' : 'OFFLINE'}</span>
             <span class="about-float-chip" style="bottom:12px; right:12px; animation-delay:0.9s;">Toca el orbe ✦</span>
             <div class="about-orb-overlay">
-              <div style="font-size:21px; font-weight:900;">LösenOS 2.0</div>
+              <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:22px; font-weight:900; letter-spacing:-0.02em;">LösenOS 3.0</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">HORIZON</span></div>
               <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:2px;">${APP_BUILD}</div>
-              <div id="about-orb-pulse-msg" style="font-size:11.5px; font-weight:800; color:var(--accent); margin-top:5px;">Rēsen Kernel 6.0 · Pulso Óptimo</div>
+              <div id="about-orb-pulse-msg" style="font-size:11.5px; font-weight:800; color:var(--accent); margin-top:5px;">Rēsen Kernel 7.0 · Pulso Óptimo</div>
             </div>
           </div>
 
@@ -11313,18 +11321,23 @@
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='status'; app.render();">
               ${this.sIco(`<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>`, 'linear-gradient(135deg,#10b981,#059669)')}
-              <div class="set-meta"><div class="set-title">Información de estado</div><div class="set-sub">Red en vivo, Firebase, bóveda offline (${dlCount}/22)</div></div>
+              <div class="set-meta"><div class="set-title">Información de estado</div><div class="set-sub">Red en vivo, Firebase, bóveda offline (${dlCount}/${totalModularCount})</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='software'; app.render();">
               ${this.sIco(`<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>`, 'linear-gradient(135deg,#6366f1,#4f46e5)')}
-              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 6.0, compilación, catálogo y API Gemini</div></div>
+              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 7.0, compilación R9.0, catálogos y API Gemini</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='legal'; app.render();">
               ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`, 'linear-gradient(135deg,#f59e0b,#d97706)')}
               <div class="set-meta"><div class="set-title">Información legal y reglamentaria</div><div class="set-sub">Privacidad LFPDPPP, Deslinde Académico y Acuerdo Beta</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
+            </div>
+            <div class="settings-row settings-row-tap" onclick="app.openReleaseNotesModal()">
+              ${this.sIco(`<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/>`, 'linear-gradient(135deg,#0ea5e9,#6366f1)')}
+              <div class="set-meta"><div class="set-title">Novedades de LösenOS 3.0</div><div class="set-sub">Salto a Horizon · Kernel 7.0, Idiomas Pro y Academia 22</div></div>
+              <span class="chip">3.0 ✦</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openLosenPulseGame()">
               ${this.sIco(`<circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/>`, 'linear-gradient(135deg,#ec4899,#8b5cf6)')}
@@ -11458,17 +11471,19 @@
         this.playTone('tap');
         this.render();
         try {
-          const [vr, cr] = await Promise.all([
+          const [vr, cr, lr] = await Promise.all([
             fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
-            fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+            fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
+            fetch(`./cursos/idiomas/catalogo_idiomas.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
           ]);
           if (cr) this.remoteCatalog = cr;
+          if (lr) this.remoteLangCatalog = lr;
           this.aboutScanState = 'done';
           if (vr && vr.buildNumber && vr.buildNumber !== APP_BUILD) {
             this.aboutScanMsg = `Nueva versión ${vr.buildNumber} lista para aplicar ⚡`;
             this.showOtaBanner(`Actualización ${vr.buildNumber} disponible.`);
           } else {
-            this.aboutScanMsg = `Tu sistema está actualizado (${APP_VERSION} · 22 cursos OK ✓)`;
+            this.aboutScanMsg = `LösenOS 3.0 actualizado (v${APP_VERSION} · 22 Academia + Idiomas OK ✓)`;
             this.playTone('success');
           }
         } catch (_) {
@@ -11476,6 +11491,31 @@
           this.aboutScanMsg = 'No se pudo consultar el servidor ahora.';
         }
         this.render();
+      },
+
+      openReleaseNotesModal() {
+        this.playTone('magic');
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <span class="chip" style="font-size:10px;">SALTO MAYOR · ${APP_BUILD}</span>
+              <h3 style="margin:5px 0 0;">LösenOS 3.0 · Horizon</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="font-size:12.5px; line-height:1.5; color:var(--text);">
+            <div class="sem-box sem-cyan" style="margin-top:0;">
+              <strong>Rēsen Kernel 7.0-Architect · v${APP_VERSION}:</strong> evolución integral desde 2.0 conservando 100 % de tus datos, XP, monedas, Kōra y comunidad @Red.
+            </div>
+            <ul style="padding-left:18px; margin:8px 0 12px; display:flex; flex-direction:column; gap:6px;">
+              <li><strong>Arquitectura Online-First + Bóveda Offline:</strong> carga modular de 22 módulos de Academia e Idiomas con descarga selectiva y sincronización automática.</li>
+              <li><strong>Curso de Idiomas Inmersivo (Inglés A1.1 Oro):</strong> Diagnóstico Adaptativo anti-azar en 2 etapas, 16 tarjetas con glosario al toque, Listening oculto, Espejo de Voz 100 % en RAM, Canción Sincronizada (85 BPM) y constructor por cápsulas.</li>
+              <li><strong>Interfaz Viva a 120 Hz:</strong> menú en cuadrícula 2× con banners ilustrados animados (conversación multilingüe EN/FR/KR/ZH), botones 3D táctiles y Kōra como co-anfitrión.</li>
+              <li><strong>Estudio Docente 16:9 + Blindaje Legal:</strong> aulas en línea, diapositivas descargables, privacidad LFPDPPP estricta y Consola Master de 8 pruebas en vivo.</li>
+            </ul>
+            <button class="btn btn-primary btn-block btn-sm" onclick="app.closeModal()">Entendido ✦</button>
+          </div>
+        `);
       },
 
       openLosenPulseGame() {
@@ -13079,7 +13119,7 @@
 
           <div class="mc-shell">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span style="font-size:10.5px; font-weight:900; color:#34d399; font-family:monospace;">● KERNEL 6.0 · ${APP_BUILD}</span>
+              <span style="font-size:10.5px; font-weight:900; color:#34d399; font-family:monospace;">● KERNEL 7.0 · ${APP_BUILD}</span>
               <span id="mc-live-fps" style="font-size:11px; font-weight:900; color:#38bdf8; font-family:monospace;">${this.mcLiveFps || this.state.settings.hz} FPS</span>
             </div>
             <div class="mc-kpi-grid">
