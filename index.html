@@ -1540,6 +1540,67 @@
     .btn-3d-main:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .btn-3d-ok { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 0 #047857; }
 
+
+    /* =========================================================================
+       PARCHE R8.8.8: BANNERS ANIMADOS 120 HZ + BURBUJAS DE DIÁLOGO MULTILINGÜE
+    ========================================================================= */
+    .branch-tile-stage {
+      height: 88px !important;
+      padding: 0 !important;
+      display: grid !important;
+      place-items: center !important;
+      border-radius: 14px !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .stage-bg-prepa   { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 52%, #06b6d4 100%) !important; }
+    .stage-bg-idiomas { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #7c3aed 100%) !important; }
+    .stage-bg-mente   { background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 55%, #db2777 100%) !important; }
+    .stage-bg-codigo  { background: linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #06b6d4 100%) !important; }
+    .stage-bg-gaming  { background: linear-gradient(135deg, #881337 0%, #e11d48 55%, #f97316 100%) !important; }
+    .stage-bg-ventas  { background: linear-gradient(135deg, #064e3b 0%, #059669 55%, #14b8a6 100%) !important; }
+    .stage-bg-social  { background: linear-gradient(135deg, #78350f 0%, #d97706 55%, #ec4899 100%) !important; }
+
+    @keyframes langChatCycle {
+      0%, 4%   { opacity: 0; transform: translateY(7px) scale(0.82); }
+      10%, 24% { opacity: 1; transform: translateY(0px) scale(1); }
+      30%, 100%{ opacity: 0; transform: translateY(-6px) scale(0.88); }
+    }
+    @keyframes talkBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-3px); }
+    }
+    @keyframes sparkRise {
+      0%   { opacity: 0; transform: translateY(8px) scale(0.5); }
+      40%  { opacity: 1; transform: translateY(0px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.6); }
+    }
+    @keyframes radarWave {
+      0%   { opacity: 0.9; transform: scale(0.65); }
+      100% { opacity: 0; transform: scale(1.45); }
+    }
+    .lang-bub {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: langChatCycle 8s ease-in-out infinite;
+    }
+    .lang-bub-1 { animation-delay: 0s; }
+    .lang-bub-2 { animation-delay: 2s; }
+    .lang-bub-3 { animation-delay: 4s; }
+    .lang-bub-4 { animation-delay: 6s; }
+    .anim-talk-a { animation: talkBob 2.2s ease-in-out infinite; }
+    .anim-talk-b { animation: talkBob 2.2s ease-in-out 1.1s infinite; }
+    .anim-spark-1 { transform-box: fill-box; transform-origin: center; animation: sparkRise 2.4s ease-out infinite; }
+    .anim-spark-2 { transform-box: fill-box; transform-origin: center; animation: sparkRise 2.4s ease-out 0.8s infinite; }
+    .anim-spark-3 { transform-box: fill-box; transform-origin: center; animation: sparkRise 2.4s ease-out 1.6s infinite; }
+    .anim-radar { transform-box: fill-box; transform-origin: center; animation: radarWave 2.4s ease-out infinite; }
+    .anim-radar-2 { transform-box: fill-box; transform-origin: center; animation: radarWave 2.4s ease-out 1.2s infinite; }
+
+    .course-tile-art {
+      height: 76px !important;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0e7490 100%) !important;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -1671,7 +1732,7 @@
           </div>
         </div>
         <div class="sem-box sem-amber" style="margin-top:10px; margin-bottom:0; font-size:11px; padding:8px 10px;">
-          <strong>Plataforma independiente (+18):</strong> sin vínculo oficial con SEP, SEGEY, UnADM ni CENEVAL. Al iniciar sesión aceptas el <a href="./privacidad.html" target="_blank" style="color:var(--accent); font-weight:800;">Aviso de Privacidad</a> y el <a href="./terminos.html" target="_blank" style="color:var(--accent); font-weight:800;">Acuerdo Beta</a>.
+          <strong>Plataforma independiente (+18):</strong> sin vínculo oficial con instituciones públicas ni validez oficial RVOE. Al iniciar sesión aceptas el <a href="./privacidad.html" target="_blank" style="color:var(--accent); font-weight:800;">Aviso de Privacidad</a> y el <a href="./terminos.html" target="_blank" style="color:var(--accent); font-weight:800;">Acuerdo Beta</a>.
         </div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
@@ -1725,7 +1786,7 @@
 
           <label style="display:flex; align-items:flex-start; gap:8px; font-size:11.5px; color:var(--text); margin-bottom:12px; cursor:pointer;">
             <input id="reg-adult-check" type="checkbox" style="margin-top:2px;" />
-            <span>Confirmo que tengo <strong>18 años o más</strong> y acepto el <a href="./privacidad.html" target="_blank" style="color:var(--accent); font-weight:700;">Aviso de Privacidad (LFPDPPP)</a>, los <a href="./terminos.html" target="_blank" style="color:var(--accent); font-weight:700;">Términos, Deslinde SEP y Acuerdo Beta (NDA)</a>.</span>
+            <span>Confirmo que tengo <strong>18 años o más</strong> y acepto el <a href="./privacidad.html" target="_blank" style="color:var(--accent); font-weight:700;">Aviso de Privacidad (LFPDPPP)</a>, los <a href="./terminos.html" target="_blank" style="color:var(--accent); font-weight:700;">Términos, Deslinde Académico y Acuerdo Beta (NDA)</a>.</span>
           </label>
           <button class="btn btn-primary btn-block" onclick="app.nextRegStep(2)">Continuar al Paso 2</button>
         </div>
@@ -2492,10 +2553,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.7 iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 2.0 · R8.8.8 iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1205.R8.8.7-TWA';
-    const APP_VERSION = '5.2.8.7';
+    const APP_BUILD = 'MR26.1205.R8.8.8-TWA';
+    const APP_VERSION = '5.2.8.8';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2576,7 +2637,7 @@
     };
 
     /* =========================================================================
-       LOS 22 MÓDULOS OFICIALES PREPA PRO (SEP/SEGEY) + PUNTOS CRÍTICOS + PUENTE 2026
+       LOS 22 MÓDULOS OFICIALES PREPA PRO (Bachillerato) + PUNTOS CRÍTICOS + PUENTE 2026
     ========================================================================= */
     const PREPA_22_MODULES = [
       { code:'M01', title:'De la información al conocimiento', area:'Comunicación', color:'#2563eb',
@@ -2584,7 +2645,7 @@
         official:'Estilos de aprendizaje, técnicas de síntesis (cuadro sinóptico, mapa conceptual, resumen) y organización de tiempos de estudio independiente.',
         bridge2026:'Filtrar sobreinformación digital en 2026: verificar fuentes primarias frente a contenido sintético generado por IA antes de tomar decisiones.',
         sabias:'La recuperación activa (intentar recordar sin ver el texto) genera hasta 3 veces más retención a largo plazo que releer pasivamente.',
-        preQ:{ q:'¿Cuál es la diferencia esencial entre información y conocimiento?', opts:['La información son datos organizados con contexto; el conocimiento es su apropiación y aplicación práctica','Son exactamente sinónimos en evaluación SEP','El conocimiento solo existe en libros impresos'], ans:0, exp:'Datos sin contexto son ruido; al estructurarlos se vuelven información, y al integrarlos para resolver problemas se transforman en conocimiento.' },
+        preQ:{ q:'¿Cuál es la diferencia esencial entre información y conocimiento?', opts:['La información son datos organizados con contexto; el conocimiento es su apropiación y aplicación práctica','Son exactamente sinónimos en evaluación académica','El conocimiento solo existe en libros impresos'], ans:0, exp:'Datos sin contexto son ruido; al estructurarlos se vuelven información, y al integrarlos para resolver problemas se transforman en conocimiento.' },
         quiz:[
           { q:'¿Qué técnica organiza conceptos de lo general a lo particular mediante llaves?', opts:['Cuadro sinóptico','Línea del tiempo','Bitácora libre'], ans:0, exp:'El cuadro sinóptico jerarquiza ideas principales y secundarias de izquierda a derecha mediante llaves.' },
           { q:'Para evitar la procrastinación al estudiar un módulo extenso, la neurociencia conductual recomienda:', opts:['Dividir en micro-bloques de 20 minutos con meta verificable','Estudiar 6 horas seguidas un día antes del examen','Subrayar todo el cuadernillo con tres colores'], ans:0, exp:'Los micro-bloques reducen la fricción inicial de la corteza prefrontal y protegen la memoria de trabajo.' },
@@ -2998,8 +3059,8 @@
     };
 
     const BRANCHES_META = [
-      { id:'prepa', ready:true, name:'Prepa Pro · 22 Módulos', desc:'22 módulos completos (4 Formas A–D), Firewall Científico y Offline.', badge:'COMPLETO ★' },
-      { id:'idiomas', ready:true, name:'Políglota Global · Inglés', desc:'Inglés A1.1 Oro completo, Diagnóstico, Canción y Espejo de Voz.', badge:'COMPLETO ★' },
+      { id:'prepa', ready:true, name:'Academia · 22 Módulos', desc:'22 módulos integrales (4 Formas A–D), Firewall Científico y Offline.', badge:'COMPLETO ★' },
+      { id:'idiomas', ready:true, name:'Curso de Idiomas', desc:'Inglés A1.1 Oro completo, Diagnóstico, Canción y Espejo de Voz.', badge:'COMPLETO ★' },
       { id:'mente', ready:false, name:'Mente Maestra · Neurociencia', desc:'Dopamina, regulación autonómica, TCC y hábitos.', badge:'BETA INCOMPLETA' },
       { id:'codigo', ready:false, name:'Código, Apps & Poder IA', desc:'HTML5, CSS, JS, PWA Offline-First y Firebase.', badge:'BETA INCOMPLETA' },
       { id:'gaming', ready:false, name:'Gaming Studio · Crea tu Mundo', desc:'Game loops 120 Hz, físicas 2D y colisiones.', badge:'BETA INCOMPLETA' },
@@ -3054,15 +3115,15 @@
       { id:'m19', name:'Bóveda Blindada', desc:'Configura un PIN de seguridad SHA-256' },
       { id:'m20', name:'Respaldo Seguro', desc:'Exporta tu copia de seguridad JSON' },
       { id:'m21', name:'Explorador Lector', desc:'Consulta 3 fichas de la Biblioteca' },
-      { id:'m22', name:'Prepa Avanzada', desc:'Aprueba 5 módulos de Prepa Pro' },
-      { id:'m23', name:'Prepa Maestra', desc:'Aprueba 12 módulos de Prepa Pro' },
-      { id:'m24', name:'Graduado LösenOS', desc:'Completa los 22 módulos de Prepa Pro' }
+      { id:'m22', name:'Prepa Avanzada', desc:'Aprueba 5 módulos de Academia Integral' },
+      { id:'m23', name:'Prepa Maestra', desc:'Aprueba 12 módulos de Academia Integral' },
+      { id:'m24', name:'Graduado LösenOS', desc:'Completa los 22 módulos de Academia Integral' }
     ];
 
     const INTEREST_OPTIONS = [
       'Neurociencia', 'Psicología', 'Programación', 'Inteligencia Artificial',
       'Videojuegos', 'Diseño Visual', 'Lectura', 'Música Synth-Pop',
-      'Entrenamiento', 'Finanzas', 'Idiomas', 'Preparatoria SEP'
+      'Entrenamiento', 'Finanzas', 'Idiomas', 'Bachillerato Integral'
     ];
 
     const FAKE_DEMO_UIDS = ['u_ariel', 'u_valen', 'u_sora', 'u_dante'];
@@ -3100,8 +3161,8 @@
        +18-80 · PANEL DOCENTE 4 GRADOS · FIREWALL CIENTÍFICO · BANCOS ORO M22/M09)
     ========================================================================= */
     const PREPA_LEVELS = [
-      { id:'basico',  num:1, label:'Básico',  short:'1·Bás', eq:'Estándar SEP limpio', xp:45,  coins:20, timerSec:0,   maxErrors:99, color:'#059669', desc:'Conceptos y fórmulas verificadas (sin erratas), opción múltiple A–D y explicación del por qué.' },
-      { id:'medio',   num:2, label:'Medio',   short:'2·Med', eq:'Examen SEP exigente', xp:65,  coins:30, timerSec:0,   maxErrors:99, color:'#0284c7', desc:'Formatos reales SEP: relación de columnas, clasificación, ordenamiento secuencial y conversiones.' },
+      { id:'basico',  num:1, label:'Básico',  short:'1·Bás', eq:'Estándar Académico limpio', xp:45,  coins:20, timerSec:0,   maxErrors:99, color:'#059669', desc:'Conceptos y fórmulas verificadas (sin erratas), opción múltiple A–D y explicación del por qué.' },
+      { id:'medio',   num:2, label:'Medio',   short:'2·Med', eq:'Evaluación Integral exigente', xp:65,  coins:30, timerSec:0,   maxErrors:99, color:'#0284c7', desc:'Formatos de evaluación: relación de columnas, clasificación, ordenamiento secuencial y conversiones.' },
       { id:'alto',    num:3, label:'Alto',    short:'3·Alt', eq:'Sobresaliente (9–10)', xp:90,  coins:45, timerSec:300, maxErrors:99, color:'#7c3aed', desc:'Problemas de 2 pasos, lectura de diagramas SVG/tablas y distractores de precisión.' },
       { id:'pro',     num:4, label:'Pro',     short:'4·Pro', eq:'Auditor técnico',      xp:130, coins:65, timerSec:240, maxErrors:99, color:'#d97706', desc:'Contrarreloj sin pistas: modo "Encuentra el error" y respuesta tecleada directa.' },
       { id:'maestro', num:5, label:'Maestro', short:'5·Mtr', eq:'Pre-universitario',    xp:180, coins:95, timerSec:210, maxErrors:1,  color:'#dc2626', desc:'Integración multipaso contrarreloj con máximo 1 error permitido y variables paramétricas.' }
@@ -3155,7 +3216,7 @@
     const TEACHER_GRADES = [
       { id:'primaria',     label:'Primaria',     focus:'Transposición concreta: analogías de comunidad, materiales baratos y vocabulario base.' },
       { id:'secundaria',   label:'Secundaria',   focus:'Puente al pensamiento abstracto: primeros despejes, gráficas sencillas y debates breves.' },
-      { id:'preparatoria', label:'Preparatoria', focus:'Resultados de Aprendizaje SEP/SEGEY, 5 formatos de examen, Firewall Científico y Formas A–D.' },
+      { id:'preparatoria', label:'Preparatoria', focus:'Resultados de Aprendizaje de Bachillerato, 5 formatos de examen, Firewall Científico y Formas A–D.' },
       { id:'licenciatura', label:'Licenciatura', focus:'Rigor formal y epistemológico: demostraciones, modelado completo, fuentes primarias y rúbricas.' }
     ];
 
@@ -3217,7 +3278,7 @@
         </svg>`
       },
       M10: {
-        title: 'Pirámides Poblacionales Corregidas (Firewall SEP)',
+        title: 'Pirámides Poblacionales Corregidas (Firewall Científico)',
         svg: `<svg width="100%" height="112" viewBox="0 0 340 112" fill="none">
           <polygon points="56,18 96,84 16,84" fill="#10b981" fill-opacity="0.35" stroke="#34d399" stroke-width="1.8"/>
           <text x="56" y="102" fill="#34d399" font-size="10" font-weight="800" text-anchor="middle">Pagoda · Progresiva</text>
@@ -3246,7 +3307,7 @@
 
     const MODULE_GOLD_META = {
       M22: {
-        sepExamLabel: 'Banco oficial NUPLES evalúa Excel, Word clásico (Presentación preliminar), Sistemas de Información (ciclo de vida en 7 etapas, espiral de Boehm, diseño ER/normalización) y HTML clásico (HEAD/BODY, UL, TD, type="radio", publicación FTP).',
+        sepExamLabel: 'El temario tradicional evalúa Excel, Word clásico (Presentación preliminar), Sistemas de Información (ciclo de vida en 7 etapas, espiral de Boehm, diseño ER/normalización) y HTML clásico (HEAD/BODY, UL, TD, type="radio", publicación FTP).',
         update2026Label: 'En 2026 la web utiliza HTML5 semántico, CSS Flexbox/Grid y despliegue continuo seguro (HTTPS/GitHub Pages en lugar de FTP), y la ofimática trabaja en nube colaborativa.',
         firewallAlert: 'Ojo en examen: en Excel, Suma es una FUNCIÓN y NO un formato de número; Word NO detecta homófonas ni acentos diacríticos; en HTML, H1 es el título más grande (no H6) y type="radio" elige solo una opción.',
         blocks: [
@@ -3263,9 +3324,9 @@
         }
       },
       M09: {
-        sepExamLabel: 'El examen oficial SEP/SEGEY evalúa modelos atómicos, Moeller, cálculo de p+/e-/n⁰, enlaces, tabla periódica, nomenclatura IUPAC, disoluciones, método científico, Kepler/Newton, Geología/eras, célula, biomoléculas, 5 Reinos e IMC.',
+        sepExamLabel: 'La evaluación académica tradicional abarca modelos atómicos, Moeller, cálculo de p+/e-/n⁰, enlaces, tabla periódica, nomenclatura IUPAC, disoluciones, método científico, Kepler/Newton, Geología/eras, célula, biomoléculas, 5 Reinos e IMC.',
         update2026Label: 'En 2026 la clasificación biológica vigente prioriza el sistema de 3 Dominios (Bacteria, Archaea, Eukarya) de Carl Woese y se usa el SI actualizado para energía y concentraciones.',
-        firewallAlert: 'Firewall Científico M09 (erratas detectadas en libros/manuales SEP-SEGEY): 1) Molaridad es M = mol/L (SIN ×100); 2) 2ª Ley de Kepler: el planeta va MÁS RÁPIDO cerca del Sol (perihelio), NO lejos; 3) La membrana celular es una bicapa de FOSFOLÍPIDOS (no "líquidos"); 4) Monera es procariota (no pertenece a Eukarya); 5) Masa del protón es ~1,836 veces mayor que la del electrón; 6) Leche: el libro SEP la cita como homogénea a simple vista, pero microscópicamente es un coloide (heterogénea).',
+        firewallAlert: 'Firewall Científico M09 (erratas detectadas en manuales de estudio): 1) Molaridad es M = mol/L (SIN ×100); 2) 2ª Ley de Kepler: el planeta va MÁS RÁPIDO cerca del Sol (perihelio), NO lejos; 3) La membrana celular es una bicapa de FOSFOLÍPIDOS (no "líquidos"); 4) Monera es procariota (no pertenece a Eukarya); 5) Masa del protón es ~1,836 veces mayor que la del electrón; 6) Leche: el manual tradicional la cita como homogénea a simple vista, pero microscópicamente es un coloide (heterogénea).',
         blocks: [
           { id:'T1', title:'Tema 1 · Materia y energía', summary:'Modelos atómicos (Dalton 1803, Thomson 1897, Rutherford 1911, Bohr 1913, Dirac-Jordan), Moeller y iones (p+/e-/n⁰), Lavoisier, mezclas y estados + plasma, enlaces (iónico/covalente/metálico), Tabla periódica (Mendeléyev/Moseley, bloques s,p,d,f), IUPAC, disoluciones (M = mol/L), Ec = ½mv² y Ep = mgh.' },
           { id:'T2', title:'Tema 2 · Universo y Geología', summary:'Etapas del método científico, Aristóteles vs. Galileo, 3 Leyes de Kepler (perihelio más rápido, T²=kL³), 3 Leyes de Newton (F=ma), estratigrafía/C-14, 4 capas terrestres, eras geológicas, vulcanismo y sismos (foco vs. epicentro).' },
@@ -3281,7 +3342,7 @@
       M10: {
         sepExamLabel: 'Evalúa indicadores INEGI/CONAPO/IDH, pirámides poblacionales, hogares, Modelos Económicos (ISI 1934–1985 vs. Neoliberal, GATT/TLCAN, FOBAPROA), Constitución de 1917 (dogmática/orgánica) y división de poderes.',
         update2026Label: 'En 2026 el TLCAN fue sustituido por el T-MEC (2020), el IFE es el INE, el Distrito Federal es CDMX y la referencia demográfica reciente es el Censo INEGI 2020.',
-        firewallAlert: 'Firewall Científico M10: el texto del libro SEP invierte Campana y Bulbo respecto a su propia gráfica; lo correcto es Pagoda = Progresiva, Campana = Estancada/en transición y Bulbo = Regresiva. Un Estado monolítico es Unitario (no Federal) y un hogar compuesto incluye personas NO emparentadas.',
+        firewallAlert: 'Firewall Científico M10: el texto del manual tradicional invierte Campana y Bulbo respecto a su propia gráfica; lo correcto es Pagoda = Progresiva, Campana = Estancada/en transición y Bulbo = Regresiva. Un Estado monolítico es Unitario (no Federal) y un hogar compuesto incluye personas NO emparentadas.',
         blocks: [
           { id:'T1', title:'Tema 1 · Sociedad y Demografía', summary:'INEGI, CONAPO, PNUD/IDH, Mito de la Sociedad Única, pirámides (Pagoda/Campana/Bulbo), bono demográfico, tipos de hogar, migración y corrientes artísticas.' },
           { id:'T2', title:'Tema 2 · Estructura Económica', summary:'PIB nominal vs. real, inflación, PEA, balanza de pagos, Modelo ISI (Cárdenas, Milagro Mexicano, Desarrollo Estabilizador) vs. Neoliberal (GATT, TLCAN/T-MEC, crisis 1994, FOBAPROA).' },
@@ -3291,7 +3352,7 @@
       M19: {
         sepExamLabel: 'Evalúa conversión de unidades, MRU, MRUA, caída libre, tiro parabólico, MCU (grados↔radianes, periodo/frecuencia), círculo unitario, MAS, 3 Leyes de Newton, suma de vectores, trabajo, potencia y energía.',
         update2026Label: 'Mismas leyes físicas universales aplicadas en 2026 a sensores inerciales, movilidad eléctrica (frenado regenerativo) y trayectorias satelitales.',
-        firewallAlert: 'Firewall Científico M19: tanto el libro SEP como el manual SEGEY imprimen mal el MRUA como ½a²t; la fórmula física real es d = ½at² + v₀t + d₀. Además 90° = π/2 rad (no π/4), cot = adyacente/opuesto, ω se mide en rad/s y la energía potencial de 100 kg a 1 m es 981 J (no 9.81 J).',
+        firewallAlert: 'Firewall Científico M19: tanto el manual tradicional como algunos manuales imprimen mal el MRUA como ½a²t; la fórmula física real es d = ½at² + v₀t + d₀. Además 90° = π/2 rad (no π/4), cot = adyacente/opuesto, ω se mide en rad/s y la energía potencial de 100 kg a 1 m es 981 J (no 9.81 J).',
         blocks: [
           { id:'T1', title:'Tema 1 · Movimiento Rectilíneo y Circular', summary:'Funciones, SI, MRU (d=vt+d₀), MRUA (d=½at²+v₀t+d₀), caída libre, tiro parabólico, conversión grados↔radianes, MCU (v=ωr, T=1/f), círculo unitario y MAS.' },
           { id:'T2', title:'Tema 2 · Dinámica, Vectores y Energía', summary:'3 Leyes de Newton (inercia, F=ma, acción-reacción, fricción fr=μN), suma de vectores (componentes axiales y Ley de Senos/Cosenos), trabajo W=Fd, potencia P=W/t, K=½mv² y U=mgh.' }
@@ -3360,7 +3421,7 @@
           { topic:'HTML/Web', ref:'M22 · T4 (p. 79)', q:'Formato gráfico web limitado a 256 colores simultáneos que admite transparencia y animación:', opts:['GIF','JPEG','BMP','TXT'], ans:0, exp:'GIF soporta hasta 256 colores, fondo transparente y cuadros animados.' },
           { topic:'HTML/Web', ref:'M22 · T4 (p. 84)', q:'En una tabla HTML, la etiqueta que delimita el contenido de una celda individual es:', opts:['TD','TR','TABLE','CAPTION'], ans:0, exp:'TABLE define la tabla, TR cada fila y TD cada celda de datos.' },
           { topic:'HTML/Web', ref:'M22 · T4 (p. 91)', q:'En un formulario HTML, ¿qué tipo de INPUT permite elegir UNA SOLA opción con botones circulares?', opts:['type="radio"','type="checkbox"','type="password"','type="hidden"'], ans:0, exp:'Los botones radio con el mismo atributo name son excluyentes; checkbox permite selección múltiple.' },
-          { topic:'HTML/Web', ref:'M22 · T4 (p. 97)', q:'Según el manual oficial SEP, tras probar una página web localmente, se transfiere al servidor mediante:', opts:['FTP (File Transfer Protocol).','HTML.','CSS.','URL.'], ans:0, exp:'Para examen SEP: FTP transfiere archivos al servidor. Actualización 2026: hoy también se usa Git/HTTPS.' }
+          { topic:'HTML/Web', ref:'M22 · T4 (p. 97)', q:'Según el temario tradicional, tras probar una página web localmente, se transfiere al servidor mediante:', opts:['FTP (File Transfer Protocol).','HTML.','CSS.','URL.'], ans:0, exp:'En evaluación tradicional: FTP transfiere archivos al servidor. Actualización 2026: hoy también se usa Git/HTTPS.' }
         ],
         interactive: {
           medio: [
@@ -3371,11 +3432,11 @@
                 { l:'$D$1', r:'Referencia absoluta fija al arrastrar' },
                 { l:'CONCATENAR', r:'Une dos o más cadenas de texto' }
               ],
-              exp:'Dominar errores y referencias absolutas evita fallas en hojas de cálculo reales y en el examen SEP.'
+              exp:'Dominar errores y referencias absolutas evita fallas en hojas de cálculo reales y en la evaluación.'
             },
             { type:'order', topic:'Sistemas', ref:'M22 · Ordenamiento Secuencial', q:'Ordena cronológicamente las primeras 5 etapas del ciclo de vida de un Sistema de Información:',
               steps:['Planificación (ámbito y viabilidad)','Análisis (elicitación de requerimientos)','Diseño (arquitectura y BD)','Implementación (programación)','Pruebas (unidad, integración, beta)'],
-              exp:'El ciclo de vida SEP sigue: Planificación → Análisis → Diseño → Implementación → Pruebas → Despliegue → Mantenimiento.'
+              exp:'El ciclo de vida clásico sigue: Planificación → Análisis → Diseño → Implementación → Pruebas → Despliegue → Mantenimiento.'
             },
             { type:'classify', topic:'HTML/Web', ref:'M22 · Clasificación Agrupada', q:'Clasifica cada pareja de etiquetas HTML según su función correcta:',
               groups:['Estructura / Lista', 'Tabla / Enlace'],
@@ -3457,23 +3518,23 @@
       M09: {
         mcq: [
           { topic:'Átomo', ref:'M09 · T1 (Auditado)', q:'¿En qué año y con qué descubrimiento demostró Ernest Rutherford la existencia del núcleo atómico?', opts:['En 1911 mediante el experimento de la lámina de oro','En 1900 con rayos catódicos','En 1803 con esferas macizas','En 1932 descubriendo el neutrón'], ans:0, exp:'Rutherford (1911) demostró que el átomo es casi vacío con un núcleo pequeño y positivo.' },
-          { topic:'Átomo', ref:'M09 · T1 (Firewall SEP)', q:'Al comparar las masas de un protón y un electrón, la relación científica correcta es:', opts:['El protón (~1.67×10⁻²⁴ g) es ~1,836 veces más pesado que el electrón (~9.11×10⁻²⁸ g)','El electrón es más pesado que el protón','Ambos tienen exactamente la misma masa','El protón no tiene masa'], ans:0, exp:'Firewall SEP: la tabla de p. 32 del libro SEP invirtió ambas masas; el protón concentra casi toda la masa junto con el neutrón.' },
-          { topic:'Átomo', ref:'M09 · T1 (Auditado)', q:'¿Cuál es la configuración electrónica correcta del Oxígeno (Z = 8) según el principio de Aufbau / Moeller?', opts:['1s² 2s² 2p⁴','1s¹ 2s² 2p⁴','1s² 2s² 2p⁶','1s² 2p⁶'], ans:0, exp:'Suma de exponentes: 2 + 2 + 4 = 8 electrones. (El manual SEGEY imprimió erróneamente 1s¹ en una clave).' },
+          { topic:'Átomo', ref:'M09 · T1 (Firewall Científico)', q:'Al comparar las masas de un protón y un electrón, la relación científica correcta es:', opts:['El protón (~1.67×10⁻²⁴ g) es ~1,836 veces más pesado que el electrón (~9.11×10⁻²⁸ g)','El electrón es más pesado que el protón','Ambos tienen exactamente la misma masa','El protón no tiene masa'], ans:0, exp:'Firewall Científico: la tabla de p. 32 del manual tradicional invirtió ambas masas; el protón concentra casi toda la masa junto con el neutrón.' },
+          { topic:'Átomo', ref:'M09 · T1 (Auditado)', q:'¿Cuál es la configuración electrónica correcta del Oxígeno (Z = 8) según el principio de Aufbau / Moeller?', opts:['1s² 2s² 2p⁴','1s¹ 2s² 2p⁴','1s² 2s² 2p⁶','1s² 2p⁶'], ans:0, exp:'Suma de exponentes: 2 + 2 + 4 = 8 electrones. (Ciertos manuales imprimieron erróneamente 1s¹ en una clave).' },
           { topic:'Materia', ref:'M09 · T1 (Auditado)', q:'¿Cómo se llama el cambio de estado directo de SÓLIDO a GAS sin pasar por estado líquido?', opts:['Sublimación (progresiva)','Condensación','Fusión','Solidificación'], ans:0, exp:'Ejemplo típico: hielo seco (CO₂ sólido) o naftalina pasando directo a gas.' },
           { topic:'Materia', ref:'M09 · T1 (Auditado)', q:'¿Cuál es el cuarto estado de agregación de la materia formado por gas ionizado con partículas cargadas?', opts:['Plasma','Coloide','Suspensión','Condensado sólido'], ans:0, exp:'El plasma está presente en estrellas, relámpagos y lámparas fluorescentes.' },
-          { topic:'Materia', ref:'M09 · T1 (Firewall)', q:'¿Por qué la leche genera debate entre mezcla homogénea y heterogénea en los apuntes de M09?', opts:['A simple vista luce uniforme (criterio libro SEP), pero microscópicamente es un coloide con glóbulos de grasa suspendidos','Porque es un elemento puro','Porque no contiene agua','Porque es un compuesto iónico'], ans:0, exp:'Conocer ambos criterios te blinda tanto en preguntas del libro SEP como en química coloidal.' },
+          { topic:'Materia', ref:'M09 · T1 (Firewall)', q:'¿Por qué la leche genera debate entre mezcla homogénea y heterogénea en los apuntes de M09?', opts:['A simple vista luce uniforme (criterio tradicional), pero microscópicamente es un coloide con glóbulos de grasa suspendidos','Porque es un elemento puro','Porque no contiene agua','Porque es un compuesto iónico'], ans:0, exp:'Conocer ambos criterios te blinda tanto en preguntas del manual tradicional como en química coloidal.' },
           { topic:'Enlaces', ref:'M09 · T1 (Auditado)', q:'Un enlace iónico se forma típicamente entre:', opts:['Un metal (cede electrones) y un no metal (acepta electrones)','Dos gases nobles','Dos metales exclusivamente','Dos átomos idénticos sin diferencia de electronegatividad'], ans:0, exp:'La transferencia de electrones genera cationes (+) y aniones (−) unidos por atracción electrostática (ej. NaCl).' },
           { topic:'Tabla Periódica', ref:'M09 · T1 (Firewall)', q:'¿Cómo varía el radio atómico en la tabla periódica y cuál es el orden decreciente correcto entre Cs, Na, Ag, Se y F?', opts:['Aumenta hacia abajo y hacia la izquierda: Cs > Na > Ag > Se > F','Aumenta hacia arriba y a la derecha: F > Se > Ag > Na > Cs','Es igual en todos los grupos','Solo depende del número de neutrones'], ans:0, exp:'Al bajar en un grupo crecen las capas electrónicas; al ir a la izquierda disminuye la carga nuclear efectiva.' },
           { topic:'Nomenclatura', ref:'M09 · T1 (Firewall)', q:'¿A qué familia de compuestos inorgánicos pertenece el hidruro de potasio (KH)?', opts:['Hidruro metálico','Hidróxido metálico','Ácido hidrácido','Sal ternaria'], ans:0, exp:'Metal + Hidrógeno = Hidruro metálico. (Firewall: un manual lo etiquetó erróneamente como hidróxido, que requiere OH).' },
-          { topic:'Disoluciones', ref:'M09 · T1 (Firewall SEP)', q:'¿Cuál es la fórmula correcta de la Molaridad (M) de una disolución?', opts:['M = moles de soluto / litros de disolución','M = (moles de soluto / litros de disolución) × 100','M = gramos de soluto × litros de agua','M = litros de disolución / moles de soluto'], ans:0, exp:'Firewall SEP: el manual M09 p. 41 agrega un "×100" incorrecto; la Molaridad real es mol/L sin multiplicar por 100.' },
-          { topic:'Universo', ref:'M09 · T2 (Firewall SEP)', q:'Según la Segunda Ley de Kepler (Ley de las áreas), ¿en qué punto de su órbita elíptica se mueve MÁS RÁPIDO un planeta?', opts:['En el perihelio (cuando está más cerca del Sol)','En el afelio (cuando está más lejos del Sol)','Siempre lleva la misma velocidad exacta','Únicamente durante eclipses'], ans:0, exp:'Firewall SEP: el libro SEP p. 109 invirtió este hecho; para barrer áreas iguales en tiempos iguales, debe ir más rápido cerca del Sol.' },
+          { topic:'Disoluciones', ref:'M09 · T1 (Firewall Científico)', q:'¿Cuál es la fórmula correcta de la Molaridad (M) de una disolución?', opts:['M = moles de soluto / litros de disolución','M = (moles de soluto / litros de disolución) × 100','M = gramos de soluto × litros de agua','M = litros de disolución / moles de soluto'], ans:0, exp:'Firewall Científico: el manual M09 p. 41 agrega un "×100" incorrecto; la Molaridad real es mol/L sin multiplicar por 100.' },
+          { topic:'Universo', ref:'M09 · T2 (Firewall Científico)', q:'Según la Segunda Ley de Kepler (Ley de las áreas), ¿en qué punto de su órbita elíptica se mueve MÁS RÁPIDO un planeta?', opts:['En el perihelio (cuando está más cerca del Sol)','En el afelio (cuando está más lejos del Sol)','Siempre lleva la misma velocidad exacta','Únicamente durante eclipses'], ans:0, exp:'Firewall Científico: el manual tradicional p. 109 invirtió este hecho; para barrer áreas iguales en tiempos iguales, debe ir más rápido cerca del Sol.' },
           { topic:'Universo', ref:'M09 · T2 (Firewall)', q:'¿Quién afirmaba erróneamente en la Antigüedad que los cuerpos más pesados caen más rápido que los ligeros, idea refutada por Galileo?', opts:['Aristóteles','Isaac Newton','Johannes Kepler','Nicolás Copérnico'], ans:0, exp:'Aristóteles sostuvo esa idea; Galileo demostró experimentalmente que en ausencia de fricción caen con la misma aceleración.' },
           { topic:'Geología', ref:'M09 · T2 (Auditado)', q:'¿En qué se diferencian el foco (hipocentro) y el epicentro de un sismo?', opts:['El foco es el punto subterráneo donde ocurre la ruptura; el epicentro es el punto en la superficie justo encima','Son exactamente el mismo punto','El epicentro está en el núcleo externo','El foco solo mide tsunamis'], ans:0, exp:'Las ondas sísmicas nacen en el hipocentro (interior) y alcanzan primero el epicentro (superficie).' },
           { topic:'Geología', ref:'M09 · T2 (Auditado)', q:'¿En qué era geológica dominaron los dinosaurios antes de la gran extinción de hace ~66 millones de años?', opts:['Mesozoico','Paleozoico','Cenozoico','Precámbrico'], ans:0, exp:'El Mesozoico (Triásico, Jurásico y Cretácico) es conocida como la era de los reptiles y dinosaurios.' },
-          { topic:'Célula', ref:'M09 · T3 (Firewall)', q:'La membrana plasmática celular está estructurada principalmente por una:', opts:['bicapa de fosfolípidos con proteínas incrustadas.','bicapa de líquidos minerales.','pared rígida de hierro puro.','cadena simple de glucosa.'], ans:0, exp:'Firewall SEP: tanto el manual M09 como diapositivas repetían "bicapa de líquidos" por error tipográfico; son LÍPIDOS (fosfolípidos).' },
+          { topic:'Célula', ref:'M09 · T3 (Firewall)', q:'La membrana plasmática celular está estructurada principalmente por una:', opts:['bicapa de fosfolípidos con proteínas incrustadas.','bicapa de líquidos minerales.','pared rígida de hierro puro.','cadena simple de glucosa.'], ans:0, exp:'Firewall Científico: tanto el manual M09 como diapositivas repetían "bicapa de líquidos" por error tipográfico; son LÍPIDOS (fosfolípidos).' },
           { topic:'Clasificación', ref:'M09 · T3 (Firewall)', q:'En el sistema de 3 Dominios (Woese) y 5 Reinos, ¿dónde se ubican los organismos del antiguo reino Monera (bacterias)?', opts:['En los dominios procariotas Bacteria y Archaea (fuera de Eukarya)','Dentro del dominio Eukarya','Dentro del reino Fungi','Como plantas sin clorofila'], ans:0, exp:'Firewall: Eukarya solo agrupa organismos con núcleo definido (Protista, Fungi, Plantae, Animalia); las bacterias son procariotas.' },
           { topic:'Biomoléculas', ref:'M09 · T3 (Auditado)', q:'¿Qué molécula actúa como la principal "moneda energética" inmediata dentro de la célula?', opts:['ATP (Adenosín trifosfato)','Cloruro de sodio (NaCl)','Celulosa','Colágeno'], ans:0, exp:'Al romperse un enlace fosfato del ATP se libera energía aprovechable para el metabolismo celular.' },
-          { topic:'Nutrición', ref:'M09 · T3 (Firewall)', q:'¿Cuál es el IMC real de una persona de 75 kg y 1.60 m de estatura (IMC = peso / altura²)?', opts:['29.30 kg/m²','29.97 kg/m²','46.87 kg/m²','23.40 kg/m²'], ans:0, exp:'Firewall SEP: 1.60² = 2.56; 75 / 2.56 = 29.2968 ≈ 29.30. (El manual M09 p. 175 imprimió mal 29.968).' }
+          { topic:'Nutrición', ref:'M09 · T3 (Firewall)', q:'¿Cuál es el IMC real de una persona de 75 kg y 1.60 m de estatura (IMC = peso / altura²)?', opts:['29.30 kg/m²','29.97 kg/m²','46.87 kg/m²','23.40 kg/m²'], ans:0, exp:'Firewall Científico: 1.60² = 2.56; 75 / 2.56 = 29.2968 ≈ 29.30. (El manual M09 p. 175 imprimió mal 29.968).' }
         ],
         interactive: {
           medio: [
@@ -3708,7 +3769,7 @@
       const mapSeq = {
         primaria: 'Inicio: pregunta detonadora de la vida del pueblo (5 min). Desarrollo: dinámica manipulativa con material cotidiano (15 min). Cierre: dibujo o explicación con palabras propias (10 min).',
         secundaria: 'Inicio: diagnóstico breve en pizarrón (5 min). Desarrollo: ejemplo guiado + ejercicio en parejas (20 min). Cierre: reto rápido de 3 preguntas con corrección inmediata (10 min).',
-        preparatoria: 'Inicio: diagnóstico en frío de 3 min. Desarrollo: bloques alineados a Resultados de Aprendizaje SEP + Doble Etiqueta 2026 (25 min). Cierre: práctica en formato oficial + retroalimentación del por qué (12 min).',
+        preparatoria: 'Inicio: diagnóstico en frío de 3 min. Desarrollo: bloques alineados a Resultados de Aprendizaje + Doble Etiqueta 2026 (25 min). Cierre: práctica en formato oficial + retroalimentación del por qué (12 min).',
         licenciatura: 'Inicio: planteamiento de caso real o controversia disciplinar (10 min). Desarrollo: modelado formal y contraste de fuentes primarias (30 min). Cierre: defensa argumentada y evaluación por rúbrica (15 min).'
       };
       return {
@@ -3729,20 +3790,20 @@
       M09: [
         { block:'Tema 1 · Materia', title:'1. Antecedentes y Modelos Atómicos (Dalton → Thomson)', body:'Leucipo y Demócrito propusieron que la materia está hecha de partículas indivisibles llamadas átomos. En 1803 John Dalton retomó la idea como esferas macizas e indestructibles. En 1897 J. J. Thomson descubrió el electrón mediante rayos catódicos y propuso el modelo del "budín de pasas" (carga positiva con electrones incrustados).', example:'Dato de examen: Dalton (1803) = esfera maciza; Thomson (1897) = electrón.', formula:'Dalton (1803) → Thomson (1897)' },
         { block:'Tema 1 · Materia', title:'2. Núcleo, Órbitas y Modelo Cuántico (Rutherford → Dirac)', body:'En 1911 Ernest Rutherford bombardeó una lámina de oro y descubrió que el átomo es casi vacío y tiene un núcleo diminuto con carga positiva. En 1913 Niels Bohr propuso niveles de energía cuantizados (capacidad máxima 2n²). En 1932 James Chadwick halló el neutrón y Dirac-Jordan establecieron el modelo cuántico con 4 números cuánticos (n, l, m, s).', example:'Ojo en examen: Rutherford fue en 1911 (algunos apuntes ponen mal 1900).', formula:'Capacidad por nivel = 2n²  |  n, l, m, s' },
-        { block:'Tema 1 · Materia', title:'3. Partículas Subatómicas, Iones e Isótopos', body:'El número atómico (Z) es el número de protones y define al elemento. La masa atómica (A) suma protones más neutrones (A = p⁺ + n⁰), así que n⁰ = A − Z. Un ion positivo (catión, como Na⁺) perdió electrones; un ion negativo (anión, como Cl⁻) ganó electrones. Los isótopos tienen el mismo Z pero distinto número de neutrones.', example:'Firewall SEP: el protón (~1.67×10⁻²⁴ g) es ~1,836 veces más pesado que el electrón (~9.11×10⁻²⁸ g). En Na (Z=11, A=23): n⁰ = 23 − 11 = 12.', formula:'Z = p⁺  |  n⁰ = A − Z  |  Na⁺ tiene 10 e⁻' },
-        { block:'Tema 1 · Materia', title:'4. Configuración Electrónica (Principio de Aufbau / Moeller)', body:'Los electrones llenan los subniveles de menor a mayor energía siguiendo las diagonales del Diagrama de Moeller: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p... Cada subnivel acepta un máximo de electrones: s=2, p=6, d=10, f=14. La suma de los superíndices debe igualar el total de electrones del átomo.', example:'Firewall SEP: el Oxígeno (Z=8) es 1s² 2s² 2p⁴ (2+2+4=8). Nunca 1s¹.', formula:'s(2) · p(6) · d(10) · f(14)' },
+        { block:'Tema 1 · Materia', title:'3. Partículas Subatómicas, Iones e Isótopos', body:'El número atómico (Z) es el número de protones y define al elemento. La masa atómica (A) suma protones más neutrones (A = p⁺ + n⁰), así que n⁰ = A − Z. Un ion positivo (catión, como Na⁺) perdió electrones; un ion negativo (anión, como Cl⁻) ganó electrones. Los isótopos tienen el mismo Z pero distinto número de neutrones.', example:'Firewall Científico: el protón (~1.67×10⁻²⁴ g) es ~1,836 veces más pesado que el electrón (~9.11×10⁻²⁸ g). En Na (Z=11, A=23): n⁰ = 23 − 11 = 12.', formula:'Z = p⁺  |  n⁰ = A − Z  |  Na⁺ tiene 10 e⁻' },
+        { block:'Tema 1 · Materia', title:'4. Configuración Electrónica (Principio de Aufbau / Moeller)', body:'Los electrones llenan los subniveles de menor a mayor energía siguiendo las diagonales del Diagrama de Moeller: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p... Cada subnivel acepta un máximo de electrones: s=2, p=6, d=10, f=14. La suma de los superíndices debe igualar el total de electrones del átomo.', example:'Firewall Científico: el Oxígeno (Z=8) es 1s² 2s² 2p⁴ (2+2+4=8). Nunca 1s¹.', formula:'s(2) · p(6) · d(10) · f(14)' },
         { block:'Tema 1 · Materia', title:'5. Estados de Agregación, Plasma y Cambios de Estado', body:'Los 3 estados clásicos son Sólido (forma y volumen fijos), Líquido (volumen fijo, forma del recipiente) y Gas (sin forma ni volumen fijos). El cuarto estado es el Plasma (gas ionizado con cargas eléctricas, presente en estrellas y relámpagos). Cambiar de estado es un cambio FÍSICO porque no altera la fórmula química.', example:'Sólido → Líquido: Fusión | Sólido → Gas directo: Sublimación | Gas → Líquido: Condensación.', formula:'Cambio de estado = Cambio FÍSICO', showDiagram:true },
-        { block:'Tema 1 · Materia', title:'6. Sustancias Puras, Mezclas y Ley de Lavoisier', body:'Un elemento tiene un solo tipo de átomo (O₂, Fe); un compuesto une químicamente dos o más elementos (H₂O, NaCl). Una mezcla combina sustancias sin reacción: homogénea (una sola fase uniforme, ej. agua con sal) o heterogénea (fases distinguibles, ej. arena y agua). Lavoisier probó que en toda reacción química la masa de los reactivos es igual a la de los productos.', example:'Ojo en examen: la leche luce homogénea a simple vista (libro SEP), pero microscópicamente es un coloide (mezcla heterogénea).', formula:'Masa reactivos = Masa productos (Lavoisier)' },
+        { block:'Tema 1 · Materia', title:'6. Sustancias Puras, Mezclas y Ley de Lavoisier', body:'Un elemento tiene un solo tipo de átomo (O₂, Fe); un compuesto une químicamente dos o más elementos (H₂O, NaCl). Una mezcla combina sustancias sin reacción: homogénea (una sola fase uniforme, ej. agua con sal) o heterogénea (fases distinguibles, ej. arena y agua). Lavoisier probó que en toda reacción química la masa de los reactivos es igual a la de los productos.', example:'Ojo en examen: la leche luce homogénea a simple vista (manual tradicional), pero microscópicamente es un coloide (mezcla heterogénea).', formula:'Masa reactivos = Masa productos (Lavoisier)' },
         { block:'Tema 1 · Materia', title:'7. Enlaces Químicos y Regla del Octeto (Lewis)', body:'Los átomos se unen buscando completar 8 electrones en su última capa (regla del octeto). En el enlace iónico un metal cede electrones y un no metal los acepta (NaCl). En el enlace covalente dos no metales comparten pares de electrones (polar si hay diferencia de electronegatividad como H₂O; no polar si es igual como O₂). En el enlace metálico los electrones forman una nube móvil.', example:'Iónico = transfiere e⁻ (metal + no metal). Covalente = comparte e⁻ (no metal + no metal).', formula:'Iónico (cede) · Covalente (comparte) · Metálico (mar de e⁻)' },
-        { block:'Tema 1 · Materia', title:'8. Tabla Periódica y Propiedades Periódicas', body:'Mendeléyev (1869) organizó los elementos por masa atómica; Moseley (1913) corrigió el orden por número atómico (Z). Las filas horizontales son 7 periodos y las columnas verticales 18 grupos o familias (bloques s, p, d, f). La electronegatividad y energía de ionización suben hacia arriba y a la derecha; el radio atómico crece hacia abajo y a la izquierda.', example:'Firewall SEP: orden correcto de mayor a menor radio atómico: Cs > Na > Ag > Se > F.', formula:'Radio atómico ↑ abajo/izq | Electronegatividad ↑ arriba/der' },
-        { block:'Tema 1 · Materia', title:'9. Nomenclatura IUPAC (Inorgánica y Orgánica)', body:'Compuestos binarios: Óxidos (elemento + O), Hidruros metálicos (metal + H, ej. KH es hidruro de potasio), Hidrácidos (H + no metal) y Sales binarias (metal + no metal). Ternarios: Hidróxidos llevan grupo OH⁻ (NaOH) y Oxiácidos (H + no metal + O). En química orgánica: alcanos (enlace simple), alquenos (doble) y alquinos (triple).', example:'Firewall SEP: KH es HIDRURO metálico, NO hidróxido (un hidróxido exige OH).', formula:'KH = Hidruro | KOH = Hidróxido' },
-        { block:'Tema 1 · Materia', title:'10. Disoluciones y Concentración (Molaridad Real)', body:'Una disolución consta de soluto (menor proporción) y disolvente (mayor proporción). Empíricas: diluida, concentrada, saturada y sobresaturada. Cuantitativas: porcentaje en masa (% m/m), partes por millón (ppm), Normalidad (N = equivalentes / L) y Molaridad (M), que mide cuántos moles de soluto hay por cada litro de disolución.', example:'Firewall SEP CRÍTICO: el manual M09 agregó un "×100" erróneo. La fórmula real es M = moles / litros, sin multiplicar por 100.', formula:'M = moles de soluto / litros de disolución' },
-        { block:'Tema 1 · Materia', title:'11. Energía Cinética, Potencial y Manifestaciones', body:'La energía es la capacidad de realizar trabajo y no se crea ni se destruye, solo se transforma. La energía cinética (Ec) depende del movimiento (masa y velocidad al cuadrado); la energía potencial gravitacional (Ep) depende de la masa, la gravedad y la altura. Existen manifestaciones térmica, química, eléctrica, luminosa y nuclear.', example:'Firewall SEP: en una guía confundieron las siglas. Cinética lleva velocidad (Ec = ½mv²); potencial lleva altura (Ep = mgh).', formula:'Ec = ½·m·v²   |   Ep = m·g·h' },
+        { block:'Tema 1 · Materia', title:'8. Tabla Periódica y Propiedades Periódicas', body:'Mendeléyev (1869) organizó los elementos por masa atómica; Moseley (1913) corrigió el orden por número atómico (Z). Las filas horizontales son 7 periodos y las columnas verticales 18 grupos o familias (bloques s, p, d, f). La electronegatividad y energía de ionización suben hacia arriba y a la derecha; el radio atómico crece hacia abajo y a la izquierda.', example:'Firewall Científico: orden correcto de mayor a menor radio atómico: Cs > Na > Ag > Se > F.', formula:'Radio atómico ↑ abajo/izq | Electronegatividad ↑ arriba/der' },
+        { block:'Tema 1 · Materia', title:'9. Nomenclatura IUPAC (Inorgánica y Orgánica)', body:'Compuestos binarios: Óxidos (elemento + O), Hidruros metálicos (metal + H, ej. KH es hidruro de potasio), Hidrácidos (H + no metal) y Sales binarias (metal + no metal). Ternarios: Hidróxidos llevan grupo OH⁻ (NaOH) y Oxiácidos (H + no metal + O). En química orgánica: alcanos (enlace simple), alquenos (doble) y alquinos (triple).', example:'Firewall Científico: KH es HIDRURO metálico, NO hidróxido (un hidróxido exige OH).', formula:'KH = Hidruro | KOH = Hidróxido' },
+        { block:'Tema 1 · Materia', title:'10. Disoluciones y Concentración (Molaridad Real)', body:'Una disolución consta de soluto (menor proporción) y disolvente (mayor proporción). Empíricas: diluida, concentrada, saturada y sobresaturada. Cuantitativas: porcentaje en masa (% m/m), partes por millón (ppm), Normalidad (N = equivalentes / L) y Molaridad (M), que mide cuántos moles de soluto hay por cada litro de disolución.', example:'Firewall Científico CRÍTICO: el manual M09 agregó un "×100" erróneo. La fórmula real es M = moles / litros, sin multiplicar por 100.', formula:'M = moles de soluto / litros de disolución' },
+        { block:'Tema 1 · Materia', title:'11. Energía Cinética, Potencial y Manifestaciones', body:'La energía es la capacidad de realizar trabajo y no se crea ni se destruye, solo se transforma. La energía cinética (Ec) depende del movimiento (masa y velocidad al cuadrado); la energía potencial gravitacional (Ep) depende de la masa, la gravedad y la altura. Existen manifestaciones térmica, química, eléctrica, luminosa y nuclear.', example:'Firewall Científico: en una guía confundieron las siglas. Cinética lleva velocidad (Ec = ½mv²); potencial lleva altura (Ep = mgh).', formula:'Ec = ½·m·v²   |   Ep = m·g·h' },
         { block:'Tema 2 · Universo', title:'12. Método Científico e Historia del Movimiento', body:'El método científico es objetivo, fáctico, racional y verificable. Sus etapas en orden son: 1) Observación, 2) Planteamiento del problema, 3) Hipótesis, 4) Experimentación y 5) Análisis y conclusión. Aristóteles creía que los cuerpos pesados caen más rápido; Galileo Galilei demostró experimentalmente que en el vacío todos caen con la misma aceleración.', example:'Orden fijo en examen: Observar → Problema → Hipótesis → Experimentar → Concluir.', formula:'Galileo refutó a Aristóteles con experimentación' },
-        { block:'Tema 2 · Universo', title:'13. Leyes de Kepler y Leyes de Newton', body:'Kepler formuló 3 leyes planetarias: 1) Órbitas elípticas con el Sol en un foco; 2) Un planeta barre áreas iguales en tiempos iguales, por lo que viaja MÁS RÁPIDO cerca del Sol (perihelio) y más lento lejos (afelio); 3) T² = k·L³. Newton formuló: 1ª Inercia, 2ª F = m·a, 3ª Acción-reacción y Gravitación Universal.', example:'Firewall SEP CRÍTICO: el libro SEP p. 109 invirtió la 2ª Ley de Kepler. ¡Siempre es más rápido en el perihelio (cerca del Sol)!', formula:'Perihelio = Máx. rapidez  |  F = m·a' },
+        { block:'Tema 2 · Universo', title:'13. Leyes de Kepler y Leyes de Newton', body:'Kepler formuló 3 leyes planetarias: 1) Órbitas elípticas con el Sol en un foco; 2) Un planeta barre áreas iguales en tiempos iguales, por lo que viaja MÁS RÁPIDO cerca del Sol (perihelio) y más lento lejos (afelio); 3) T² = k·L³. Newton formuló: 1ª Inercia, 2ª F = m·a, 3ª Acción-reacción y Gravitación Universal.', example:'Firewall Científico CRÍTICO: el manual tradicional p. 109 invirtió la 2ª Ley de Kepler. ¡Siempre es más rápido en el perihelio (cerca del Sol)!', formula:'Perihelio = Máx. rapidez  |  F = m·a' },
         { block:'Tema 2 · Universo', title:'14. Geología, Capas de la Tierra, Eras y Sismos', body:'La Tierra tiene 4 capas principales: corteza, manto, núcleo externo (líquido) y núcleo interno (sólido). Las eras geológicas son Precámbrico, Paleozoico, Mesozoico (dinosaurios) y Cenozoico (mamíferos y humanos). En un sismo, el foco o hipocentro es el punto interno de ruptura y el epicentro es el punto justo arriba en la superficie.', example:'La estratigrafía (Steno) y el Carbono-14 permiten fechar rocas y fósiles.', formula:'Foco = interior subterráneo | Epicentro = superficie' },
-        { block:'Tema 3 · Vida', title:'15. Bioelementos, Biomoléculas y Célula (Fosfolípidos)', body:'Los bioelementos primarios (CHONPS: carbono, hidrógeno, oxígeno, nitrógeno, fósforo y azufre) forman ~95 % de los seres vivos. Las 4 biomoléculas orgánicas son carbohidratos (energía rápida), lípidos (reserva y membranas), proteínas (aminoácidos/enzimas) y ácidos nucleicos (ADN/ARN). El ATP es la moneda energética celular.', example:'Firewall SEP: la membrana celular es una bicapa de FOSFOLÍPIDOS (lípidos), jamás "bicapa de líquidos".', formula:'CHONPS · ATP = energía · Membrana = Fosfolípidos' },
-        { block:'Tema 3 · Vida', title:'16. Origen de la Vida, 3 Dominios, 5 Reinos e IMC', body:'Oparin-Haldane propusieron la evolución química en la "sopa primitiva", confirmada en laboratorio por Miller-Urey. La clasificación vigente divide la vida en 3 Dominios (Bacteria, Archaea y Eukarya) y 5 Reinos. Monera (bacterias) es PROCARIOTA (sin núcleo) y queda FUERA de Eukarya. El Índice de Masa Corporal es IMC = peso (kg) / estatura² (m²).', example:'Firewall SEP: 75 kg / (1.60)² = 75 / 2.56 = 29.30 kg/m² (el manual imprimió mal 29.968).', formula:'Eukarya ≠ Monera  |  IMC = peso / altura²' }
+        { block:'Tema 3 · Vida', title:'15. Bioelementos, Biomoléculas y Célula (Fosfolípidos)', body:'Los bioelementos primarios (CHONPS: carbono, hidrógeno, oxígeno, nitrógeno, fósforo y azufre) forman ~95 % de los seres vivos. Las 4 biomoléculas orgánicas son carbohidratos (energía rápida), lípidos (reserva y membranas), proteínas (aminoácidos/enzimas) y ácidos nucleicos (ADN/ARN). El ATP es la moneda energética celular.', example:'Firewall Científico: la membrana celular es una bicapa de FOSFOLÍPIDOS (lípidos), jamás "bicapa de líquidos".', formula:'CHONPS · ATP = energía · Membrana = Fosfolípidos' },
+        { block:'Tema 3 · Vida', title:'16. Origen de la Vida, 3 Dominios, 5 Reinos e IMC', body:'Oparin-Haldane propusieron la evolución química en la "sopa primitiva", confirmada en laboratorio por Miller-Urey. La clasificación vigente divide la vida en 3 Dominios (Bacteria, Archaea y Eukarya) y 5 Reinos. Monera (bacterias) es PROCARIOTA (sin núcleo) y queda FUERA de Eukarya. El Índice de Masa Corporal es IMC = peso (kg) / estatura² (m²).', example:'Firewall Científico: 75 kg / (1.60)² = 75 / 2.56 = 29.30 kg/m² (el manual imprimió mal 29.968).', formula:'Eukarya ≠ Monera  |  IMC = peso / altura²' }
       ],
 
       M22: [
@@ -3757,11 +3818,11 @@
         { block:'Tema 3 · Sistemas', title:'9. Qué es un Sistema de Información y sus 7 Etapas', body:'Un sistema de información (manual o automatizado) engloba PERSONAS, MÁQUINAS y MÉTODOS para recopilar, procesar y transmitir datos. Su ciclo de vida sigue 7 etapas estrictas en orden: 1) Planificación, 2) Análisis, 3) Diseño, 4) Implementación, 5) Pruebas, 6) Instalación/despliegue y 7) Uso y mantenimiento.', example:'Error típico de examen: poner "Análisis" antes que "Planificación". ¡Siempre empieza por Planificación!', formula:'Planificación → Análisis → Diseño → Impl. → Pruebas → Despl. → Mant.' },
         { block:'Tema 3 · Sistemas', title:'10. Viabilidad, Project Charter y Causas de Fracaso', body:'El estudio de viabilidad evalúa si el proyecto es económica, técnica y legalmente viable. El Mission Statement o Project Charter (1–2 páginas) delimita el alcance y debe pasar la "prueba del ascensor". Las dos causas más comunes de fracaso en software son: malas estimaciones y requerimientos inestables que cambian sin control.', example:'Para recolectar requerimientos (elicitación) se usan entrevistas, cuestionarios y prototipos (NO pruebas beta).', formula:'Viabilidad = Económica + Técnica + Legal' },
         { block:'Tema 3 · Sistemas', title:'11. Modelos, Arquitectura en 3 Capas y Pruebas', body:'El Diagrama de Estados es un modelo de comportamiento (muestra transiciones de estado); ER y DFD son modelos estructurales y en diagramas de flujo el Rombo representa una decisión lógica (Sí/No). La arquitectura en 3 capas separa: Presentación, Lógica de la aplicación y Acceso a los datos. Las pruebas Alfa son internas; las Beta las realizan usuarios finales externos.', example:'Las 3 capas permiten cambiar el diseño visual sin romper la base de datos.', formula:'3 Capas: Presentación · Lógica · Datos  |  Beta = usuarios externos' },
-        { block:'Tema 3 · Sistemas', title:'12. Mantenimiento, Espiral de Boehm y Diseño de BD', body:'Tipos de mantenimiento: Correctivo (repara fallos), Adaptativo (nuevo entorno), Preventivo (evita fallos futuros) y Perfectivo (añade NUEVA funcionalidad). El Modelo en Espiral de Barry Boehm reduce riesgos por ciclos. El riesgo de prototipos es que el cliente lo crea definitivo. En bases de datos: Conceptual (Diagrama ER independiente) → Lógico (tablas y normalización) → Físico (DDL).', example:'En examen SEP: añadir nueva funcionalidad = mantenimiento PERFECTIVO.', formula:'BD: Conceptual (ER) → Lógico (Normalización) → Físico (DDL)' },
+        { block:'Tema 3 · Sistemas', title:'12. Mantenimiento, Espiral de Boehm y Diseño de BD', body:'Tipos de mantenimiento: Correctivo (repara fallos), Adaptativo (nuevo entorno), Preventivo (evita fallos futuros) y Perfectivo (añade NUEVA funcionalidad). El Modelo en Espiral de Barry Boehm reduce riesgos por ciclos. El riesgo de prototipos es que el cliente lo crea definitivo. En bases de datos: Conceptual (Diagrama ER independiente) → Lógico (tablas y normalización) → Físico (DDL).', example:'En evaluación tradicional: añadir nueva funcionalidad = mantenimiento PERFECTIVO.', formula:'BD: Conceptual (ER) → Lógico (Normalización) → Físico (DDL)' },
         { block:'Tema 4 · HTML', title:'13. Hipertexto, Hipermedia, HTML y URL', body:'El hipertexto enlaza documentos de texto permitiendo lectura no lineal; la hipermedia agrega además gráficos, audio y video. HTML significa HyperText Markup Language (Lenguaje de Marcas de Hipertexto). La URL (Uniform Resource Locator) es la dirección única que usa el navegador para localizar cualquier recurso en Internet.', example:'Cada dirección web (https://...) es una URL.', formula:'HTML = HyperText Markup Language | URL = Dirección web' },
         { block:'Tema 4 · HTML', title:'14. Estructura Base HTML: HEAD, BODY, Encabezados y Saltos', body:'Todo documento HTML se divide en dos secciones principales dentro de la raíz: cabecera (HEAD, metadatos y título de pestaña) y cuerpo (BODY, todo lo visible en pantalla). Existen 6 niveles de encabezado de H1 (el de MAYOR tamaño) a H6 (el más pequeño). BR inserta un salto de línea y HR traza una línea horizontal.', example:'Ojo en examen: H1 es el título más grande, NO H6.', formula:'HEAD (metadatos) + BODY (visible) | H1 = mayor | BR = salto' },
         { block:'Tema 4 · HTML', title:'15. Listas, Enlaces (HREF) y Formato Gráfico GIF', body:'La etiqueta UL crea listas desordenadas con viñetas; OL crea listas numeradas y LI cada elemento. Para crear un hipervínculo se usa la etiqueta A con el atributo HREF (que apunta a la URL destino; SRC se usa en imágenes). El formato GIF se limita a 256 colores simultáneos pero admite fondo transparente y animación.', example:'UL = viñetas | OL = números | HREF = destino del enlace.', formula:'<A HREF="destino">  |  GIF = 256 colores + transparencia + animación' },
-        { block:'Tema 4 · HTML', title:'16. Tablas, Formularios (Radio vs Checkbox) y Publicación', body:'Las tablas se arman con TABLE (contenedor), TR (cada fila) y TD (cada celda individual). En formularios, INPUT type="radio" permite elegir UNA SOLA opción con botones circulares, mientras type="checkbox" permite marcar varias casillas. Para examen SEP, tras probar localmente se sube al servidor por FTP (en 2026 también Git/HTTPS).', example:'Para examen SEP responde FTP; en producción moderna 2026 usamos HTTPS/GitHub Pages.', formula:'TABLE > TR (fila) > TD (celda) | radio = 1 opción | FTP (SEP)' }
+        { block:'Tema 4 · HTML', title:'16. Tablas, Formularios (Radio vs Checkbox) y Publicación', body:'Las tablas se arman con TABLE (contenedor), TR (cada fila) y TD (cada celda individual). En formularios, INPUT type="radio" permite elegir UNA SOLA opción con botones circulares, mientras type="checkbox" permite marcar varias casillas. En evaluación tradicional, tras probar localmente se sube al servidor por FTP (en 2026 también Git/HTTPS).', example:'En evaluación tradicional responde FTP; en producción moderna 2026 usamos HTTPS/GitHub Pages.', formula:'TABLE > TR (fila) > TD (celda) | radio = 1 opción | FTP (clásico)' }
       ]
     };
 
@@ -3801,7 +3862,7 @@
         block: `${mod.code} · Panorama`,
         title: `1. Mapa General de ${mod.title}`,
         body: `En este módulo del área de ${mod.area} trabajarás primero el dominio conceptual paso a paso, después 20 ejercicios de práctica guiada y finalmente el examen real de 35 reactivos de opción múltiple (con 4 Formas distintas A–D).`,
-        example: `Meta SEP: acreditar con 80 % o más (mínimo 28/35 aciertos).`,
+        example: `Meta de dominio: acreditar con 80 % o más (mínimo 28/35 aciertos).`,
         formula: `${mod.code} · ${mod.area}`
       });
       cards.push({
@@ -3818,7 +3879,7 @@
             title: `${cards.length + 1}. ${bl.title}`,
             body: bl.summary,
             example: `Relaciona cada concepto de ${bl.id} con un ejemplo de tu vida laboral o comunidad.`,
-            formula: `Bloque ${bl.id} · Oficial SEP`,
+            formula: `Bloque ${bl.id} · Núcleo Académico`,
             showDiagram: idx === 0 && !!PREPA_DIAGRAMS[mod.code]
           });
         });
@@ -3836,10 +3897,10 @@
       });
       cards.push({
         block: 'Doble Capa 2026',
-        title: `${cards.length + 1}. Qué evalúa SEP vs. Realidad 2026`,
-        body: `Para tu examen SEP: ${(meta && meta.sepExamLabel) || mod.official} — Actualización vigente 2026: ${(meta && meta.update2026Label) || mod.bridge2026}`,
+        title: `${cards.length + 1}. Temario Tradicional vs. Realidad 2026`,
+        body: `Enfoque de evaluación: ${(meta && meta.sepExamLabel) || mod.official} — Actualización vigente 2026: ${(meta && meta.update2026Label) || mod.bridge2026}`,
         example: 'Conocer ambas etiquetas evita fallar preguntas históricas del examen y te mantiene actualizado.',
-        formula: 'Examen SEP + Vigente 2026',
+        formula: 'Evaluación + Vigente 2026',
         showDiagram: !meta && !!PREPA_DIAGRAMS[mod.code]
       });
       cards.push({
@@ -4030,7 +4091,7 @@
                   card.formula || card.example,
                   otherA.formula || otherA.example,
                   otherB.formula || otherB.example,
-                  'Ninguna relación con el temario oficial SEP'
+                  'Ninguna relación con el temario académico'
                 ],
                 ans: 0,
                 exp: card.body
@@ -4085,7 +4146,7 @@
         if (exam.length < 35) pushMcq({ ...q, topic: mod.area, ref: `${mod.code} · Forma ${EXAM_FORMS[f]}` });
       });
 
-      // 4) Convertir preguntas interactivas de auditoría/ordenamiento/relación del banco a formato opción múltiple (como en el examen SEP real!)
+      // 4) Convertir preguntas interactivas de auditoría/ordenamiento/relación del banco a formato opción múltiple (como en la evaluación real!)
       if (bank && bank.interactive && exam.length < 35) {
         const allInter = [
           ...(bank.interactive.medio || []),
@@ -4201,54 +4262,108 @@
 
     function renderCourseAnimSvg(mod) {
       const c = mod.color || '#38bdf8';
-      const code = mod.code || '';
+      const code = String(mod.code || '');
       const area = String(mod.area || '');
+      if (code.startsWith('EN') || code.startsWith('FR') || code.startsWith('KR') || code.startsWith('ZH') || area.includes('Inglés') || area.includes('Francés') || area.includes('Coreano') || area.includes('Chino')) {
+        const b1 = code.startsWith('FR') ? 'Salut!' : (code.startsWith('KR') ? '안녕!' : (code.startsWith('ZH') ? '你好!' : 'Hello!'));
+        const b2 = code.startsWith('FR') ? 'Bonjour!' : (code.startsWith('KR') ? '감사!' : (code.startsWith('ZH') ? '谢谢!' : 'Nice!'));
+        return `<svg width="128" height="66" viewBox="0 0 140 70" fill="none">
+          <g class="anim-talk-a">
+            <circle cx="28" cy="38" r="9" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M14 66c0-9 6-14 14-14s14 5 14 14" fill="#2563eb" stroke="#7dd3fc" stroke-width="1.6"/>
+          </g>
+          <g class="anim-talk-b">
+            <circle cx="112" cy="38" r="9" fill="#f5d0fe" stroke="#c084fc" stroke-width="1.8"/>
+            <path d="M98 66c0-9 6-14 14-14s14 5 14 14" fill="#7c3aed" stroke="#e879f9" stroke-width="1.6"/>
+          </g>
+          <g class="lang-bub lang-bub-1">
+            <rect x="38" y="8" width="54" height="20" rx="9" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.2"/>
+            <text x="65" y="21.5" fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">${b1}</text>
+          </g>
+          <g class="lang-bub lang-bub-2">
+            <rect x="48" y="10" width="56" height="20" rx="9" fill="#10b981" stroke="#d1fae5" stroke-width="1.2"/>
+            <text x="76" y="23.5" fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">${b2}</text>
+          </g>
+          <g class="lang-bub lang-bub-3">
+            <rect x="40" y="8" width="56" height="20" rx="9" fill="#ec4899" stroke="#fce7f3" stroke-width="1.2"/>
+            <text x="68" y="21.5" fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">Let's go!</text>
+          </g>
+          <g class="lang-bub lang-bub-4">
+            <rect x="46" y="10" width="56" height="20" rx="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2"/>
+            <text x="74" y="23.5" fill="#0f172a" font-size="9.5" font-weight="900" text-anchor="middle">Speak ★</text>
+          </g>
+        </svg>`;
+      }
+      if (code === 'M05' || code === 'M12') {
+        return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+          <circle cx="44" cy="34" r="18" fill="#2563eb" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.8"/>
+          <ellipse cx="44" cy="34" rx="8" ry="18" stroke="#7dd3fc" stroke-width="1.4"/>
+          <line x1="26" y1="34" x2="62" y2="34" stroke="#7dd3fc" stroke-width="1.4"/>
+          <g class="anim-float">
+            <rect x="64" y="12" width="44" height="20" rx="9" fill="#10b981" stroke="#d1fae5" stroke-width="1.3"/>
+            <text x="86" y="25" fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">Hello!</text>
+          </g>
+        </svg>`;
+      }
+      if (code === 'M06') {
+        return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+          <rect x="34" y="16" width="52" height="32" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="60" cy="32" r="8" fill="#06b6d4" fill-opacity="0.4" stroke="#7dd3fc" stroke-width="1.8" class="anim-pulse"/>
+          <line x1="20" y1="24" x2="34" y2="24" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+          <line x1="20" y1="40" x2="34" y2="40" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          <line x1="86" y1="24" x2="100" y2="24" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+          <line x1="86" y1="40" x2="100" y2="40" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
       if (code === 'M22' || area.includes('Tecnolog')) {
-        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
-          <rect x="10" y="8" width="44" height="32" rx="6" fill="#0f172a" stroke="${c}" stroke-width="1.8"/>
-          <text x="19" y="28" fill="${c}" font-family="monospace" font-size="12" font-weight="800">&lt;/&gt;</text>
-          <rect x="44" y="19" width="4" height="10" fill="#38bdf8" class="anim-blink"/>
-          <polygon points="76,12 90,26 76,40 62,26" fill="#f59e0b" fill-opacity="0.3" stroke="#fbbf24" stroke-width="1.8" class="anim-pulse"/>
+        return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+          <rect x="14" y="12" width="52" height="38" rx="7" fill="#0f172a" stroke="${c}" stroke-width="2"/>
+          <text x="24" y="36" fill="${c}" font-family="monospace" font-size="14" font-weight="900">&lt;/&gt;</text>
+          <rect x="54" y="25" width="4" height="12" fill="#38bdf8" class="anim-blink"/>
+          <polygon points="92,14 108,30 92,46 76,30" fill="#f59e0b" fill-opacity="0.32" stroke="#fbbf24" stroke-width="2" class="anim-pulse"/>
         </svg>`;
       }
       if (code === 'M09' || area.includes('Ciencias Exp')) {
-        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
-          <ellipse cx="50" cy="28" rx="30" ry="12" stroke="${c}" stroke-width="1.5" stroke-opacity="0.8" transform="rotate(24 50 28)"/>
-          <ellipse cx="50" cy="28" rx="30" ry="12" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.8" transform="rotate(-24 50 28)"/>
-          <circle cx="50" cy="28" r="6" fill="#f472b6" class="anim-pulse"/>
-          <circle cx="76" cy="20" r="3" fill="#34d399" class="anim-float"/>
+        return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+          <ellipse cx="60" cy="32" rx="34" ry="13" stroke="${c}" stroke-width="1.8" transform="rotate(24 60 32)"/>
+          <ellipse cx="60" cy="32" rx="34" ry="13" stroke="#38bdf8" stroke-width="1.8" transform="rotate(-24 60 32)"/>
+          <circle cx="60" cy="32" r="7" fill="#f472b6" class="anim-pulse"/>
+          <circle cx="88" cy="22" r="3.5" fill="#34d399" class="anim-float"/>
+          <circle cx="32" cy="42" r="3.5" fill="#fbbf24" class="anim-float"/>
         </svg>`;
       }
       if (area.includes('Matem')) {
-        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
-          <line x1="12" y1="44" x2="88" y2="44" stroke="#64748b" stroke-width="1.5"/>
-          <line x1="16" y1="10" x2="16" y2="46" stroke="#64748b" stroke-width="1.5"/>
-          <path d="M18 40 Q38 10 56 26 T86 12" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <circle cx="56" cy="26" r="4" fill="#fbbf24" class="anim-pulse"/>
-          <circle cx="84" cy="13" r="4" fill="#34d399" class="anim-float"/>
+        return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+          <line x1="16" y1="50" x2="104" y2="50" stroke="#94a3b8" stroke-width="1.6"/>
+          <line x1="20" y1="12" x2="20" y2="52" stroke="#94a3b8" stroke-width="1.6"/>
+          <path d="M22 46 Q46 12 68 30 T102 14" stroke="#7dd3fc" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <circle cx="68" cy="30" r="4.5" fill="#fbbf24" class="anim-pulse"/>
+          <circle cx="100" cy="15" r="4.5" fill="#34d399" class="anim-float"/>
         </svg>`;
       }
       if (area.includes('Social')) {
-        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
-          <rect x="18" y="32" width="12" height="16" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
-          <rect x="36" y="22" width="12" height="26" rx="3" fill="#10b981" fill-opacity="0.85" class="anim-float"/>
-          <rect x="54" y="14" width="12" height="34" rx="3" fill="#a855f7" fill-opacity="0.85"/>
-          <circle cx="80" cy="24" r="10" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3" class="anim-spin"/>
+        return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+          <rect x="20" y="36" width="14" height="18" rx="4" fill="#38bdf8"/>
+          <rect x="40" y="24" width="14" height="30" rx="4" fill="#10b981" class="anim-float"/>
+          <rect x="60" y="16" width="14" height="38" rx="4" fill="#c084fc"/>
+          <circle cx="92" cy="28" r="12" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 3" class="anim-spin"/>
+          <circle cx="92" cy="28" r="4" fill="#fef08a" class="anim-pulse"/>
         </svg>`;
       }
       if (area.includes('Human')) {
-        return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
-          <circle cx="34" cy="28" r="14" fill="${c}" fill-opacity="0.25" stroke="${c}" stroke-width="1.8"/>
-          <circle cx="64" cy="28" r="14" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8" class="anim-pulse"/>
-          <polygon points="49 18 52 26 60 28 52 30 49 38 46 30 38 28 46 26" fill="#fff"/>
+        return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+          <circle cx="44" cy="32" r="16" fill="${c}" fill-opacity="0.32" stroke="#c084fc" stroke-width="2"/>
+          <circle cx="76" cy="32" r="16" fill="#38bdf8" fill-opacity="0.32" stroke="#7dd3fc" stroke-width="2" class="anim-pulse"/>
+          <polygon points="60 19 63 29 73 32 63 35 60 45 57 35 47 32 57 29" fill="#fef08a" class="anim-float"/>
         </svg>`;
       }
-      return `<svg width="96" height="54" viewBox="0 0 100 56" fill="none">
-        <rect x="18" y="10" width="30" height="36" rx="5" fill="${c}" fill-opacity="0.3" stroke="${c}" stroke-width="1.7"/>
-        <rect x="52" y="10" width="30" height="36" rx="5" fill="#38bdf8" fill-opacity="0.24" stroke="#38bdf8" stroke-width="1.7"/>
-        <line x1="24" y1="20" x2="42" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-        <line x1="24" y1="28" x2="38" y2="28" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="67" cy="28" r="6" fill="#fbbf24" class="anim-pulse"/>
+      return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
+        <path d="M24 48 Q42 40 60 48 Q78 40 96 48 L96 22 Q78 14 60 22 Q42 14 24 22 Z" fill="#ffffff" fill-opacity="0.16" stroke="#7dd3fc" stroke-width="2"/>
+        <line x1="60" y1="22" x2="60" y2="48" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="32" y1="30" x2="52" y2="30" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+        <line x1="68" y1="30" x2="88" y2="30" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="98,10 100,15 105,17 100,19 98,24 96,19 91,17 96,15" fill="#fef08a" class="anim-spark-1"/>
+        <circle cx="24" cy="14" r="3.5" fill="#34d399" class="anim-spark-2"/>
       </svg>`;
     }
 
@@ -4426,7 +4541,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS Master Shell v5.2.8.7] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS Master Shell v5.2.8.8] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -4440,7 +4555,7 @@
       _voiceBlobUrl: null,
       _voiceStream: null,
       activeGlossTip: null,
-      regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Preparatoria SEP'] },
+      regData: { avatar: '', interests: ['Neurociencia', 'Programación', 'Bachillerato Integral'] },
 
       getDefaultState() {
         return {
@@ -4455,7 +4570,7 @@
             provider: 'local',
             zodiac: 'Libra',
             bio: 'Aprendizaje continuo, neurociencia aplicada y proyectos digitales.',
-            interests: ['Neurociencia', 'Psicología', 'Programación', 'Preparatoria SEP'],
+            interests: ['Neurociencia', 'Psicología', 'Programación', 'Bachillerato Integral'],
             avatar: '',
             coverPreset: 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #4f46e5 100%)',
             coverImage: '',
@@ -5452,12 +5567,12 @@
       openTermsModal() {
         this.openModal(`
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="margin:0;">Términos, Deslinde SEP y Acuerdo Beta</h3>
+            <h3 style="margin:0;">Términos, Deslinde Académico y Acuerdo Beta</h3>
             <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
           </div>
           <div style="font-size:12.5px; line-height:1.55; color:var(--text);">
             <div class="sem-box sem-amber">
-              <strong>Deslinde Oficial:</strong> Academia Maroh Rēsen / LösenOS 2.0 es una iniciativa educativa privada e independiente (+18). <strong>NO</strong> representa ni tiene convenio con SEP, SEGEY, Prepa en Línea-SEP, UnADM ni CENEVAL, ni expide certificados oficiales (sin RVOE).
+              <strong>Deslinde Oficial:</strong> Academia Maroh Rēsen / LösenOS 2.0 es una iniciativa educativa privada e independiente (+18). <strong>NO</strong> representa ni tiene convenio con instituciones educativas públicas o gubernamentales ni expide certificados oficiales (sin validez RVOE).
             </div>
             <p><strong>1. Alcance Educativo:</strong> Los simuladores y módulos de neurociencia/TCC son formativos y no sustituyen atención médica ni psicológica.</p>
             <p><strong>2. Acuerdo Beta (NDA):</strong> Al usar esta Beta aceptas no copiar ni redistribuir el código, módulos en desarrollo ni datos de otros testers; las monedas virtuales en Beta no tienen valor monetario.</p>
@@ -5728,16 +5843,123 @@
       },
 
       renderHeroScene(branchId) {
-        if (branchId === 'gaming') {
-          return `<svg width="64" height="44" viewBox="0 0 80 50" fill="none"><rect x="8" y="38" width="64" height="4" rx="2" fill="#334155"/><rect x="18" y="14" width="14" height="14" rx="4" fill="#f43f5e" class="anim-float"/><circle cx="56" cy="24" r="6" fill="#38bdf8" class="anim-pulse"/></svg>`;
+        if (branchId === 'idiomas') {
+          return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+            <circle cx="90" cy="42" r="36" fill="#38bdf8" fill-opacity="0.14" class="anim-pulse"/>
+            <!-- Persona Izquierda -->
+            <g class="anim-talk-a">
+              <circle cx="34" cy="44" r="10.5" fill="#bae6fd" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="31" cy="43" r="1.4" fill="#0f172a"/><circle cx="37" cy="43" r="1.4" fill="#0f172a"/>
+              <path d="M31.5 47.5q2.5 2 5 0" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18 76c0-10 7-16 16-16s16 6 16 16" fill="#2563eb" stroke="#7dd3fc" stroke-width="1.8"/>
+            </g>
+            <!-- Persona Derecha -->
+            <g class="anim-talk-b">
+              <circle cx="146" cy="44" r="10.5" fill="#f5d0fe" stroke="#c084fc" stroke-width="2"/>
+              <circle cx="143" cy="43" r="1.4" fill="#0f172a"/><circle cx="149" cy="43" r="1.4" fill="#0f172a"/>
+              <path d="M143.5 47.5q2.5 2 5 0" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M130 76c0-10 7-16 16-16s16 6 16 16" fill="#7c3aed" stroke="#e879f9" stroke-width="1.8"/>
+            </g>
+            <!-- Ondas suaves de diálogo en el centro -->
+            <circle cx="82" cy="64" r="2.2" fill="#7dd3fc" class="anim-spark-1"/>
+            <circle cx="90" cy="64" r="2.2" fill="#e879f9" class="anim-spark-2"/>
+            <circle cx="98" cy="64" r="2.2" fill="#34d399" class="anim-spark-3"/>
+            <!-- Burbuja 1: Inglés -->
+            <g class="lang-bub lang-bub-1">
+              <rect x="46" y="10" width="76" height="24" rx="11" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4"/>
+              <polygon points="56,34 50,40 64,34" fill="#0ea5e9"/>
+              <text x="84" y="25.5" fill="#ffffff" font-size="10.5" font-weight="900" text-anchor="middle">Hello! · EN</text>
+            </g>
+            <!-- Burbuja 2: Francés -->
+            <g class="lang-bub lang-bub-2">
+              <rect x="58" y="12" width="78" height="24" rx="11" fill="#6366f1" stroke="#e0e7ff" stroke-width="1.4"/>
+              <polygon points="124,36 130,42 116,36" fill="#6366f1"/>
+              <text x="97" y="27.5" fill="#ffffff" font-size="10" font-weight="900" text-anchor="middle">Bonjour! · FR</text>
+            </g>
+            <!-- Burbuja 3: Coreano -->
+            <g class="lang-bub lang-bub-3">
+              <rect x="48" y="10" width="76" height="24" rx="11" fill="#ec4899" stroke="#fce7f3" stroke-width="1.4"/>
+              <polygon points="58,34 52,40 66,34" fill="#ec4899"/>
+              <text x="86" y="25.5" fill="#ffffff" font-size="10.5" font-weight="900" text-anchor="middle">안녕! · KR</text>
+            </g>
+            <!-- Burbuja 4: Chino -->
+            <g class="lang-bub lang-bub-4">
+              <rect x="56" y="12" width="78" height="24" rx="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.4"/>
+              <polygon points="122,36 128,42 114,36" fill="#f59e0b"/>
+              <text x="95" y="27.5" fill="#0f172a" font-size="10.5" font-weight="900" text-anchor="middle">你好! · ZH</text>
+            </g>
+          </svg>`;
         }
-        if (branchId === 'codigo') {
-          return `<svg width="64" height="44" viewBox="0 0 80 50" fill="none"><rect x="10" y="6" width="60" height="38" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/><text x="20" y="29" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">&lt;/&gt;</text><rect x="50" y="18" width="6" height="13" fill="#06b6d4" class="anim-blink"/></svg>`;
+        if (branchId === 'prepa') {
+          return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+            <circle cx="90" cy="44" r="34" fill="#ffffff" fill-opacity="0.14" class="anim-pulse"/>
+            <!-- Libro abierto luminoso -->
+            <path d="M46 66 Q68 58 90 66 Q112 58 134 66 L134 48 Q112 40 90 48 Q68 40 46 48 Z" fill="#ffffff" fill-opacity="0.92" stroke="#bae6fd" stroke-width="1.6"/>
+            <line x1="90" y1="48" x2="90" y2="66" stroke="#2563eb" stroke-width="1.6"/>
+            <line x1="56" y1="54" x2="80" y2="54" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+            <line x1="100" y1="54" x2="124" y2="54" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+            <!-- Birrete flotando arriba -->
+            <g class="anim-float">
+              <polygon points="90,10 124,23 90,36 56,23" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/>
+              <path d="M72 29v10c0 4 8 7 18 7s18-3 18-7V29" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="1.6"/>
+              <line x1="120" y1="24" x2="120" y2="39" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="120" cy="41" r="3" fill="#fbbf24"/>
+            </g>
+            <!-- Chispas ascendentes de conocimiento -->
+            <polygon points="44,24 46,29 51,31 46,33 44,38 42,33 37,31 42,29" fill="#fef08a" class="anim-spark-1"/>
+            <polygon points="140,20 142,25 147,27 142,29 140,34 138,29 133,27 138,25" fill="#7dd3fc" class="anim-spark-2"/>
+            <circle cx="148" cy="54" r="3.5" fill="#34d399" class="anim-spark-3"/>
+          </svg>`;
         }
         if (branchId === 'mente') {
-          return `<svg width="64" height="44" viewBox="0 0 80 50" fill="none"><circle cx="24" cy="25" r="5" fill="#a855f7" class="anim-pulse"/><circle cx="56" cy="16" r="4" fill="#38bdf8"/><circle cx="56" cy="34" r="4" fill="#ec4899"/><line x1="28" y1="24" x2="52" y2="17" stroke="#a855f7" stroke-width="1.6"/><line x1="28" y1="26" x2="52" y2="33" stroke="#38bdf8" stroke-width="1.6"/></svg>`;
+          return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+            <circle cx="90" cy="42" r="32" fill="#e879f9" fill-opacity="0.18" class="anim-pulse"/>
+            <line x1="52" y1="44" x2="90" y2="24" stroke="#f0abfc" stroke-width="2"/>
+            <line x1="52" y1="44" x2="90" y2="60" stroke="#7dd3fc" stroke-width="2"/>
+            <line x1="90" y1="24" x2="128" y2="42" stroke="#7dd3fc" stroke-width="2"/>
+            <line x1="90" y1="60" x2="128" y2="42" stroke="#f0abfc" stroke-width="2"/>
+            <line x1="90" y1="24" x2="90" y2="60" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="52" cy="44" r="8" fill="#a855f7" stroke="#fff" stroke-width="1.8" class="anim-pulse"/>
+            <circle cx="90" cy="24" r="7" fill="#38bdf8" stroke="#fff" stroke-width="1.8" class="anim-float"/>
+            <circle cx="90" cy="60" r="7" fill="#ec4899" stroke="#fff" stroke-width="1.8" class="anim-float"/>
+            <circle cx="128" cy="42" r="8.5" fill="#fbbf24" stroke="#fff" stroke-width="1.8" class="anim-pulse"/>
+          </svg>`;
         }
-        return `<svg width="64" height="44" viewBox="0 0 80 50" fill="none"><circle cx="40" cy="25" r="16" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 3" class="anim-spin"/><polygon points="40 13 43 22 52 25 43 28 40 37 37 28 28 25 37 22" fill="#2563eb"/></svg>`;
+        if (branchId === 'codigo') {
+          return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+            <rect x="34" y="14" width="112" height="56" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="46" cy="24" r="2.6" fill="#f87171"/><circle cx="55" cy="24" r="2.6" fill="#fbbf24"/><circle cx="64" cy="24" r="2.6" fill="#34d399"/>
+            <text x="48" y="48" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="900">&lt;/&gt;</text>
+            <rect x="86" y="36" width="44" height="5" rx="2.5" fill="#818cf8"/>
+            <rect x="86" y="46" width="32" height="5" rx="2.5" fill="#34d399"/>
+            <rect x="122" y="44" width="5" height="10" fill="#38bdf8" class="anim-blink"/>
+            <polygon points="154,18 156,24 162,26 156,28 154,34 152,28 146,26 152,24" fill="#fef08a" class="anim-spark-1"/>
+          </svg>`;
+        }
+        if (branchId === 'gaming') {
+          return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+            <rect x="26" y="64" width="128" height="6" rx="3" fill="#ffffff" fill-opacity="0.35"/>
+            <rect x="44" y="32" width="22" height="22" rx="6" fill="#fef08a" stroke="#ffffff" stroke-width="2" class="anim-float"/>
+            <circle cx="112" cy="36" r="10" fill="#38bdf8" stroke="#ffffff" stroke-width="2" class="anim-pulse"/>
+            <polygon points="142,20 144,26 150,28 144,30 142,36 140,30 134,28 140,26" fill="#ffffff" class="anim-spark-2"/>
+          </svg>`;
+        }
+        if (branchId === 'ventas') {
+          return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+            <rect x="40" y="50" width="16" height="20" rx="4" fill="#a7f3d0" fill-opacity="0.8"/>
+            <rect x="66" y="38" width="16" height="32" rx="4" fill="#34d399"/>
+            <rect x="92" y="26" width="16" height="44" rx="4" fill="#fef08a" class="anim-float"/>
+            <polyline points="38,48 74,30 100,20 134,14" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="134" cy="14" r="5" fill="#fbbf24" class="anim-pulse"/>
+          </svg>`;
+        }
+        return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+          <circle cx="90" cy="42" r="24" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" class="anim-radar"/>
+          <circle cx="90" cy="42" r="16" stroke="#fef08a" stroke-opacity="0.8" stroke-width="2" class="anim-radar-2"/>
+          <circle cx="90" cy="42" r="9" fill="#ffffff" class="anim-pulse"/>
+          <circle cx="48" cy="28" r="5" fill="#fef08a" class="anim-spark-1"/>
+          <circle cx="136" cy="54" r="5" fill="#7dd3fc" class="anim-spark-2"/>
+        </svg>`;
       },
 
       renderCursosHome(vp) {
@@ -5767,7 +5989,7 @@
               <div>
                 <span class="chip">Continuidad Inmediata · ${this.state.learning.pace.toUpperCase()}</span>
                 <h3 style="margin:6px 0 3px; font-size:16px;">Retomar Módulo ${esc(last.modCode)}</h3>
-                <div style="font-size:12px; color:var(--muted);">Prepa Pro: <strong>${prepaDone}/22</strong> acreditados (${pctPrepa}%) · Total dominados: <strong>${totalCompleted}</strong></div>
+                <div style="font-size:12px; color:var(--muted);">Academia: <strong>${prepaDone}/22</strong> dominados (${pctPrepa}%) · Total dominados: <strong>${totalCompleted}</strong></div>
               </div>
               ${this.state.settings.showStreak ? `<div style="text-align:right; flex-shrink:0;"><div style="font-size:18px; font-weight:900; color:var(--warn);">${this.state.economy.streak}d</div><div style="font-size:10px; color:var(--muted); font-weight:700;">RACHA</div></div>` : ''}
             </div>
@@ -5823,9 +6045,8 @@
               return `
                 <div class="branch-tile ${b.ready ? 'is-ready' : 'is-locked'}" onclick="app.openBranch('${b.id}')">
                   <div>
-                    <div class="branch-tile-stage">
-                      <div class="ico-wrap" style="width:36px; height:36px; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.22);">${this.getIcon(b.id)}</div>
-                      <div style="transform:scale(0.88); transform-origin:right center;">${this.renderHeroScene(b.id)}</div>
+                    <div class="branch-tile-stage stage-bg-${b.id}">
+                      ${this.renderHeroScene(b.id)}
                     </div>
                     <div style="margin-bottom:4px;">
                       ${b.ready
@@ -5884,7 +6105,7 @@
         if (meta && !meta.ready && !this.masterUnlocked) {
           this.playTone('error');
           this.haptic(18);
-          this.showToast(`${meta.name}: Beta incompleta · Próximamente. Por ahora explora Prepa Pro e Inglés A1.1.`, '🔒');
+          this.showToast(`${meta.name}: Beta incompleta · Próximamente. Por ahora explora Academia Integral e Inglés A1.1.`, '🔒');
           return;
         }
         this.playTone('tap');
@@ -6268,7 +6489,7 @@
 
       async downloadAllPrepaOffline() {
         if (!this.isOnline) return this.showToast('Conéctate a Wi-Fi para descargar los 22 módulos.', '!');
-        this.showToast('Descargando módulos de Prepa Pro para uso offline...', '⬇');
+        this.showToast('Descargando módulos de Academia Integral para uso offline...', '⬇');
         if (!this.state.learning.downloadedCourses) this.state.learning.downloadedCourses = {};
         for (const m of PREPA_22_MODULES) {
           try {
@@ -6300,10 +6521,10 @@
         const idx = this.state.learning.sepAccredited.indexOf(modCode);
         if (idx >= 0) {
           this.state.learning.sepAccredited.splice(idx, 1);
-          this.showToast(`${modCode} desmarcado de ya acreditados en SEP.`);
+          this.showToast(`${modCode} desmarcado de acreditados previos.`);
         } else {
           this.state.learning.sepAccredited.push(modCode);
-          this.showToast(`${modCode} marcado como ya acreditado ante SEP ✓`);
+          this.showToast(`${modCode} marcado como acreditado previo ✓`);
         }
         this.saveState();
         this.render();
@@ -6409,9 +6630,9 @@
             </div>
             <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:12px;">
               <button class="btn btn-primary btn-sm" onclick="app.speakText('Bienvenido al módulo ${esc(mod.code)}, ${esc(mod.title)}. ${esc(mod.critical)}')">Escuchar bienvenida</button>
-              <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="app.toggleSepAccredited('${mod.code}', event)">
-                ${isSepDone ? 'Ya lo acredité en SEP ✓' : 'Marcar acreditado en SEP'}
-              </button>
+              ${this.activeBranch === 'prepa' ? `<button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="app.toggleSepAccredited('${mod.code}', event)">
+                ${isSepDone ? 'Ya acreditado ✓' : 'Marcar acreditado'}
+              </button>` : ''}
               ${this.isOnline ? `<button class="btn btn-ghost btn-sm" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border-color:rgba(16,185,129,0.4);" onclick="app.openTeacherStudio('${mod.code}')">Estudio Docente ✦</button>` : ''}
               ${(remote && remote.song) || mod.hasSong ? `<button class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);" onclick="app.openSongStudio('${mod.code}')">♪ Canción Sincronizada</button>` : ''}
               ${mod.langCode ? `<button class="btn btn-ghost btn-sm" style="background:rgba(56,189,248,0.2); color:#bae6fd; border-color:rgba(56,189,248,0.45);" onclick="app.openVoiceMirrorModal('${esc(mod.code === 'EN01' ? 'Hello! I am learning real English step by step.' : (mod.code === 'KR01' ? '안녕하세요. 감사합니다.' : (mod.code === 'ZH01' ? '你好，谢谢。' : 'Bonjour! Je suis étudiant.')))}', '${esc(mod.langCode)}')">🎙 Espejo de Voz</button>` : ''}
@@ -6755,7 +6976,7 @@
               ${this.activeBranch === 'prepa' ? `<button class="btn btn-primary btn-sm" style="font-size:10.5px; padding:6px 10px;" onclick="app.downloadAllPrepaOffline()">⬇ Descargar 22 Offline</button>` : ''}
             </div>
             <div style="font-size:10.5px; color:var(--accent); font-weight:700; margin-top:6px;">
-              Online-First (4 Variantes A–D) · Descargados offline: <strong>${Object.keys(dlMap).length}</strong> · Ya acreditados SEP: <strong>${sepList.length}</strong>
+              Online-First (4 Variantes A–D) · Descargados offline: <strong>${Object.keys(dlMap).length}</strong>${this.activeBranch === 'prepa' ? ` · Acreditados previos: <strong>${sepList.length}</strong>` : ''}
             </div>
           </div>
 
@@ -6764,11 +6985,11 @@
           <div class="course-grid-2">
             ${(this.activeBranch === 'idiomas' ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || this.masterUnlocked)) : mods).map((m) => {
               const catMeta = this.remoteCatalog && Array.isArray(this.remoteCatalog.modules) ? this.remoteCatalog.modules.find(x => x.code === m.code) : null;
-              const isGold = !!GOLD_BANKS[m.code] || !!(catMeta && catMeta.gold);
+              const isGold = !!m.gold || !!GOLD_BANKS[m.code] || !!(catMeta && catMeta.gold);
               const isDl = !!dlMap[m.code];
               const isSep = sepList.includes(m.code);
               const summary = this.getModuleStatusSummary(m.code);
-              const badgeTxt = isSep ? 'SEP ✓' : (summary ? (summary.kind === 'done' ? 'OK ✓' : (summary.kind === 'prog' ? 'EN CURSO ▶' : 'REINTENTAR ↻')) : (isGold ? 'ORO ★' : 'ONLINE'));
+              const badgeTxt = isSep ? 'ACRED. ✓' : (summary ? (summary.kind === 'done' ? 'OK ✓' : (summary.kind === 'prog' ? 'EN CURSO ▶' : 'REINTENTAR ↻')) : (isGold ? 'ORO ★' : 'ONLINE'));
               const badgeStyle = isSep || (summary && summary.kind === 'done')
                 ? 'background:rgba(16,185,129,0.28); color:#34d399;'
                 : (summary && summary.kind === 'fail'
@@ -8213,7 +8434,7 @@
 
               <div id="kora-bridge-chat" style="max-height:30dvh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
                 <div style="background:var(--surface-2); padding:10px 12px; border-radius:14px; font-size:12.5px; line-height:1.45;">
-                  <strong>Kōra:</strong> Sistema en línea. ¿Cómo vas hoy, ${esc(this.state.user.name)}? Pregúntame sobre Prepa Pro (M01–M22), regulación TCC o hábitos de enfoque.
+                  <strong>Kōra:</strong> Sistema en línea. ¿Cómo vas hoy, ${esc(this.state.user.name)}? Pregúntame sobre Academia Integral (M01–M22), regulación TCC o hábitos de enfoque.
                 </div>
               </div>
 
@@ -10867,7 +11088,7 @@
               </div>
               <div class="settings-row settings-row-tap" onclick="app.openTermsModal()">
                 ${this.sIco(`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>`)}
-                <div class="set-meta"><div class="set-title">Términos, Deslinde SEP y Acuerdo Beta (NDA)</div><div class="set-sub">${this.state.user.legalAccepted ? 'Aceptado ✓ · ' + esc(this.state.user.legalAccepted.version || LEGAL_VERSION) : 'Consultar condiciones'}</div></div>
+                <div class="set-meta"><div class="set-title">Términos, Deslinde Académico y Acuerdo Beta (NDA)</div><div class="set-sub">${this.state.user.legalAccepted ? 'Aceptado ✓ · ' + esc(this.state.user.legalAccepted.version || LEGAL_VERSION) : 'Consultar condiciones'}</div></div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
             </div>
@@ -11023,7 +11244,7 @@
                 <div class="set-meta"><div class="set-title">Número de Compilación</div><div class="set-sub">${APP_BUILD}</div></div>
                 <span class="chip">TWA</span>
               </div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogo Modular Online</div><div class="set-sub">${this.remoteCatalog ? `v${esc(this.remoteCatalog.schemaVersion || '2.0')} · ${this.remoteCatalog.totalModules || 22} módulos` : '22 módulos Prepa Pro (4 Variantes A–D)'}</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogo Modular Online</div><div class="set-sub">${this.remoteCatalog ? `v${esc(this.remoteCatalog.schemaVersion || '2.0')} · ${this.remoteCatalog.totalModules || 22} módulos` : '22 módulos Academia Integral (4 Variantes A–D)'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad Aegis</div><div class="set-sub">Enforcing · PIN SHA-256 · LFPDPPP</div></div></div>
               <div style="padding:10px 0;">
                 <div class="set-title" style="margin-bottom:5px;">Clave API Gemini (Opcional · Local)</div>
@@ -11052,7 +11273,7 @@
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
               <div class="settings-row settings-row-tap" onclick="app.openTermsModal()">
-                <div class="set-meta"><div class="set-title">Términos, Deslinde SEP y Acuerdo Beta (NDA)</div><div class="set-sub">Plataforma privada e independiente · Sin RVOE</div></div>
+                <div class="set-meta"><div class="set-title">Términos, Deslinde Académico y Acuerdo Beta (NDA)</div><div class="set-sub">Plataforma privada e independiente · Sin RVOE</div></div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
               <div class="settings-row">
@@ -11102,7 +11323,7 @@
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='legal'; app.render();">
               ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`, 'linear-gradient(135deg,#f59e0b,#d97706)')}
-              <div class="set-meta"><div class="set-title">Información legal y reglamentaria</div><div class="set-sub">Privacidad LFPDPPP, Deslinde SEP y Acuerdo Beta</div></div>
+              <div class="set-meta"><div class="set-title">Información legal y reglamentaria</div><div class="set-sub">Privacidad LFPDPPP, Deslinde Académico y Acuerdo Beta</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openLosenPulseGame()">
@@ -11817,11 +12038,11 @@
         const gain = (latest && first) ? (latest.pct - first.pct) : null;
 
         return `
-          <div class="pill-row" style="margin-bottom:10px;">
+          <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
             ${langs.map(l => `
-              <button class="pill-tab ${cur === l.id ? 'active' : ''}" onclick="app.activeLangTab='${l.id}'; app.playTone('tap'); app.render();">
-                <span>${esc(l.label)}</span>
-                <span style="font-size:9.5px; opacity:0.85;">${esc(l.badge)}</span>
+              <button class="pill-tab ${cur === l.id ? 'active' : ''}" style="justify-content:center; flex-direction:column; gap:1px; padding:7px 4px; border-radius:14px; font-size:11.5px;" onclick="app.activeLangTab='${l.id}'; app.playTone('tap'); app.render();">
+                <span style="font-weight:900;">${esc(l.label)}</span>
+                <span style="font-size:8.5px; opacity:0.86;">${esc(l.badge)}</span>
               </button>
             `).join('')}
           </div>
