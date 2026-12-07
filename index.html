@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#eef3fb" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Academia Maroh Rēsen · LösenOS 3.0</title>
+  <title>Academia Maroh Rēsen · LösenOS 3.1</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -159,6 +159,61 @@
       border-radius: 5px;
       box-shadow: none;
     }
+
+    /* SKIN 5: TEMA NAVIDEÑO EXCLUSIVO (AURORA INVERNAL · PINO Y ORO SIN INFANTILISMO) */
+    body.style-navidad {
+      --radius: 18px;
+      --radius-sm: 12px;
+      --accent: #059669;
+      --accent-2: #d97706;
+      --accent-soft: rgba(5, 150, 105, 0.13);
+      --border-strong: rgba(217, 119, 6, 0.45);
+      --bg-grad: radial-gradient(circle at 18% 12%, #d1fae5 0%, #eef3fb 48%, #fef3c7 100%);
+    }
+    body.dark.style-navidad {
+      --accent: #34d399;
+      --accent-2: #fbbf24;
+      --accent-soft: rgba(52, 211, 153, 0.16);
+      --border-strong: rgba(251, 191, 36, 0.48);
+      --bg-grad: radial-gradient(circle at 22% 14%, #064e3b 0%, #07131f 58%, #030712 100%);
+    }
+    body.style-navidad .card,
+    body.style-navidad .settings-group,
+    body.style-navidad .top-bar,
+    body.style-navidad .bottom-dock,
+    body.style-navidad .modal-sheet {
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      box-shadow: 0 6px 20px rgba(6, 78, 59, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    body.dark.style-navidad .card,
+    body.dark.style-navidad .settings-group {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(251, 191, 36, 0.14);
+    }
+    body.style-navidad .ico-wrap {
+      background: linear-gradient(145deg, rgba(5, 150, 105, 0.18), rgba(217, 119, 6, 0.16));
+      border: 1px solid rgba(217, 119, 6, 0.42);
+      border-radius: 13px;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.15);
+    }
+    body.style-navidad .brand-logo {
+      background: linear-gradient(135deg, #059669, #d97706) !important;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.38) !important;
+    }
+    @keyframes sleighLaunch {
+      0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
+      45%      { transform: translate(7px, -7px) rotate(-9deg); }
+      75%      { transform: translate(-4px, -3px) rotate(-2deg); }
+    }
+    @keyframes reindeerHop {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35%      { transform: translateY(-6px) rotate(-6deg); }
+      70%      { transform: translateY(-2px) rotate(4deg); }
+    }
+    .anim-sleigh { transform-box: fill-box; transform-origin: center; animation: sleighLaunch 3.4s ease-in-out infinite; }
+    .anim-reindeer { transform-box: fill-box; transform-origin: center; animation: reindeerHop 2.1s ease-in-out infinite; }
 
     /* ERGONOMÍA TECLADO MÓVIL TWA */
     body.kbd-open .bottom-dock,
@@ -1657,7 +1712,7 @@
       </svg>
     </div>
     <div style="margin-top:22px; text-align:center; padding:0 24px;">
-      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#38bdf8; font-weight:800;">LösenOS 3.0 · Salto Dimensional</div>
+      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#38bdf8; font-weight:800;">LösenOS 3.1 · Edición Solsticio</div>
       <h2 id="portal-welcome-text" style="margin:8px 0 4px; font-size:24px; font-weight:900; background:linear-gradient(135deg,#fff,#93c5fd); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Bienvenido</h2>
       <div style="font-size:12.5px; color:#94a3b8;">Academia Maroh Rēsen · Entorno Cognitivo +18</div>
     </div>
@@ -1880,7 +1935,7 @@
         <div style="min-width:0;">
           <div class="brand-title">Academia Maroh Rēsen</div>
           <div class="brand-sub">
-            <span>LösenOS 3.0</span>
+            <span>LösenOS 3.1</span>
             <span class="hz-pill" id="top-hz-badge">120 HZ</span>
             <span id="top-coins-pill" style="font-weight:800; color:var(--warn);">0 ◈</span>
           </div>
@@ -2553,10 +2608,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.0 · R9.1 Horizon (Redes Sociales) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.2 Solstice (Edición Invierno + Redes Pro) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.1-TWA';
-    const APP_VERSION = '6.1.0';
+    const APP_BUILD = 'MR26.1207.R9.2-TWA';
+    const APP_VERSION = '6.2.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2619,6 +2674,15 @@
       social: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#f59e0b"/><circle cx="12" cy="12" r="8" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3"/></svg>`,
       idiomas: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#3b82f6" fill-opacity="0.22" stroke="#2563eb" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="#2563eb" stroke-width="1.6"/><line x1="3" y1="12" x2="21" y2="12" stroke="#2563eb" stroke-width="1.6"/></svg>`,
       shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 7h12l1 13H5L6 7z" fill="#f59e0b" fill-opacity="0.25" stroke="#d97706" stroke-width="1.8"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="#d97706" stroke-width="1.8"/></svg>`
+    };
+
+    const HOLIDAY_SVGS = {
+      cursos: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="12 2.5 14 7.5 19.5 8 15.3 11.5 16.6 17 12 14 7.4 17 8.7 11.5 4.5 8 10 7.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 17v4M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      explorador: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/></svg>`,
+      kora: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="9" width="17" height="11" rx="2.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v11M3.5 13.5h17" stroke="currentColor" stroke-width="1.8"/><path d="M12 9c-1.5-3-5-3.2-5-.8 0 1.8 3.2 1.3 5 .8zm0 0c1.5-3 5-3.2 5-.8 0 1.8-3.2 1.3-5 .8z" stroke="currentColor" stroke-width="1.7"/></svg>`,
+      red: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3.5 2.5"/><circle cx="12" cy="4" r="2" fill="currentColor"/><circle cx="5.2" cy="16" r="2" fill="currentColor"/><circle cx="18.8" cy="16" r="2" fill="currentColor"/><polygon points="12 8.5 13.2 11 16 12 13.2 13 12 15.5 10.8 13 8 12 10.8 11" fill="currentColor"/></svg>`,
+      perfil: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 10l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="4.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="3.5" r="1.5" fill="currentColor"/></svg>`,
+      shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l2-5h14l2 5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.8"/><path d="M5 11.5V20h14v-8.5" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="14.5" width="4" height="5.5" rx="1" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/></svg>`
     };
 
     const ZODIAC_SVGS = {
@@ -3094,10 +3158,14 @@
     ];
 
     const SHOP_CATALOG = [
+      { id:'sh_aura_sleigh', name:'Trineo Astral de Santa (Despegue)', slot:'aura', price:740, cat:'Exclusivo Invierno', exclusive:true, color:'#dc2626', desc:'ULTRA-EXCLUSIVO NAVIDAD 2026: Kōra aborda el trineo carmesí y oro y despega repartiendo regalos estelares.' },
+      { id:'sh_relic_reindeer', name:'Reno Estelar Juguetón', slot:'relic', price:520, cat:'Exclusivo Invierno', exclusive:true, color:'#f59e0b', desc:'ULTRA-EXCLUSIVO NAVIDAD 2026: Compañero reno geométrico luminoso que brinca y juega junto a Kōra.' },
+      { id:'sh_outfit_gala', name:'Abrigo Gala Solsticio', slot:'outfit', price:360, cat:'Exclusivo Invierno', exclusive:true, color:'#059669', desc:'Edición Navidad 2026: abrigo estructurado verde pino esmeralda con solapas doradas.' },
+      { id:'sh_head_santa', name:'Gorro Aurora Carmesí', slot:'head', price:260, cat:'Exclusivo Invierno', exclusive:true, color:'#e11d48', desc:'Edición Navidad 2026: gorro invernal carmesí con borde polar y estrella dorada.' },
+      { id:'sh_head_winter', name:'Gorro Polar Galáctico', slot:'head', price:130, cat:'Exclusivo Invierno', color:'#818cf8', desc:'Edición especial invierno 2026 con borde escarchado.' },
       { id:'sh_visor_cyber', name:'Visor Táctico Cyan', slot:'visor', price:80, cat:'Visores', color:'#06b6d4', desc:'Proyección HUD de precisión óptica para sesiones nocturnas.' },
       { id:'sh_visor_solar', name:'Gafas Prisma Ámbar', slot:'visor', price:110, cat:'Visores', color:'#f59e0b', desc:'Filtro de enfoque profundo con reflejo dorado.' },
       { id:'sh_head_crown', name:'Diadema Estelar Lösen', slot:'head', price:150, cat:'Cabeza', color:'#38bdf8', desc:'Emblema orbital de cuatro puntas con brillo cian.' },
-      { id:'sh_head_winter', name:'Gorro Polar Galáctico', slot:'head', price:130, cat:'Exclusivo Invierno', color:'#818cf8', desc:'Edición especial invierno 2026 con borde escarchado.' },
       { id:'sh_outfit_coat', name:'Capa Ejecutiva Cobalto', slot:'outfit', price:180, cat:'Atuendos', color:'#2563eb', desc:'Traje estructurado de alto contraste para tu Kōra.' },
       { id:'sh_outfit_neon', name:'Armadura Hacker Violeta', slot:'outfit', price:220, cat:'Atuendos', color:'#9333ea', desc:'Chaqueta neón con líneas de circuito energizadas.' },
       { id:'sh_relic_orb', name:'Orbe Sináptico Flotante', slot:'relic', price:160, cat:'Reliquias', color:'#10b981', desc:'Esfera de datos que orbita junto a tu compañero.' },
@@ -4565,7 +4633,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.0 Master Shell v6.1.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.2.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -5667,6 +5735,9 @@
           }
           return custom;
         }
+        if (this.state && this.state.settings && this.state.settings.iconPack === 'navidad' && HOLIDAY_SVGS[name]) {
+          return HOLIDAY_SVGS[name];
+        }
         return BASE_SVGS[name] || BASE_SVGS.cursos;
       },
 
@@ -5685,8 +5756,9 @@
         document.body.classList.toggle('age-read-clean', vMode === 'lectura_limpia');
         document.body.classList.toggle('age-balanced', vMode === 'equilibrado');
         document.body.classList.toggle('focus-mode', !!s.focusMode && this.subview === 'lesson');
-        document.body.classList.remove('style-cristal', 'style-organico', 'style-hud', 'style-reticula');
-        document.body.classList.add('style-' + (s.iconPack || 'cristal'));
+        document.body.classList.remove('style-cristal', 'style-organico', 'style-hud', 'style-reticula', 'style-navidad');
+        document.body.classList.add('style-' + (s.iconPack || 'reticula'));
+        this.renderDockIcons();
 
         const dimmer = document.getElementById('screen-dimmer');
         if (dimmer) {
@@ -6164,7 +6236,7 @@
             if (snap.phase === 1) detail = 'Diagnóstico inicial';
             else if (snap.phase === 2) detail = `Tarjeta ${(snap.cardIndex || 0) + 1}/${snap.totalCards || 12}`;
             else if (snap.phase === 3) detail = `Práctica ${(snap.practiceIndex || 0) + 1}/20`;
-            else if (snap.phase === 4) detail = `Examen Forma ${snap.formLetter || 'A'} (${(snap.qIndex || 0) + 1}/35)`;
+            else if (snap.phase === 4) detail = `Examen Forma ${snap.formLetter || 'A'} (${(snap.qIndex || 0) + 1}/${snap.totalQuiz || (modCode.startsWith('RS_') ? 20 : 35)})`;
             return { kind:'prog', levelId: lv.id, levelLabel: lv.label, text: `En curso · ${lv.label} · ${detail}`, cta: 'Continuar →' };
           }
         }
@@ -6211,6 +6283,7 @@
             practiceIndex: ls.practiceIndex || 0,
             practiceCorrect: ls.practiceCorrect || 0,
             qIndex: ls.qIndex || 0,
+            totalQuiz: (m.quiz || []).length || 20,
             correctCount: ls.correctCount || 0,
             errorCount: ls.errorCount || 0,
             formIdx: ls.formIdx || 0,
@@ -7025,13 +7098,14 @@
           ${this.activeBranch === 'idiomas' ? this.renderPolyglotAcademyHeader() : ''}
           ${this.activeBranch === 'social' ? this.renderSocialHubHeader() : ''}
 
-          <div class="course-grid-2">
-            ${(this.activeBranch === 'idiomas'
+          ${(() => {
+            const visibleMods = (this.activeBranch === 'idiomas'
               ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || this.masterUnlocked))
               : (this.activeBranch === 'social'
                 ? mods.filter(m => (m.track || 'pro') === (this.activeSocialTab || 'pro') && (m.gold || this.masterUnlocked))
                 : mods)
-            ).map((m) => {
+            );
+            return `<div class="course-grid-2" style="${visibleMods.length === 1 ? 'grid-template-columns:1fr;' : ''}">` + visibleMods.map((m) => {
               const catMeta = this.remoteCatalog && Array.isArray(this.remoteCatalog.modules) ? this.remoteCatalog.modules.find(x => x.code === m.code) : null;
               const isGold = !!m.gold || !!GOLD_BANKS[m.code] || !!(catMeta && catMeta.gold);
               const isDl = !!dlMap[m.code];
@@ -7074,8 +7148,8 @@
                   </div>
                 </div>
               `;
-            }).join('')}
-          </div>
+            }).join('') + `</div>`;
+          })()}
           ${(this.activeBranch === 'idiomas' && (this.activeLangTab || 'en') === 'en') ? this.renderEnglishRoadmapCard() : ''}
         `;
       },
@@ -7813,7 +7887,7 @@
           const isOkAns = (!qObj || !qObj.type || qObj.type === 'mcq') ? (ls.selectedOpt === qObj.ans) : !!ls.lastInteractiveOk;
           const calmBannerHtml = (!isPractice && !ls.isSpacedReview && !ls.isRecoverySession) ? `
             <div class="sem-box sem-violet" style="padding:8px 11px; margin-top:0; margin-bottom:9px; font-size:11.5px;">
-              <strong>Examen Oficial (35 reactivos · Forma ${esc(ls.formLetter)}):</strong>
+              <strong>Examen Oficial (${(m.quiz || []).length} reactivos · Forma ${esc(ls.formLetter)}):</strong>
               ${remBeforeThis > 0
                 ? `No te preocupes, si no acreditas en este intento todavía te quedan <strong>${remBeforeThis} ${remBeforeThis === 1 ? 'oportunidad' : 'oportunidades'}</strong> más con exámenes distintos.`
                 : 'Última oportunidad de este ciclo. Si no acreditas, Kōra te guiará en un repaso personalizado para liberar 4 nuevas formas.'}
@@ -7839,13 +7913,13 @@
               <div class="progress-track" style="margin-bottom:9px;">
                 <div class="progress-fill" style="width:${Math.round(((curIdx + 1) / totalQ) * 100)}%;"></div>
               </div>
-              ${(this.activeBranch === 'idiomas' && qObj) ? `
-                ${this.renderImmersionSceneSvg((qObj.audioText || '') + ' ' + (qObj.q || ''), qObj.topic || 'English', ls.comboCount || 0)}
+              ${((this.activeBranch === 'idiomas' || this.activeBranch === 'social') && qObj) ? `
+                ${this.renderImmersionSceneSvg((qObj.audioText || '') + ' ' + (qObj.topic || '') + ' ' + (qObj.q || ''), qObj.topic || (this.activeBranch === 'social' ? 'Redes Pro' : 'English'), ls.comboCount || 0)}
                 ${this.renderKoraCoHost(
                   ls.showFeedback ? (isOkAns ? 'ok' : 'err') : 'idle',
                   ls.showFeedback
-                    ? (isOkAns ? ((ls.comboCount || 0) >= 3 ? `¡Racha x${ls.comboCount}! Tu cerebro ya automatizó este patrón.` : '¡Exacto! Fijaste bien la estructura.') : 'Tranquilo: revisa la clave y vuelve a intentarlo pronto.')
-                    : (qObj.audioText ? 'Escucha primero con calma; luego elige la respuesta.' : 'Visualiza la escena real y elige la forma correcta.')
+                    ? (isOkAns ? ((ls.comboCount || 0) >= 3 ? `¡Racha x${ls.comboCount}! Dominio operativo confirmado.` : '¡Exacto! Buen criterio práctico.') : 'Revisa la clave de abajo para evitar fallas en campo.')
+                    : (this.activeBranch === 'social' ? 'Analiza el caso real de venta o conexión y elige la mejor acción.' : (qObj.audioText ? 'Escucha primero con calma; luego elige la respuesta.' : 'Visualiza la escena real y elige la forma correcta.'))
                 )}
               ` : ''}
               ${(qObj && qObj.audioText) ? `
@@ -7868,14 +7942,14 @@
                   </div>
                   <div style="margin-bottom:10px;">${esc(this.formatKoraFeedback(isOkAns, qObj ? qObj.exp : ''))}</div>
                   <button class="btn btn-primary btn-block" onclick="app.nextQuizQuestion()">
-                    ${curIdx + 1 < totalQ ? 'Siguiente Pregunta →' : (isPractice ? 'Terminar Práctica → Ir al Examen Real (35) →' : 'Finalizar y Ver Calificación →')}
+                    ${curIdx + 1 < totalQ ? 'Siguiente Pregunta →' : (isPractice ? 'Terminar Práctica → Ir al Examen Real (${(m.quiz || []).length}) →' : 'Finalizar y Ver Calificación →')}
                   </button>
                 </div>
               ` : ''}
 
               ${isPractice ? `
                 <div style="margin-top:10px; text-align:right;">
-                  <button class="btn btn-ghost btn-sm" style="font-size:10.5px;" onclick="app.startOfficialExamNow()">Ya me siento listo → Pasar al Examen de 35</button>
+                  <button class="btn btn-ghost btn-sm" style="font-size:10.5px;" onclick="app.startOfficialExamNow()">Ya me siento listo → Pasar al Examen de ${(m.quiz || []).length}</button>
                 </div>
               ` : ''}
             </div>
@@ -8190,13 +8264,17 @@
         const pal = this.getKoraFinishPalette(srcKora && srcKora.eggFinish);
         const uidSuffix = (customKora ? 'fr_' : (previewItem ? 'prev_' : 'main_')) + Math.floor(Math.random() * 9999);
         const hasAura = !!eq.aura;
+        const hasSleigh = eq.aura === 'sh_aura_sleigh';
         const hasCoat = eq.outfit === 'sh_outfit_coat';
         const hasNeon = eq.outfit === 'sh_outfit_neon';
+        const hasGala = eq.outfit === 'sh_outfit_gala';
         const hasCyberVisor = eq.visor === 'sh_visor_cyber';
         const hasSolarVisor = eq.visor === 'sh_visor_solar';
         const hasCrown = eq.head === 'sh_head_crown';
         const hasWinter = eq.head === 'sh_head_winter';
-        const hasOrb = !!eq.relic;
+        const hasSantaCap = eq.head === 'sh_head_santa';
+        const hasOrb = eq.relic === 'sh_relic_orb';
+        const hasReindeer = eq.relic === 'sh_relic_reindeer';
         const hasShield = !!eq.util;
 
         return `
@@ -8224,9 +8302,10 @@
             <path d="M134 98 C156 84, 156 114, 132 122 Z" fill="${pal.glow}" fill-opacity="0.28" stroke="${pal.stroke}" stroke-width="1.6"/>
 
             <!-- Cuerpo aerodinámico con núcleo sináptico -->
-            <path d="M62 96 C62 86, 118 86, 118 96 L112 136 C110 146, 70 146, 68 136 Z" fill="${hasNeon ? '#3b0764' : (hasCoat ? '#1e3a8a' : `url(#koraShell_${uidSuffix})`)}" stroke="${pal.stroke}" stroke-width="2.2"/>
+            <path d="M62 96 C62 86, 118 86, 118 96 L112 136 C110 146, 70 146, 68 136 Z" fill="${hasNeon ? '#3b0764' : (hasGala ? '#065f46' : (hasCoat ? '#1e3a8a' : `url(#koraShell_${uidSuffix})`))}" stroke="${hasGala ? '#fbbf24' : pal.stroke}" stroke-width="2.2"/>
             ${hasNeon ? `<path d="M74 102v30M106 102v30M82 114h16" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"/>` : ''}
             ${hasCoat ? `<path d="M90 96v42M72 100l18 16 18-16" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+            ${hasGala ? `<path d="M90 96v42M72 100l18 15 18-15" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="90" cy="134" r="2.4" fill="#fbbf24"/>` : ''}
             <!-- Núcleo en el pecho -->
             <polygon points="90 107 97 117 90 127 83 117" fill="${pal.eye}" stroke="#ffffff" stroke-width="1.2" class="anim-pulse"/>
 
@@ -8257,6 +8336,33 @@
             <!-- Accesorios de cabeza -->
             ${hasCrown ? `<polygon points="90 12 95 24 107 28 95 32 90 44 85 32 73 28 85 24" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4" class="anim-pulse"/>` : ''}
             ${hasWinter ? `<path d="M58 46 c6-20 58-20 64 0 z" fill="#6366f1" stroke="#c7d2fe" stroke-width="2"/><circle cx="90" cy="22" r="7" fill="#ffffff"/>` : ''}
+            ${hasSantaCap ? `<path d="M58 44 C64 20, 102 14, 126 30 L118 44 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.8"/><rect x="56" y="40" width="66" height="8" rx="4" fill="#f8fafc"/><circle cx="128" cy="30" r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4"/>` : ''}
+
+            <!-- Trineo Astral de Santa con Kōra a bordo despegando y repartiendo regalos -->
+            ${hasSleigh ? `
+              <g class="anim-sleigh">
+                <path d="M36 146 Q90 160 148 134" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M142 136 Q154 130 150 120" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M44 128 L134 122 L126 142 L50 144 Z" fill="#b91c1c" stroke="#fbbf24" stroke-width="1.8"/>
+                <rect x="44" y="114" width="14" height="12" rx="2.5" fill="#10b981" stroke="#fef08a" stroke-width="1.2"/>
+                <path d="M51 114v12M44 120h14" stroke="#fef08a" stroke-width="1.2"/>
+                <rect x="20" y="132" width="11" height="10" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1" class="anim-spark-1"/>
+                <polygon points="158,108 160,113 165,115 160,117 158,122 156,117 151,115 156,113" fill="#fbbf24" class="anim-pulse"/>
+              </g>
+            ` : ''}
+
+            <!-- Reno Estelar Juguetón acompañando a Kōra -->
+            ${hasReindeer ? `
+              <g class="anim-reindeer">
+                <ellipse cx="146" cy="116" rx="14" ry="9" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
+                <line x1="138" y1="123" x2="136" y2="136" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="154" y1="123" x2="157" y2="136" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="158" cy="103" r="8" fill="#b45309" stroke="#fbbf24" stroke-width="1.5"/>
+                <path d="M155 95 L151 84 M153 89 L148 88 M161 95 L165 84 M163 89 L168 88" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="165" cy="103" r="2.6" fill="#ef4444" class="anim-pulse"/>
+                <circle cx="158" cy="101" r="1.3" fill="#ffffff"/>
+              </g>
+            ` : ''}
 
             <!-- Reliquia orbital + Escudo -->
             ${hasOrb ? `<g class="anim-pulse"><circle cx="146" cy="58" r="10" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/><ellipse cx="146" cy="58" rx="16" ry="5" transform="rotate(-24 146 58)" stroke="#6ee7b7" stroke-width="1.4"/></g>` : ''}
@@ -8276,7 +8382,11 @@
           sh_outfit_neon: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><polygon points="10,5 22,5 27,12 23,27 9,27 5,12" fill="${c}" fill-opacity="0.25" stroke="${c}" stroke-width="1.9"/><path d="M12 11h8M16 11v12M11 18h10" stroke="#00f5d4" stroke-width="1.6" stroke-linecap="round"/></svg>`,
           sh_relic_orb: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="8" fill="${c}" fill-opacity="0.32" stroke="${c}" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(-24 16 16)" stroke="${c}" stroke-width="1.5"/></svg>`,
           sh_aura_nova: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="${c}" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="6" fill="${c}" fill-opacity="0.45"/><polygon points="16,4 17.5,11 24,16 17.5,21 16,28 14.5,21 8,16 14.5,11" fill="${c}" fill-opacity="0.7"/></svg>`,
-          sh_util_shield: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M16 4l10 4v8c0 6.5-4.2 10.6-10 12.5C10.2 26.6 6 22.5 6 16V8l10-4z" fill="${c}" fill-opacity="0.28" stroke="${c}" stroke-width="2"/><path d="M12 16l3 3 6-6" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/></svg>`
+          sh_util_shield: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M16 4l10 4v8c0 6.5-4.2 10.6-10 12.5C10.2 26.6 6 22.5 6 16V8l10-4z" fill="${c}" fill-opacity="0.28" stroke="${c}" stroke-width="2"/><path d="M12 16l3 3 6-6" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+          sh_aura_sleigh: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M4 23Q16 26 28 20" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><path d="M6 19l18-2-2 5H8z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.6"/><rect x="9" y="12" width="6" height="6" rx="1.2" fill="#10b981" stroke="#fef08a" stroke-width="1.2"/><polygon points="24,6 25.2,9 28,10 25.2,11 24,14 22.8,11 20,10 22.8,9" fill="#fbbf24"/></svg>`,
+          sh_relic_reindeer: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="7" fill="#b45309" fill-opacity="0.35" stroke="#f59e0b" stroke-width="1.9"/><path d="M13 11L10 5M11 8L8 8M19 11L22 5M21 8L24 8" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="20" r="2.2" fill="#ef4444"/></svg>`,
+          sh_outfit_gala: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M10 6l6 5 6-5 5 5-3 4v11H8V15l-3-4 5-5z" fill="#059669" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.9" stroke-linejoin="round"/><line x1="16" y1="11" x2="16" y2="26" stroke="#fbbf24" stroke-width="1.6"/></svg>`,
+          sh_head_santa: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M6 21C8 10 20 8 26 14l-2 7H6z" fill="#dc2626" fill-opacity="0.35" stroke="#e11d48" stroke-width="1.9"/><rect x="5" y="20" width="20" height="4" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="26" cy="14" r="2.6" fill="#fbbf24"/></svg>`
         };
         return icons[item.id] || `<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.8"/></svg>`;
       },
@@ -8422,10 +8532,32 @@
           </div>
 
           <div class="pill-row">
-            <button class="pill-tab ${this.koraSubTab==='habitat'?'active':''}" onclick="app.koraSubTab='habitat'; app.render();">Huevo IA & Hábitat</button>
-            <button class="pill-tab ${this.koraSubTab==='bridge'?'active':''}" onclick="app.koraSubTab='bridge'; app.render();">Kōra Neural Bridge</button>
-            <button class="pill-tab ${this.koraSubTab==='tienda'?'active':''}" onclick="app.koraSubTab='tienda'; app.render();">Tienda (${SHOP_CATALOG.length})</button>
+            <button class="pill-tab ${this.koraSubTab==='habitat'?'active':''}" onclick="app.koraSubTab='habitat'; app.render();">
+              ${this.getIcon('kora')} <span>Huevo IA &amp; Hábitat</span>
+            </button>
+            <button class="pill-tab ${this.koraSubTab==='bridge'?'active':''}" onclick="app.koraSubTab='bridge'; app.render();">
+              ${this.getIcon('explorador')} <span>Neural Bridge</span>
+            </button>
+            <button class="pill-tab ${this.koraSubTab==='tienda'?'active':''}" onclick="app.koraSubTab='tienda'; app.render();">
+              ${this.getIcon('shop')} <span>Boutique (${SHOP_CATALOG.length})</span>
+            </button>
           </div>
+
+          ${this.koraSubTab === 'habitat' ? `
+            <div class="card" style="padding:11px 13px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(135deg, rgba(5,150,105,0.14), rgba(217,119,6,0.14)); border-color:rgba(217,119,6,0.42); cursor:pointer;" onclick="app.koraSubTab='tienda'; app.shopCat='Exclusivo Invierno'; app.render();">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="ico-wrap" style="background:linear-gradient(135deg,#059669,#d97706); color:#fff; border:none;">
+                  ${HOLIDAY_SVGS.shop}
+                </div>
+                <div style="min-width:0;">
+                  <span class="pro-beta-pill" style="background:linear-gradient(135deg,#059669,#d97706);">BOUTIQUE KŌRA · NAVIDAD 2026</span>
+                  <div style="font-weight:900; font-size:13px; margin-top:2px;">Entrar a la Tienda Estelar</div>
+                  <div style="font-size:11px; color:var(--muted);">Trineo Astral de Santa, Reno Juguetón y Gala Solsticio</div>
+                </div>
+              </div>
+              <span style="font-weight:900; color:var(--accent); font-size:16px;">›</span>
+            </div>
+          ` : ''}
 
           ${this.koraSubTab === 'habitat' ? `
             <div class="egg-hero-stage" style="background:${this.getKoraFinishPalette().bg};">
@@ -10951,7 +11083,8 @@
                   { id:'reticula', name:'Retícula Fluida', tag:'ESTÁNDAR', desc:'Minimalista limpio', bg:'linear-gradient(135deg,#2563eb,#0ea5e9)' },
                   { id:'cristal',  name:'Lösen Cristal',   tag:'PRO · BETA', desc:'Vidrio translúcido', bg:'linear-gradient(135deg,#38bdf8,#6366f1)' },
                   { id:'organico', name:'Núcleo Orgánico', tag:'PRO · BETA', desc:'Íconos circulares', bg:'linear-gradient(135deg,#0284c7,#10b981)' },
-                  { id:'hud',      name:'HUD Táctico',     tag:'PRO · BETA', desc:'Estilo Gaming neón', bg:'linear-gradient(135deg,#06b6d4,#a855f7)' }
+                  { id:'hud',      name:'HUD Táctico',     tag:'PRO · BETA', desc:'Estilo Gaming neón', bg:'linear-gradient(135deg,#06b6d4,#a855f7)' },
+                  { id:'navidad',  name:'Tema Navideño',   tag:'EXCLUSIVO ✦', desc:'Solsticio Pino y Oro', bg:'linear-gradient(135deg,#059669,#d97706)' }
                 ].map(p => `
                   <div onclick="app.state.settings.iconPack='${p.id}'; app.saveState(); app.playTone('tap'); app.render();" style="cursor:pointer; border:2px solid ${s.iconPack===p.id?'var(--accent)':'var(--border)'}; border-radius:16px; padding:10px; background:var(--surface-solid);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
@@ -11262,7 +11395,7 @@
                 <div class="upd-menu-pop" style="top:2px; right:0;">
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.aboutSubTab='software'; app.render();">Información de software</button>
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Descarga automática OTA activa en Wi-Fi ✓');">Descarga automática (Wi-Fi ✓)</button>
-                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.openReleaseNotesModal();">Novedades de LösenOS 3.0 ✦</button>
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.openReleaseNotesModal();">Novedades de LösenOS 3.1 ✦</button>
                   <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Última actualización: ${APP_BUILD} (v${APP_VERSION})');">Última actualización</button>
                 </div>
               ` : ''}
@@ -11272,7 +11405,7 @@
                 <span class="about-float-chip" style="top:14px; left:14px;">${s.hz || 120} HZ · VIVO</span>
                 <span class="about-float-chip" style="bottom:14px; right:14px; animation-delay:0.8s;">Toca 3× → Minijuego ✦</span>
                 <div class="about-orb-overlay">
-                  <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:24px; font-weight:900; letter-spacing:-0.02em; text-shadow:0 2px 14px rgba(37,99,235,0.35);">LösenOS 3.0</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">HORIZON</span></div>
+                  <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:24px; font-weight:900; letter-spacing:-0.02em; text-shadow:0 2px 14px rgba(37,99,235,0.35);">LösenOS 3.1</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#059669,#d97706);">SOLSTICE ✦</span></div>
                   <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:4px;">${APP_BUILD}</div>
                   <div id="about-orb-pulse-msg" style="font-size:12px; font-weight:800; color:var(--accent); margin-top:6px;">${esc(this.aboutScanMsg)}</div>
                 </div>
@@ -11307,8 +11440,8 @@
         if (sub === 'software') {
           return `
             <div class="settings-group" style="padding:8px 14px;">
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de LösenOS</div><div class="set-sub">3.0 · Horizon (Online-First PWA / Android TWA)</div></div></div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de Kernel</div><div class="set-sub">Rēsen Kernel 7.0-Architect</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de LösenOS</div><div class="set-sub">3.1 · Solstice (Edición Invierno · Online-First PWA / Android TWA)</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Versión de Kernel</div><div class="set-sub">Rēsen Kernel 7.1-Architect</div></div></div>
               <div class="settings-row" onclick="app.tapBuildNumber()" style="cursor:default;">
                 <div class="set-meta"><div class="set-title">Número de Compilación</div><div class="set-sub">${APP_BUILD}</div></div>
                 <span class="chip">TWA</span>
@@ -11369,9 +11502,9 @@
             <span class="about-float-chip" style="top:12px; left:12px;">${APP_VERSION} · ${this.isOnline ? 'ONLINE' : 'OFFLINE'}</span>
             <span class="about-float-chip" style="bottom:12px; right:12px; animation-delay:0.9s;">Toca el orbe ✦</span>
             <div class="about-orb-overlay">
-              <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:22px; font-weight:900; letter-spacing:-0.02em;">LösenOS 3.0</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#2563eb,#06b6d4);">HORIZON</span></div>
+              <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:22px; font-weight:900; letter-spacing:-0.02em;">LösenOS 3.1</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#059669,#d97706);">SOLSTICE ✦</span></div>
               <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:2px;">${APP_BUILD}</div>
-              <div id="about-orb-pulse-msg" style="font-size:11.5px; font-weight:800; color:var(--accent); margin-top:5px;">Rēsen Kernel 7.0 · Pulso Óptimo</div>
+              <div id="about-orb-pulse-msg" style="font-size:11.5px; font-weight:800; color:var(--accent); margin-top:5px;">Rēsen Kernel 7.1 · Solsticio Óptimo</div>
             </div>
           </div>
 
@@ -11388,7 +11521,7 @@
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='software'; app.render();">
               ${this.sIco(`<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>`, 'linear-gradient(135deg,#6366f1,#4f46e5)')}
-              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 7.0, compilación R9.0, catálogos y API Gemini</div></div>
+              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 7.1, compilación R9.2, catálogos y API Gemini</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='legal'; app.render();">
@@ -11398,8 +11531,8 @@
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openReleaseNotesModal()">
               ${this.sIco(`<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/>`, 'linear-gradient(135deg,#0ea5e9,#6366f1)')}
-              <div class="set-meta"><div class="set-title">Novedades de LösenOS 3.0</div><div class="set-sub">Salto a Horizon · Kernel 7.0, Idiomas Pro y Academia 22</div></div>
-              <span class="chip">3.0 ✦</span>
+              <div class="set-meta"><div class="set-title">Novedades de LösenOS 3.1</div><div class="set-sub">Edición Solsticio · Tema Navideño, Boutique Kōra y Redes Pro</div></div>
+              <span class="chip">3.1 ✦</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openLosenPulseGame()">
               ${this.sIco(`<circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/>`, 'linear-gradient(135deg,#ec4899,#8b5cf6)')}
@@ -11425,12 +11558,14 @@
         cvs.width = W * dpr; cvs.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const sparks = Array.from({ length: 18 }, (_, i) => ({
-          ang: (i / 18) * Math.PI * 2,
-          rad: 52 + (i % 4) * 14,
-          spd: (i % 2 === 0 ? 0.55 : -0.42) + (i % 3) * 0.12,
+        const isWinterSeason = (new Date().getMonth() === 11) || (this.state && this.state.settings && this.state.settings.iconPack === 'navidad');
+        const sparks = Array.from({ length: 22 }, (_, i) => ({
+          ang: (i / 22) * Math.PI * 2,
+          rad: 50 + (i % 5) * 13,
+          spd: (i % 2 === 0 ? 0.55 : -0.42) + (i % 3) * 0.11,
           sz: 2 + (i % 3),
-          hue: i % 3 === 0 ? 198 : (i % 3 === 1 ? 262 : 162)
+          hue: isWinterSeason ? (i % 3 === 0 ? 156 : (i % 3 === 1 ? 42 : 196)) : (i % 3 === 0 ? 198 : (i % 3 === 1 ? 262 : 162)),
+          snow: isWinterSeason && (i % 4 === 0)
         }));
         this._aboutRipples = this._aboutRipples || [];
         let t = 0;
@@ -11444,8 +11579,12 @@
           const scanning = this.aboutScanState === 'scanning';
           const pulseR = 64 + Math.sin(t * (scanning ? 5 : 2)) * (scanning ? 10 : 5);
 
-          // Nebulosa viva multicapa en movimiento
-          const blobs = [
+          // Nebulosa viva multicapa en movimiento (Aurora Boreal Solsticio en diciembre)
+          const blobs = isWinterSeason ? [
+            { x: cx + Math.cos(t * 0.9) * 22, y: cy + Math.sin(t * 1.1) * 16, r: pulseR * 1.38, c: 'rgba(16,185,129,0.44)' },
+            { x: cx + Math.cos(t * 1.2 + 2.1) * 24, y: cy + Math.sin(t * 0.8 + 1.4) * 18, r: pulseR * 1.28, c: 'rgba(245,158,11,0.38)' },
+            { x: cx + Math.cos(t * 0.7 + 4.2) * 18, y: cy + Math.sin(t * 1.3 + 3.0) * 16, r: pulseR * 1.15, c: 'rgba(56,189,248,0.36)' }
+          ] : [
             { x: cx + Math.cos(t * 0.9) * 22, y: cy + Math.sin(t * 1.1) * 16, r: pulseR * 1.35, c: 'rgba(56,189,248,0.45)' },
             { x: cx + Math.cos(t * 1.2 + 2.1) * 24, y: cy + Math.sin(t * 0.8 + 1.4) * 18, r: pulseR * 1.25, c: 'rgba(139,92,246,0.42)' },
             { x: cx + Math.cos(t * 0.7 + 4.2) * 18, y: cy + Math.sin(t * 1.3 + 3.0) * 16, r: pulseR * 1.1, c: 'rgba(16,185,129,0.34)' }
@@ -11477,10 +11616,19 @@
             p.ang += p.spd * (scanning ? 0.045 : 0.015);
             const px = cx + Math.cos(p.ang) * (p.rad + Math.sin(t * 2 + p.ang) * 5);
             const py = cy + Math.sin(p.ang) * (p.rad * 0.72);
-            ctx.fillStyle = `hsla(${p.hue}, 90%, 66%, 0.85)`;
-            ctx.beginPath();
-            ctx.arc(px, py, p.sz, 0, Math.PI * 2);
-            ctx.fill();
+            if (p.snow) {
+              ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(px - 3.5, py); ctx.lineTo(px + 3.5, py);
+              ctx.moveTo(px, py - 3.5); ctx.lineTo(px, py + 3.5);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = `hsla(${p.hue}, 90%, 66%, 0.85)`;
+              ctx.beginPath();
+              ctx.arc(px, py, p.sz, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
 
           // Ondas al tocar
@@ -11569,7 +11717,7 @@
           </div>
           <div style="font-size:12.5px; line-height:1.5; color:var(--text);">
             <div class="sem-box sem-cyan" style="margin-top:0;">
-              <strong>Rēsen Kernel 7.0-Architect · v${APP_VERSION}:</strong> evolución integral desde 2.0 conservando 100 % de tus datos, XP, monedas, Kōra y comunidad @Red.
+              <strong>Rēsen Kernel 7.1-Architect · v${APP_VERSION}:</strong> evolución integral desde 2.0 conservando 100 % de tus datos, XP, monedas, Kōra y comunidad @Red.
             </div>
             <ul style="padding-left:18px; margin:8px 0 12px; display:flex; flex-direction:column; gap:6px;">
               <li><strong>Arquitectura Online-First + Bóveda Offline:</strong> carga modular de 22 módulos de Academia e Idiomas con descarga selectiva y sincronización automática.</li>
@@ -11953,6 +12101,33 @@
       renderImmersionSceneSvg(contextText = '', tagLabel = '', combo = 0) {
         const t = String(contextText || '').toLowerCase();
         let scene = '';
+        if (/(wi-fi|wifi|módem|sim|chip|prepago|pospago|datos libres|ilimitadas|recarga|paquete)/.test(t)) {
+          scene = `<svg width="250" height="92" viewBox="0 0 250 92" fill="none">
+            <rect x="26" y="46" width="54" height="24" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+            <circle cx="40" cy="58" r="3" fill="#10b981" class="anim-pulse"/><circle cx="52" cy="58" r="3" fill="#38bdf8"/>
+            <path d="M40 38a18 18 0 0 1 26 0M34 31a26 26 0 0 1 38 0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" class="anim-float"/>
+            <text x="53" y="82" fill="#7dd3fc" font-size="9" font-weight="800" text-anchor="middle">WI-FI LOCAL</text>
+            <line x1="125" y1="18" x2="125" y2="82" stroke="#475569" stroke-dasharray="4 4"/>
+            <rect x="164" y="24" width="44" height="46" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+            <rect x="174" y="34" width="24" height="16" rx="3" fill="#fbbf24" fill-opacity="0.28" stroke="#fbbf24" stroke-width="1.4"/>
+            <path d="M214 54v-8M220 54v-14M226 54v-20" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="192" y="82" fill="#fde047" font-size="9" font-weight="800" text-anchor="middle">SIM · DATOS</text>
+          </svg>`;
+        } else if (/(whatsapp|facebook|business|mensaje|chat|catálogo|tianguis|paca|vitrina)/.test(t)) {
+          scene = `<svg width="250" height="92" viewBox="0 0 250 92" fill="none">
+            <rect x="24" y="16" width="88" height="60" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="33" y="25" width="42" height="11" rx="4" fill="#2563eb"/>
+            <rect x="33" y="41" width="70" height="24" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <text x="68" y="56" fill="#bae6fd" font-size="8.5" font-weight="800" text-anchor="middle">Vitrina Pública</text>
+            <path d="M116 46h22" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" class="anim-pulse"/>
+            <polygon points="136,41 144,46 136,51" fill="#fbbf24"/>
+            <rect x="148" y="16" width="80" height="60" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+            <rect x="157" y="25" width="54" height="12" rx="6" fill="#10b981" class="anim-float"/>
+            <text x="184" y="33.5" fill="#fff" font-size="8" font-weight="900" text-anchor="middle">¡Disponible hoy!</text>
+            <rect x="165" y="43" width="54" height="12" rx="6" fill="#0f172a" stroke="#6ee7b7" stroke-width="1"/>
+            <text x="192" y="51.5" fill="#a7f3d0" font-size="8" font-weight="800" text-anchor="middle">Cierre directo ✓</text>
+          </svg>`;
+        }
         if (/(progreso|beach|playa|celest|ocean|sunny|sun|hot|weather|rain|picnic)/.test(t)) {
           scene = `<svg width="240" height="92" viewBox="0 0 240 92" fill="none">
             <circle cx="192" cy="24" r="14" fill="#fbbf24" class="anim-pulse"/>
@@ -12358,22 +12533,36 @@
         }
 
         const q = qs[rs.idx];
-        const pct = Math.round(((rs.idx + 1) / Math.max(1, qs.length)) * 100);
+        const nodeLabels = ['1·Mensajes', '2·Catálogo', '3·Señal', '4·Fricción'];
+        const optIcons = [
+          `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>`,
+          `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/></svg>`,
+          `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>`
+        ];
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <button class="btn btn-ghost btn-sm" onclick="app.subview='branch'; app.activeBranch='social'; app.render();">✕ Salir</button>
-            <span class="chip">Pregunta ${rs.idx + 1} de ${qs.length}</span>
+            <span class="chip">Paso ${rs.idx + 1} de ${qs.length}</span>
           </div>
-          <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          <div style="display:grid; grid-template-columns:repeat(${qs.length}, 1fr); gap:5px; margin-bottom:10px;">
+            ${qs.map((_, ni) => `
+              <div style="padding:5px 4px; border-radius:9px; text-align:center; font-size:10px; font-weight:900; border:1px solid ${ni <= rs.idx ? 'var(--accent)' : 'var(--border)'}; background:${ni < rs.idx ? 'var(--sem-emerald-bg)' : (ni === rs.idx ? 'var(--accent-soft)' : 'var(--surface)')}; color:${ni < rs.idx ? 'var(--sem-emerald)' : (ni === rs.idx ? 'var(--accent)' : 'var(--muted)')};">
+                ${ni < rs.idx ? '✓ ' : ''}${nodeLabels[ni] || ('Paso ' + (ni + 1))}
+              </div>
+            `).join('')}
+          </div>
 
           <div class="card">
-            <div style="font-size:10.5px; font-weight:900; color:var(--accent); text-transform:uppercase; margin-bottom:4px;">${esc(rs.diag.title)}</div>
-            <h3 style="margin:0 0 12px; font-size:15.5px; font-weight:900; line-height:1.35;">${esc(q.q)}</h3>
+            <div style="font-size:10px; font-weight:900; color:var(--accent); text-transform:uppercase; margin-bottom:6px;">${esc(rs.diag.title)}</div>
+            ${this.renderImmersionSceneSvg(q.dim + ' ' + q.q, 'Diagnóstico Real')}
+            ${this.renderKoraCoHost('idle', 'Responde según tu operación diaria; así calibramos tu ruta sin tecnicismos.')}
+            <h3 style="margin:4px 0 12px; font-size:15.5px; font-weight:900; line-height:1.35;">${esc(q.q)}</h3>
             <div style="display:flex; flex-direction:column; gap:8px;">
               ${q.opts.map((opt, oi) => `
                 <button type="button" class="opt-3d ${rs.pendingOpt === oi ? 'picked' : ''}" onclick="app.redesDiagState.pendingOpt=${oi}; app.playTone('tap'); app.render();">
                   <span class="opt-3d-key">${['A','B','C','D'][oi] || (oi+1)}</span>
-                  <span>${esc(opt)}</span>
+                  <span style="flex:1;">${esc(opt)}</span>
+                  <span style="color:var(--accent); opacity:0.82; flex-shrink:0;">${optIcons[oi % optIcons.length]}</span>
                 </button>
               `).join('')}
             </div>
@@ -13470,7 +13659,7 @@
 
           <div class="mc-shell">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span style="font-size:10.5px; font-weight:900; color:#34d399; font-family:monospace;">● KERNEL 7.0 · ${APP_BUILD}</span>
+              <span style="font-size:10.5px; font-weight:900; color:#34d399; font-family:monospace;">● KERNEL 7.1 · ${APP_BUILD}</span>
               <span id="mc-live-fps" style="font-size:11px; font-weight:900; color:#38bdf8; font-family:monospace;">${this.mcLiveFps || this.state.settings.hz} FPS</span>
             </div>
             <div class="mc-kpi-grid">
