@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "3.0-redes",
+  "osTarget": "LösenOS 3.0 · Horizon",
+  "kernelTarget": "Rēsen Kernel 7.0-Architect",
+  "updatedAt": "2026-12-06",
+  "tracks": [
+    {
+      "id": "pro",
+      "title": "Modo Profesional (Negocio y Ventas)",
+      "subtitle": "Desde cero: Internet/Wi-Fi/SIM/Paquetes MX, WhatsApp Business y Facebook Business",
+      "ready": true,
+      "badge": "COMPLETO ★"
+    },
+    {
+      "id": "per",
+      "title": "Uso Personal (Conciencia y Criterio)",
+      "subtitle": "Entender redes sociales, privacidad, seguridad y calma digital",
+      "ready": false,
+      "badge": "BETA · PRÓX."
+    }
+  ],
+  "modules": [
+    {
+      "code": "RS_PRO01",
+      "track": "pro",
+      "level": "Inicio Real",
+      "title": "Conexión Desde Cero, WhatsApp Business y Facebook Business",
+      "area": "Redes Sociales · Modo Profesional",
+      "gold": true,
+      "file": "./cursos/redes/pro/RS_PRO01.json",
+      "cardsCount": 12,
+      "practiceCount": 12,
+      "examCount": 20
+    }
+  ]
+}

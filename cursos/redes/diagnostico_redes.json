@@ -1,0 +1,88 @@
+{
+  "id": "DIAG_REDES_PRO_01",
+  "title": "Diagnóstico de Punto de Partida · Redes Sociales (Modo Profesional)",
+  "subtitle": "Ubica tu situación real antes de configurar nada: mensajes, catálogo, conexión y fricción.",
+  "questions": [
+    {
+      "id": "DR01",
+      "dim": "mensajes",
+      "q": "1. ¿Cómo manejas hoy los mensajes de clientes o personas que te escriben por venta o consulta?",
+      "opts": [
+        "A veces no me entero a tiempo o se me pierden entre chats personales",
+        "Reviso con calma, pero no sé qué responder rápido cuando me piden precio o detalles",
+        "Ya reviso mensajes con orden y busco dar mejor atención y cierre"
+      ],
+      "mapTrack": {
+        "0": "arranque",
+        "1": "atencion",
+        "2": "optimizacion"
+      },
+      "exp": "Saber cómo entran y se responden tus mensajes define qué tan urgente es separar tu canal de atención y preparar respuestas claras."
+    },
+    {
+      "id": "DR02",
+      "dim": "catalogo",
+      "q": "2. ¿Cómo es lo que vendes o compartes en tu actividad?",
+      "opts": [
+        "Cambia cada día o por lote (comida, papas/antojitos, tianguis, paca o piezas disponibles)",
+        "Es más estable o por servicio/oficio (refrigeración, reparaciones, pedidos fijos)",
+        "Apenas tengo la idea o estoy probando qué ofrecer"
+      ],
+      "mapTrack": {
+        "0": "variable",
+        "1": "fijo",
+        "2": "idea"
+      },
+      "exp": "Quien vende por lote o temporada necesita mostrar disponibilidad clara sin prometer cosas agotadas; quien ofrece oficio o producto fijo necesita claridad, confianza y contacto directo."
+    },
+    {
+      "id": "DR03",
+      "dim": "conexion",
+      "q": "3. ¿Cómo es tu conexión a internet cuando estás trabajando o vendiendo?",
+      "opts": [
+        "No tengo Wi-Fi fijo en casa o en el puesto; dependo de recargas o datos del celular",
+        "Tengo Wi-Fi en casa, pero salgo a la calle, tianguis o visitas sin Wi-Fi",
+        "Tengo conexión estable casi todo el tiempo"
+      ],
+      "mapTrack": {
+        "0": "datos_moviles",
+        "1": "hibrido",
+        "2": "estable"
+      },
+      "exp": "Si dependes de datos móviles, cuidar tus megas libres y entender la letra chiquita de las redes 'ilimitadas' evita que se traben fotos o videos a mitad del día."
+    },
+    {
+      "id": "DR04",
+      "dim": "friccion",
+      "q": "4. ¿Qué sientes más difícil al usar WhatsApp o Facebook para tu actividad?",
+      "opts": [
+        "Entender qué botón o ícono tocar y cómo configurar la cuenta sin perderme",
+        "Sacar buenas fotos, tener logo o explicar bien lo que vendo sin enredos",
+        "Saber qué publicar y cómo convertir mensajes en ventas o citas reales"
+      ],
+      "mapTrack": {
+        "0": "interfaz",
+        "1": "imagen_oferta",
+        "2": "rutina_venta"
+      },
+      "exp": "El curso va directo a tu punto de fricción: primero conexión y herramientas, luego presentación visual sin tecnicismos y después atención y publicación paso a paso."
+    }
+  ],
+  "profiles": {
+    "arranque": {
+      "label": "Paso de Arranque · Orden y Señal",
+      "summary": "Empezarás entendiendo cómo se conecta tu teléfono (Internet, Wi-Fi, SIM, datos libres vs. redes sociales) y cómo ordenar tus mensajes sin mezclar lo personal con lo de venta.",
+      "nextModule": "RS_PRO01"
+    },
+    "atencion": {
+      "label": "Paso de Atención · Respuesta Clara",
+      "summary": "Te conviene reforzar cómo funciona WhatsApp enfocado en negocio y cómo responder con claridad, precio/condiciones y siguiente paso sin perder el trato humano.",
+      "nextModule": "RS_PRO01"
+    },
+    "optimizacion": {
+      "label": "Paso de Operación · Escala Limpia",
+      "summary": "Ya tienes base: el enfoque será afinar la coordinación entre tu presencia en Facebook Business y tu atención directa en WhatsApp con ejemplos de 'Evitar vs. Aplicar'.",
+      "nextModule": "RS_PRO01"
+    }
+  }
+}
