@@ -2709,10 +2709,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.4 Solstice Interactive (Trineo en Vuelo + Reno Montable en Suelo) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.5 Solstice (Consola Maestra Revisor Docente) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.4-TWA';
-    const APP_VERSION = '6.4.0';
+    const APP_BUILD = 'MR26.1207.R9.5-TWA';
+    const APP_VERSION = '6.5.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -4709,6 +4709,7 @@
       orbitTapCount: 0,
       masterUnlocked: false,
       masterLastAct: 0,
+      teacherMasterUnlocked: false,
       lastBackTs: 0,
       audioCtx: null,
       cloudUsers: {},
@@ -4741,7 +4742,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.4.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.5.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -4856,6 +4857,7 @@
             showContinuity: true,
             showStreak: true,
             pinHash: '',
+            teacherMasterHash: '',
             geminiKey: '',
             redeemedCodes: [],
             offlineBranches: ['prepa', 'mente'],
@@ -5351,7 +5353,7 @@
               if (window.speechSynthesis) window.speechSynthesis.cancel();
               this.subview = 'branch';
               this.activeBranch = 'social';
-            } else if (this.subview === 'teacher_studio') {
+            } else if (this.subview === 'teacher_studio' || this.subview === 'teacher_console') {
               this.subview = null;
             } else if (this.subview === 'chat_room') {
               if (window.FirebaseBridge) window.FirebaseBridge.stopRoomListener();
@@ -6071,6 +6073,7 @@
         if (this.subview === 'branch') return this.renderBranchModules(vp);
         if (this.subview === 'course_welcome') return this.renderCourseWelcome(vp);
         if (this.subview === 'teacher_studio') return this.renderTeacherStudio(vp);
+        if (this.subview === 'teacher_console') return this.renderTeacherMasterConsole(vp);
         if (this.subview === 'master_console') return this.renderMasterConsole(vp);
         if (this.subview === 'lang_diag') return this.renderLangDiagnostic(vp);
         if (this.subview === 'redes_diag') return this.renderRedesDiagnostic(vp);
@@ -6294,7 +6297,7 @@
             ${BRANCHES_META.map(b => {
               const mods = this.getBranchModules(b.id);
               const doneCount = mods.filter(m => ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(l => this.state.learning.completedModules[`${m.code}_${l}`])).length;
-              const isOpen = !!b.ready || !!this.masterUnlocked;
+              const isOpen = !!b.ready || !!this.masterUnlocked || !!this.teacherMasterUnlocked;
               return `
                 <div class="branch-tile ${b.ready ? 'is-ready' : 'is-locked'}" onclick="app.openBranch('${b.id}')">
                   <div>
@@ -6312,7 +6315,7 @@
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:6px; border-top:1px solid var(--border); font-size:10.5px; font-weight:800;">
                     ${b.ready
                       ? `<span style="color:var(--ok);">${doneCount}/${mods.length} dom.</span><span style="color:var(--accent);">Entrar →</span>`
-                      : `<span style="color:var(--muted);">${isOpen ? 'Vista Master ⌘' : 'Próximamente'}</span><span style="color:var(--muted);">🔒</span>`}
+                      : `<span style="color:var(--muted);">${isOpen ? (this.masterUnlocked ? 'Vista Master ⌘' : 'Vista Docente ★') : 'Próximamente'}</span><span style="color:var(--muted);">${isOpen ? '→' : '🔒'}</span>`}
                   </div>
                 </div>
               `;
@@ -6355,7 +6358,7 @@
 
       openBranch(branchId) {
         const meta = BRANCHES_META.find(b => b.id === branchId);
-        if (meta && !meta.ready && !this.masterUnlocked) {
+        if (meta && !meta.ready && !this.masterUnlocked && !this.teacherMasterUnlocked) {
           this.playTone('error');
           this.haptic(18);
           this.showToast(`${meta.name}: Beta incompleta · Próximamente. Por ahora explora Academia Integral e Inglés A1.1.`, '🔒');
@@ -6984,6 +6987,10 @@
             ${TEACHER_GRADES.map(g => `<option value="${g.id}" ${(tp.level || 'preparatoria') === g.id ? 'selected' : ''}>${g.label}</option>`).join('')}
           </select>
           <button class="btn btn-primary btn-block" onclick="app.submitTeacherCredentials()">Validar y Abrir Estudio Docente ✦</button>
+          <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+          <button type="button" class="btn btn-ghost btn-block btn-sm" onclick="app.closeModal(); app.promptTeacherMasterAccess();">
+            ${this.teacherMasterUnlocked ? 'Abrir Consola Maestra Docente ✦' : 'Acceso con Código de Revisor Docente →'}
+          </button>
         `);
       },
 
@@ -7025,9 +7032,12 @@
         const diagram = PREPA_DIAGRAMS[mod.code] || null;
 
         vp.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
             <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Salir de Estudio</button>
-            <span class="chip" style="background:var(--sem-emerald-bg); color:var(--sem-emerald); font-size:10px;">${esc(tp.status)} · ${esc(tp.credType || '')}</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${this.teacherMasterUnlocked ? `<button class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:10.5px;" onclick="app.openTeacherMasterConsole()">Panel Revisor ✦</button>` : ''}
+              <span class="chip" style="background:var(--sem-emerald-bg); color:var(--sem-emerald); font-size:10px;">${esc(tp.status)} · ${esc(tp.credType || '')}</span>
+            </div>
           </div>
 
           <div class="card" style="background:linear-gradient(135deg, rgba(16,185,129,0.16), rgba(37,99,235,0.14)); border-color:var(--sem-emerald);">
@@ -7243,10 +7253,11 @@
           ${this.activeBranch === 'social' ? this.renderSocialHubHeader() : ''}
 
           ${(() => {
+            const fullReview = !!this.masterUnlocked || !!this.teacherMasterUnlocked;
             const visibleMods = (this.activeBranch === 'idiomas'
-              ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || this.masterUnlocked))
+              ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || fullReview))
               : (this.activeBranch === 'social'
-                ? mods.filter(m => (m.track || 'pro') === (this.activeSocialTab || 'pro') && (m.gold || this.masterUnlocked))
+                ? mods.filter(m => (m.track || 'pro') === (this.activeSocialTab || 'pro') && (m.gold || fullReview))
                 : mods)
             );
             return `<div class="course-grid-2" style="${visibleMods.length === 1 ? 'grid-template-columns:1fr;' : ''}">` + visibleMods.map((m) => {
@@ -11824,6 +11835,16 @@
                 <div class="set-title" style="margin-bottom:5px;">Clave API Gemini (Opcional · Local)</div>
                 <input type="password" class="input" placeholder="AIza..." value="${esc(s.geminiKey || '')}" onchange="app.state.settings.geminiKey=this.value.trim(); app.saveState(); app.showToast('Clave Gemini guardada localmente.');" />
               </div>
+              ${this.teacherMasterUnlocked && !this.masterUnlocked ? `
+                <div class="card" style="background:rgba(37,99,235,0.12); border-color:var(--accent); margin-top:8px;">
+                  <div style="font-weight:900; font-size:12px; color:var(--accent); margin-bottom:4px;">CONSOLA MAESTRA · REVISOR DOCENTE ACTIVA</div>
+                  <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Acceso completo al Estudio Docente, todos los cursos y envío de retroalimentación pedagógica.</div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="app.openTeacherMasterConsole()">Abrir Panel Docente ✦</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.lockTeacherMasterConsole()">Bloquear Acceso</button>
+                  </div>
+                </div>
+              ` : ''}
               ${this.masterUnlocked ? `
                 <div class="card" style="background:rgba(16,185,129,0.12); border-color:var(--ok); margin-top:8px;">
                   <div style="font-weight:900; font-size:12px; color:var(--ok); margin-bottom:4px;">CONSOLA MASTER PRIVADA ACTIVA</div>
@@ -12437,6 +12458,7 @@
         if (this.buildTapCount >= 7) {
           this.buildTapCount = 0;
           const MASTER_HASH = '1cea17d5d3c24fd403c9460e7d542c8968a0b0f595d98e97845f6f835db217d7';
+          const TEACHER_HASH = (this.state && this.state.settings && this.state.settings.teacherMasterHash) || 'decc5c95ff60ae95bc734dff6c82480a0deffb34806d61c70151c74e45e0610e';
           this.losenPrompt('Acceso Privado', 'Ingresa la clave de verificación:', '••••••', (code) => {
             if (!code) return;
             sha256Hex(String(code).trim()).then(hash => {
@@ -12446,6 +12468,8 @@
                 this.playTone('magic');
                 this.showToast('Consola Master desbloqueada ✓', '⌘');
                 this.openMasterConsole();
+              } else if (hash === TEACHER_HASH) {
+                this.activateTeacherMasterSession();
               } else {
                 this.playTone('error');
                 this.showToast('Clave incorrecta.', '!');
@@ -12453,6 +12477,178 @@
             });
           });
         }
+      },
+
+      promptTeacherMasterAccess() {
+        if (this.teacherMasterUnlocked) {
+          return this.openTeacherMasterConsole();
+        }
+        const TEACHER_HASH = (this.state && this.state.settings && this.state.settings.teacherMasterHash) || 'decc5c95ff60ae95bc734dff6c82480a0deffb34806d61c70151c74e45e0610e';
+        this.losenPrompt('Acceso Docente Revisor', 'Ingresa tu código de acceso docente:', '••••••', (code) => {
+          if (!code) return;
+          sha256Hex(String(code).trim()).then(hash => {
+            if (hash === TEACHER_HASH) {
+              this.activateTeacherMasterSession();
+            } else {
+              this.playTone('error');
+              this.showToast('Código docente incorrecto.', '!');
+            }
+          });
+        });
+      },
+
+      activateTeacherMasterSession() {
+        this.teacherMasterUnlocked = true;
+        this.state.learning.teacherMode = true;
+        if (!this.state.user.teacherProfile) {
+          this.state.user.teacherProfile = {
+            credential: 'REV-DOCENTE',
+            credType: 'Revisor Invitado',
+            school: 'Equipo Evaluador Docente',
+            level: 'preparatoria',
+            status: 'Docente Revisor ✓',
+            ts: Date.now()
+          };
+          this.saveState();
+        }
+        this.playTone('magic');
+        this.showToast('Consola Maestra Docente activa · Todos los cursos desbloqueados ✓', '✦');
+        this.openTeacherMasterConsole();
+      },
+
+      openTeacherMasterConsole() {
+        if (!this.teacherMasterUnlocked) return this.promptTeacherMasterAccess();
+        this.subview = 'teacher_console';
+        this.pushLayer('teacher_console');
+        this.render();
+      },
+
+      lockTeacherMasterConsole() {
+        this.teacherMasterUnlocked = false;
+        if (this.subview === 'teacher_console') this.subview = null;
+        this.playTone('tap');
+        this.showToast('Modo Revisor Docente bloqueado.');
+        this.render();
+      },
+
+      updateTeacherMasterCode() {
+        if (!this.teacherMasterUnlocked) return;
+        const c1 = (document.getElementById('tm-new-code-1')?.value || '').trim();
+        const c2 = (document.getElementById('tm-new-code-2')?.value || '').trim();
+        if (c1.length < 6) return this.showToast('El nuevo código debe tener al menos 6 caracteres o dígitos.', '!');
+        if (c1 !== c2) return this.showToast('Los dos códigos no coinciden. Verifica e intenta de nuevo.', '!');
+        sha256Hex(c1).then(hash => {
+          this.state.settings.teacherMasterHash = hash;
+          this.saveState();
+          const i1 = document.getElementById('tm-new-code-1');
+          const i2 = document.getElementById('tm-new-code-2');
+          if (i1) i1.value = '';
+          if (i2) i2.value = '';
+          this.playTone('success');
+          this.showToast('Tu código personal de Revisor Docente fue actualizado y sincronizado ✓', '🔐');
+          this.render();
+        });
+      },
+
+      resetTeacherMasterCodeToDefault() {
+        if (!this.teacherMasterUnlocked) return;
+        this.state.settings.teacherMasterHash = '';
+        this.saveState();
+        this.playTone('tap');
+        this.showToast('Código docente restablecido al valor inicial.');
+        this.render();
+      },
+
+      async submitTeacherFeedbackReport() {
+        if (!this.teacherMasterUnlocked) return;
+        const area = (document.getElementById('tm-fb-area')?.value || 'Inglés · Diagnóstico').trim();
+        const text = (document.getElementById('tm-fb-text')?.value || '').trim();
+        if (text.length < 5) return this.showToast('Escribe tus observaciones antes de enviar.', '!');
+        const ticket = {
+          id: 'fb_doc_' + Date.now(),
+          uid: this.state.user.uid,
+          name: this.state.user.name,
+          alias: this.state.user.alias,
+          subject: '[Feedback Docente] ' + area,
+          text,
+          ts: Date.now()
+        };
+        if (window.FirebaseBridge && window.FirebaseBridge.user) {
+          await window.FirebaseBridge.sendTicket(ticket);
+        }
+        const ta = document.getElementById('tm-fb-text');
+        if (ta) ta.value = '';
+        this.playTone('success');
+        this.showToast('Feedback docente enviado al equipo de Academia Maroh Rēsen ✓', '✦');
+      },
+
+      renderTeacherMasterConsole(vp) {
+        if (!this.teacherMasterUnlocked) {
+          this.subview = null;
+          return this.render();
+        }
+        const hasCustomCode = !!(this.state.settings && this.state.settings.teacherMasterHash);
+        const totalBranches = BRANCHES_META.length;
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.tab='cursos'; app.render();">← Ver Cursos</button>
+            <strong style="font-size:13.5px; color:var(--accent);">Consola Maestra · Docente</strong>
+            <button class="btn btn-danger btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.lockTeacherMasterConsole()">Bloquear</button>
+          </div>
+
+          <div class="welcome-hero" style="background:linear-gradient(135deg, #064e3b 0%, #1e3a8a 60%, #0f172a 100%);">
+            <span class="chip" style="background:rgba(52,211,153,0.22); color:#6ee7b7; font-size:9.5px;">ACCESO REVISOR DOCENTE ACTIVO ✓</span>
+            <h3 style="margin:6px 0 4px; font-size:18px; font-weight:900;">Bienvenida, ${esc(this.state.user.name)}</h3>
+            <div style="font-size:12px; color:#e2e8f0; line-height:1.45;">
+              Tienes acceso completo a las <strong>${totalBranches} ramas</strong> (incluyendo módulos en desarrollo y los 4 idiomas) y al <strong>Estudio Docente</strong> para revisar contenido y enviar feedback pedagógico.
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:11px;">
+              <button class="btn btn-primary btn-sm" onclick="app.openTeacherStudio()">Abrir Estudio Docente ✦</button>
+              <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="app.subview=null; app.tab='cursos'; app.render();">Explorar Todos los Cursos →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:900; font-size:13.5px; margin-bottom:8px;">Accesos Rápidos de Revisión Completa</div>
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:7px;">
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;" onclick="app.activeBranch='idiomas'; app.activeLangTab='en'; app.subview='branch'; app.render();">🌐 Inglés + Diagnóstico</button>
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;" onclick="app.activeBranch='prepa'; app.subview='branch'; app.render();">📚 Academia (22 Mód.)</button>
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;" onclick="app.activeBranch='social'; app.activeSocialTab='pro'; app.subview='branch'; app.render();">📱 Redes Sociales Pro</button>
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;" onclick="app.openTeacherStudio('M22')">🎓 Diapositivas 16:9</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-weight:900; font-size:13.5px; margin-bottom:4px;">Buzón Directo de Feedback Pedagógico</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">Envía observaciones sobre reactivos, niveles o diseño didáctico directo al panel de desarrollo.</div>
+            <select id="tm-fb-area" class="select" style="margin-bottom:8px; padding:8px; font-size:12px;">
+              <option value="Inglés · Diagnóstico Adaptativo">Inglés · Diagnóstico Adaptativo</option>
+              <option value="Inglés · Módulo EN01 (A1.1)">Inglés · Módulo EN01 (A1.1)</option>
+              <option value="Otros Idiomas (FR / KR / ZH)">Otros Idiomas (FR / KR / ZH)</option>
+              <option value="Academia · 22 Módulos">Academia · 22 Módulos</option>
+              <option value="Redes Sociales (Pro / Personal)">Redes Sociales (Pro / Personal)</option>
+              <option value="Estudio Docente / Diapositivas">Estudio Docente / Diapositivas</option>
+            </select>
+            <textarea id="tm-fb-text" class="textarea" rows="3" placeholder="Ej. Sugiero ajustar a 40 reactivos en el diagnóstico de inglés y revisar la pregunta..." style="margin-bottom:8px;"></textarea>
+            <button class="btn btn-primary btn-block btn-sm" onclick="app.submitTeacherFeedbackReport()">Enviar Feedback Directo ✦</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <div style="font-weight:900; font-size:13.5px;">🔐 Cambiar Mi Código de Acceso</div>
+              <span class="chip" style="font-size:9.5px;">${hasCustomCode ? 'Personalizado ✓' : 'Código Inicial'}</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+              Puedes cambiar tu código inicial por uno personal (mínimo 6 caracteres o dígitos). Se guarda cifrado con SHA-256 en tu cuenta.
+            </div>
+            <input id="tm-new-code-1" type="password" class="input" placeholder="Nuevo código personal (mín. 6)" style="margin-bottom:7px;" />
+            <input id="tm-new-code-2" type="password" class="input" placeholder="Confirmar nuevo código" style="margin-bottom:9px;" />
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.updateTeacherMasterCode()">Guardar Nuevo Código</button>
+              ${hasCustomCode ? `<button class="btn btn-ghost btn-sm" onclick="app.resetTeacherMasterCodeToDefault()">Restablecer</button>` : ''}
+            </div>
+          </div>
+        `;
       },
 
 
@@ -14187,7 +14383,7 @@
           ${this.mcTab === 'diag' ? `
             <div class="mc-shell">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (8 Pruebas)</strong>
+                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (9 Pruebas)</strong>
                 <button class="btn btn-primary btn-sm" onclick="app.runMasterFullAudit()">${this.mcAuditRunning ? 'Probando...' : 'Auditar ▶'}</button>
               </div>
               ${this.mcAuditResults.length ? this.mcAuditResults.map(r => `
