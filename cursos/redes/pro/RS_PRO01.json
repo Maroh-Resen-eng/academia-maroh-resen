@@ -1,0 +1,635 @@
+{
+  "code": "RS_PRO01",
+  "track": "pro",
+  "level": "Inicio Real",
+  "title": "Conexión Desde Cero, WhatsApp Business y Facebook Business",
+  "area": "Redes Sociales · Modo Profesional",
+  "gold": true,
+  "langCode": "es-MX",
+  "critical": "1) Diferenciar Internet, Wi-Fi y Datos móviles (SIM); 2) Prepago vs. pospago y cómo leer la letra chiquita de 'redes sociales ilimitadas' frente a datos libres; 3) Qué es y cómo funciona WhatsApp enfocado en negocio y Facebook Business; 4) Comparar 'Evitar vs. Aplicar' en mensajes, fotos y ofertas para comida, tianguis, paca y oficios.",
+  "official": "Diagnóstico de mensajes y catálogo (fijo vs. variable), conexión celular en México, función de WhatsApp Business y Facebook Business, y pasos prácticos de inicio a fin.",
+  "bridge2026": "Operación real en México (2026): cuidar datos móviles y vigencia de recargas en campo, separar vida personal de atención comercial y usar ejemplos visuales claros sin tecnicismos.",
+  "sabias": "Aprender una herramienta nueva no depende de saberse términos técnicos de memoria: depende de entender qué hace cada pieza y probarla en un caso real paso a paso.",
+  "preQ": {
+    "q": "Antes de configurar tu red de venta, ¿qué par de preguntas define mejor cómo organizarte?",
+    "opts": [
+      "¿Cómo leo/respondo mensajes y mi catálogo es fijo o cambia cada día/lote?",
+      "¿Qué marca de audífonos es más cara?",
+      "¿Cuántos colores tiene el arcoíris?"
+    ],
+    "ans": 0,
+    "exp": "Saber cómo entran tus mensajes y si tu oferta es fija o variable (comida, tianguis, paca, oficio) marca cómo presentarte y responder."
+  },
+  "quiz": [
+    {
+      "topic": "Internet vs Wi-Fi",
+      "ref": "RS_PRO01 · E01",
+      "q": "Si estás en casa cerca de un módem con señal de Wi-Fi activa, ¿qué pasa con los datos de tu chip celular?",
+      "opts": [
+        "No gastas tus datos móviles ni tu saldo mientras el Wi-Fi funcione bien",
+        "Se acaban el doble de rápido",
+        "Se borra tu tarjeta SIM",
+        "Dejan de llegar mensajes de WhatsApp"
+      ],
+      "ans": 0,
+      "exp": "El Wi-Fi conecta tu teléfono a internet por medio de un módem local; los datos móviles usan la red celular de tu chip/SIM."
+    },
+    {
+      "topic": "Internet vs Wi-Fi",
+      "ref": "RS_PRO01 · E02",
+      "q": "Sales de tu casa a un puesto, tianguis o visita de servicio donde no hay Wi-Fi. ¿Qué necesitas para mandar o recibir mensajes al instante?",
+      "opts": [
+        "Tener datos móviles activos con megas/saldo o conexión a una red disponible",
+        "Tener apagado el Wi-Fi y los datos",
+        "Solo tener la pantalla encendida",
+        "Tener el teléfono en modo avión"
+      ],
+      "ans": 0,
+      "exp": "Sin Wi-Fi cerca, el teléfono necesita datos móviles por su red celular para enviar y recibir mensajes o fotos."
+    },
+    {
+      "topic": "SIM y Modalidad",
+      "ref": "RS_PRO01 · E03",
+      "q": "¿Qué es la SIM (o chip) dentro de tu teléfono celular?",
+      "opts": [
+        "La tarjeta o identidad que enlaza tu equipo con tu compañía celular para tener señal y datos",
+        "La batería que carga la pantalla",
+        "Un programa que edita fotos",
+        "El nombre de tu perfil de Facebook"
+      ],
+      "ans": 0,
+      "exp": "La SIM identifica tu línea ante la compañía celular para recibir llamadas, mensajes y datos móviles."
+    },
+    {
+      "topic": "Prepago vs Pospago",
+      "ref": "RS_PRO01 · E04",
+      "q": "¿Cuál es la diferencia práctica entre prepago y pospago?",
+      "opts": [
+        "En prepago recargas cuando decides o puedes; en pospago tienes un plan mensual con cobro periódico",
+        "En prepago no existe el internet",
+        "En pospago nunca se paga nada",
+        "Son exactamente lo mismo en cómo se cobran"
+      ],
+      "ans": 0,
+      "exp": "Prepago funciona por recargas o paquetes vigentes; pospago opera bajo un plan mensual acordado."
+    },
+    {
+      "topic": "Letra Chiquita",
+      "ref": "RS_PRO01 · E05",
+      "q": "¿Por qué 'datos libres' NO es lo mismo que 'redes sociales ilimitadas'?",
+      "opts": [
+        "Los datos libres sirven para todo en el teléfono; las redes ilimitadas suelen tener condiciones o límites en ciertas funciones, fotos o videos",
+        "Los datos libres solo sirven para llamadas de voz",
+        "Las redes ilimitadas pagan la luz de tu casa",
+        "No hay ninguna diferencia"
+      ],
+      "ans": 0,
+      "exp": "Los datos libres cubren navegación general, enlaces, mapas y cargas; las promos de redes suelen traer letra chiquita y topes según el paquete y operador."
+    }
+  ],
+  "variants": {
+    "A": {
+      "cards": [
+        {
+          "block": "Paso 0 · Tu Terreno Real",
+          "title": "1. Diagnóstico: Mensajes, Catálogo y Fricción",
+          "body": "Antes de tocar botones, ubica tu punto de partida: ¿sabes leer y contestar a tiempo los mensajes donde te preguntan? ¿Tu catálogo es fijo (un servicio o producto constante) o variable (papas, antojitos, tianguis, paca o piezas que cambian)? ¿Qué sientes más difícil: los botones, las fotos/precios o el seguimiento?",
+          "example": "Ejemplo: si vendes por lote o día en tianguis o paca, aclara qué hay disponible hoy; si haces reparaciones o servicio, aclara qué incluye y cómo agendar.",
+          "formula": "Mensajes + Catálogo (Fijo/Variable) + Tu Fricción",
+          "visualSample": {
+            "tag": "EJEMPLO DE DIAGNÓSTICO REAL",
+            "badTitle": "Sin orden (se pierden ventas)",
+            "badText": "Mensajes mezclados con familia y amigos, sin decir qué hay hoy ni cómo pedir.",
+            "goodTitle": "Con orden (claro y directo)",
+            "goodText": "Canal claro, disponibilidad o servicio bien explicado y respuesta amable con siguiente paso."
+          }
+        },
+        {
+          "block": "Paso 1 · Conexión",
+          "title": "2. ¿Qué es Internet, qué es Wi-Fi y qué son los Datos?",
+          "body": "Internet es la red o carretera por donde viajan mensajes, fotos y páginas. El Wi-Fi es el internet inalámbrico que sale de un módem en casa o local y NO gasta los megas de tu chip. Los datos móviles son el internet que llega por antenas celulares a través de tu chip cuando andas fuera sin Wi-Fi.",
+          "example": "Si estás en casa con Wi-Fi estable, no consumes tus datos móviles; si sales a la calle o a un puesto sin Wi-Fi, dependes de tus datos.",
+          "formula": "Internet = Carretera · Wi-Fi = Módem local · Datos = Red celular",
+          "visualSample": {
+            "tag": "WI-FI VS. DATOS MÓVILES",
+            "badTitle": "Confusión común",
+            "badText": "Creer que el Wi-Fi gasta saldo o que los datos funcionan igual en cualquier sótano sin señal.",
+            "goodTitle": "Regla práctica",
+            "goodText": "Wi-Fi = red local (no gasta megas del chip) · Datos = internet en movimiento (usa tu paquete)."
+          }
+        },
+        {
+          "block": "Paso 1 · Conexión",
+          "title": "3. SIM, Compañía Celular, Prepago y Pospago",
+          "body": "La SIM (tarjeta o chip) es la identidad que conecta tu teléfono con tu compañía celular para tener señal y datos. En Prepago recargas saldo o paquetes cuando decides o puedes pagar; en Pospago tienes un plan mensual con facturación periódica.",
+          "example": "Si hoy tienes dinero para recargar $50 o $100 y mañana esperas a ver cómo sale la venta, estás en lógica de prepago.",
+          "formula": "SIM = Identidad en red · Prepago = Recarga · Pospago = Plan mensual"
+        },
+        {
+          "block": "Paso 1 · Conexión",
+          "title": "4. Datos Libres vs. 'Redes Sociales Ilimitadas' (Letra Chiquita)",
+          "body": "Los datos libres sirven para todo en el teléfono (enlaces, mapas, descargas, subir o enviar fotos y videos pesados). Las promociones de 'redes sociales ilimitadas' aplican a apps específicas y suelen tener letra chiquita: topes o condiciones en video, transmisiones o enlaces que te sacan de la app.",
+          "example": "Si mandas o abres fotos/videos pesados o abres un enlace externo y se te acaban los datos libres, el envío puede hacerse lento o detenerse.",
+          "formula": "Datos libres = Todo uso · Redes 'ilimitadas' = Revisar condiciones",
+          "visualSample": {
+            "tag": "OJO CON LA LETRA CHIQUITA",
+            "badTitle": "Creer 'ilimitado = todo sin límite'",
+            "badText": "Subir videos pesados o abrir enlaces externos confiando en que nunca habrá tope ni consumo de datos libres.",
+            "goodTitle": "Revisar condiciones del paquete",
+            "goodText": "Revisar cuántos datos libres (MB/GB) trae tu recarga, cuántos días dura y qué incluye exactamente."
+          }
+        },
+        {
+          "block": "Paso 1 · Conexión",
+          "title": "5. Paquetes y Comparación en México (Referencia Práctica)",
+          "body": "En México, compañías como Telcel, AT&T, Bait y otros operadores manejan recargas y planes con distintas cantidades de datos libres, vigencias (días) y condiciones para redes. Como las ofertas y promociones cambian por temporada o portabilidad, siempre revisa los megas libres y días de vigencia antes de recargar (y puedes consultar la información oficial del IFT en ift.org.mx).",
+          "example": "Si trabajas fuera de casa subiendo fotos de mercancía o atendiendo chats todo el día, prioriza datos libres suficientes y vigencia acorde a tu ritmo de venta.",
+          "formula": "Comparar siempre: Datos libres + Días de vigencia + Condiciones"
+        },
+        {
+          "block": "Paso 2 · WhatsApp Negocio",
+          "title": "6. ¿Qué es WhatsApp enfocado en Negocio y Cómo Funciona?",
+          "body": "Es usar WhatsApp como canal directo de atención para que la gente pregunte, pida precios o haga pedidos sin perderse entre chats personales. Permite presentar qué haces, poner horarios o información clave, responder dudas repetidas más rápido y dar seguimiento ordenado.",
+          "example": "Ideal si vendes comida, papas, paca, artículos de tianguis o servicios técnicos y quieres cerrar tratos de forma directa y humana.",
+          "formula": "WhatsApp = Atención directa, cotización y cierre rápido"
+        },
+        {
+          "block": "Paso 2 · WhatsApp Negocio",
+          "title": "7. Cómo Atender Mensajes Sin Perder Ventas",
+          "body": "Cuando alguien te escribe, lo peor es dejarlo en visto sin fecha o contestar a medias. Un flujo claro tiene 3 partes: 1) Saludo y confirmación de lectura, 2) Respuesta clara (qué es, precio o rango, disponibilidad o condiciones), 3) Pregunta de cierre para avanzar (si quiere apartar, confirmar entrega o resolver duda).",
+          "example": "En vez de solo decir 'Sí hay', di: '¡Hola! Sí tenemos disponible hoy; cuesta $X y entregamos en [lugar/horario]. ¿Te aparto una o te aclaro algo?'",
+          "formula": "Saludo claro → Dato concreto → Siguiente paso fácil",
+          "visualSample": {
+            "tag": "RESPUESTA DE VENTAS EN CHAT",
+            "badTitle": "Respuesta fría o incompleta",
+            "badText": "'$80' (sin decir qué incluye, si hay o cómo pedir) o contestar al día siguiente sin avisar.",
+            "goodTitle": "Respuesta clara y útil",
+            "goodText": "'¡Hola! Cuesta $80 con [detalle], disponible hoy hasta las [hora]. ¿Te lo aparto?'"
+          }
+        },
+        {
+          "block": "Paso 3 · Facebook Business",
+          "title": "8. ¿Qué es Facebook Business y Para Qué Sirve?",
+          "body": "Es el espacio y conjunto de herramientas para administrar una página o presencia de negocio en Facebook de forma separada de tu perfil personal. Ayuda a que la gente conozca tu proyecto, vea muestras de lo que haces, revise datos básicos y te escriba sin que mezcles tu vida privada.",
+          "example": "Si vendes en tianguis, paca, comida o tienes un taller, tu página de negocio funciona como vitrina abierta las 24 horas.",
+          "formula": "Facebook Business = Vitrina pública y administración de negocio"
+        },
+        {
+          "block": "Paso 3 · Facebook Business",
+          "title": "9. Pasos de Principio a Fin en Facebook Business",
+          "body": "1) Crea o abre tu página de negocio con un nombre claro y fácil de leer; 2) Completa información básica (qué ofreces, zona o modalidad, horarios y contacto); 3) Sube una imagen de perfil y portada limpias; 4) Publica con un mensaje directo y revisa bandeja y comentarios con constancia.",
+          "example": "No necesitas empezar con campañas pagadas: primero ten tu página clara, con datos reales y publicaciones legibles.",
+          "formula": "1. Nombre/Página → 2. Datos claros → 3. Imágenes limpias → 4. Constancia"
+        },
+        {
+          "block": "Paso 4 · Imagen Sin Tecnicismos",
+          "title": "10. Fotos y Logo Sin Complicarte (Sin Jerga Técnica)",
+          "body": "No necesitas saber fórmulas raras ni ser diseñador para empezar. La clave es: buena luz (de preferencia luz de día o lugar bien iluminado), imagen nítida sin borrones, y que lo importante quede centrado para que no se corte al verse en el celular. Si aún no tienes logo, un nombre legible y una foto clara de tu producto o trabajo ya comunican.",
+          "example": "Si tomas foto de un platillo, prenda o pieza, acércate con buena luz y evita fondos amontonados que distraigan.",
+          "formula": "Buena luz + Nitidez + Centro seguro (sin cortes)",
+          "visualSample": {
+            "tag": "PRESENTACIÓN VISUAL",
+            "badTitle": "Foto oscura, borrosa o cortada",
+            "badText": "Imagen con poca luz, letras cortadas en las orillas o fondo saturado donde no se distingue el producto.",
+            "goodTitle": "Foto limpia y centrada",
+            "goodText": "Buena iluminación, producto claro al centro y texto corto que se lee fácil en celular."
+          }
+        },
+        {
+          "block": "Paso 4 · Catálogo Real",
+          "title": "11. Cómo Manejar Catálogo Fijo vs. Variable (Comida, Tianguis, Paca)",
+          "body": "Si tu oferta es fija, mantén claro qué incluye y qué no. Si tu oferta cambia cada día o por lote (como papas, antojitos, tianguis o paca), di con honestidad qué hay disponible en ese momento y cómo apartar rápido para evitar reclamos por piezas que ya se terminaron.",
+          "example": "En paca o tianguis, aclarar 'piezas únicas sujetas a disponibilidad del día' ahorra discusiones y genera seriedad.",
+          "formula": "Fijo = Constancia · Variable = Disponibilidad y orden"
+        },
+        {
+          "block": "Paso 4 · Seguridad y Cierre",
+          "title": "12. Seguridad Básica y Rutina Real de Cierre",
+          "body": "Protege tus cuentas: jamás compartas códigos de verificación por mensaje y desconfía de enlaces extraños. Para sostenerlo sin agotarte, elige un horario realista para revisar mensajes y publicar, y valida lo aprendido en la práctica de 12 preguntas y el examen de 20 reactivos.",
+          "example": "Cierra cada jornada revisando si quedó algún mensaje sin contestar o algún pedido pendiente por confirmar.",
+          "formula": "Seguridad de cuenta + Hábito realista + Seguimiento"
+        }
+      ],
+      "practice": [
+        {
+          "topic": "Internet vs Wi-Fi",
+          "ref": "RS_PRO01 · E01",
+          "q": "Si estás en casa cerca de un módem con señal de Wi-Fi activa, ¿qué pasa con los datos de tu chip celular?",
+          "opts": [
+            "No gastas tus datos móviles ni tu saldo mientras el Wi-Fi funcione bien",
+            "Se acaban el doble de rápido",
+            "Se borra tu tarjeta SIM",
+            "Dejan de llegar mensajes de WhatsApp"
+          ],
+          "ans": 0,
+          "exp": "El Wi-Fi conecta tu teléfono a internet por medio de un módem local; los datos móviles usan la red celular de tu chip/SIM."
+        },
+        {
+          "topic": "Internet vs Wi-Fi",
+          "ref": "RS_PRO01 · E02",
+          "q": "Sales de tu casa a un puesto, tianguis o visita de servicio donde no hay Wi-Fi. ¿Qué necesitas para mandar o recibir mensajes al instante?",
+          "opts": [
+            "Tener datos móviles activos con megas/saldo o conexión a una red disponible",
+            "Tener apagado el Wi-Fi y los datos",
+            "Solo tener la pantalla encendida",
+            "Tener el teléfono en modo avión"
+          ],
+          "ans": 0,
+          "exp": "Sin Wi-Fi cerca, el teléfono necesita datos móviles por su red celular para enviar y recibir mensajes o fotos."
+        },
+        {
+          "topic": "SIM y Modalidad",
+          "ref": "RS_PRO01 · E03",
+          "q": "¿Qué es la SIM (o chip) dentro de tu teléfono celular?",
+          "opts": [
+            "La tarjeta o identidad que enlaza tu equipo con tu compañía celular para tener señal y datos",
+            "La batería que carga la pantalla",
+            "Un programa que edita fotos",
+            "El nombre de tu perfil de Facebook"
+          ],
+          "ans": 0,
+          "exp": "La SIM identifica tu línea ante la compañía celular para recibir llamadas, mensajes y datos móviles."
+        },
+        {
+          "topic": "Prepago vs Pospago",
+          "ref": "RS_PRO01 · E04",
+          "q": "¿Cuál es la diferencia práctica entre prepago y pospago?",
+          "opts": [
+            "En prepago recargas cuando decides o puedes; en pospago tienes un plan mensual con cobro periódico",
+            "En prepago no existe el internet",
+            "En pospago nunca se paga nada",
+            "Son exactamente lo mismo en cómo se cobran"
+          ],
+          "ans": 0,
+          "exp": "Prepago funciona por recargas o paquetes vigentes; pospago opera bajo un plan mensual acordado."
+        },
+        {
+          "topic": "Letra Chiquita",
+          "ref": "RS_PRO01 · E05",
+          "q": "¿Por qué 'datos libres' NO es lo mismo que 'redes sociales ilimitadas'?",
+          "opts": [
+            "Los datos libres sirven para todo en el teléfono; las redes ilimitadas suelen tener condiciones o límites en ciertas funciones, fotos o videos",
+            "Los datos libres solo sirven para llamadas de voz",
+            "Las redes ilimitadas pagan la luz de tu casa",
+            "No hay ninguna diferencia"
+          ],
+          "ans": 0,
+          "exp": "Los datos libres cubren navegación general, enlaces, mapas y cargas; las promos de redes suelen traer letra chiquita y topes según el paquete y operador."
+        },
+        {
+          "topic": "Letra Chiquita",
+          "ref": "RS_PRO01 · E06",
+          "q": "¿Qué suele pasar cuando confías solo en 'redes sociales ilimitadas' y subes o mandas videos o fotos pesadas o abres enlaces externos?",
+          "opts": [
+            "Puedes toparte con límites de consumo, lentitud o descuento de tus datos libres según las condiciones del paquete",
+            "El teléfono se apaga por sí solo",
+            "Se duplica tu saldo gratis",
+            "Borra automáticamente tus contactos"
+          ],
+          "ans": 0,
+          "exp": "Muchas promociones tienen condiciones o topes en video, reproducción externa o enlaces fuera de la app; conviene revisar las reglas de tu paquete."
+        },
+        {
+          "topic": "Paquetes México",
+          "ref": "RS_PRO01 · E07",
+          "q": "Si vendes por catálogo con fotos o videos en la calle y no dependes de Wi-Fi, ¿qué conviene revisar antes de recargar?",
+          "opts": [
+            "Cuántos datos libres (MB/GB) incluye el paquete, su vigencia en días y sus condiciones reales",
+            "Solo el color del logo de la compañía",
+            "Nada, todos los paquetes dan los mismos megas libres",
+            "Apagar el teléfono cada hora"
+          ],
+          "ans": 0,
+          "exp": "En México, cada compañía (como Telcel, AT&T, Bait, etc.) ajusta megas, vigencias y condiciones; revisar datos libres y vigencia evita quedarse sin conexión a media jornada."
+        },
+        {
+          "topic": "WhatsApp Negocio",
+          "ref": "RS_PRO01 · E08",
+          "q": "¿Para qué sirve principalmente usar WhatsApp enfocado en negocio (o perfil de negocio) en vez de mezclar todo sin orden?",
+          "opts": [
+            "Para atender consultas, cotizar y cerrar pedidos directo con perfil claro, horario y mensajes rápidos",
+            "Para reemplazar por completo tu teléfono físico",
+            "Para que nadie pueda escribirte",
+            "Para publicar películas completas"
+          ],
+          "ans": 0,
+          "exp": "WhatsApp permite trato directo uno a uno, presentar lo que ofreces con claridad y responder preguntas frecuentes sin perder el hilo."
+        },
+        {
+          "topic": "Facebook Business",
+          "ref": "RS_PRO01 · E09",
+          "q": "¿Qué aporta tener un espacio de negocio / página en Facebook Business separado de tu perfil personal?",
+          "opts": [
+            "Mostrar tu actividad, horarios, ubicación o catálogo con enfoque de negocio sin exponer toda tu vida personal",
+            "Hacer que ya no necesites contestar mensajes",
+            "Que el negocio se administre solo sin revisar nada",
+            "Borrar todas tus fotos antiguas"
+          ],
+          "ans": 0,
+          "exp": "Separa tu vida personal de tu presencia comercial y da un lugar claro para que la gente conozca qué vendes o haces."
+        },
+        {
+          "topic": "WhatsApp vs Facebook",
+          "ref": "RS_PRO01 · E10",
+          "q": "En una venta local cotidiana (comida, tianguis, paca o servicio técnico), ¿cómo trabajan mejor juntos Facebook Business y WhatsApp?",
+          "opts": [
+            "Facebook ayuda a que te descubran o vean muestras; WhatsApp facilita cerrar la duda o pedido directo uno a uno",
+            "Uno borra los mensajes del otro",
+            "Sirven exactamente para lo mismo y no conviene combinarlos",
+            "Solo funcionan si vives en otra ciudad"
+          ],
+          "ans": 0,
+          "exp": "Descubrimiento y vitrina pública en Facebook + atención directa y cierre rápido en WhatsApp forman un flujo práctico para negocios locales."
+        },
+        {
+          "topic": "Diagnóstico Previo",
+          "ref": "RS_PRO01 · E11",
+          "q": "Antes de abrir ajustes o publicar, ¿qué pregunta ayuda a saber cómo organizar lo que ofreces?",
+          "opts": [
+            "¿Mi oferta es variable cada día/lote o es más fija, y cómo reviso mis mensajes?",
+            "¿Cuántos seguidores famosos conozco?",
+            "¿Qué filtro de color está de moda?",
+            "¿Cuántas horas estuve despierto ayer?"
+          ],
+          "ans": 0,
+          "exp": "Si tu mercancía cambia por lote o día (como papas, tianguis o paca), necesitas aclarar disponibilidad actual; si es oficio o producto fijo, conviene dejar claro qué incluye y cómo pedir."
+        },
+        {
+          "topic": "Mala vs Buena Práctica",
+          "ref": "RS_PRO01 · E12",
+          "q": "Un cliente pregunta precio y disponibilidad. ¿Cuál es un ejemplo de BUENA respuesta en WhatsApp?",
+          "opts": [
+            "Saludar, dar precio/rango claro, indicar disponibilidad o tiempo y preguntar si desea apartar o qué duda tiene",
+            "Responder solo 'si' o tardar tres días sin avisar",
+            "Mandar un audio de cuatro minutos sin decir el precio",
+            "Ignorar el mensaje porque no compró de inmediato"
+          ],
+          "ans": 0,
+          "exp": "Una respuesta clara, amable y con un siguiente paso sencillo reduce dudas y evita que el cliente se vaya sin entender."
+        }
+      ],
+      "exam": [
+        {
+          "topic": "Internet vs Wi-Fi",
+          "ref": "RS_PRO01 · E01",
+          "q": "Si estás en casa cerca de un módem con señal de Wi-Fi activa, ¿qué pasa con los datos de tu chip celular?",
+          "opts": [
+            "No gastas tus datos móviles ni tu saldo mientras el Wi-Fi funcione bien",
+            "Se acaban el doble de rápido",
+            "Se borra tu tarjeta SIM",
+            "Dejan de llegar mensajes de WhatsApp"
+          ],
+          "ans": 0,
+          "exp": "El Wi-Fi conecta tu teléfono a internet por medio de un módem local; los datos móviles usan la red celular de tu chip/SIM."
+        },
+        {
+          "topic": "Internet vs Wi-Fi",
+          "ref": "RS_PRO01 · E02",
+          "q": "Sales de tu casa a un puesto, tianguis o visita de servicio donde no hay Wi-Fi. ¿Qué necesitas para mandar o recibir mensajes al instante?",
+          "opts": [
+            "Tener datos móviles activos con megas/saldo o conexión a una red disponible",
+            "Tener apagado el Wi-Fi y los datos",
+            "Solo tener la pantalla encendida",
+            "Tener el teléfono en modo avión"
+          ],
+          "ans": 0,
+          "exp": "Sin Wi-Fi cerca, el teléfono necesita datos móviles por su red celular para enviar y recibir mensajes o fotos."
+        },
+        {
+          "topic": "SIM y Modalidad",
+          "ref": "RS_PRO01 · E03",
+          "q": "¿Qué es la SIM (o chip) dentro de tu teléfono celular?",
+          "opts": [
+            "La tarjeta o identidad que enlaza tu equipo con tu compañía celular para tener señal y datos",
+            "La batería que carga la pantalla",
+            "Un programa que edita fotos",
+            "El nombre de tu perfil de Facebook"
+          ],
+          "ans": 0,
+          "exp": "La SIM identifica tu línea ante la compañía celular para recibir llamadas, mensajes y datos móviles."
+        },
+        {
+          "topic": "Prepago vs Pospago",
+          "ref": "RS_PRO01 · E04",
+          "q": "¿Cuál es la diferencia práctica entre prepago y pospago?",
+          "opts": [
+            "En prepago recargas cuando decides o puedes; en pospago tienes un plan mensual con cobro periódico",
+            "En prepago no existe el internet",
+            "En pospago nunca se paga nada",
+            "Son exactamente lo mismo en cómo se cobran"
+          ],
+          "ans": 0,
+          "exp": "Prepago funciona por recargas o paquetes vigentes; pospago opera bajo un plan mensual acordado."
+        },
+        {
+          "topic": "Letra Chiquita",
+          "ref": "RS_PRO01 · E05",
+          "q": "¿Por qué 'datos libres' NO es lo mismo que 'redes sociales ilimitadas'?",
+          "opts": [
+            "Los datos libres sirven para todo en el teléfono; las redes ilimitadas suelen tener condiciones o límites en ciertas funciones, fotos o videos",
+            "Los datos libres solo sirven para llamadas de voz",
+            "Las redes ilimitadas pagan la luz de tu casa",
+            "No hay ninguna diferencia"
+          ],
+          "ans": 0,
+          "exp": "Los datos libres cubren navegación general, enlaces, mapas y cargas; las promos de redes suelen traer letra chiquita y topes según el paquete y operador."
+        },
+        {
+          "topic": "Letra Chiquita",
+          "ref": "RS_PRO01 · E06",
+          "q": "¿Qué suele pasar cuando confías solo en 'redes sociales ilimitadas' y subes o mandas videos o fotos pesadas o abres enlaces externos?",
+          "opts": [
+            "Puedes toparte con límites de consumo, lentitud o descuento de tus datos libres según las condiciones del paquete",
+            "El teléfono se apaga por sí solo",
+            "Se duplica tu saldo gratis",
+            "Borra automáticamente tus contactos"
+          ],
+          "ans": 0,
+          "exp": "Muchas promociones tienen condiciones o topes en video, reproducción externa o enlaces fuera de la app; conviene revisar las reglas de tu paquete."
+        },
+        {
+          "topic": "Paquetes México",
+          "ref": "RS_PRO01 · E07",
+          "q": "Si vendes por catálogo con fotos o videos en la calle y no dependes de Wi-Fi, ¿qué conviene revisar antes de recargar?",
+          "opts": [
+            "Cuántos datos libres (MB/GB) incluye el paquete, su vigencia en días y sus condiciones reales",
+            "Solo el color del logo de la compañía",
+            "Nada, todos los paquetes dan los mismos megas libres",
+            "Apagar el teléfono cada hora"
+          ],
+          "ans": 0,
+          "exp": "En México, cada compañía (como Telcel, AT&T, Bait, etc.) ajusta megas, vigencias y condiciones; revisar datos libres y vigencia evita quedarse sin conexión a media jornada."
+        },
+        {
+          "topic": "WhatsApp Negocio",
+          "ref": "RS_PRO01 · E08",
+          "q": "¿Para qué sirve principalmente usar WhatsApp enfocado en negocio (o perfil de negocio) en vez de mezclar todo sin orden?",
+          "opts": [
+            "Para atender consultas, cotizar y cerrar pedidos directo con perfil claro, horario y mensajes rápidos",
+            "Para reemplazar por completo tu teléfono físico",
+            "Para que nadie pueda escribirte",
+            "Para publicar películas completas"
+          ],
+          "ans": 0,
+          "exp": "WhatsApp permite trato directo uno a uno, presentar lo que ofreces con claridad y responder preguntas frecuentes sin perder el hilo."
+        },
+        {
+          "topic": "Facebook Business",
+          "ref": "RS_PRO01 · E09",
+          "q": "¿Qué aporta tener un espacio de negocio / página en Facebook Business separado de tu perfil personal?",
+          "opts": [
+            "Mostrar tu actividad, horarios, ubicación o catálogo con enfoque de negocio sin exponer toda tu vida personal",
+            "Hacer que ya no necesites contestar mensajes",
+            "Que el negocio se administre solo sin revisar nada",
+            "Borrar todas tus fotos antiguas"
+          ],
+          "ans": 0,
+          "exp": "Separa tu vida personal de tu presencia comercial y da un lugar claro para que la gente conozca qué vendes o haces."
+        },
+        {
+          "topic": "WhatsApp vs Facebook",
+          "ref": "RS_PRO01 · E10",
+          "q": "En una venta local cotidiana (comida, tianguis, paca o servicio técnico), ¿cómo trabajan mejor juntos Facebook Business y WhatsApp?",
+          "opts": [
+            "Facebook ayuda a que te descubran o vean muestras; WhatsApp facilita cerrar la duda o pedido directo uno a uno",
+            "Uno borra los mensajes del otro",
+            "Sirven exactamente para lo mismo y no conviene combinarlos",
+            "Solo funcionan si vives en otra ciudad"
+          ],
+          "ans": 0,
+          "exp": "Descubrimiento y vitrina pública en Facebook + atención directa y cierre rápido en WhatsApp forman un flujo práctico para negocios locales."
+        },
+        {
+          "topic": "Diagnóstico Previo",
+          "ref": "RS_PRO01 · E11",
+          "q": "Antes de abrir ajustes o publicar, ¿qué pregunta ayuda a saber cómo organizar lo que ofreces?",
+          "opts": [
+            "¿Mi oferta es variable cada día/lote o es más fija, y cómo reviso mis mensajes?",
+            "¿Cuántos seguidores famosos conozco?",
+            "¿Qué filtro de color está de moda?",
+            "¿Cuántas horas estuve despierto ayer?"
+          ],
+          "ans": 0,
+          "exp": "Si tu mercancía cambia por lote o día (como papas, tianguis o paca), necesitas aclarar disponibilidad actual; si es oficio o producto fijo, conviene dejar claro qué incluye y cómo pedir."
+        },
+        {
+          "topic": "Mala vs Buena Práctica",
+          "ref": "RS_PRO01 · E12",
+          "q": "Un cliente pregunta precio y disponibilidad. ¿Cuál es un ejemplo de BUENA respuesta en WhatsApp?",
+          "opts": [
+            "Saludar, dar precio/rango claro, indicar disponibilidad o tiempo y preguntar si desea apartar o qué duda tiene",
+            "Responder solo 'si' o tardar tres días sin avisar",
+            "Mandar un audio de cuatro minutos sin decir el precio",
+            "Ignorar el mensaje porque no compró de inmediato"
+          ],
+          "ans": 0,
+          "exp": "Una respuesta clara, amable y con un siguiente paso sencillo reduce dudas y evita que el cliente se vaya sin entender."
+        },
+        {
+          "topic": "Mala vs Buena Práctica",
+          "ref": "RS_PRO01 · E13",
+          "q": "¿Cuál es un error típico al publicar para vender en redes sociales desde cero?",
+          "opts": [
+            "Subir una foto borrosa o cortada sin decir qué es, cuánto cuesta o cómo pedirlo",
+            "Mostrar con claridad qué ofreces y cómo contactarte",
+            "Indicar horario de atención o zona de entrega",
+            "Revisar que el texto se lea fácil en celular"
+          ],
+          "ans": 0,
+          "exp": "Si la foto no se entiende o falta información básica (qué es, precio/condiciones o cómo pedir), la gente pasa de largo aunque le interese."
+        },
+        {
+          "topic": "Sin Tecnicismos",
+          "ref": "RS_PRO01 · E14",
+          "q": "Cuando una plataforma pide una foto de perfil o portada que no salga cortada en el celular, ¿qué es lo más importante en la práctica?",
+          "opts": [
+            "Que la imagen tenga buena luz, no esté borrosa y el texto o cara quede centrado lejos de los bordes",
+            "Que tenga un código secreto en el nombre del archivo",
+            "Que ocupe 500 MB sin comprimir",
+            "Que no se vea en teléfonos"
+          ],
+          "ans": 0,
+          "exp": "En pantallas de celular las esquinas o bordes pueden recortarse; centrar lo importante y usar buena luz resuelve la mayoría de los cortes visuales."
+        },
+        {
+          "topic": "Idea sin Material",
+          "ref": "RS_PRO01 · E15",
+          "q": "Si alguien solo tiene una idea o todavía no tiene logo ni foto profesional, ¿qué conviene hacer primero?",
+          "opts": [
+            "Ordenar su idea en pocas palabras, tomar una foto limpia con buena luz natural o usar un ícono/nombre claro y empezar",
+            "Esperar años hasta tener un estudio caro antes de probar",
+            "Publicar textos confusos sin rumbo",
+            "Abrir diez cuentas distintas el mismo día"
+          ],
+          "ans": 0,
+          "exp": "Empezar con orden, claridad y una imagen limpia y honesta permite validar realidades antes de gastar de más."
+        },
+        {
+          "topic": "Atención Ordenada",
+          "ref": "RS_PRO01 · E16",
+          "q": "¿Qué hábito evita que se te pasen pedidos o preguntas en WhatsApp durante una jornada ocupada?",
+          "opts": [
+            "Revisar y responder en bloques definidos y marcar o fijar lo pendiente en vez de dejarlo al azar",
+            "Cerrar todas las notificaciones y no revisar en días",
+            "Responder a medias sin confirmar si quedó acordado",
+            "Mezclar todo sin leer lo que pidieron"
+          ],
+          "ans": 0,
+          "exp": "Tener momentos fijos para revisar y confirmar acuerdos evita malentendidos y pérdidas de venta."
+        },
+        {
+          "topic": "Confianza y Claridad",
+          "ref": "RS_PRO01 · E17",
+          "q": "¿Qué dato da más confianza a quien te contacta por primera vez en Facebook o WhatsApp?",
+          "opts": [
+            "Información clara y coherente: qué ofreces, horarios o disponibilidad reales y trato respetuoso",
+            "Promesas exageradas que no puedes cumplir",
+            "Datos contradictorios en distintos mensajes",
+            "Trato grosero cuando preguntan"
+          ],
+          "ans": 0,
+          "exp": "La claridad y la coherencia generan confianza real mucho más rápido que adornos vacíos."
+        },
+        {
+          "topic": "Seguridad Básica",
+          "ref": "RS_PRO01 · E18",
+          "q": "¿Qué medida básica protege mejor tu cuenta de WhatsApp o Facebook en el día a día?",
+          "opts": [
+            "No compartir códigos de verificación ni contraseñas y activar seguridad de la cuenta",
+            "Entregar tu código de acceso a cualquiera que diga ser soporte por chat",
+            "Usar la misma clave débil en todo",
+            "Dejar el teléfono sin bloqueo"
+          ],
+          "ans": 0,
+          "exp": "Tu código de verificación es la llave de tu cuenta; compartirlo permite que roben el acceso."
+        },
+        {
+          "topic": "Flujo de Principio a Fin",
+          "ref": "RS_PRO01 · E19",
+          "q": "¿Cuál es el orden lógico de principio a fin para arrancar con un negocio en WhatsApp y Facebook Business?",
+          "opts": [
+            "1) Conexión y diagnóstico, 2) Identidad y oferta clara, 3) Publicar/mostrar con ejemplo limpio, 4) Atender y dar seguimiento",
+            "Publicar sin saber qué vendes ni cómo contestar mensajes",
+            "Pedir dinero antes de explicar qué ofreces",
+            "Abrir perfiles sin revisar cómo se ven"
+          ],
+          "ans": 0,
+          "exp": "Seguir un orden paso a paso —conexión, claridad de oferta, muestra limpia y seguimiento— evita improvisar a ciegas."
+        },
+        {
+          "topic": "Criterio Práctico",
+          "ref": "RS_PRO01 · E20",
+          "q": "Si un paquete celular dice 'redes sociales ilimitadas' pero tú necesitas mandar varias fotos y videos de catálogo fuera de casa, ¿qué deberías verificar?",
+          "opts": [
+            "Las condiciones de uso y la cantidad de datos libres incluidos para no quedarte sin navegación general",
+            "Solo si el fondo de pantalla es azul",
+            "Nada, porque la palabra ilimitado significa cero límites en todo",
+            "Que el chip esté volteado"
+          ],
+          "ans": 0,
+          "exp": "Verificar datos libres y condiciones del paquete te da control real sobre tu conexión cuando trabajas fuera de casa."
+        }
+      ]
+    }
+  }
+}
