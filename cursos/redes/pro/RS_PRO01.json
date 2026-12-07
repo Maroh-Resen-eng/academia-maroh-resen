@@ -13,9 +13,9 @@
   "preQ": {
     "q": "Antes de configurar tu red de venta, ¿qué par de preguntas define mejor cómo organizarte?",
     "opts": [
-      "¿Cómo leo/respondo mensajes y mi catálogo es fijo o cambia cada día/lote?",
-      "¿Qué marca de audífonos es más cara?",
-      "¿Cuántos colores tiene el arcoíris?"
+      "¿Cómo leo y respondo mensajes, y si mi catálogo es fijo o cambia cada día/lote?",
+      "¿Cómo pagar anuncios caros antes de saber qué producto voy a vender?",
+      "¿Cómo subir fotos sin precio ni contacto para que los clientes adivinen?"
     ],
     "ans": 0,
     "exp": "Saber cómo entran tus mensajes y si tu oferta es fija o variable (comida, tianguis, paca, oficio) marca cómo presentarte y responder."
