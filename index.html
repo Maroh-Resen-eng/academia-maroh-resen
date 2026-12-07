@@ -2553,10 +2553,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.0 · R9.0 Horizon iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.0 · R9.1 Horizon (Redes Sociales) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1205.R9.0-TWA';
-    const APP_VERSION = '6.0.0';
+    const APP_BUILD = 'MR26.1207.R9.1-TWA';
+    const APP_VERSION = '6.1.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -2993,16 +2993,28 @@
         }
       ],
       social: [
-        { code:'S01', title:'Retención en 2 Segundos, Embudos Orgánicos y SEO Local', area:'Tráfico & Comunidad', color:'#d97706',
-          critical:'Gancho visual/conceptual en los primeros 2,000 ms; estructura Problema → Claridad → Acción y optimización de fichas locales.',
-          official:'Métricas de retención, tasa de interacción real, autoridad temática y conversión a canales propios.',
-          bridge2026:'Construir comunidad propia (como @Red o listas directas) para no depender al 100 % de cambios de algoritmo.',
-          sabias:'En los primeros 2 segundos el cerebro decide si el contenido aporta novedad útil o es ruido predecible.',
-          preQ:{ q:'¿Cuál es el objetivo principal de los primeros 2 segundos de una pieza de contenido?', opts:['Captar atención con claridad concreta y abrir una brecha de curiosidad útil','Mostrar créditos largos durante 10 segundos','Pedir que compartan antes de dar valor'], ans:0, exp:'Sin retención inicial no existe consumo del mensaje.' },
+        { code:'RS_PRO01', track:'pro', level:'Inicio Real', title:'Conexión Desde Cero, WhatsApp Business y Facebook Business', area:'Redes Sociales · Modo Profesional', color:'#d97706', gold:true,
+          critical:'1) Diferenciar Internet, Wi-Fi y Datos móviles (SIM); 2) Prepago vs. pospago y cómo leer la letra chiquita de "redes sociales ilimitadas" frente a datos libres; 3) Qué es y cómo funciona WhatsApp enfocado en negocio y Facebook Business; 4) Comparar "Evitar vs. Aplicar" en mensajes, fotos y ofertas para comida, tianguis, paca y oficios.',
+          official:'Diagnóstico de mensajes y catálogo (fijo vs. variable), conexión celular en México, función de WhatsApp Business y Facebook Business, y pasos prácticos de inicio a fin.',
+          bridge2026:'Operación real en México (2026): cuidar datos móviles y vigencia de recargas en campo, separar vida personal de atención comercial y usar ejemplos visuales claros sin tecnicismos.',
+          sabias:'Aprender una herramienta nueva no depende de saberse términos técnicos de memoria: depende de entender qué hace cada pieza y probarla en un caso real paso a paso.',
+          preQ:{ q:'Antes de configurar tu red de venta, ¿qué par de preguntas define mejor cómo organizarte?', opts:['¿Cómo leo/respondo mensajes y mi catálogo es fijo o cambia cada día/lote?','¿Qué marca de audífonos es más cara?','¿Cuántos colores tiene el arcoíris?'], ans:0, exp:'Saber cómo entran tus mensajes y si tu oferta es fija o variable (comida, tianguis, paca, oficio) marca cómo presentarte y responder.' },
           quiz:[
-            { q:'¿Qué métrica refleja mejor el interés real en un video educativo corto?', opts:['Porcentaje de retención promedio y guardados','Solo impresiones vacías','Número de hashtags'], ans:0, exp:'Guardar y completar el contenido indica utilidad percibida.' },
-            { q:'Para un negocio físico local en 2026, el SEO local depende fuertemente de:', opts:['Ficha actualizada, ubicación precisa, fotos reales y reseñas respondidas','Publicar en otro idioma sin dirección','Ocultar horarios'], ans:0, exp:'La relevancia geográfica y confianza social impulsan búsquedas cercanas.' },
-            { q:'Un embudo orgánico sano lleva al usuario desde:', opts:['Descubrimiento gratuito de valor → confianza → comunidad o servicio','Spam directo sin contexto','Enlaces rotos'], ans:0, exp:'El valor previo construye autoridad sin fricción.' }
+            { q:'Si estás en casa cerca de un módem con señal de Wi-Fi activa, ¿qué pasa con los datos de tu chip celular?', opts:['No gastas tus datos móviles ni tu saldo mientras el Wi-Fi funcione bien','Se acaban el doble de rápido','Se borra tu tarjeta SIM'], ans:0, exp:'El Wi-Fi conecta tu teléfono a internet por medio de un módem local; los datos móviles usan la red celular de tu chip.' },
+            { q:'¿Por qué "datos libres" NO es lo mismo que "redes sociales ilimitadas"?', opts:['Los datos libres sirven para todo en el teléfono; las redes ilimitadas suelen tener condiciones o límites en ciertas funciones, fotos o videos','Los datos libres solo sirven para llamadas de voz','No hay ninguna diferencia'], ans:0, exp:'Los datos libres cubren navegación general, enlaces, mapas y cargas; las promos de redes suelen traer letra chiquita y topes según el paquete.' },
+            { q:'En una venta local cotidiana (comida, tianguis, paca o servicio técnico), ¿cómo trabajan mejor juntos Facebook Business y WhatsApp?', opts:['Facebook ayuda a que te descubran o vean muestras; WhatsApp facilita cerrar la duda o pedido directo uno a uno','Uno borra los mensajes del otro','Solo funcionan si vives en otra ciudad'], ans:0, exp:'Vitrina pública en Facebook + atención directa y cierre rápido en WhatsApp forman un flujo práctico.' }
+          ]
+        },
+        { code:'RS_PER01', track:'per', level:'Conciencia Base', title:'Conciencia Digital, Privacidad y Botones Básicos', area:'Redes Sociales · Uso Personal', color:'#0ea5e9',
+          critical:'Comprender qué es una red social, qué hace cada botón básico (perfil, muro, historias, mensajes), privacidad de cuenta, bloqueos y huella digital sin caer en ruido emocional.',
+          official:'Identidad digital segura, configuración de quién ve qué, detección de enlaces sospechosos y hábitos saludables de uso diario.',
+          bridge2026:'Autonomía digital para jóvenes y principiantes: usar la red para comunicar y aprender sin regalar atención ni datos personales.',
+          sabias:'Configurar tu privacidad desde el primer día evita malentendidos, suplantación y exposición innecesaria.',
+          preQ:{ q:'¿Cuál es el primer paso sano antes de publicar fotos o datos en una red social personal?', opts:['Revisar quién puede ver tus publicaciones y proteger tus contraseñas/códigos','Aceptar cualquier enlace desconocido','Publicar tu dirección exacta y códigos de acceso'], ans:0, exp:'Definir quién ve tu contenido y proteger tu cuenta te da control desde el inicio.' },
+          quiz:[
+            { q:'Si alguien te pide por mensaje un código de verificación que llegó a tu teléfono, debes:', opts:['No compartirlo jamás, porque sirve para robar tu cuenta','Enviarlo rápido para ayudar','Publicarlo en tu muro'], ans:0, exp:'Los códigos de verificación son llaves personales.' },
+            { q:'¿Qué diferencia a una historia/estado 24h de una publicación fija en tu perfil?', opts:['La historia desaparece tras 24 horas; la publicación permanece visible en tu muro','Son exactamente idénticas','Las historias borran tu cuenta'], ans:0, exp:'Cada formato tiene una duración y visibilidad distinta.' },
+            { q:'Para evitar saturación mental al usar redes sociales personales conviene:', opts:['Silenciar notificaciones innecesarias y elegir horarios concretos de revisión','Revisar cada 30 segundos todo el día','Discutir en cada comentario polémico'], ans:0, exp:'La higiene de notificaciones protege tu atención y descanso.' }
           ]
         }
       ],
@@ -3061,11 +3073,11 @@
     const BRANCHES_META = [
       { id:'prepa', ready:true, name:'Academia · 22 Módulos', desc:'22 módulos integrales (4 Formas A–D), Firewall Científico y Offline.', badge:'COMPLETO ★' },
       { id:'idiomas', ready:true, name:'Curso de Idiomas', desc:'Inglés A1.1 Oro completo, Diagnóstico, Canción y Espejo de Voz.', badge:'COMPLETO ★' },
+      { id:'social', ready:true, name:'Curso de Redes Sociales', desc:'Modo Profesional (WhatsApp y Facebook Business desde cero) y Uso Personal.', badge:'COMPLETO ★' },
       { id:'mente', ready:false, name:'Mente Maestra · Neurociencia', desc:'Dopamina, regulación autonómica, TCC y hábitos.', badge:'BETA INCOMPLETA' },
       { id:'codigo', ready:false, name:'Código, Apps & Poder IA', desc:'HTML5, CSS, JS, PWA Offline-First y Firebase.', badge:'BETA INCOMPLETA' },
       { id:'gaming', ready:false, name:'Gaming Studio · Crea tu Mundo', desc:'Game loops 120 Hz, físicas 2D y colisiones.', badge:'BETA INCOMPLETA' },
-      { id:'ventas', ready:false, name:'Ventas & Marca Magnética', desc:'Psicología de decisión y cierre consultivo.', badge:'BETA INCOMPLETA' },
-      { id:'social', ready:false, name:'Social Media & Tráfico Pro', desc:'Retención en 2 s, embudos y SEO local.', badge:'BETA INCOMPLETA' }
+      { id:'ventas', ready:false, name:'Ventas & Marca Magnética', desc:'Psicología de decisión y cierre consultivo.', badge:'BETA INCOMPLETA' }
     ];
 
     const EXPLORER_LIBRARY = [
@@ -4264,6 +4276,18 @@
       const c = mod.color || '#38bdf8';
       const code = String(mod.code || '');
       const area = String(mod.area || '');
+      if (code.startsWith('RS_') || area.includes('Redes Sociales')) {
+        return `<svg width="128" height="66" viewBox="0 0 140 70" fill="none">
+          <circle cx="70" cy="35" r="26" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.6" class="anim-radar"/>
+          <rect x="48" y="10" width="44" height="50" rx="9" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+          <rect x="55" y="18" width="30" height="12" rx="4" fill="#10b981" fill-opacity="0.85" class="anim-float"/>
+          <text x="70" y="26.5" fill="#fff" font-size="7.5" font-weight="900" text-anchor="middle">WhatsApp</text>
+          <rect x="55" y="34" width="30" height="12" rx="4" fill="#2563eb" fill-opacity="0.9" class="anim-pulse"/>
+          <text x="70" y="42.5" fill="#fff" font-size="7.5" font-weight="900" text-anchor="middle">Business</text>
+          <circle cx="28" cy="24" r="4" fill="#34d399" class="anim-spark-1"/>
+          <circle cx="112" cy="44" r="4" fill="#fbbf24" class="anim-spark-2"/>
+        </svg>`;
+      }
       if (code.startsWith('EN') || code.startsWith('FR') || code.startsWith('KR') || code.startsWith('ZH') || area.includes('Inglés') || area.includes('Francés') || area.includes('Coreano') || area.includes('Chino')) {
         const b1 = code.startsWith('FR') ? 'Salut!' : (code.startsWith('KR') ? '안녕!' : (code.startsWith('ZH') ? '你好!' : 'Hello!'));
         const b2 = code.startsWith('FR') ? 'Bonjour!' : (code.startsWith('KR') ? '감사!' : (code.startsWith('ZH') ? '谢谢!' : 'Nice!'));
@@ -4541,13 +4565,17 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.0 Master Shell v6.0.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.0 Master Shell v6.1.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
       remoteLangCatalog: null,
       remoteDiagEn: null,
       diagState: null,
+      activeSocialTab: 'pro',
+      remoteRedesCatalog: null,
+      remoteDiagRedes: null,
+      redesDiagState: null,
       songState: null,
       _songTimer: null,
       _voiceRec: null,
@@ -4602,6 +4630,7 @@
             sepAccredited: [],
             downloadedCourses: {},
             langDiagHistory: [],
+            redesDiagHistory: [],
             syncQueue: [],
             comprehension: {},
             ageProfile: '26-40',
@@ -5106,6 +5135,10 @@
               if (window.speechSynthesis) window.speechSynthesis.cancel();
               this.subview = 'branch';
               this.activeBranch = 'idiomas';
+            } else if (this.subview === 'redes_diag') {
+              if (window.speechSynthesis) window.speechSynthesis.cancel();
+              this.subview = 'branch';
+              this.activeBranch = 'social';
             } else if (this.subview === 'teacher_studio') {
               this.subview = null;
             } else if (this.subview === 'chat_room') {
@@ -5824,6 +5857,7 @@
         if (this.subview === 'teacher_studio') return this.renderTeacherStudio(vp);
         if (this.subview === 'master_console') return this.renderMasterConsole(vp);
         if (this.subview === 'lang_diag') return this.renderLangDiagnostic(vp);
+        if (this.subview === 'redes_diag') return this.renderRedesDiagnostic(vp);
         if (this.subview === 'song_studio') return this.renderSongStudio(vp);
         if (this.subview === 'lesson') return this.renderLessonPlayer(vp);
         if (this.subview === 'shop') return this.renderShopView(vp);
@@ -6415,17 +6449,21 @@
         if (c.startsWith('KR')) return `./cursos/idiomas/kr/${c}.json`;
         if (c.startsWith('ZH')) return `./cursos/idiomas/zh/${c}.json`;
         if (c.startsWith('FR')) return `./cursos/idiomas/fr/${c}.json`;
+        if (c.startsWith('RS_PRO')) return `./cursos/redes/pro/${c}.json`;
+        if (c.startsWith('RS_PER')) return `./cursos/redes/per/${c}.json`;
         return `./cursos/prepa/${c}.json`;
       },
 
       async fetchRemoteCatalog() {
         try {
-          const [rPrepa, rLang] = await Promise.all([
+          const [rPrepa, rLang, rRedes] = await Promise.all([
             fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
-            fetch(`./cursos/idiomas/catalogo_idiomas.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+            fetch(`./cursos/idiomas/catalogo_idiomas.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+            fetch(`./cursos/redes/catalogo_redes.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
           ]);
           if (rPrepa && rPrepa.ok) this.remoteCatalog = await rPrepa.json();
           if (rLang && rLang.ok) this.remoteLangCatalog = await rLang.json();
+          if (rRedes && rRedes.ok) this.remoteRedesCatalog = await rRedes.json();
           if (this.subview === 'branch' || this.subview === 'course_welcome') this.render();
         } catch (_) {}
       },
@@ -6467,7 +6505,7 @@
           }
         } catch (_) {}
         if (!this.state.learning.downloadedCourses) this.state.learning.downloadedCourses = {};
-        const bId = /^(EN|KR|ZH|FR)/i.test(modCode) ? 'idiomas' : 'prepa';
+        const bId = /^(EN|KR|ZH|FR)/i.test(modCode) ? 'idiomas' : (/^RS_/i.test(modCode) ? 'social' : 'prepa');
         this.state.learning.downloadedCourses[modCode] = { version: APP_VERSION, branchId: bId, kb, ts: Date.now() };
         this.saveState();
         this.playTone('success');
@@ -6538,7 +6576,8 @@
         const dlCodes = Object.keys(dlMap);
         const allPool = [
           ...PREPA_22_MODULES.map(m => ({ ...m, _branchId: 'prepa' })),
-          ...(BRANCH_MODULES.idiomas || []).map(m => ({ ...m, _branchId: 'idiomas' }))
+          ...(BRANCH_MODULES.idiomas || []).map(m => ({ ...m, _branchId: 'idiomas' })),
+          ...(BRANCH_MODULES.social || []).map(m => ({ ...m, _branchId: 'social' }))
         ];
         const mods = allPool.filter(m => dlCodes.includes(m.code));
 
@@ -6984,9 +7023,15 @@
           </div>
 
           ${this.activeBranch === 'idiomas' ? this.renderPolyglotAcademyHeader() : ''}
+          ${this.activeBranch === 'social' ? this.renderSocialHubHeader() : ''}
 
           <div class="course-grid-2">
-            ${(this.activeBranch === 'idiomas' ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || this.masterUnlocked)) : mods).map((m) => {
+            ${(this.activeBranch === 'idiomas'
+              ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || this.masterUnlocked))
+              : (this.activeBranch === 'social'
+                ? mods.filter(m => (m.track || 'pro') === (this.activeSocialTab || 'pro') && (m.gold || this.masterUnlocked))
+                : mods)
+            ).map((m) => {
               const catMeta = this.remoteCatalog && Array.isArray(this.remoteCatalog.modules) ? this.remoteCatalog.modules.find(x => x.code === m.code) : null;
               const isGold = !!m.gold || !!GOLD_BANKS[m.code] || !!(catMeta && catMeta.gold);
               const isDl = !!dlMap[m.code];
@@ -7050,7 +7095,7 @@
         const formLetter = EXAM_FORMS[nextFormIdx];
 
         let remoteMod = this.loadedRemoteModules[mod.code] || null;
-        if (!remoteMod && (this.activeBranch === 'prepa' || this.activeBranch === 'idiomas')) {
+        if (!remoteMod && (this.activeBranch === 'prepa' || this.activeBranch === 'idiomas' || this.activeBranch === 'social')) {
           this.showToast(`Cargando ${mod.code} (Forma ${formLetter})...`, '⚡');
           remoteMod = await this.fetchCourseModule(mod.code);
         }
@@ -7063,7 +7108,7 @@
         let practiceQuestions = (variantPack && Array.isArray(variantPack.practice) && variantPack.practice.length >= 10)
           ? variantPack.practice.map(q => q.type && q.type !== 'mcq' ? JSON.parse(JSON.stringify(q)) : { ...shuffleQuestionItem(q), type: 'mcq' })
           : buildPracticeDeck(mod, this.activeLevel, nextFormIdx);
-        let officialExam35 = (variantPack && Array.isArray(variantPack.exam) && variantPack.exam.length >= 25)
+        let officialExam35 = (variantPack && Array.isArray(variantPack.exam) && variantPack.exam.length >= 20)
           ? variantPack.exam.map(q => ({ ...shuffleQuestionItem(q), type: 'mcq' }))
           : buildOfficialExam35(mod, this.activeLevel, nextFormIdx);
 
@@ -7588,6 +7633,23 @@
                     <div class="diag-svg-box" style="margin-top:10px;">
                       <div style="font-size:10.5px; font-weight:800; color:#7dd3fc; margin-bottom:4px;">${esc(diagram.title)}</div>
                       ${diagram.svg}
+                    </div>
+                  ` : ''}
+                  ${card.visualSample ? `
+                    <div style="margin-top:10px; padding:10px; border-radius:14px; background:var(--surface); border:1.5px solid var(--border-strong);">
+                      <div style="font-size:10px; font-weight:900; color:var(--accent); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:7px;">
+                        ${esc(card.visualSample.tag || 'MUESTRA COMPARATIVA · EVITAR VS. APLICAR')}
+                      </div>
+                      <div style="display:grid; grid-template-columns:1fr; gap:7px;">
+                        <div style="padding:8px 10px; border-radius:11px; background:var(--sem-coral-bg); border:1px solid var(--sem-coral);">
+                          <div style="font-size:11px; font-weight:900; color:var(--sem-coral); margin-bottom:2px;">✕ Evitar · ${esc(card.visualSample.badTitle)}</div>
+                          <div style="font-size:11.8px; line-height:1.42; color:var(--text);">${esc(card.visualSample.badText)}</div>
+                        </div>
+                        <div style="padding:8px 10px; border-radius:11px; background:var(--sem-emerald-bg); border:1px solid var(--sem-emerald);">
+                          <div style="font-size:11px; font-weight:900; color:var(--sem-emerald); margin-bottom:2px;">✓ Aplicar · ${esc(card.visualSample.goodTitle)}</div>
+                          <div style="font-size:11.8px; line-height:1.42; color:var(--text);">${esc(card.visualSample.goodText)}</div>
+                        </div>
+                      </div>
                     </div>
                   ` : ''}
                   ${card.example ? `
@@ -11185,7 +11247,7 @@
         }
         const sub = this.aboutSubTab || 'hub';
         const dlCount = Object.keys((this.state.learning && this.state.learning.downloadedCourses) || {}).length;
-        const totalModularCount = ((this.remoteCatalog && this.remoteCatalog.totalModules) || 22) + 1;
+        const totalModularCount = ((this.remoteCatalog && this.remoteCatalog.totalModules) || 22) + 2;
         const langLiveLabel = this.remoteLangCatalog ? '4 Academias · EN01 Oro + Diagnóstico ✓' : 'Inglés A1.1 Oro + Diagnóstico ✓';
         const upSec = Math.max(1, Math.floor((Date.now() - (this.sessionStartTs || Date.now())) / 1000));
         const upStr = `${String(Math.floor(upSec / 3600)).padStart(2,'0')}:${String(Math.floor((upSec % 3600) / 60)).padStart(2,'0')}:${String(upSec % 60).padStart(2,'0')}`;
@@ -11233,7 +11295,7 @@
             <div class="settings-group" style="padding:8px 14px;">
               <div class="settings-row"><div class="set-meta"><div class="set-title">Modo de Red</div><div class="set-sub">${this.isOnline ? 'Online-First conectado a nube' : 'Modo Offline (solo cursos descargados)'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Servicios Firebase (Auth / Firestore)</div><div class="set-sub">${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado y sincronizando ✓' : 'En espera de conexión'}</div></div></div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline Modular</div><div class="set-sub">${dlCount} de ${totalModularCount} módulos descargados (22 Academia + Inglés A1.1)</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline Modular</div><div class="set-sub">${dlCount} de ${totalModularCount} módulos descargados (22 Academia + Inglés A1.1 + Redes PRO01)</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Ecosistema de Idiomas</div><div class="set-sub">${langLiveLabel}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Tiempo de Conexión de Sesión</div><div class="set-sub">${upStr} · Motor ${s.hz || 120} Hz deltaTime</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad</div><div class="set-sub">Aegis Enforcing · Control Adulto (+18) · Oficial</div></div></div>
@@ -11471,19 +11533,21 @@
         this.playTone('tap');
         this.render();
         try {
-          const [vr, cr, lr] = await Promise.all([
+          const [vr, cr, lr, rr] = await Promise.all([
             fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
             fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
-            fetch(`./cursos/idiomas/catalogo_idiomas.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+            fetch(`./cursos/idiomas/catalogo_idiomas.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
+            fetch(`./cursos/redes/catalogo_redes.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
           ]);
           if (cr) this.remoteCatalog = cr;
           if (lr) this.remoteLangCatalog = lr;
+          if (rr) this.remoteRedesCatalog = rr;
           this.aboutScanState = 'done';
           if (vr && vr.buildNumber && vr.buildNumber !== APP_BUILD) {
             this.aboutScanMsg = `Nueva versión ${vr.buildNumber} lista para aplicar ⚡`;
             this.showOtaBanner(`Actualización ${vr.buildNumber} disponible.`);
           } else {
-            this.aboutScanMsg = `LösenOS 3.0 actualizado (v${APP_VERSION} · 22 Academia + Idiomas OK ✓)`;
+            this.aboutScanMsg = `LösenOS 3.0 actualizado (v${APP_VERSION} · Academia, Idiomas y Redes OK ✓)`;
             this.playTone('success');
           }
         } catch (_) {
@@ -12120,6 +12184,270 @@
             </div>
           `}
         `;
+      },
+
+      renderSocialHubHeader() {
+        const tracks = [
+          { id:'pro', ready:true,  label:'Modo Profesional', sub:'Negocio y Ventas', badge:'COMPLETO ★' },
+          { id:'per', ready:false, label:'Uso Personal',     sub:'Conciencia y Privacidad', badge:'Beta · Próx.' }
+        ];
+        const cur = this.activeSocialTab || 'pro';
+        const hist = (this.state.learning && this.state.learning.redesDiagHistory) || [];
+        const latest = hist[0] || null;
+
+        return `
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; margin-bottom:10px;">
+            ${tracks.map(t => `
+              <button class="pill-tab ${cur === t.id ? 'active' : ''}" style="justify-content:center; flex-direction:column; gap:2px; padding:9px 8px; border-radius:15px; font-size:12px;" onclick="app.activeSocialTab='${t.id}'; app.playTone('tap'); app.render();">
+                <span style="font-weight:900;">${esc(t.label)}</span>
+                <span style="font-size:9.5px; opacity:0.88;">${esc(t.sub)} · ${esc(t.badge)}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${cur === 'pro' ? `
+            <div class="card" style="border-color:var(--accent); background:linear-gradient(135deg, rgba(217,119,6,0.14), rgba(37,99,235,0.10)); margin-bottom:10px;">
+              <span class="chip" style="font-size:9.5px;">PASO 0 · DIAGNÓSTICO Y CONEXIÓN EN CAMPO</span>
+              <div style="font-weight:900; font-size:14px; margin:5px 0 3px;">Diagnóstico de Punto de Partida + Simulador de Datos</div>
+              <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
+                ${latest
+                  ? `Tu perfil detectado: <strong style="color:var(--accent);">${esc(latest.profileLabel)}</strong> · ${esc(latest.summary)}`
+                  : 'Ubica cómo manejas mensajes, si tu oferta es fija o variable (comida, tianguis, paca, oficio) y qué conexión usas antes de tocar botones.'}
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
+                <button class="btn btn-primary btn-sm" onclick="app.startRedesDiagnostic()">${latest ? 'Repetir Diagnóstico ↻' : 'Iniciar Diagnóstico →'}</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.openDataPlanSimulatorModal()">📶 Simulador Wi-Fi / Datos MX</button>
+              </div>
+            </div>
+          ` : `
+            <div class="card" style="padding:13px; margin-bottom:10px; border-style:dashed; border-color:var(--sem-amber); background:var(--sem-amber-bg);">
+              <span class="beta-lock-badge" style="margin-bottom:6px;">🔒 BETA INCOMPLETA · ENTREGA 2</span>
+              <div style="font-weight:900; font-size:14px;">Redes Sociales · Uso Personal (Conciencia y Privacidad)</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
+                Estamos preparando las tarjetas visuales desde cero para jóvenes y principiantes (qué es una red social, botones básicos, privacidad, bloqueos y huella digital). Mientras tanto, ya puedes probar el <strong>Simulador de Wi-Fi y Datos</strong> o entrar a <strong>Modo Profesional</strong>.
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
+                <button class="btn btn-primary btn-sm" onclick="app.activeSocialTab='pro'; app.render();">Ir a Modo Profesional (Completo ★)</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.openDataPlanSimulatorModal()">📶 Simulador Wi-Fi / Datos</button>
+              </div>
+            </div>
+          `}
+        `;
+      },
+
+      async startRedesDiagnostic() {
+        this.playTone('tap');
+        let diag = this.remoteDiagRedes;
+        if (!diag) {
+          this.showToast('Cargando Diagnóstico de Redes Sociales...', '⚡');
+          try {
+            const r = await fetch(`./cursos/redes/diagnostico_redes.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (r && r.ok) {
+              diag = await r.json();
+              this.remoteDiagRedes = diag;
+            }
+          } catch (_) {}
+        }
+        if (!diag || !Array.isArray(diag.questions) || !diag.questions.length) {
+          diag = {
+            id: 'DIAG_REDES_FALLBACK',
+            title: 'Diagnóstico de Punto de Partida · Redes Sociales',
+            subtitle: 'Ubica tu situación real antes de configurar nada.',
+            questions: [
+              { id:'DR01', dim:'mensajes', q:'1. ¿Cómo manejas hoy los mensajes de clientes o personas que te escriben por venta o consulta?', opts:['A veces no me entero a tiempo o se me pierden entre chats personales','Reviso con calma, pero no sé qué responder rápido cuando me piden precio o detalles','Ya reviso mensajes con orden y busco dar mejor atención y cierre'], mapTrack:{'0':'arranque','1':'atencion','2':'optimizacion'}, exp:'Ordenar tus mensajes evita que se te escapen pedidos.' },
+              { id:'DR02', dim:'catalogo', q:'2. ¿Cómo es lo que vendes o compartes en tu actividad?', opts:['Cambia cada día o por lote (comida, papas/antojitos, tianguis, paca)','Es más estable o por servicio/oficio (refrigeración, reparaciones, pedidos fijos)','Apenas tengo la idea o estoy probando qué ofrecer'], mapTrack:{'0':'variable','1':'fijo','2':'idea'}, exp:'Saber si tu oferta es fija o variable define cómo presentarla sin prometer piezas agotadas.' },
+              { id:'DR03', dim:'conexion', q:'3. ¿Cómo es tu conexión a internet cuando estás trabajando o vendiendo?', opts:['No tengo Wi-Fi fijo; dependo de recargas o datos del celular','Tengo Wi-Fi en casa, pero salgo a la calle, tianguis o visitas sin Wi-Fi','Tengo conexión estable casi todo el tiempo'], mapTrack:{'0':'datos_moviles','1':'hibrido','2':'estable'}, exp:'Conocer tu conexión te ayuda a elegir recargas con datos libres suficientes.' },
+              { id:'DR04', dim:'friccion', q:'4. ¿Qué sientes más difícil al usar WhatsApp o Facebook para tu actividad?', opts:['Entender qué botón o ícono tocar y cómo configurar la cuenta','Sacar buenas fotos, tener logo o explicar bien lo que vendo','Saber qué publicar y cómo convertir mensajes en ventas reales'], mapTrack:{'0':'interfaz','1':'imagen_oferta','2':'rutina_venta'}, exp:'Vamos paso a paso directo a tu punto de fricción.' }
+            ],
+            profiles: {
+              arranque: { label:'Paso de Arranque · Orden y Señal', summary:'Empezarás entendiendo Internet, Wi-Fi, SIM, datos libres y cómo separar mensajes personales de ventas.', nextModule:'RS_PRO01' },
+              atencion: { label:'Paso de Atención · Respuesta Clara', summary:'Reforzarás cómo responder con precio/condiciones y siguiente paso claro en WhatsApp Business.', nextModule:'RS_PRO01' },
+              optimizacion: { label:'Paso de Operación · Escala Limpia', summary:'Afinarás la vitrina en Facebook Business conectada con cierre directo en WhatsApp.', nextModule:'RS_PRO01' }
+            }
+          };
+        }
+        this.redesDiagState = {
+          step: 'quiz',
+          diag,
+          idx: 0,
+          pendingOpt: null,
+          answers: [],
+          result: null
+        };
+        this.subview = 'redes_diag';
+        this.pushLayer('redes_diag');
+        this.render();
+      },
+
+      answerRedesDiagnostic(optIdx) {
+        const rs = this.redesDiagState;
+        if (!rs || !rs.diag) return;
+        const qs = rs.diag.questions || [];
+        const q = qs[rs.idx];
+        if (!q) return;
+        const tag = (q.mapTrack && q.mapTrack[String(optIdx)]) || 'arranque';
+        rs.answers.push({ id: q.id, dim: q.dim, optIdx, tag, optText: q.opts[optIdx] });
+        rs.pendingOpt = null;
+        this.playTone('tap');
+
+        if (rs.idx + 1 < qs.length) {
+          rs.idx++;
+          this.render();
+          return;
+        }
+
+        const firstTag = (rs.answers[0] && rs.answers[0].tag) || 'arranque';
+        const prof = (rs.diag.profiles && rs.diag.profiles[firstTag]) || {
+          label: 'Ruta Inicial · Redes Desde Cero',
+          summary: 'Comienza con RS_PRO01 para dominar conexión móvil, WhatsApp Business y Facebook Business sin tecnicismos.',
+          nextModule: 'RS_PRO01'
+        };
+        const resObj = {
+          profileKey: firstTag,
+          profileLabel: prof.label,
+          summary: prof.summary,
+          nextModule: prof.nextModule || 'RS_PRO01',
+          answers: rs.answers,
+          ts: Date.now()
+        };
+        rs.result = resObj;
+        rs.step = 'result';
+        if (!Array.isArray(this.state.learning.redesDiagHistory)) this.state.learning.redesDiagHistory = [];
+        this.state.learning.redesDiagHistory.unshift(resObj);
+        this.state.learning.redesDiagHistory = this.state.learning.redesDiagHistory.slice(0, 12);
+        this.saveState();
+        this.playTone('success');
+        this.render();
+      },
+
+      renderRedesDiagnostic(vp) {
+        const rs = this.redesDiagState;
+        if (!rs || !rs.diag) {
+          this.subview = 'branch';
+          this.activeBranch = 'social';
+          return this.render();
+        }
+        const qs = rs.diag.questions || [];
+        if (rs.step === 'result' && rs.result) {
+          const r = rs.result;
+          vp.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <button class="btn btn-ghost btn-sm" onclick="app.subview='branch'; app.activeBranch='social'; app.render();">← Redes Sociales</button>
+              <span class="chip">DIAGNÓSTICO LISTO ✓</span>
+            </div>
+            <div class="welcome-hero">
+              <span class="chip" style="background:rgba(16,185,129,0.24); color:#34d399; font-size:10px;">TU PUNTO DE PARTIDA</span>
+              <h2 style="margin:6px 0 6px; font-size:19px; font-weight:900;">${esc(r.profileLabel)}</h2>
+              <div style="font-size:12.5px; color:#e2e8f0; line-height:1.5;">${esc(r.summary)}</div>
+            </div>
+            <div class="card">
+              <div style="font-weight:900; font-size:13px; margin-bottom:6px;">Resumen de tu situación detectada</div>
+              ${(r.answers || []).map((a, i) => `
+                <div style="padding:7px 0; border-bottom:1px solid var(--border); font-size:12px;">
+                  <div style="font-weight:800; color:var(--accent);">Paso ${i + 1} (${esc(a.dim)})</div>
+                  <div style="color:var(--text); margin-top:2px;">${esc(a.optText)}</div>
+                </div>
+              `).join('')}
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+                <button class="btn btn-primary btn-block" onclick="app.openCourseWelcome('social', '${esc(r.nextModule || 'RS_PRO01')}')">Entrar a ${esc(r.nextModule || 'RS_PRO01')} →</button>
+                <button class="btn btn-ghost btn-block btn-sm" onclick="app.openDataPlanSimulatorModal()">📶 Abrir Simulador Wi-Fi / Datos MX</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const q = qs[rs.idx];
+        const pct = Math.round(((rs.idx + 1) / Math.max(1, qs.length)) * 100);
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.subview='branch'; app.activeBranch='social'; app.render();">✕ Salir</button>
+            <span class="chip">Pregunta ${rs.idx + 1} de ${qs.length}</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+
+          <div class="card">
+            <div style="font-size:10.5px; font-weight:900; color:var(--accent); text-transform:uppercase; margin-bottom:4px;">${esc(rs.diag.title)}</div>
+            <h3 style="margin:0 0 12px; font-size:15.5px; font-weight:900; line-height:1.35;">${esc(q.q)}</h3>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${q.opts.map((opt, oi) => `
+                <button type="button" class="opt-3d ${rs.pendingOpt === oi ? 'picked' : ''}" onclick="app.redesDiagState.pendingOpt=${oi}; app.playTone('tap'); app.render();">
+                  <span class="opt-3d-key">${['A','B','C','D'][oi] || (oi+1)}</span>
+                  <span>${esc(opt)}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="sem-box sem-cyan" style="margin-top:11px; margin-bottom:0; font-size:11.5px;">
+              <strong>Por qué preguntamos esto:</strong> ${esc(q.exp)}
+            </div>
+          </div>
+
+          <div class="imm-action-dock">
+            <button class="btn-3d-main" ${rs.pendingOpt === null ? 'disabled' : ''} onclick="app.answerRedesDiagnostic(app.redesDiagState.pendingOpt)">
+              ${rs.idx + 1 < qs.length ? 'Siguiente pregunta →' : 'Ver mi ruta recomendada ✓'}
+            </button>
+          </div>
+        `;
+      },
+
+      openDataPlanSimulatorModal(scenario = 'tianguis') {
+        const scenarios = {
+          casa_wifi: {
+            title: 'Trabajo en casa con Wi-Fi',
+            netType: 'Wi-Fi (Módem fijo)',
+            dataNeed: 'Bajo consumo en chip (recarga chica solo para emergencias fuera de casa)',
+            advice: 'Mientras tu teléfono esté conectado al Wi-Fi del módem, subir fotos y mandar mensajes NO gasta los megas de tu chip. Cuida que el ícono de Wi-Fi esté activo antes de mandar videos pesados.',
+            warning: 'Si sales a entregar un pedido, el teléfono cambia automáticamente a datos móviles: revisa que tengas saldo o paquete vigente.'
+          },
+          tianguis: {
+            title: 'Puesto, tianguis o comida en calle',
+            netType: 'Datos Móviles (Chip / SIM Prepago)',
+            dataNeed: 'Priorizar Datos Libres (1.5 GB a 5 GB+) y vigencia de 7 a 15 días',
+            advice: 'Como no tienes Wi-Fi en el puesto, necesitas datos móviles activos. En prepago puedes recargar por semana o quincena según tus días fuertes de venta.',
+            warning: 'Ojo con la letra chiquita: si tu recarga dice "redes sociales ilimitadas" pero mandas videos pesados o abres enlaces externos, te consumirá tus datos libres.'
+          },
+          oficio: {
+            title: 'Servicio técnico / visitas a domicilio',
+            netType: 'Híbrido (Wi-Fi en casa + Datos en ruta)',
+            dataNeed: 'Datos Libres estables (3 GB a 12 GB / 30 días) + buena cobertura en zona',
+            advice: 'Necesitas mapas, mensajes de WhatsApp con fotos de refacciones o fallas y llamadas. Conviene comparar paquetes mensuales prepago o pospago por gigas libres y cobertura en tu localidad.',
+            warning: 'Antes de recargar, verifica en la ficha oficial de tu compañía (Telcel, AT&T, Bait, etc. o en ift.org.mx) cuántos megas libres incluye y cuántos días dura.'
+          }
+        };
+        const cur = scenarios[scenario] || scenarios.tianguis;
+        this.playTone('tap');
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <span class="chip" style="font-size:9.5px;">GUÍA PRÁCTICA MÉXICO</span>
+              <h3 style="margin:4px 0 0; font-size:16px;">Simulador Wi-Fi, SIM y Datos</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; margin-bottom:10px;">
+            <button class="pill-tab ${scenario==='casa_wifi'?'active':''}" style="justify-content:center; padding:6px 4px; font-size:10.5px;" onclick="app.openDataPlanSimulatorModal('casa_wifi')">Casa + Wi-Fi</button>
+            <button class="pill-tab ${scenario==='tianguis'?'active':''}" style="justify-content:center; padding:6px 4px; font-size:10.5px;" onclick="app.openDataPlanSimulatorModal('tianguis')">Tianguis / Calle</button>
+            <button class="pill-tab ${scenario==='oficio'?'active':''}" style="justify-content:center; padding:6px 4px; font-size:10.5px;" onclick="app.openDataPlanSimulatorModal('oficio')">Oficio / Ruta</button>
+          </div>
+
+          <div class="sem-box sem-cyan" style="margin-top:0;">
+            <div class="sem-hdr" style="color:var(--sem-cyan);">${esc(cur.title)}</div>
+            <div style="font-size:12px; margin-bottom:5px;"><strong>Red principal:</strong> ${esc(cur.netType)}</div>
+            <div style="font-size:12px; margin-bottom:5px;"><strong>Qué cuidar al recargar:</strong> ${esc(cur.dataNeed)}</div>
+            <div style="font-size:12px; line-height:1.45;">${esc(cur.advice)}</div>
+          </div>
+
+          <div class="sem-box sem-amber" style="margin-bottom:10px;">
+            <div class="sem-hdr" style="color:var(--sem-amber);">${PREPA_SVG_ICONS.alert} Letra chiquita y referencia en México</div>
+            <div style="font-size:11.8px; line-height:1.45; margin-bottom:6px;">${esc(cur.warning)}</div>
+            <div style="font-size:11px; color:var(--muted); line-height:1.4;">
+              <strong>Referencia orientativa:</strong> En México, operadores como <strong>Telcel</strong>, <strong>AT&amp;T</strong> y <strong>Bait</strong> ajustan megas libres, vigencias (5, 7, 14, 15 o 30 días) y políticas de uso justo según promoción vigente. Consulta siempre los detalles oficiales en tu compañía o en <strong>ift.org.mx</strong>.
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-sm" onclick="app.closeModal()">Entendido ✓</button>
+        `);
       },
 
       renderEnglishRoadmapCard() {
@@ -12906,6 +13234,29 @@
           }
         } catch (e) {
           add('Políglota cursos/idiomas/', 'err', e.message || String(e), Math.round(performance.now() - t0));
+        }
+
+        // 3c. Curso de Redes Sociales (cursos/redes/)
+        t0 = performance.now();
+        try {
+          const [rrc, rrd, rrp] = await Promise.all([
+            fetch('./cursos/redes/catalogo_redes.json', { cache: 'no-store' }),
+            fetch('./cursos/redes/diagnostico_redes.json', { cache: 'no-store' }),
+            fetch('./cursos/redes/pro/RS_PRO01.json', { cache: 'no-store' })
+          ]);
+          const ms = Math.round(performance.now() - t0);
+          if (rrc.ok && rrd.ok && rrp.ok) {
+            const [dRc, dRd, dRp] = await Promise.all([rrc.json(), rrd.json(), rrp.json()]);
+            this.remoteRedesCatalog = dRc;
+            this.remoteDiagRedes = dRd;
+            const vA = dRp.variants && dRp.variants.A;
+            const okRp = !!(vA && Array.isArray(vA.cards) && vA.cards.length >= 12 && Array.isArray(vA.exam) && vA.exam.length >= 20);
+            add('Redes Sociales cursos/redes/', okRp ? 'ok' : 'warn', `2 Rutas · Diag(${(dRd.questions||[]).length} ítems) · RS_PRO01(${okRp ? '12 tarj.+20 exam ✓' : 'Parcial'})`, ms);
+          } else {
+            add('Redes Sociales cursos/redes/', 'err', `HTTP cat=${rrc.status}, diag=${rrd.status}, RS_PRO01=${rrp.status}`, ms);
+          }
+        } catch (e) {
+          add('Redes Sociales cursos/redes/', 'err', e.message || String(e), Math.round(performance.now() - t0));
         }
 
         // 4. Service Worker & Cache API
