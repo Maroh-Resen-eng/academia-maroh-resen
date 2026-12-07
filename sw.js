@@ -1,4 +1,4 @@
-const CACHE_NAME = 'losenos-r9-2-twa-v6.2.0';
+const CACHE_NAME = 'losenos-r9-3-twa-v6.3.0';
 const COURSES_CACHE = 'losenos-cursos-offline-v1';
 const CORE_ASSETS = [
   './',

@@ -1692,31 +1692,113 @@
     </button>
   </div>
 
-  <!-- FASE 0: PORTAL GALÁCTICO DE APERTURA (2.4s) -->
-  <div id="galactic-portal">
-    <div class="shooting-star" style="top:22%; left:15%;"></div>
-    <div class="shooting-star" style="top:68%; left:25%; animation-delay:0.7s;"></div>
-    <div class="galaxy-vortex">
-      <div class="galaxy-ring-1"></div>
-      <div class="galaxy-ring-2"></div>
-      <svg width="88" height="88" viewBox="0 0 24 24" fill="none" class="anim-pulse">
-        <defs>
-          <linearGradient id="portalGrad" x1="0" y1="0" x2="24" y2="24">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="50%" stop-color="#818cf8"/>
-            <stop offset="100%" stop-color="#f472b6"/>
-          </linearGradient>
-        </defs>
-        <circle cx="12" cy="12" r="10" stroke="url(#portalGrad)" stroke-width="1.6" fill="rgba(56,189,248,0.12)"/>
-        <polygon points="12 4.5 14.1 9.9 19.5 12 14.1 14.1 12 19.5 9.9 14.1 4.5 12 9.9 9.9" fill="#ffffff"/>
+  <!-- FASE 0: PORTAL NAVIDEÑO SOLSTICIO (2.6s) -->
+  <div id="galactic-portal" style="background:radial-gradient(circle at 50% 28%, #064e3b 0%, #091526 55%, #02050c 100%);">
+    <div class="shooting-star" style="top:16%; left:12%; background:linear-gradient(90deg, transparent, #fbbf24, #ffffff);"></div>
+    <div class="shooting-star" style="top:72%; left:22%; animation-delay:0.65s; background:linear-gradient(90deg, transparent, #34d399, #ffffff);"></div>
+
+    <!-- Santa Claus bajando en su trineo con sus renos, "Jo, jo, jo" y regalos cayendo -->
+    <div style="width:100%; max-width:360px; padding:0 14px; margin-bottom:4px;">
+      <svg width="100%" height="118" viewBox="0 0 340 118" fill="none">
+        <!-- Estrellas brillantes -->
+        <polygon points="34,16 36,21 41,23 36,25 34,30 32,25 27,23 32,21" fill="#fde047" class="anim-pulse"/>
+        <polygon points="304,18 306,23 311,25 306,27 304,32 302,27 297,25 302,23" fill="#38bdf8" class="anim-spark-1"/>
+        <circle cx="155" cy="14" r="2.2" fill="#ffffff" class="anim-spark-2"/>
+        <circle cx="242" cy="12" r="2" fill="#fde047" class="anim-spark-3"/>
+
+        <!-- Grupo Santa + Trineo + Renos descendiendo en diagonal -->
+        <g class="anim-sleigh">
+          <!-- Riendas doradas -->
+          <path d="M126 52 Q165 44 205 46 M126 56 Q165 48 258 42" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+          <!-- Reno 1 (Guía al frente con nariz luminosa) -->
+          <g transform="translate(248, 22)">
+            <ellipse cx="18" cy="24" rx="12" ry="7" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
+            <line x1="11" y1="29" x2="8" y2="39" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="25" y1="29" x2="29" y2="38" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="29" cy="15" r="6.5" fill="#b45309" stroke="#fbbf24" stroke-width="1.3"/>
+            <path d="M27 9 L24 1 M25 5 L21 4 M31 9 L34 1 M33 5 L37 4" stroke="#fde047" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="35" cy="15" r="2.5" fill="#ef4444"/>
+          </g>
+
+          <!-- Reno 2 (Segundo tiro) -->
+          <g transform="translate(194, 28)">
+            <ellipse cx="18" cy="24" rx="12" ry="7" fill="#78350f" stroke="#fbbf24" stroke-width="1.3"/>
+            <line x1="11" y1="29" x2="9" y2="39" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="25" y1="29" x2="28" y2="38" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="29" cy="15" r="6.5" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
+            <path d="M27 9 L24 2 M31 9 L34 2" stroke="#fde047" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+
+          <!-- Trineo clásico curvo con patines dorados -->
+          <path d="M36 74 Q88 84 140 66" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M134 68 Q146 62 142 52" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M52 72 L56 64 M114 70 L116 62" stroke="#fbbf24" stroke-width="2"/>
+          <path d="M40 44 C46 64, 122 64, 132 48 L124 64 L48 66 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.7"/>
+
+          <!-- Costal de regalos atrás -->
+          <circle cx="62" cy="44" r="12" fill="#991b1b" stroke="#fbbf24" stroke-width="1.3"/>
+          <rect x="55" y="31" width="9" height="8" rx="1.5" fill="#10b981" stroke="#fef08a" stroke-width="1"/>
+          <rect x="65" y="33" width="8" height="7" rx="1.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>
+
+          <!-- Santa Claus conduciendo -->
+          <circle cx="96" cy="44" r="9" fill="#dc2626"/>
+          <circle cx="96" cy="33" r="6.5" fill="#fed7aa"/>
+          <path d="M90 35 Q96 44 102 35 Z" fill="#ffffff"/>
+          <path d="M90 29 C92 20, 102 20, 105 29 Z" fill="#dc2626"/>
+          <circle cx="106" cy="29" r="2.5" fill="#ffffff"/>
+
+          <!-- Burbuja ¡Jo, jo, jo! -->
+          <rect x="114" y="10" width="68" height="20" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
+          <polygon points="118,30 111,35 125,30" fill="#ffffff"/>
+          <text x="148" y="23" fill="#b91c1c" font-size="10.5" font-weight="900" text-anchor="middle">¡Jo, jo, jo!</text>
+        </g>
+
+        <!-- Regalos navideños cayendo del trineo -->
+        <g class="anim-spark-1">
+          <rect x="52" y="84" width="13" height="12" rx="2.5" fill="#10b981" stroke="#fde047" stroke-width="1.3"/>
+          <path d="M58.5 84v12M52 90h13" stroke="#fde047" stroke-width="1.3"/>
+        </g>
+        <g class="anim-spark-2">
+          <rect x="94" y="92" width="12" height="11" rx="2.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.3"/>
+          <path d="M100 92v11M94 97.5h12" stroke="#ffffff" stroke-width="1.3"/>
+        </g>
+        <g class="anim-spark-3">
+          <rect x="134" y="86" width="12" height="11" rx="2.5" fill="#38bdf8" stroke="#fde047" stroke-width="1.3"/>
+          <path d="M140 86v11M134 91.5h12" stroke="#fde047" stroke-width="1.3"/>
+        </g>
       </svg>
     </div>
-    <div style="margin-top:22px; text-align:center; padding:0 24px;">
-      <div style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#38bdf8; font-weight:800;">LösenOS 3.1 · Edición Solsticio</div>
-      <h2 id="portal-welcome-text" style="margin:8px 0 4px; font-size:24px; font-weight:900; background:linear-gradient(135deg,#fff,#93c5fd); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Bienvenido</h2>
-      <div style="font-size:12.5px; color:#94a3b8;">Academia Maroh Rēsen · Entorno Cognitivo +18</div>
+
+    <!-- Corona Navideña + Emblema LösenOS 3.1 -->
+    <div class="galaxy-vortex" style="width:184px; height:184px;">
+      <div class="galaxy-ring-1" style="border-color:rgba(52,211,153,0.7);"></div>
+      <div class="galaxy-ring-2" style="border-color:rgba(251,191,36,0.75);"></div>
+      <svg width="144" height="144" viewBox="0 0 144 144" fill="none" class="anim-pulse">
+        <!-- Corona navideña de pino esmeralda -->
+        <circle cx="72" cy="72" r="54" stroke="#059669" stroke-width="13" stroke-dasharray="10 4"/>
+        <circle cx="72" cy="72" r="54" stroke="#34d399" stroke-width="5" stroke-dasharray="5 9"/>
+        <!-- Bayas rojas y esferas doradas en la corona -->
+        <circle cx="72" cy="18" r="4" fill="#ef4444"/><circle cx="110" cy="34" r="3.8" fill="#fbbf24"/>
+        <circle cx="126" cy="72" r="4" fill="#ef4444"/><circle cx="110" cy="110" r="3.8" fill="#fbbf24"/>
+        <circle cx="34" cy="110" r="3.8" fill="#fbbf24"/><circle cx="18" cy="72" r="4" fill="#ef4444"/>
+        <circle cx="34" cy="34" r="3.8" fill="#fbbf24"/>
+        <!-- Lazo rojo inferior -->
+        <polygon points="72,120 56,132 62,116" fill="#dc2626"/>
+        <polygon points="72,120 88,132 82,116" fill="#dc2626"/>
+        <circle cx="72" cy="120" r="4.5" fill="#fbbf24"/>
+        <!-- Núcleo LösenOS 3.1 -->
+        <circle cx="72" cy="72" r="32" fill="rgba(6,78,59,0.75)" stroke="#fbbf24" stroke-width="2"/>
+        <polygon points="72 48 78.5 65.5 96 72 78.5 78.5 72 96 65.5 78.5 48 72 65.5 65.5" fill="#ffffff"/>
+      </svg>
     </div>
-    <button onclick="app.finishPortal()" style="margin-top:26px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); color:#e2e8f0; padding:7px 16px; border-radius:999px; font-size:11.5px; font-weight:700; cursor:pointer;">Entrar ahora</button>
+
+    <div style="margin-top:14px; text-align:center; padding:0 24px;">
+      <div style="font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; color:#fbbf24; font-weight:900;">LösenOS 3.1 · Edición Navideña</div>
+      <div id="portal-welcome-text" style="margin:6px 0 3px; font-size:19px; font-weight:900; color:#f8fafc;">Solsticio de Invierno 2026</div>
+      <div style="font-size:12px; color:#a7f3d0;">Academia Maroh Rēsen · Entorno Cognitivo +18</div>
+    </div>
+    <button onclick="app.finishPortal()" style="margin-top:18px; background:rgba(255,255,255,0.12); border:1px solid rgba(251,191,36,0.45); color:#fef3c7; padding:7px 18px; border-radius:999px; font-size:11.5px; font-weight:800; cursor:pointer;">Entrar ahora</button>
   </div>
 
   <!-- BLOQUEO PIN SHA-256 -->
@@ -2194,7 +2276,7 @@
           medals: Array.isArray(d.medals) ? d.medals : [],
           publicProfile: d.publicProfile !== false,
           updatedAt: Number(d.updatedAt || d.lastActiveAt || 0),
-          online: Boolean(d.online) || (d.updatedAt && (Date.now() - Number(d.updatedAt)) < 300000)
+          online: (d.online !== false) && Number(d.updatedAt || d.lastActiveAt || 0) > 0 && ((Date.now() - Number(d.updatedAt || d.lastActiveAt || 0)) < 180000) && (d.statusState !== 'ausente')
         };
       },
 
@@ -2608,10 +2690,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.2 Solstice (Edición Invierno + Redes Pro) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.3 Solstice Pro (Navidad + Redes Visual + Radar Real) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.2-TWA';
-    const APP_VERSION = '6.2.0';
+    const APP_BUILD = 'MR26.1207.R9.3-TWA';
+    const APP_VERSION = '6.3.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
@@ -3062,7 +3144,7 @@
           official:'Diagnóstico de mensajes y catálogo (fijo vs. variable), conexión celular en México, función de WhatsApp Business y Facebook Business, y pasos prácticos de inicio a fin.',
           bridge2026:'Operación real en México (2026): cuidar datos móviles y vigencia de recargas en campo, separar vida personal de atención comercial y usar ejemplos visuales claros sin tecnicismos.',
           sabias:'Aprender una herramienta nueva no depende de saberse términos técnicos de memoria: depende de entender qué hace cada pieza y probarla en un caso real paso a paso.',
-          preQ:{ q:'Antes de configurar tu red de venta, ¿qué par de preguntas define mejor cómo organizarte?', opts:['¿Cómo leo/respondo mensajes y mi catálogo es fijo o cambia cada día/lote?','¿Qué marca de audífonos es más cara?','¿Cuántos colores tiene el arcoíris?'], ans:0, exp:'Saber cómo entran tus mensajes y si tu oferta es fija o variable (comida, tianguis, paca, oficio) marca cómo presentarte y responder.' },
+          preQ:{ q:'Antes de configurar tu red de venta, ¿qué par de preguntas define mejor cómo organizarte?', opts:['¿Cómo leo y respondo mensajes, y si mi catálogo es fijo o cambia cada día/lote?','¿Cómo pagar anuncios caros antes de saber qué producto voy a vender?','¿Cómo subir fotos sin precio ni contacto para que los clientes adivinen?'], ans:0, exp:'Saber cómo entran tus mensajes y si tu oferta es fija o variable (comida, tianguis, paca, oficio) marca cómo presentarte y responder.' },
           quiz:[
             { q:'Si estás en casa cerca de un módem con señal de Wi-Fi activa, ¿qué pasa con los datos de tu chip celular?', opts:['No gastas tus datos móviles ni tu saldo mientras el Wi-Fi funcione bien','Se acaban el doble de rápido','Se borra tu tarjeta SIM'], ans:0, exp:'El Wi-Fi conecta tu teléfono a internet por medio de un módem local; los datos móviles usan la red celular de tu chip.' },
             { q:'¿Por qué "datos libres" NO es lo mismo que "redes sociales ilimitadas"?', opts:['Los datos libres sirven para todo en el teléfono; las redes ilimitadas suelen tener condiciones o límites en ciertas funciones, fotos o videos','Los datos libres solo sirven para llamadas de voz','No hay ninguna diferencia'], ans:0, exp:'Los datos libres cubren navegación general, enlaces, mapas y cargas; las promos de redes suelen traer letra chiquita y topes según el paquete.' },
@@ -3158,10 +3240,14 @@
     ];
 
     const SHOP_CATALOG = [
-      { id:'sh_aura_sleigh', name:'Trineo Astral de Santa (Despegue)', slot:'aura', price:740, cat:'Exclusivo Invierno', exclusive:true, color:'#dc2626', desc:'ULTRA-EXCLUSIVO NAVIDAD 2026: Kōra aborda el trineo carmesí y oro y despega repartiendo regalos estelares.' },
-      { id:'sh_relic_reindeer', name:'Reno Estelar Juguetón', slot:'relic', price:520, cat:'Exclusivo Invierno', exclusive:true, color:'#f59e0b', desc:'ULTRA-EXCLUSIVO NAVIDAD 2026: Compañero reno geométrico luminoso que brinca y juega junto a Kōra.' },
+      { id:'sh_aura_sleigh', name:'Trineo de Santa con Renos', slot:'aura', price:850, cat:'Exclusivo Invierno', exclusive:true, color:'#dc2626', desc:'ULTRA-EXCLUSIVO NAVIDAD 2026: Trineo clásico carmesí y oro con costal de regalos y tiro de 2 renos volando al frente.' },
+      { id:'sh_relic_reindeer', name:'Reno Compañero Montable', slot:'relic', price:640, cat:'Exclusivo Invierno', exclusive:true, color:'#f59e0b', desc:'MASCOTA INTERACTIVA NAVIDAD 2026: Reno grande que acompaña a Kōra; puedes montarlo, bajarte y darle zanahorias.' },
+      { id:'sh_outfit_santa_suit', name:'Traje Ejecutivo Santa Claus', slot:'outfit', price:480, cat:'Exclusivo Invierno', exclusive:true, color:'#dc2626', desc:'Edición Navidad 2026: chaqueta terciopelo carmesí con borde blanco polar, cinturón negro y hebilla dorada.' },
       { id:'sh_outfit_gala', name:'Abrigo Gala Solsticio', slot:'outfit', price:360, cat:'Exclusivo Invierno', exclusive:true, color:'#059669', desc:'Edición Navidad 2026: abrigo estructurado verde pino esmeralda con solapas doradas.' },
-      { id:'sh_head_santa', name:'Gorro Aurora Carmesí', slot:'head', price:260, cat:'Exclusivo Invierno', exclusive:true, color:'#e11d48', desc:'Edición Navidad 2026: gorro invernal carmesí con borde polar y estrella dorada.' },
+      { id:'sh_head_santa', name:'Gorro Navideño Carmesí', slot:'head', price:260, cat:'Exclusivo Invierno', exclusive:true, color:'#e11d48', desc:'Edición Navidad 2026: gorro invernal carmesí con borde polar y estrella dorada.' },
+      { id:'sh_head_antlers', name:'Cornamenta Dorada Festiva', slot:'head', price:220, cat:'Exclusivo Invierno', exclusive:true, color:'#fbbf24', desc:'Edición Navidad 2026: cornamenta luminosa con muérdago y destellos invernales.' },
+      { id:'sh_util_wreath', name:'Corona Navideña Escudo', slot:'util', price:240, cat:'Exclusivo Invierno', exclusive:true, color:'#10b981', desc:'Edición Navidad 2026: corona de pino esmeralda con lazo rojo y campanas doradas orbitales.' },
+      { id:'sh_visor_frost', name:'Visor Cristal de Escarcha', slot:'visor', price:190, cat:'Exclusivo Invierno', exclusive:true, color:'#38bdf8', desc:'Edición Navidad 2026: proyección glacial con retícula de copo de nieve.' },
       { id:'sh_head_winter', name:'Gorro Polar Galáctico', slot:'head', price:130, cat:'Exclusivo Invierno', color:'#818cf8', desc:'Edición especial invierno 2026 con borde escarchado.' },
       { id:'sh_visor_cyber', name:'Visor Táctico Cyan', slot:'visor', price:80, cat:'Visores', color:'#06b6d4', desc:'Proyección HUD de precisión óptica para sesiones nocturnas.' },
       { id:'sh_visor_solar', name:'Gafas Prisma Ámbar', slot:'visor', price:110, cat:'Visores', color:'#f59e0b', desc:'Filtro de enfoque profundo con reflejo dorado.' },
@@ -4584,6 +4670,8 @@
       postMood: '',
       replyToMsg: null,
       koraShowEggOverride: false,
+      koraRidingReindeer: false,
+      koraCarrotAnim: false,
       winkTrayOpen: false,
       lastNudgeTs: 0,
       lastSeenNudgeId: '',
@@ -4633,7 +4721,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.2.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.3.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -4804,6 +4892,9 @@
           if (this.state.learning && this.state.learning.lastVisited && this.state.learning.lastVisited.modCode === 'I01') {
             this.state.learning.lastVisited = { branchId: 'idiomas', modCode: 'EN01' };
           }
+          if (this.state.user && Array.isArray(this.state.user.interests)) {
+            this.state.user.interests = this.state.user.interests.map(t => /preparatoria\s*sep/i.test(t) ? 'Bachillerato Integral' : t);
+          }
           if (this.state.user && this.state.user.statusMsg === 'Listo para avanzar en LösenOS 2.0 ✦') {
             this.state.user.statusMsg = 'Listo para avanzar en LösenOS 3.0 ✦';
           }
@@ -4959,6 +5050,44 @@
         } catch (_) {}
       },
 
+      playHolidayChime() {
+        if (!this.state || !this.state.settings.sound) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!this.audioCtx) this.audioCtx = new Ctx();
+          if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+          const now = this.audioCtx.currentTime;
+          // Motivo breve estilo caja de música navideña (Jingle Bells: E5-E5-E5 · E5-E5-E5 · E5-G5-C5-D5-E5)
+          const notes = [
+            { f: 659.25, t: 0.00, d: 0.16 },
+            { f: 659.25, t: 0.19, d: 0.16 },
+            { f: 659.25, t: 0.38, d: 0.30 },
+            { f: 659.25, t: 0.74, d: 0.16 },
+            { f: 659.25, t: 0.93, d: 0.16 },
+            { f: 659.25, t: 1.12, d: 0.30 },
+            { f: 659.25, t: 1.48, d: 0.16 },
+            { f: 783.99, t: 1.66, d: 0.16 },
+            { f: 523.25, t: 1.84, d: 0.20 },
+            { f: 587.33, t: 2.06, d: 0.16 },
+            { f: 659.25, t: 2.24, d: 0.42 }
+          ];
+          notes.forEach(n => {
+            const osc = this.audioCtx.createOscillator();
+            const g = this.audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            g.gain.setValueAtTime(0.001, now + n.t);
+            g.gain.linearRampToValueAtTime(0.075, now + n.t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + n.t + n.d);
+            osc.connect(g);
+            g.connect(this.audioCtx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.02);
+          });
+        } catch (_) {}
+      },
+
       haptic(ms = 14) {
         if (this.state && this.state.settings.haptics && navigator.vibrate) {
           try { navigator.vibrate(ms); } catch (_) {}
@@ -5099,19 +5228,14 @@
         this.initSwMessageBridge();
         this.fetchRemoteCatalog();
 
-        // Saludo en Portal Galáctico
-        const welcomeEl = document.getElementById('portal-welcome-text');
-        if (welcomeEl) {
-          welcomeEl.textContent = this.state.onboarded ? `Bienvenido, ${this.state.user.name}` : 'Bienvenido';
-        }
+        // Melodía navideña cortita en Portal Solsticio (sin TTS de bienvenida)
         setTimeout(() => {
-          this.playTone('portal');
-          this.speakText(this.state.onboarded ? `Bienvenido, ${this.state.user.name}` : 'Bienvenido', 1.0);
-        }, 250);
+          this.playHolidayChime();
+        }, 220);
 
         this.portalTimer = setTimeout(() => {
           this.finishPortal(hasLegacyUnlinked);
-        }, 2400);
+        }, 2600);
       },
 
       finishPortal(hasLegacyUnlinked = false) {
@@ -7613,6 +7737,13 @@
         if (ls.phase === 1) {
           const pq = m.preQ;
           const totalCards = (m.studyCards || []).length;
+          const totalPrac = (m.practiceQuiz || []).length || 20;
+          const totalEx = (m.quiz || []).length || 35;
+          const p1Icons = [
+            `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+            `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 14h6"/></svg>`,
+            `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>`
+          ];
           bodyHtml = `
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
@@ -7620,13 +7751,19 @@
                 <span style="font-size:10.5px; font-weight:800; color:${lvl.color};">${esc(lvl.label)} · ${esc(lvl.eq)}</span>
               </div>
               <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
-                Ruta completa de este módulo: <strong>${totalCards} tarjetas paso a paso</strong> → <strong>20 preguntas de práctica</strong> → <strong>Examen Real de 35 reactivos</strong>.
+                Ruta completa de este módulo: <strong>${totalCards} tarjetas paso a paso</strong> → <strong>${totalPrac} preguntas de práctica</strong> → <strong>Examen Real de ${totalEx} reactivos</strong>.
               </div>
-              <p style="font-size:13.5px; font-weight:800; line-height:1.45;">${esc(pq.q)}</p>
+              ${(this.activeBranch === 'social' || this.activeBranch === 'idiomas') ? `
+                ${this.renderImmersionSceneSvg(pq.q + ' ' + m.title, 'Arranque Práctico')}
+                ${this.renderKoraCoHost('idle', 'Arranquemos con un chequeo rápido de criterio antes de abrir las tarjetas.')}
+              ` : ''}
+              <p style="font-size:14px; font-weight:900; line-height:1.45; margin-top:4px;">${esc(pq.q)}</p>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
                 ${pq.opts.map((opt, idx) => `
-                  <button class="btn btn-ghost" style="justify-content:flex-start; text-align:left; line-height:1.35;" onclick="app.answerPreTest(${idx})">
-                    <strong>${String.fromCharCode(65 + idx)}.</strong>&nbsp;${esc(opt)}
+                  <button class="opt-3d" onclick="app.answerPreTest(${idx})">
+                    <span class="opt-3d-key">${String.fromCharCode(65 + idx)}</span>
+                    <span style="flex:1;">${esc(opt)}</span>
+                    <span style="color:var(--accent); opacity:0.8; flex-shrink:0;">${p1Icons[idx % p1Icons.length]}</span>
                   </button>
                 `).join('')}
               </div>
@@ -7679,6 +7816,7 @@
               <div class="study-card-stage">
                 <div>
                   <h3 style="margin:0 0 8px; font-size:16px; font-weight:900; color:var(--accent); line-height:1.3;">${esc(card.title)}</h3>
+                  ${this.renderCardVisualSvg(m.code, ci, card)}
                   <div style="font-size:13.2px; line-height:1.58; color:var(--text);">${esc(card.body)}</div>
                   ${card.targetText ? `
                     ${this.renderImmersionSceneSvg(card.targetText + ' ' + card.title, card.block)}
@@ -8257,7 +8395,7 @@
         return map[key] || map.cielo;
       },
 
-      renderKoraFigure(previewItem = null, customKora = null, sizePx = 152) {
+      renderKoraFigure(previewItem = null, customKora = null, sizePx = 168) {
         const srcKora = customKora || this.state.kora;
         const eq = { ...((srcKora && srcKora.equipped) || {}) };
         if (previewItem) eq[previewItem.slot] = previewItem.id;
@@ -8268,20 +8406,29 @@
         const hasCoat = eq.outfit === 'sh_outfit_coat';
         const hasNeon = eq.outfit === 'sh_outfit_neon';
         const hasGala = eq.outfit === 'sh_outfit_gala';
+        const hasSantaSuit = eq.outfit === 'sh_outfit_santa_suit';
         const hasCyberVisor = eq.visor === 'sh_visor_cyber';
         const hasSolarVisor = eq.visor === 'sh_visor_solar';
+        const hasFrostVisor = eq.visor === 'sh_visor_frost';
         const hasCrown = eq.head === 'sh_head_crown';
         const hasWinter = eq.head === 'sh_head_winter';
         const hasSantaCap = eq.head === 'sh_head_santa';
+        const hasAntlers = eq.head === 'sh_head_antlers';
         const hasOrb = eq.relic === 'sh_relic_orb';
         const hasReindeer = eq.relic === 'sh_relic_reindeer';
-        const hasShield = !!eq.util;
+        const hasShield = eq.util === 'sh_util_shield';
+        const hasWreath = eq.util === 'sh_util_wreath';
+        const isRiding = !customKora && hasReindeer && this.koraRidingReindeer;
+        const showCarrot = !customKora && hasReindeer && this.koraCarrotAnim;
+        const koraShiftX = isRiding ? -14 : (hasSleigh ? -28 : (hasReindeer ? -24 : 0));
+        const koraShiftY = isRiding ? -22 : (hasSleigh ? -8 : 0);
+        const koraScale = isRiding ? 0.78 : (hasSleigh ? 0.80 : 1);
 
         return `
-          <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 180 180" fill="none" class="anim-float">
+          <svg width="${sizePx + 42}" height="${sizePx}" viewBox="0 0 230 185" fill="none" class="anim-float">
             <defs>
               <radialGradient id="koraHalo_${uidSuffix}" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="${hasAura ? '#ec4899' : pal.glow}" stop-opacity="${hasAura ? '0.55' : '0.32'}"/>
+                <stop offset="0%" stop-color="${hasSleigh ? '#fbbf24' : (hasAura ? '#ec4899' : pal.glow)}" stop-opacity="${hasAura ? '0.52' : '0.30'}"/>
                 <stop offset="100%" stop-color="${pal.glow}" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="koraShell_${uidSuffix}" x1="40" y1="25" x2="140" y2="155">
@@ -8290,83 +8437,141 @@
               </linearGradient>
             </defs>
 
-            <!-- Halo energético reactivo al acabado -->
-            <circle cx="90" cy="92" r="${hasAura ? 78 : 66}" fill="url(#koraHalo_${uidSuffix})" class="anim-pulse"/>
-            <ellipse cx="90" cy="154" rx="34" ry="7" fill="${pal.glow}" fill-opacity="0.26"/>
+            <!-- Halo energético -->
+            <circle cx="115" cy="94" r="${hasAura ? 82 : 68}" fill="url(#koraHalo_${uidSuffix})" class="anim-pulse"/>
+            <ellipse cx="115" cy="164" rx="54" ry="8" fill="${pal.glow}" fill-opacity="0.24"/>
 
-            <!-- Anillo orbital holográfico -->
-            <ellipse cx="90" cy="108" rx="64" ry="18" transform="rotate(-14 90 108)" stroke="${pal.stroke}" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="6 5"/>
-
-            <!-- Alas / Aletas holográficas flotantes -->
-            <path d="M46 98 C24 84, 24 114, 48 122 Z" fill="${pal.glow}" fill-opacity="0.28" stroke="${pal.stroke}" stroke-width="1.6"/>
-            <path d="M134 98 C156 84, 156 114, 132 122 Z" fill="${pal.glow}" fill-opacity="0.28" stroke="${pal.stroke}" stroke-width="1.6"/>
-
-            <!-- Cuerpo aerodinámico con núcleo sináptico -->
-            <path d="M62 96 C62 86, 118 86, 118 96 L112 136 C110 146, 70 146, 68 136 Z" fill="${hasNeon ? '#3b0764' : (hasGala ? '#065f46' : (hasCoat ? '#1e3a8a' : `url(#koraShell_${uidSuffix})`))}" stroke="${hasGala ? '#fbbf24' : pal.stroke}" stroke-width="2.2"/>
-            ${hasNeon ? `<path d="M74 102v30M106 102v30M82 114h16" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"/>` : ''}
-            ${hasCoat ? `<path d="M90 96v42M72 100l18 16 18-16" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>` : ''}
-            ${hasGala ? `<path d="M90 96v42M72 100l18 15 18-15" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="90" cy="134" r="2.4" fill="#fbbf24"/>` : ''}
-            <!-- Núcleo en el pecho -->
-            <polygon points="90 107 97 117 90 127 83 117" fill="${pal.eye}" stroke="#ffffff" stroke-width="1.2" class="anim-pulse"/>
-
-            <!-- Orejas cibernéticas Astrales -->
-            <path d="M58 54 L44 26 L74 42 Z" fill="url(#koraShell_${uidSuffix})" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M122 54 L136 26 L106 42 Z" fill="url(#koraShell_${uidSuffix})" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M56 48 L49 34 L67 43 Z" fill="${pal.eye}" fill-opacity="0.7"/>
-            <path d="M124 48 L131 34 L113 43 Z" fill="${pal.eye}" fill-opacity="0.7"/>
-
-            <!-- Cabeza esculpida -->
-            <rect x="52" y="38" width="76" height="58" rx="28" fill="url(#koraShell_${uidSuffix})" stroke="${pal.stroke}" stroke-width="2.4"/>
-            <!-- Visor facial cristal oscuro -->
-            <rect x="61" y="51" width="58" height="32" rx="15" fill="#060b19" stroke="${pal.stroke}" stroke-opacity="0.5" stroke-width="1.4"/>
-            <!-- Ojos expresivos con parpadeo -->
-            <g class="kora-eye">
-              <ellipse cx="77" cy="66" rx="5.5" ry="6.5" fill="${pal.eye}"/>
-              <circle cx="79" cy="63.5" r="2" fill="#ffffff"/>
-              <ellipse cx="103" cy="66" rx="5.5" ry="6.5" fill="${pal.eye}"/>
-              <circle cx="105" cy="63.5" r="2" fill="#ffffff"/>
-            </g>
-            <!-- Sonrisa luminosa -->
-            <path d="M84 75 q6 4 12 0" stroke="${pal.eye}" stroke-width="2.2" stroke-linecap="round"/>
-
-            <!-- Visores equipables -->
-            ${hasCyberVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#06b6d4" fill-opacity="0.42" stroke="#22d3ee" stroke-width="2.2"/><line x1="64" y1="64" x2="116" y2="64" stroke="#cffafe" stroke-opacity="0.6" stroke-width="1.2"/>` : ''}
-            ${hasSolarVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#f59e0b" fill-opacity="0.46" stroke="#fde047" stroke-width="2.2"/>` : ''}
-
-            <!-- Accesorios de cabeza -->
-            ${hasCrown ? `<polygon points="90 12 95 24 107 28 95 32 90 44 85 32 73 28 85 24" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4" class="anim-pulse"/>` : ''}
-            ${hasWinter ? `<path d="M58 46 c6-20 58-20 64 0 z" fill="#6366f1" stroke="#c7d2fe" stroke-width="2"/><circle cx="90" cy="22" r="7" fill="#ffffff"/>` : ''}
-            ${hasSantaCap ? `<path d="M58 44 C64 20, 102 14, 126 30 L118 44 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.8"/><rect x="56" y="40" width="66" height="8" rx="4" fill="#f8fafc"/><circle cx="128" cy="30" r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4"/>` : ''}
-
-            <!-- Trineo Astral de Santa con Kōra a bordo despegando y repartiendo regalos -->
+            <!-- TRINEO CLÁSICO DE SANTA CON TIRO DE RENOS (Detrás/alrededor de Kōra) -->
             ${hasSleigh ? `
               <g class="anim-sleigh">
-                <path d="M36 146 Q90 160 148 134" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M142 136 Q154 130 150 120" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M44 128 L134 122 L126 142 L50 144 Z" fill="#b91c1c" stroke="#fbbf24" stroke-width="1.8"/>
-                <rect x="44" y="114" width="14" height="12" rx="2.5" fill="#10b981" stroke="#fef08a" stroke-width="1.2"/>
-                <path d="M51 114v12M44 120h14" stroke="#fef08a" stroke-width="1.2"/>
-                <rect x="20" y="132" width="11" height="10" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1" class="anim-spark-1"/>
-                <polygon points="158,108 160,113 165,115 160,117 158,122 156,117 151,115 156,113" fill="#fbbf24" class="anim-pulse"/>
+                <!-- Riendas doradas hacia los renos -->
+                <path d="M112 112 Q144 100 172 102 M112 117 Q144 106 204 96" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+                <!-- Reno Guía (Delantero) -->
+                <g transform="translate(188, 72)">
+                  <ellipse cx="18" cy="28" rx="13" ry="8" fill="#92400e" stroke="#fbbf24" stroke-width="1.4"/>
+                  <line x1="10" y1="34" x2="7" y2="46" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="25" y1="34" x2="29" y2="45" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="29" cy="16" r="7.5" fill="#b45309" stroke="#fbbf24" stroke-width="1.4"/>
+                  <path d="M26 9 L22 0 M24 4 L19 4 M31 9 L35 0 M33 4 L38 4" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="36" cy="16" r="2.8" fill="#ef4444" class="anim-pulse"/>
+                </g>
+
+                <!-- Reno Segundo Tiro -->
+                <g transform="translate(146, 80)">
+                  <ellipse cx="18" cy="28" rx="13" ry="8" fill="#78350f" stroke="#fbbf24" stroke-width="1.4"/>
+                  <line x1="10" y1="34" x2="8" y2="46" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="25" y1="34" x2="28" y2="45" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="29" cy="16" r="7.5" fill="#92400e" stroke="#fbbf24" stroke-width="1.4"/>
+                  <path d="M27 9 L24 1 M31 9 L34 1" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Patines curvos clásicos de trineo -->
+                <path d="M22 150 Q78 158 134 142" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <path d="M128 144 Q142 136 138 122" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M42 149 L46 136 M108 146 L110 134" stroke="#fbbf24" stroke-width="2.4"/>
+
+                <!-- Carrocería esculpida del trineo con respaldo alto y curva delantera -->
+                <path d="M26 94 C36 94, 42 114, 58 116 L112 114 C124 114, 130 104, 136 106 L124 136 L38 140 C30 128, 24 110, 26 94 Z" fill="#b91c1c" stroke="#fbbf24" stroke-width="2"/>
+                <path d="M28 96 C38 96, 44 114, 60 116 L133 108" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Costal y regalos estelares -->
+                <circle cx="48" cy="102" r="13" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.4"/>
+                <rect x="38" y="88" width="11" height="10" rx="2" fill="#10b981" stroke="#fef08a" stroke-width="1.2"/>
+                <path d="M43.5 88v10M38 93h11" stroke="#fef08a" stroke-width="1.2"/>
+                <rect x="14" y="122" width="11" height="10" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1" class="anim-spark-1"/>
               </g>
             ` : ''}
 
-            <!-- Reno Estelar Juguetón acompañando a Kōra -->
+            <!-- FIGURA DE KŌRA (Se posiciona arriba del reno si está montándolo) -->
+            <g transform="translate(${115 + koraShiftX}, ${92 + koraShiftY}) scale(${koraScale}) translate(-90, -92)">
+              <!-- Anillo orbital holográfico -->
+              <ellipse cx="90" cy="108" rx="64" ry="18" transform="rotate(-14 90 108)" stroke="${pal.stroke}" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="6 5"/>
+
+              <!-- Alas / Aletas holográficas -->
+              <path d="M46 98 C24 84, 24 114, 48 122 Z" fill="${pal.glow}" fill-opacity="0.28" stroke="${pal.stroke}" stroke-width="1.6"/>
+              <path d="M134 98 C156 84, 156 114, 132 122 Z" fill="${pal.glow}" fill-opacity="0.28" stroke="${pal.stroke}" stroke-width="1.6"/>
+
+              <!-- Cuerpo aerodinámico -->
+              <path d="M62 96 C62 86, 118 86, 118 96 L112 136 C110 146, 70 146, 68 136 Z" fill="${hasSantaSuit ? '#b91c1c' : (hasNeon ? '#3b0764' : (hasGala ? '#065f46' : (hasCoat ? '#1e3a8a' : `url(#koraShell_${uidSuffix})`)))}" stroke="${hasSantaSuit || hasGala ? '#fbbf24' : pal.stroke}" stroke-width="2.2"/>
+              ${hasNeon ? `<path d="M74 102v30M106 102v30M82 114h16" stroke="#00f5d4" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+              ${hasCoat ? `<path d="M90 96v42M72 100l18 16 18-16" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+              ${hasGala ? `<path d="M90 96v42M72 100l18 15 18-15" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="90" cy="134" r="2.4" fill="#fbbf24"/>` : ''}
+              ${hasSantaSuit ? `<path d="M90 94v44" stroke="#ffffff" stroke-width="4"/><rect x="64" y="116" width="52" height="7" rx="2" fill="#0f172a"/><rect x="84" y="114.5" width="12" height="10" rx="2" stroke="#fbbf24" stroke-width="2.2" fill="none"/>` : ''}
+
+              <!-- Núcleo en el pecho -->
+              <polygon points="90 107 97 117 90 127 83 117" fill="${pal.eye}" stroke="#ffffff" stroke-width="1.2" class="anim-pulse"/>
+
+              <!-- Orejas cibernéticas Astrales -->
+              <path d="M58 54 L44 26 L74 42 Z" fill="url(#koraShell_${uidSuffix})" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M122 54 L136 26 L106 42 Z" fill="url(#koraShell_${uidSuffix})" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M56 48 L49 34 L67 43 Z" fill="${pal.eye}" fill-opacity="0.7"/>
+              <path d="M124 48 L131 34 L113 43 Z" fill="${pal.eye}" fill-opacity="0.7"/>
+
+              <!-- Cabeza esculpida -->
+              <rect x="52" y="38" width="76" height="58" rx="28" fill="url(#koraShell_${uidSuffix})" stroke="${pal.stroke}" stroke-width="2.4"/>
+              <rect x="61" y="51" width="58" height="32" rx="15" fill="#060b19" stroke="${pal.stroke}" stroke-opacity="0.5" stroke-width="1.4"/>
+              <g class="kora-eye">
+                <ellipse cx="77" cy="66" rx="5.5" ry="6.5" fill="${pal.eye}"/>
+                <circle cx="79" cy="63.5" r="2" fill="#ffffff"/>
+                <ellipse cx="103" cy="66" rx="5.5" ry="6.5" fill="${pal.eye}"/>
+                <circle cx="105" cy="63.5" r="2" fill="#ffffff"/>
+              </g>
+              <path d="M84 75 q6 4 12 0" stroke="${pal.eye}" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Visores equipables -->
+              ${hasCyberVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#06b6d4" fill-opacity="0.42" stroke="#22d3ee" stroke-width="2.2"/><line x1="64" y1="64" x2="116" y2="64" stroke="#cffafe" stroke-opacity="0.6" stroke-width="1.2"/>` : ''}
+              ${hasSolarVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#f59e0b" fill-opacity="0.46" stroke="#fde047" stroke-width="2.2"/>` : ''}
+              ${hasFrostVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#bae6fd" fill-opacity="0.46" stroke="#e0f2fe" stroke-width="2.2"/><path d="M72 64h8M76 60v8M100 64h8M104 60v8" stroke="#ffffff" stroke-width="1.4"/>` : ''}
+
+              <!-- Accesorios de cabeza -->
+              ${hasCrown ? `<polygon points="90 12 95 24 107 28 95 32 90 44 85 32 73 28 85 24" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4" class="anim-pulse"/>` : ''}
+              ${hasWinter ? `<path d="M58 46 c6-20 58-20 64 0 z" fill="#6366f1" stroke="#c7d2fe" stroke-width="2"/><circle cx="90" cy="22" r="7" fill="#ffffff"/>` : ''}
+              ${hasSantaCap ? `<path d="M58 44 C64 20, 102 14, 126 30 L118 44 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.8"/><rect x="56" y="40" width="66" height="8" rx="4" fill="#f8fafc"/><circle cx="128" cy="30" r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4"/>` : ''}
+              ${hasAntlers ? `<path d="M68 40 L54 14 M61 27 L48 24 M64 20 L68 11 M112 40 L126 14 M119 27 L132 24 M116 20 L112 11" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="38" r="4" fill="#ef4444"/><circle cx="83" cy="39" r="3" fill="#10b981"/><circle cx="97" cy="39" r="3" fill="#10b981"/>` : ''}
+
+              <!-- Reliquia orbital + Escudos -->
+              ${hasOrb ? `<g class="anim-pulse"><circle cx="146" cy="58" r="10" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/><ellipse cx="146" cy="58" rx="16" ry="5" transform="rotate(-24 146 58)" stroke="#6ee7b7" stroke-width="1.4"/></g>` : ''}
+              ${hasShield ? `<path d="M30 74 l13 5 v10 c0 8-5 14-13 16 -8-2-13-8-13-16 v-10 l13-5 z" fill="#14b8a6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.6"/>` : ''}
+              ${hasWreath ? `<g class="anim-pulse"><circle cx="28" cy="84" r="14" stroke="#059669" stroke-width="5"/><circle cx="28" cy="84" r="14" stroke="#34d399" stroke-width="2" stroke-dasharray="3 4"/><circle cx="28" cy="70" r="3" fill="#ef4444"/><circle cx="28" cy="98" r="3" fill="#fbbf24"/></g>` : ''}
+            </g>
+
+            <!-- RENO COMPAÑERO ESTELAR (Más grande, montable y alimentable con zanahoria) -->
             ${hasReindeer ? `
-              <g class="anim-reindeer">
-                <ellipse cx="146" cy="116" rx="14" ry="9" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
-                <line x1="138" y1="123" x2="136" y2="136" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="154" y1="123" x2="157" y2="136" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="158" cy="103" r="8" fill="#b45309" stroke="#fbbf24" stroke-width="1.5"/>
-                <path d="M155 95 L151 84 M153 89 L148 88 M161 95 L165 84 M163 89 L168 88" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="165" cy="103" r="2.6" fill="#ef4444" class="anim-pulse"/>
-                <circle cx="158" cy="101" r="1.3" fill="#ffffff"/>
+              <g class="anim-reindeer" transform="${isRiding ? 'translate(88, 76) scale(1.18)' : 'translate(132, 74) scale(1.14)'}">
+                <!-- Silla de montar dorada -->
+                <path d="M16 32 Q28 38 40 32 L38 42 L18 42 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.6"/>
+                <!-- Cuerpo grande del reno -->
+                <ellipse cx="28" cy="44" rx="22" ry="13" fill="#92400e" stroke="#fbbf24" stroke-width="1.8"/>
+                <!-- Cola -->
+                <path d="M6 40 L0 34 L8 36 Z" fill="#fde68a"/>
+                <!-- 4 Patas articuladas con pezuñas doradas -->
+                <line x1="14" y1="54" x2="10" y2="74" stroke="#92400e" stroke-width="4.2" stroke-linecap="round"/>
+                <line x1="22" y1="55" x2="21" y2="74" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                <line x1="36" y1="55" x2="38" y2="74" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                <line x1="43" y1="54" x2="48" y2="74" stroke="#92400e" stroke-width="4.2" stroke-linecap="round"/>
+                <circle cx="10" cy="74" r="2.3" fill="#fbbf24"/><circle cx="48" cy="74" r="2.3" fill="#fbbf24"/>
+                <!-- Cuello y bufanda festiva -->
+                <path d="M38 38 L46 22 L54 26 L46 44 Z" fill="#b45309"/>
+                <path d="M39 33 Q47 37 53 32" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                <!-- Cabeza expresiva -->
+                <ellipse cx="52" cy="20" rx="12" ry="10" fill="#b45309" stroke="#fbbf24" stroke-width="1.8"/>
+                <!-- Cornamenta grande ramificada -->
+                <path d="M47 11 L41 -4 M44 4 L37 3 M45 -1 L49 -6 M55 11 L61 -4 M58 4 L65 3 M57 -1 L53 -6" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Ojo y nariz roja luminosa -->
+                <circle cx="52" cy="18" r="2.2" fill="#0f172a"/>
+                <circle cx="53" cy="17.3" r="0.9" fill="#ffffff"/>
+                <circle cx="63" cy="21" r="3.6" fill="#ef4444" class="anim-pulse"/>
+                ${isRiding ? `<path d="M26 24 Q42 18 54 22" stroke="#fbbf24" stroke-width="1.8" fill="none"/>` : ''}
+                ${showCarrot ? `
+                  <g transform="translate(64, 18)">
+                    <polygon points="0,6 18,2 18,10" fill="#f97316" stroke="#fed7aa" stroke-width="1.2"/>
+                    <path d="M18 4 L24 1 M18 6 L25 6 M18 8 L24 11" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="4" cy="-6" r="2.2" fill="#f43f5e"/>
+                  </g>
+                ` : ''}
               </g>
             ` : ''}
-
-            <!-- Reliquia orbital + Escudo -->
-            ${hasOrb ? `<g class="anim-pulse"><circle cx="146" cy="58" r="10" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/><ellipse cx="146" cy="58" rx="16" ry="5" transform="rotate(-24 146 58)" stroke="#6ee7b7" stroke-width="1.4"/></g>` : ''}
-            ${hasShield ? `<path d="M30 74 l13 5 v10 c0 8-5 14-13 16 -8-2-13-8-13-16 v-10 l13-5 z" fill="#14b8a6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.6"/>` : ''}
           </svg>
         `;
       },
@@ -8386,7 +8591,11 @@
           sh_aura_sleigh: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M4 23Q16 26 28 20" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><path d="M6 19l18-2-2 5H8z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.6"/><rect x="9" y="12" width="6" height="6" rx="1.2" fill="#10b981" stroke="#fef08a" stroke-width="1.2"/><polygon points="24,6 25.2,9 28,10 25.2,11 24,14 22.8,11 20,10 22.8,9" fill="#fbbf24"/></svg>`,
           sh_relic_reindeer: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="7" fill="#b45309" fill-opacity="0.35" stroke="#f59e0b" stroke-width="1.9"/><path d="M13 11L10 5M11 8L8 8M19 11L22 5M21 8L24 8" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="20" r="2.2" fill="#ef4444"/></svg>`,
           sh_outfit_gala: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M10 6l6 5 6-5 5 5-3 4v11H8V15l-3-4 5-5z" fill="#059669" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.9" stroke-linejoin="round"/><line x1="16" y1="11" x2="16" y2="26" stroke="#fbbf24" stroke-width="1.6"/></svg>`,
-          sh_head_santa: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M6 21C8 10 20 8 26 14l-2 7H6z" fill="#dc2626" fill-opacity="0.35" stroke="#e11d48" stroke-width="1.9"/><rect x="5" y="20" width="20" height="4" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="26" cy="14" r="2.6" fill="#fbbf24"/></svg>`
+          sh_head_santa: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M6 21C8 10 20 8 26 14l-2 7H6z" fill="#dc2626" fill-opacity="0.35" stroke="#e11d48" stroke-width="1.9"/><rect x="5" y="20" width="20" height="4" rx="2" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="26" cy="14" r="2.6" fill="#fbbf24"/></svg>`,
+          sh_outfit_santa_suit: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M10 6l6 5 6-5 5 5-3 4v11H8V15l-3-4 5-5z" fill="#dc2626" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.9" stroke-linejoin="round"/><rect x="8" y="18" width="16" height="3" fill="#0f172a"/><rect x="14" y="17.5" width="4" height="4" stroke="#fbbf24" stroke-width="1.2"/></svg>`,
+          sh_head_antlers: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M11 25L6 8M9 16L4 14M10 11L13 6M21 25L26 8M23 16L28 14M22 11L19 6" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="24" r="2.5" fill="#ef4444"/></svg>`,
+          sh_util_wreath: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#059669" stroke-width="4.5"/><circle cx="16" cy="16" r="10" stroke="#34d399" stroke-width="1.8" stroke-dasharray="3 4"/><circle cx="16" cy="6" r="2.4" fill="#ef4444"/><circle cx="16" cy="26" r="2.4" fill="#fbbf24"/></svg>`,
+          sh_visor_frost: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><rect x="3" y="10" width="26" height="12" rx="6" fill="#bae6fd" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/><path d="M10 16h4M12 14v4M18 16h4M20 14v4" stroke="#ffffff" stroke-width="1.5"/></svg>`
         };
         return icons[item.id] || `<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.8"/></svg>`;
       },
@@ -8408,6 +8617,30 @@
           star.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" fill="${colors[i % colors.length]}"/></svg>`;
           layer.appendChild(star);
         }
+      },
+
+      feedKoraReindeer() {
+        this.koraCarrotAnim = true;
+        this.playTone('magic');
+        this.haptic(18);
+        this.state.economy.xp += 5;
+        this.saveState();
+        this.showToast('🥕 ¡Le diste una zanahoria al Reno Estelar! (+5 XP)');
+        this.render();
+        setTimeout(() => this.triggerMagicBurst(), 20);
+        setTimeout(() => {
+          this.koraCarrotAnim = false;
+          if (this.tab === 'kora' || this.subview === 'shop') this.render();
+        }, 1600);
+      },
+
+      toggleRideReindeer() {
+        this.koraRidingReindeer = !this.koraRidingReindeer;
+        this.playTone('success');
+        this.haptic(15);
+        this.showToast(this.koraRidingReindeer ? '🦌 ¡Kōra se montó en el Reno Estelar!' : 'Kōra bajó del reno.');
+        this.render();
+        setTimeout(() => this.triggerMagicBurst(), 20);
       },
 
       selectShopItem(id) {
@@ -8531,15 +8764,15 @@
             <span class="chip" style="color:var(--warn);">${this.state.economy.coins} ◈</span>
           </div>
 
-          <div class="pill-row">
-            <button class="pill-tab ${this.koraSubTab==='habitat'?'active':''}" onclick="app.koraSubTab='habitat'; app.render();">
-              ${this.getIcon('kora')} <span>Huevo IA &amp; Hábitat</span>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
+            <button class="pill-tab ${this.koraSubTab==='habitat'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='habitat'; app.render();">
+              ${this.getIcon('kora')} <span>Hábitat</span>
             </button>
-            <button class="pill-tab ${this.koraSubTab==='bridge'?'active':''}" onclick="app.koraSubTab='bridge'; app.render();">
-              ${this.getIcon('explorador')} <span>Neural Bridge</span>
+            <button class="pill-tab ${this.koraSubTab==='bridge'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='bridge'; app.render();">
+              ${this.getIcon('explorador')} <span>Neural IA</span>
             </button>
-            <button class="pill-tab ${this.koraSubTab==='tienda'?'active':''}" onclick="app.koraSubTab='tienda'; app.render();">
-              ${this.getIcon('shop')} <span>Boutique (${SHOP_CATALOG.length})</span>
+            <button class="pill-tab ${this.koraSubTab==='tienda'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='tienda'; app.render();">
+              ${this.getIcon('shop')} <span>Tienda (${SHOP_CATALOG.length})</span>
             </button>
           </div>
 
@@ -8600,8 +8833,12 @@
                   `).join('')}
                 </div>
 
-                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <div style="display:flex; gap:7px; justify-content:center; flex-wrap:wrap;">
                   <button class="btn btn-primary btn-sm" onclick="app.pulseKoraEgg()">Acariciar / Pulso (+5 XP)</button>
+                  ${(this.state.kora.eggHatched && !this.koraShowEggOverride && this.state.kora.equipped.relic === 'sh_relic_reindeer') ? `
+                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#f97316,#ea580c); color:#fff;" onclick="app.feedKoraReindeer()">🥕 Dar zanahoria</button>
+                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#059669,#d97706); color:#fff;" onclick="app.toggleRideReindeer()">${this.koraRidingReindeer ? '⬇ Bajar del reno' : '🦌 Montar reno'}</button>
+                  ` : ''}
                   <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.24);" onclick="app.koraSubTab='tienda'; app.render();">Probar Accesorios</button>
                 </div>
               </div>
@@ -8674,6 +8911,12 @@
                         ? `<button class="btn btn-primary btn-sm btn-block" onclick="app.buyOrEquipShopItem('${sel.id}')">Comprar por ${sel.price} ◈</button>`
                         : `<button class="btn btn-ghost btn-sm btn-block" onclick="app.subview=null; app.tab='cursos'; app.render();">Te faltan ${sel.price - this.state.economy.coins} ◈ · Ir a estudiar</button>`)
                     }
+                    ${(sel.id === 'sh_relic_reindeer' && isEquipped) ? `
+                      <div style="display:flex; gap:5px; margin-top:6px;">
+                        <button class="btn btn-sm" style="flex:1; padding:5px 6px; font-size:10.5px; background:linear-gradient(135deg,#f97316,#ea580c); color:#fff;" onclick="app.feedKoraReindeer()">🥕 Zanahoria</button>
+                        <button class="btn btn-sm" style="flex:1; padding:5px 6px; font-size:10.5px; background:linear-gradient(135deg,#059669,#d97706); color:#fff;" onclick="app.toggleRideReindeer()">${this.koraRidingReindeer ? '⬇ Bajar' : '🦌 Montar'}</button>
+                      </div>
+                    ` : ''}
                   </div>
                 </div>
               </div>
@@ -9045,8 +9288,8 @@
                     <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="app.visitUserProfile('${esc(u.uid)}')">
                       ${this.renderAvatarCircle(u, 42)}
                       <div>
-                        <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:5px;"><span>${esc(u.name)}</span>${u.online ? '<span class="online-dot"></span>' : ''}</div>
-                        <div style="font-size:11px; color:var(--muted);">${esc(u.alias)} · ${esc(u.zodiac || 'Libra')}</div>
+                        <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:5px;"><span>${esc(u.name)}</span><span style="width:9px; height:9px; border-radius:50%; display:inline-block; background:${u.online ? '#10b981' : '#94a3b8'};"></span></div>
+                        <div style="font-size:11px; color:var(--muted);">${esc(u.alias)} · ${u.online ? '<strong style="color:var(--sem-emerald);">Conectado</strong>' : `Desconectado${u.updatedAt ? ' · ' + fmtRelTime(u.updatedAt) : ''}`}</div>
                       </div>
                     </div>
                     <button class="btn btn-primary btn-sm" onclick="app.openChatWith('${esc(u.uid)}')">Mensaje</button>
@@ -10380,9 +10623,9 @@
 
           <!-- PORTADA (BANNER REAL) + AVATAR ORBITAL + ACCIONES ESTILO FACEBOOK -->
           <div class="card" style="padding:0; overflow:hidden;">
-            <div style="height:126px; background:${coverBg}; position:relative; cursor:${prof.coverImage ? 'pointer' : 'default'};" ${prof.coverImage ? `onclick="app.openLightbox('${esc(prof.coverImage)}')"` : ''}>
+            <div style="height:132px; background:${coverBg}; position:relative; cursor:${prof.coverImage ? 'pointer' : 'default'};" ${prof.coverImage ? `onclick="app.openLightbox('${esc(prof.coverImage)}')"` : ''}>
               ${isOwn ? `
-                <button type="button" class="btn btn-ghost btn-sm" style="position:absolute; right:10px; bottom:10px; background:rgba(15,23,42,0.72); color:#fff; border-color:rgba(255,255,255,0.25);" onclick="event.stopPropagation(); app.openAvatarCropper('cover')">
+                <button type="button" class="btn btn-ghost btn-sm" style="position:absolute; right:10px; top:10px; z-index:8; background:rgba(15,23,42,0.78); color:#fff; border-color:rgba(255,255,255,0.35); backdrop-filter:blur(8px);" onclick="event.stopPropagation(); app.openAvatarCropper('cover')">
                   Cambiar portada
                 </button>
               ` : ''}
@@ -10732,7 +10975,21 @@
             <h3 style="margin:0;">${isCover ? 'Encuadrar Portada' : 'Recortar Foto de Perfil'}</h3>
             <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
           </div>
-          <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">Elige tu imagen, ajusta Zoom y posición X/Y. Se comprime localmente (&lt;140 KB).</p>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">Elige una foto de tu galería o selecciona un fondo de portada listo en 1 toque.</p>
+          ${isCover ? `
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:9px;">
+              ${[
+                { name:'Solsticio Navidad', grad:'linear-gradient(135deg, #064e3b 0%, #059669 52%, #d97706 100%)' },
+                { name:'Galaxia Cobalto',   grad:'linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #4f46e5 100%)' },
+                { name:'Aurora Boreal',     grad:'linear-gradient(135deg, #0f172a 0%, #0d9488 52%, #6366f1 100%)' },
+                { name:'Carmesí & Oro',     grad:'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #d97706 100%)' },
+                { name:'Noche Obsidiana',   grad:'linear-gradient(135deg, #020617 0%, #1e293b 55%, #0369a1 100%)' },
+                { name:'Cielo Cristal',     grad:'linear-gradient(135deg, #0284c7 0%, #38bdf8 55%, #818cf8 100%)' }
+              ].map(pr => `
+                <button type="button" style="border:1.5px solid var(--border); border-radius:10px; padding:7px 4px; background:${pr.grad}; color:#fff; font-size:10px; font-weight:800; cursor:pointer; text-shadow:0 1px 4px rgba(0,0,0,0.65);" onclick="app.state.user.coverImage=''; app.state.user.coverPreset='${pr.grad}'; app.saveState(); app.closeModal(); app.showToast('Fondo de portada aplicado ✓'); app.render();">${pr.name}</button>
+              `).join('')}
+            </div>
+          ` : ''}
           <input type="file" id="crop-file-inp" accept="image/*" class="input" style="padding:7px; margin-bottom:10px;" />
           <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:10px;">
             <canvas id="crop-canvas" width="${cw}" height="${ch}" style="border-radius:${isCover ? '14px' : '50%'}; border:2px solid var(--accent); background:#0f172a; max-width:100%;"></canvas>
@@ -12098,6 +12355,141 @@
          PARCHE R8.8.7: ESCENAS SVG ANIMADAS · KŌRA CO-HOST · GLOSARIO AL TOQUE ·
          CÁPSULAS DE ORACIONES (ESTILO DUOLINGO PRO)
       ========================================================================= */
+      renderCardVisualSvg(modCode, cardIdx, card) {
+        if (!String(modCode || '').startsWith('RS_')) return '';
+        const scenes = [
+          // 0: Diagnóstico mensajes & catálogo
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="14" y="12" width="102" height="70" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.6"/>
+            <text x="65" y="27" fill="#fca5a5" font-size="8.5" font-weight="900" text-anchor="middle">CHATS MEZCLADOS</text>
+            <rect x="24" y="34" width="82" height="10" rx="4" fill="#334155"/><rect x="24" y="48" width="66" height="10" rx="4" fill="#334155"/><rect x="24" y="62" width="74" height="10" rx="4" fill="#ef4444" fill-opacity="0.35"/>
+            <path d="M122 47h16" stroke="#38bdf8" stroke-width="2.2"/><polygon points="136,42 144,47 136,52" fill="#38bdf8"/>
+            <rect x="148" y="12" width="98" height="70" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+            <text x="197" y="27" fill="#6ee7b7" font-size="8.5" font-weight="900" text-anchor="middle">PEDIDOS ORDENADOS</text>
+            <rect x="158" y="35" width="78" height="14" rx="5" fill="#10b981" class="anim-float"/><text x="197" y="44.5" fill="#fff" font-size="8" font-weight="900" text-anchor="middle">Hoy disponible ✓</text>
+            <rect x="158" y="54" width="78" height="14" rx="5" fill="#0f172a" stroke="#6ee7b7" stroke-width="1"/><text x="197" y="63.5" fill="#a7f3d0" font-size="8" font-weight="800" text-anchor="middle">Precio + Entrega</text>
+          </svg>`,
+          // 1: Internet, Wi-Fi vs Datos
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="20" y="44" width="64" height="26" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+            <circle cx="36" cy="57" r="3.5" fill="#10b981" class="anim-pulse"/><circle cx="50" cy="57" r="3.5" fill="#38bdf8"/>
+            <path d="M38 35a20 20 0 0 1 28 0M31 27a30 30 0 0 1 42 0" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" class="anim-float"/>
+            <text x="52" y="83" fill="#7dd3fc" font-size="8.5" font-weight="900" text-anchor="middle">WI-FI (No gasta SIM)</text>
+            <line x1="130" y1="14" x2="130" y2="84" stroke="#475569" stroke-dasharray="4 4"/>
+            <line x1="184" y1="22" x2="184" y2="68" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="184,20 172,44 196,44" stroke="#fbbf24" stroke-width="1.8" fill="none"/>
+            <path d="M168 24a22 22 0 0 1 32 0" stroke="#34d399" stroke-width="2" stroke-linecap="round" class="anim-pulse"/>
+            <text x="192" y="83" fill="#fde047" font-size="8.5" font-weight="900" text-anchor="middle">DATOS (Antena SIM)</text>
+          </svg>`,
+          // 2: SIM, Prepago vs Pospago
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="22" y="18" width="54" height="60" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+            <polygon points="62,18 76,32 76,18" fill="#020617"/>
+            <rect x="33" y="34" width="32" height="24" rx="4" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="49" y="71" fill="#fde047" font-size="8" font-weight="900" text-anchor="middle">CHIP SIM</text>
+            <rect x="94" y="18" width="144" height="26" rx="8" fill="#10b981" fill-opacity="0.24" stroke="#34d399" stroke-width="1.6"/>
+            <text x="166" y="34" fill="#6ee7b7" font-size="9" font-weight="900" text-anchor="middle">PREPAGO: Recargas $50 / $100</text>
+            <rect x="94" y="52" width="144" height="26" rx="8" fill="#2563eb" fill-opacity="0.28" stroke="#60a5fa" stroke-width="1.6"/>
+            <text x="166" y="68" fill="#bae6fd" font-size="9" font-weight="900" text-anchor="middle">POSPAGO: Plan mensual fijo</text>
+          </svg>`,
+          // 3: Datos Libres vs Redes Ilimitadas
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="18" y="16" width="104" height="62" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+            <text x="70" y="33" fill="#6ee7b7" font-size="9" font-weight="900" text-anchor="middle">DATOS LIBRES (GB)</text>
+            <text x="70" y="50" fill="#ffffff" font-size="8.5" text-anchor="middle">Fotos, videos, mapas,</text>
+            <text x="70" y="63" fill="#a7f3d0" font-size="8.5" text-anchor="middle">enlaces y todo el cel ✓</text>
+            <rect x="136" y="16" width="106" height="62" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.8"/>
+            <text x="189" y="33" fill="#fde047" font-size="8.5" font-weight="900" text-anchor="middle">REDES "ILIMITADAS"</text>
+            <text x="189" y="50" fill="#fef3c7" font-size="8.2" text-anchor="middle">Letra chiquita: topes en</text>
+            <text x="189" y="63" fill="#fca5a5" font-size="8.2" font-weight="800" text-anchor="middle">video y enlaces externos</text>
+          </svg>`,
+          // 4: Comparador paquetes MX
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <text x="130" y="18" fill="#7dd3fc" font-size="9" font-weight="900" text-anchor="middle">REVISA SIEMPRE ANTES DE RECARGAR EN MÉXICO</text>
+            <rect x="26" y="28" width="60" height="48" rx="9" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6"/>
+            <text x="56" y="49" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">GB</text>
+            <text x="56" y="64" fill="#bae6fd" font-size="8" text-anchor="middle">Datos libres</text>
+            <rect x="100" y="28" width="60" height="48" rx="9" fill="#065f46" stroke="#34d399" stroke-width="1.6"/>
+            <text x="130" y="49" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">7-30d</text>
+            <text x="130" y="64" fill="#a7f3d0" font-size="8" text-anchor="middle">Vigencia</text>
+            <rect x="174" y="28" width="60" height="48" rx="9" fill="#78350f" stroke="#fbbf24" stroke-width="1.6"/>
+            <text x="204" y="49" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">IFT</text>
+            <text x="204" y="64" fill="#fde68a" font-size="8" text-anchor="middle">Condiciones</text>
+          </svg>`,
+          // 5: WhatsApp Business Perfil
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="44" y="10" width="172" height="74" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <circle cx="72" cy="36" r="14" fill="#10b981" stroke="#ffffff" stroke-width="1.6"/>
+            <text x="72" y="40" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">WA</text>
+            <rect x="96" y="24" width="104" height="11" rx="4" fill="#a7f3d0"/>
+            <rect x="96" y="40" width="76" height="9" rx="4" fill="#34d399" fill-opacity="0.6"/>
+            <rect x="60" y="58" width="66" height="16" rx="6" fill="#0f172a"/><text x="93" y="69" fill="#6ee7b7" font-size="8" font-weight="800" text-anchor="middle">Horario claro</text>
+            <rect x="134" y="58" width="66" height="16" rx="6" fill="#10b981"/><text x="167" y="69" fill="#fff" font-size="8" font-weight="900" text-anchor="middle">Catálogo ✓</text>
+          </svg>`,
+          // 6: Flujo 3 pasos en chat
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="14" y="24" width="70" height="46" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.6"/>
+            <text x="49" y="44" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">1. Saludo</text>
+            <text x="49" y="58" fill="#bae6fd" font-size="8" text-anchor="middle">Amable y rápido</text>
+            <rect x="95" y="24" width="70" height="46" rx="10" fill="#065f46" stroke="#34d399" stroke-width="1.6" class="anim-float"/>
+            <text x="130" y="44" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">2. Precio</text>
+            <text x="130" y="58" fill="#a7f3d0" font-size="8" text-anchor="middle">Qué incluye hoy</text>
+            <rect x="176" y="24" width="70" height="46" rx="10" fill="#78350f" stroke="#fbbf24" stroke-width="1.6"/>
+            <text x="211" y="44" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">3. Cierre</text>
+            <text x="211" y="58" fill="#fde68a" font-size="8" text-anchor="middle">¿Te lo aparto?</text>
+          </svg>`,
+          // 7: Facebook Business Vitrina
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="36" y="10" width="188" height="74" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+            <rect x="36" y="10" width="188" height="24" rx="10" fill="#2563eb"/>
+            <circle cx="62" cy="36" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <text x="62" y="40" fill="#38bdf8" font-size="10" font-weight="900" text-anchor="middle">FB</text>
+            <text x="142" y="26" fill="#ffffff" font-size="9.5" font-weight="900" text-anchor="middle">PÁGINA DE NEGOCIO 24/7</text>
+            <rect x="86" y="42" width="124" height="12" rx="4" fill="#93c5fd" fill-opacity="0.35"/>
+            <rect x="52" y="60" width="158" height="16" rx="6" fill="#10b981"/><text x="131" y="71" fill="#fff" font-size="8.5" font-weight="900" text-anchor="middle">Botón directo a WhatsApp →</text>
+          </svg>`,
+          // 8: 4 pasos Facebook Business
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            ${['1. Nombre', '2. Datos', '3. Fotos', '4. Constancia'].map((lbl, idx) => `
+              <rect x="${12 + idx*61}" y="22" width="55" height="50" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+              <circle cx="${39.5 + idx*61}" cy="38" r="8" fill="#2563eb"/><text x="${39.5 + idx*61}" y="41" fill="#fff" font-size="8.5" font-weight="900" text-anchor="middle">${idx+1}</text>
+              <text x="${39.5 + idx*61}" y="60" fill="#e2e8f0" font-size="7.5" font-weight="800" text-anchor="middle">${lbl.split('. ')[1]}</text>
+            `).join('')}
+          </svg>`,
+          // 9: Foto limpia vs cortada
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="24" y="14" width="90" height="66" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.8"/>
+            <circle cx="52" cy="44" r="18" stroke="#f87171" stroke-dasharray="3 3"/>
+            <text x="69" y="72" fill="#fca5a5" font-size="8" font-weight="900" text-anchor="middle">Oscura / Cortada ✕</text>
+            <rect x="146" y="14" width="90" height="66" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+            <circle cx="218" cy="26" r="6" fill="#fbbf24" class="anim-pulse"/>
+            <rect x="174" y="30" width="34" height="28" rx="6" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="191" y="72" fill="#6ee7b7" font-size="8" font-weight="900" text-anchor="middle">Luz + Centrado ✓</text>
+          </svg>`,
+          // 10: Catálogo fijo vs variable
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <rect x="16" y="16" width="106" height="62" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.7"/>
+            <text x="69" y="34" fill="#93c5fd" font-size="8.5" font-weight="900" text-anchor="middle">CATÁLOGO FIJO</text>
+            <text x="69" y="50" fill="#fff" font-size="8" text-anchor="middle">Oficios · Reparación</text>
+            <text x="69" y="63" fill="#bae6fd" font-size="8" text-anchor="middle">Qué incluye + Cita</text>
+            <rect x="138" y="16" width="106" height="62" rx="10" fill="#78350f" stroke="#fbbf24" stroke-width="1.7"/>
+            <text x="191" y="34" fill="#fde047" font-size="8.5" font-weight="900" text-anchor="middle">LOTE VARIABLE</text>
+            <text x="191" y="50" fill="#fff" font-size="8" text-anchor="middle">Comida · Tianguis · Paca</text>
+            <text x="191" y="63" fill="#fde68a" font-size="8" text-anchor="middle">Disponible HOY ✓</text>
+          </svg>`,
+          // 11: Seguridad 2FA y Rutina
+          `<svg width="260" height="94" viewBox="0 0 260 94" fill="none">
+            <path d="M74 14 L106 26 V48 C106 66 92 78 74 84 C56 78 42 66 42 48 V26 Z" fill="#065f46" stroke="#34d399" stroke-width="2.2"/>
+            <path d="M62 48 L70 56 L86 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="168" y="38" fill="#6ee7b7" font-size="9.5" font-weight="900" text-anchor="middle">NUNCA COMPARTAS</text>
+            <text x="168" y="53" fill="#ffffff" font-size="9" font-weight="800" text-anchor="middle">CÓDIGOS DE ACCESO</text>
+            <text x="168" y="68" fill="#94a3b8" font-size="8" text-anchor="middle">Cierra tu jornada con orden</text>
+          </svg>`
+        ];
+        const svgHtml = scenes[cardIdx % scenes.length];
+        return `<div class="imm-scene-stage" style="height:102px; margin:8px 0 10px;">${svgHtml}</div>`;
+      },
+
       renderImmersionSceneSvg(contextText = '', tagLabel = '', combo = 0) {
         const t = String(contextText || '').toLowerCase();
         let scene = '';
