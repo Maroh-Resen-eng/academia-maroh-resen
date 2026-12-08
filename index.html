@@ -2762,10 +2762,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.7 Solstice (Presencia Real Unificada + Portal 2.8s + TTS Exit Fix) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.8 Solstice (Ruta ES · Maya Estándar Oro + Selector Interactivo 4 Registros + Prueba #10) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.7-TWA';
-    const APP_VERSION = '6.7.0';
+    const APP_BUILD = 'MR26.1207.R9.8-TWA';
+    const APP_VERSION = '6.8.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3286,7 +3286,7 @@
             { q:'Firewall fonético: en la palabra "beaucoup" (mucho), ¿cómo suena la "p" final?', opts:['Es muda (suena /boku/)','Suena fuerte como "pe"','Suena como "f"'], ans:0, exp:'Las consonantes finales p, t, s, d, x suelen ser mudas en francés.' }
           ]
         },
-        { code:'ESY01', lang:'es_yuc', langCode:'es-MX', level:'EN → ES/Maya', title:'Español (Latam / MX / Yucateco) & Maya Base', area:'Inmersión Comunidad · Yucatán', color:'#059669',
+        { code:'ESY01', lang:'es_yuc', langCode:'es-MX', level:'EN → ES/Maya', title:'Español (Latam / MX / Yucateco) & Maya Base', area:'Inmersión Comunidad · Yucatán', color:'#059669', gold:true,
           critical:'Puente práctico desde inglés hacia 4 registros reales en Yucatán: Español Latinoamericano neutro, Español Mexicano cotidiano, Español Yucateco regional y Maya Yucateco (Maaya t\'aan) de cortesía.',
           official:'Presentación respetuosa, trato de usted/tú, diálogos comunitarios, relatos de vida y testimonios claros, expresiones yucatecas frecuentes y saludos básicos en lengua maya.',
           bridge2026:'Preparado para carga modular en cursos/idiomas/es_yuc/ESY01.json con selector de variante, guías fonéticas validadas (INALI) y práctica oral.',
@@ -3303,7 +3303,7 @@
 
     const BRANCHES_META = [
       { id:'prepa', ready:true, name:'Academia · 22 Módulos', desc:'22 módulos integrales (4 Formas A–D), Firewall Científico y Offline.', badge:'COMPLETO ★' },
-      { id:'idiomas', ready:true, name:'Curso de Idiomas', desc:'Inglés A1.1 Oro completo, Diagnóstico, Canción y Espejo de Voz.', badge:'COMPLETO ★' },
+      { id:'idiomas', ready:true, name:'Curso de Idiomas', desc:'Inglés A1.1 Oro + Ruta ES · Maya (Latam / MX / Yucateco / Maya INALI).', badge:'COMPLETO ★' },
       { id:'social', ready:true, name:'Curso de Redes Sociales', desc:'Modo Profesional (WhatsApp y Facebook Business desde cero) y Uso Personal.', badge:'COMPLETO ★' },
       { id:'mente', ready:false, name:'Mente Maestra · Neurociencia', desc:'Dopamina, regulación autonómica, TCC y hábitos.', badge:'BETA INCOMPLETA' },
       { id:'codigo', ready:false, name:'Código, Apps & Poder IA', desc:'HTML5, CSS, JS, PWA Offline-First y Firebase.', badge:'BETA INCOMPLETA' },
@@ -4527,6 +4527,34 @@
           <circle cx="112" cy="44" r="4" fill="#fbbf24" class="anim-spark-2"/>
         </svg>`;
       }
+      if (code.startsWith('ESY') || area.includes('Yucatán')) {
+        return `<svg width="128" height="66" viewBox="0 0 140 70" fill="none">
+          <g class="anim-talk-a">
+            <circle cx="26" cy="38" r="9" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M12 66c0-9 6-14 14-14s14 5 14 14" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.6"/>
+          </g>
+          <g class="anim-talk-b">
+            <circle cx="114" cy="38" r="9" fill="#fde68a" stroke="#f59e0b" stroke-width="1.8"/>
+            <path d="M100 66c0-9 6-14 14-14s14 5 14 14" fill="#059669" stroke="#34d399" stroke-width="1.6"/>
+          </g>
+          <g class="lang-bub lang-bub-1">
+            <rect x="38" y="8" width="56" height="20" rx="9" fill="#2563eb" stroke="#e0f2fe" stroke-width="1.2"/>
+            <text x="66" y="21.5" fill="#fff" font-size="9" font-weight="900" text-anchor="middle">Hello!</text>
+          </g>
+          <g class="lang-bub lang-bub-2">
+            <rect x="44" y="10" width="60" height="20" rx="9" fill="#059669" stroke="#d1fae5" stroke-width="1.2"/>
+            <text x="74" y="23.5" fill="#fff" font-size="8.8" font-weight="900" text-anchor="middle">¡Buenos días!</text>
+          </g>
+          <g class="lang-bub lang-bub-3">
+            <rect x="38" y="8" width="64" height="20" rx="9" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/>
+            <text x="70" y="21.5" fill="#fff" font-size="8.8" font-weight="900" text-anchor="middle">Bix a beel?</text>
+          </g>
+          <g class="lang-bub lang-bub-4">
+            <rect x="40" y="10" width="64" height="20" rx="9" fill="#0d9488" stroke="#ccfbf1" stroke-width="1.2"/>
+            <text x="72" y="23.5" fill="#fff" font-size="8.8" font-weight="900" text-anchor="middle">Dios bo'otik</text>
+          </g>
+        </svg>`;
+      }
       if (code.startsWith('EN') || code.startsWith('FR') || code.startsWith('KR') || code.startsWith('ZH') || area.includes('Inglés') || area.includes('Francés') || area.includes('Coreano') || area.includes('Chino')) {
         const b1 = code.startsWith('FR') ? 'Salut!' : (code.startsWith('KR') ? '안녕!' : (code.startsWith('ZH') ? '你好!' : 'Hello!'));
         const b2 = code.startsWith('FR') ? 'Bonjour!' : (code.startsWith('KR') ? '감사!' : (code.startsWith('ZH') ? '谢谢!' : 'Nice!'));
@@ -4809,10 +4837,11 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.7.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.8.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
+      activeCardRegister: 'latam',
       remoteLangCatalog: null,
       remoteDiagEn: null,
       diagState: null,
@@ -7017,7 +7046,7 @@
               </button>` : ''}
               ${this.isOnline ? `<button class="btn btn-ghost btn-sm" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border-color:rgba(16,185,129,0.4);" onclick="app.openTeacherStudio('${mod.code}')">Estudio Docente ✦</button>` : ''}
               ${(remote && remote.song) || mod.hasSong ? `<button class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);" onclick="app.openSongStudio('${mod.code}')">♪ Canción Sincronizada</button>` : ''}
-              ${mod.langCode ? `<button class="btn btn-ghost btn-sm" style="background:rgba(56,189,248,0.2); color:#bae6fd; border-color:rgba(56,189,248,0.45);" onclick="app.openVoiceMirrorModal('${esc(mod.code === 'EN01' ? 'Hello! I am learning real English step by step.' : (mod.code === 'KR01' ? '안녕하세요. 감사합니다.' : (mod.code === 'ZH01' ? '你好，谢谢。' : 'Bonjour! Je suis étudiant.')))}', '${esc(mod.langCode)}')">🎙 Espejo de Voz</button>` : ''}
+              ${mod.langCode ? `<button class="btn btn-ghost btn-sm" style="background:rgba(56,189,248,0.2); color:#bae6fd; border-color:rgba(56,189,248,0.45);" onclick="app.openVoiceMirrorModal('${esc(mod.code === 'EN01' ? 'Hello! I am learning real English step by step.' : (mod.code === 'ESY01' ? 'Buenos días, ¿cómo amaneció usted? Mucho gusto, para servirle.' : (mod.code === 'KR01' ? '안녕하세요. 감사합니다.' : (mod.code === 'ZH01' ? '你好，谢谢。' : 'Bonjour! Je suis étudiant.'))))}', '${esc(mod.langCode)}')">🎙 Espejo de Voz</button>` : ''}
             </div>
           </div>
 
@@ -7969,7 +7998,7 @@
                   <h3 style="margin:0 0 8px; font-size:16px; font-weight:900; color:var(--accent); line-height:1.3;">${esc(card.title)}</h3>
                   ${this.renderCardVisualSvg(m.code, ci, card)}
                   <div style="font-size:13.2px; line-height:1.58; color:var(--text);">${esc(card.body)}</div>
-                  ${card.targetText ? `
+                  ${card.registers ? this.renderRegisterBridgeBox(card, m) : (card.targetText ? `
                     ${this.renderImmersionSceneSvg(card.targetText + ' ' + card.title, card.block)}
                     <div class="lang-target-box">
                       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -7990,7 +8019,7 @@
                         ${m.song ? `<button class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:11px; color:var(--accent);" onclick="app.openSongStudio('${m.code}')">♪ Canción</button>` : ''}
                       </div>
                     </div>
-                  ` : ''}
+                  ` : '')}
                   ${card.formula ? `<div class="study-formula-pill">${esc(card.formula)}</div>` : ''}
                   ${(card.showDiagram && diagram) ? `
                     <div class="diag-svg-box" style="margin-top:10px;">
@@ -13177,7 +13206,21 @@
           years:'años', old:'de edad (con to be)', and:'y', an:'un / una (antes de sonido vocal)',
           a:'un / una (antes de sonido consonante)', the:'el / la / los / las', to:'a / para / infinitivo',
           in:'en / dentro de', on:'sobre / en (días)', he:'él', she:'ella', it:'eso (sujeto obligatorio)',
-          we:'nosotros', they:'ellos / ellas', his:'su (de él)', her:'su (de ella)'
+          we:'nosotros', they:'ellos / ellas', his:'su (de él)', her:'su (de ella)',
+          buenos:'good (plural masc.)', días:'days / morning', tardes:'afternoon', noches:'evening / night',
+          usted:'respectful you (formal)', amaneció:'woke up (warm Yucatán morning greeting)',
+          disculpe:'excuse me (polite)', platicar:'to chat / talk (natural in MX)',
+          momentito:'a brief moment (warm diminutive)', ratito:'a little while (Yucatán/MX)',
+          servirle:'at your service (polite MX closing)', órdenes:'at your service (a sus órdenes)',
+          quitamos:'we are heading out (Yucateco: retirarse)', quitar:'to leave / head out (Yucatán)',
+          presto:'borrow / lend (in Yucatán often means: may I borrow)',
+          diligencia:'errand / paperwork (Yucatán)', xix:'crumbs / tiny leftovers (Maya loanword, read shish)',
+          loch:'warm hug (Maya loanword)', mero:'right there / exact (Yucatán)',
+          quedamos:'we agree to meet (MX)', despacito:'slowly / gently',
+          pena:'embarrassment / shyness (never say embarazado!)',
+          apoyo:'support (never say soportar!)', asistimos:'we attend (never say atender!)',
+          cuenta:'me di cuenta = I realized (never say realizar!)',
+          por:'between (in Yucatán street crossings: 23 x 26 y 28)'
         };
         const low = String(word || '').toLowerCase();
         const meaning = dict[low] || 'Toca "Nativo 1.0x" para oírla en contexto completo.';
@@ -13227,7 +13270,7 @@
       renderPolyglotAcademyHeader() {
         const featuredLangs = [
           { id:'en',     ready:true,  label:'Inglés',      badge:'A1.1 ORO ★', color:'#2563eb' },
-          { id:'es_yuc', ready:false, label:'ES · Maya',   badge:'EN→ES/Yuc · Próx.', color:'#059669' }
+          { id:'es_yuc', ready:true,  label:'ES · Maya',   badge:'ORO ★ · EN→ES/Yuc', color:'#059669' }
         ];
         const extraLangs = [
           { id:'kr', ready:false, label:'Coreano', badge:'Beta', color:'#ec4899' },
@@ -13277,10 +13320,22 @@
                 <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('Hello! I am learning real English step by step.', 'en-US')">🎙 Espejo de Voz</button>
               </div>
             </div>
+          ` : (cur === 'es_yuc' ? `
+            <div class="card" style="border-color:var(--sem-emerald); background:linear-gradient(135deg, rgba(5,150,105,0.15), rgba(37,99,235,0.10)); margin-bottom:10px;">
+              <span class="ready-live-badge" style="margin-bottom:5px;">★ RUTA ACTIVA · 4 REGISTROS REALES</span>
+              <div style="font-weight:900; font-size:14.5px; margin:2px 0 3px;">Inmersión EN → Español &amp; Maya (Yucatán)</div>
+              <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
+                16 tarjetas interactivas con selector en vivo entre <strong>Latinoamericano</strong>, <strong>Mexicano</strong>, <strong>Yucateco</strong> y <strong>Maya (INALI)</strong>, Firewall de falsos amigos y 4 Formas (A–D).
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
+                <button class="btn btn-primary btn-sm" onclick="app.openModule('idiomas', 'ESY01', 'basico')">Iniciar ESY01 →</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('Buenos días, ¿cómo amaneció usted? Mucho gusto, para servirle.', 'es-MX')">🎙 Espejo ES-MX</button>
+              </div>
+            </div>
           ` : `
             <div class="card" style="padding:13px; margin-bottom:10px; border-style:dashed; border-color:var(--sem-amber); background:var(--sem-amber-bg);">
               <span class="beta-lock-badge" style="margin-bottom:6px;">🔒 BETA INCOMPLETA · PRÓXIMAMENTE</span>
-              <div style="font-weight:900; font-size:14px;">${cur==='es_yuc'?'Ruta de Inmersión EN → Español (Latam / MX / Yucateco) &amp; Maya':('Academia Independiente de ' + (cur==='kr'?'Coreano (Hangul · TOPIK I)':(cur==='zh'?'Chino Mandarín (Pinyin · HSK 1)':'Francés (A1.1–B1 · DELF)')))}</div>
+              <div style="font-weight:900; font-size:14px;">${'Academia Independiente de ' + (cur==='kr'?'Coreano (Hangul · TOPIK I)':(cur==='zh'?'Chino Mandarín (Pinyin · HSK 1)':'Francés (A1.1–B1 · DELF)'))}</div>
               <div style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
                 Estamos elevando este idioma al mismo <strong>Estándar Oro</strong> completo de Inglés (16 tarjetas con Firewall fonético, canción original, Espejo de Voz y 4 Formas). Mientras tanto, completa <strong>Inglés A1.1</strong>.
               </div>
@@ -13289,7 +13344,7 @@
                 <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('${cur==='kr'?'안녕하세요. 감사합니다.':(cur==='zh'?'你好，谢谢。':'Bonjour! Je suis étudiant.')}', '${cur==='kr'?'ko-KR':(cur==='zh'?'zh-CN':'fr-FR')}')">🎙 Probar Voz Nativa</button>
               </div>
             </div>
-          `}
+          `)}
         `;
       },
 
@@ -13597,6 +13652,98 @@
             </div>
           </div>
         `;
+      },
+
+      setCardRegister(regId) {
+        this.activeCardRegister = regId || 'latam';
+        this.activeGlossTip = null;
+        this.stopSpeech();
+        this.playTone('tap');
+        this.render();
+      },
+
+      renderRegisterBridgeBox(card, m) {
+        const reg = card.registers || {};
+        const cur = ['latam', 'mx', 'yuc', 'maya'].includes(this.activeCardRegister) ? this.activeCardRegister : 'latam';
+        const tabs = [
+          { id:'latam', label:'Latam',    sub:'Neutro' },
+          { id:'mx',    label:'México',   sub:'Cotidiano' },
+          { id:'yuc',   label:'Yucateco', sub:'Regional' },
+          { id:'maya',  label:'Maya',     sub:'INALI' }
+        ];
+        const activeText = reg[cur] || card.targetText || '';
+        const isMaya = cur === 'maya';
+        return `
+          <div class="lang-target-box" style="border-color:${isMaya ? 'var(--sem-amber)' : 'var(--sem-emerald)'}; background:linear-gradient(135deg, rgba(5,150,105,0.12), rgba(37,99,235,0.10));">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <span style="font-size:10px; font-weight:900; color:var(--sem-emerald); text-transform:uppercase; letter-spacing:0.05em;">Puente EN → 4 Registros en Yucatán</span>
+              ${reg.en ? `<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 8px; font-size:10.5px;" onclick="app.speakActiveRegister('en', 0.96)">▶ EN</button>` : ''}
+            </div>
+            ${reg.en ? `<div style="font-size:12px; color:var(--muted); margin-bottom:8px; padding:6px 9px; border-radius:9px; background:var(--surface); border:1px solid var(--border);"><strong style="color:var(--accent);">EN:</strong> ${esc(reg.en)}</div>` : ''}
+
+            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px; margin-bottom:9px;">
+              ${tabs.map(t => `
+                <button type="button" class="pill-tab ${cur === t.id ? 'active' : ''}" style="justify-content:center; flex-direction:column; gap:1px; padding:6px 3px; border-radius:11px; font-size:11px;" onclick="app.setCardRegister('${t.id}')">
+                  <span style="font-weight:900;">${t.label}</span>
+                  <span style="font-size:8.3px; opacity:0.85;">${t.sub}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div style="padding:10px 11px; border-radius:12px; background:var(--surface-solid); border:1.5px solid ${isMaya ? 'var(--sem-amber)' : 'var(--border-strong)'};">
+              <div style="font-size:10px; font-weight:900; color:${isMaya ? 'var(--sem-amber)' : 'var(--accent)'}; text-transform:uppercase; margin-bottom:4px;">
+                ${cur === 'latam' ? 'Español Latinoamericano (Neutro)' : (cur === 'mx' ? 'Español Mexicano (Natural)' : (cur === 'yuc' ? 'Español Yucateco (Comunidad)' : 'Maya Yucateco · Maaya t\'aan (INALI)'))}
+              </div>
+              <div style="font-size:15.5px; font-weight:900; line-height:1.55; color:var(--text);">
+                ${isMaya ? esc(activeText) : this.renderInteractiveTargetText(activeText, 'es-MX')}
+              </div>
+              ${(!isMaya && this.activeGlossTip) ? `
+                <div class="gloss-tip-bar">
+                  <span><strong style="color:#38bdf8;">${esc(this.activeGlossTip.word)}</strong> → ${esc(this.activeGlossTip.meaning)}</span>
+                  <button type="button" style="border:none; background:transparent; color:#94a3b8; font-weight:900; cursor:pointer;" onclick="app.activeGlossTip=null; app.render();">✕</button>
+                </div>
+              ` : ''}
+              ${(isMaya && reg.mayaPhonetic) ? `
+                <div class="lang-phonetic" style="margin-top:6px; padding:6px 8px; border-radius:8px; background:var(--sem-amber-bg); color:var(--text);">
+                  <strong>Guía fonética (INALI):</strong> ${esc(reg.mayaPhonetic)}
+                </div>
+                <div style="font-size:10.5px; color:var(--muted); margin-top:5px; line-height:1.4;">
+                  Nota técnica: el sintetizador automático <code>es-MX</code> de Android distorsiona tonos y glotales (<code>'</code>) del maya. Usa esta guía fonética (<code>x = sh</code>) y practica con hablantes locales o el Espejo de Voz.
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              ${!isMaya ? `
+                <button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:11px;" onclick="app.speakActiveRegister('${cur}', 1.0)">▶ Escuchar 1.0x</button>
+                <button type="button" class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:11px;" onclick="app.speakActiveRegister('${cur}', 0.78)">🐢 Lento 0.8x</button>
+              ` : ''}
+              <button type="button" class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:11px;" onclick="app.openRegisterVoiceMirror('${cur}')">🎙 Espejo de Voz</button>
+            </div>
+          </div>
+        `;
+      },
+
+      speakActiveRegister(regKey, rate = 1.0) {
+        const m = this.activeModule;
+        const ls = this.lessonState;
+        if (!m || !ls) return;
+        const c = (m.studyCards || [])[ls.cardIndex || 0];
+        if (!c || !c.registers) return;
+        const txt = c.registers[regKey];
+        if (!txt) return;
+        const lang = regKey === 'en' ? 'en-US' : 'es-MX';
+        this.speakText(txt, rate, lang);
+      },
+
+      openRegisterVoiceMirror(regKey) {
+        const m = this.activeModule;
+        const ls = this.lessonState;
+        if (!m || !ls) return;
+        const c = (m.studyCards || [])[ls.cardIndex || 0];
+        const txt = (c && c.registers && c.registers[regKey]) || (c && c.targetText) || 'Buenos días, ¿cómo está usted?';
+        const lang = regKey === 'en' ? 'en-US' : 'es-MX';
+        this.openVoiceMirrorModal(txt, lang);
       },
 
       speakCurrentTarget(rate = 1.0) {
@@ -14380,6 +14527,24 @@
           add('Redes Sociales cursos/redes/', 'err', e.message || String(e), Math.round(performance.now() - t0));
         }
 
+        // 3d. Ruta EN → Español & Maya (cursos/idiomas/es_yuc/ESY01.json)
+        t0 = performance.now();
+        try {
+          const rEsy = await fetch('./cursos/idiomas/es_yuc/ESY01.json', { cache: 'no-store' });
+          const ms = Math.round(performance.now() - t0);
+          if (rEsy.ok) {
+            const dEsy = await rEsy.json();
+            const vA = dEsy.variants && dEsy.variants.A;
+            const hasReg = !!(vA && Array.isArray(vA.cards) && vA.cards.length >= 16 && vA.cards[0].registers && vA.cards[0].registers.maya);
+            const formsCnt = dEsy.variants ? Object.keys(dEsy.variants).length : 0;
+            add('Ruta ES · Maya (ESY01)', (hasReg && formsCnt >= 4) ? 'ok' : 'warn', `ESY01 · ${vA && vA.cards ? vA.cards.length : 0} tarj. · 4 registros(${hasReg ? '✓' : '—'}) · ${formsCnt} Formas A–D`, ms);
+          } else {
+            add('Ruta ES · Maya (ESY01)', 'err', `HTTP ${rEsy.status} en cursos/idiomas/es_yuc/ESY01.json`, ms);
+          }
+        } catch (e) {
+          add('Ruta ES · Maya (ESY01)', 'err', e.message || String(e), Math.round(performance.now() - t0));
+        }
+
         // 4. Service Worker & Cache API
         await this.mcInspectCaches();
         if ('serviceWorker' in navigator) {
@@ -14613,7 +14778,7 @@
           ${this.mcTab === 'diag' ? `
             <div class="mc-shell">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (9 Pruebas)</strong>
+                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (10 Pruebas)</strong>
                 <button class="btn btn-primary btn-sm" onclick="app.runMasterFullAudit()">${this.mcAuditRunning ? 'Probando...' : 'Auditar ▶'}</button>
               </div>
               ${this.mcAuditResults.length ? this.mcAuditResults.map(r => `
