@@ -2762,10 +2762,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.8 Solstice (Ruta ES · Maya Estándar Oro + Selector Interactivo 4 Registros + Prueba #10) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.9 Solstice (Inmersión Bilingüe ES→EN Palabra por Palabra + Contexto EN Toggleable en ESY01) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.8-TWA';
-    const APP_VERSION = '6.8.0';
+    const APP_BUILD = 'MR26.1207.R9.9-TWA';
+    const APP_VERSION = '6.9.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -2786,18 +2786,21 @@
     };
 
     function shuffleQuestionItem(item) {
-      const indexed = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      const hasEn = Array.isArray(item.optsEn) && item.optsEn.length === item.opts.length;
+      const indexed = item.opts.map((text, idx) => ({ text, textEn: hasEn ? item.optsEn[idx] : '', isCorrect: idx === item.ans }));
       for (let i = indexed.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const tmp = indexed[i];
         indexed[i] = indexed[j];
         indexed[j] = tmp;
       }
-      return {
+      const res = {
         ...item,
         opts: indexed.map(x => x.text),
         ans: indexed.findIndex(x => x.isCorrect)
       };
+      if (hasEn) res.optsEn = indexed.map(x => x.textEn);
+      return res;
     }
 
     function shuffleArray(arr) {
@@ -4837,11 +4840,12 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.8.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.9.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
       activeCardRegister: 'latam',
+      esyEnSupport: true,
       remoteLangCatalog: null,
       remoteDiagEn: null,
       diagState: null,
@@ -6714,6 +6718,23 @@
         this.render();
       },
 
+      toggleEsyEnSupport() {
+        this.esyEnSupport = !this.esyEnSupport;
+        this.playTone('tap');
+        this.showToast(this.esyEnSupport ? 'English Context ON · Tap any Spanish word ✓' : 'Solo Español (Inmersión pura) ✓');
+        this.render();
+      },
+
+      renderGlossTipBar() {
+        if (!this.activeGlossTip) return '';
+        return `
+          <div class="gloss-tip-bar">
+            <span><strong style="color:#38bdf8;">${esc(this.activeGlossTip.word)}</strong> → ${esc(this.activeGlossTip.meaning)}</span>
+            <button type="button" style="border:none; background:transparent; color:#94a3b8; font-weight:900; cursor:pointer;" onclick="app.activeGlossTip=null; app.render();">✕</button>
+          </div>
+        `;
+      },
+
       openLearningProfileModal() {
         const l = this.state.learning;
         const curAge = l.ageProfile || '26-40';
@@ -7502,7 +7523,8 @@
           song: (remoteMod && remoteMod.song) || mod.song || null,
           langCode: (remoteMod && remoteMod.langCode) || mod.langCode || '',
           firewallAlert: (remoteMod && remoteMod.firewallAlert) || mod.firewallAlert || '',
-          preQ: shuffleQuestionItem(mod.preQ),
+          wordGloss: (remoteMod && remoteMod.wordGloss) || mod.wordGloss || null,
+          preQ: shuffleQuestionItem((remoteMod && remoteMod.preQ) || mod.preQ),
           studyCards,
           practiceQuiz: practiceQuestions,
           quiz: officialExam35
@@ -7847,6 +7869,8 @@
         const cycleAttempts = (track.attempts || []).filter(a => a.cycle === (track.cycle || 1));
         const remBeforeThis = Math.max(0, 3 - ls.formIdx); // Forma A=0 -> quedan 3 más; B=1 -> 2 más; C=2 -> 1 más; D=3 -> 0 más
 
+        const isEnToEs = (m.lang === 'es_yuc' || String(m.code || '').startsWith('ESY'));
+        const showEnCtx = isEnToEs && !!this.esyEnSupport;
         const phaseLabels = ['1. Diag', '2. Tarjetas', '3. Práct 20', `4. Exam 35 ${ls.formLetter || 'A'}`, '5. Audit'];
         const activeIdx = ls.phase === 1 ? 0 : (ls.phase === 2 ? 1 : (ls.phase === 3 ? 2 : (ls.phase === 4 ? 3 : 4)));
 
@@ -7934,15 +7958,23 @@
                 Ruta completa de este módulo: <strong>${totalCards} tarjetas paso a paso</strong> → <strong>${totalPrac} preguntas de práctica</strong> → <strong>Examen Real de ${totalEx} reactivos</strong>.
               </div>
               ${(this.activeBranch === 'social' || this.activeBranch === 'idiomas') ? `
-                ${this.renderImmersionSceneSvg(pq.q + ' ' + m.title, 'Arranque Práctico')}
-                ${this.renderKoraCoHost('idle', 'Arranquemos con un chequeo rápido de criterio antes de abrir las tarjetas.')}
+                ${this.renderImmersionSceneSvg(pq.q + ' ' + m.title, isEnToEs ? 'EN → ES/Maya · Warm-Up' : 'Arranque Práctico')}
+                ${this.renderKoraCoHost('idle', showEnCtx
+                  ? 'Arranquemos con un chequeo rápido. (EN: Quick warm-up! Tap any Spanish word below to see its English meaning & hear it.)'
+                  : 'Arranquemos con un chequeo rápido de criterio antes de abrir las tarjetas.')}
               ` : ''}
-              <p style="font-size:14px; font-weight:900; line-height:1.45; margin-top:4px;">${esc(pq.q)}</p>
+              ${isEnToEs ? `<div style="font-size:10.5px; font-weight:800; color:var(--sem-emerald); margin-top:2px;">👆 Toca cualquier palabra en español para verla en inglés · Tap any Spanish word for English</div>` : ''}
+              <p style="font-size:14px; font-weight:900; line-height:1.55; margin-top:4px; margin-bottom:4px;">${isEnToEs ? this.renderInteractiveTargetText(pq.q, 'es-MX') : esc(pq.q)}</p>
+              ${isEnToEs ? this.renderGlossTipBar() : ''}
+              ${(showEnCtx && pq.qEn) ? `<div style="font-size:11.8px; color:var(--muted); background:var(--surface-2); border-left:3px solid var(--sem-emerald); padding:6px 9px; border-radius:8px; margin:6px 0 2px; line-height:1.42;"><strong style="color:var(--sem-emerald);">EN:</strong> ${esc(pq.qEn)}</div>` : ''}
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
                 ${pq.opts.map((opt, idx) => `
                   <button class="opt-3d" onclick="app.answerPreTest(${idx})">
                     <span class="opt-3d-key">${String.fromCharCode(65 + idx)}</span>
-                    <span style="flex:1;">${esc(opt)}</span>
+                    <span style="flex:1;">
+                      <span style="display:block;">${esc(opt)}</span>
+                      ${(showEnCtx && pq.optsEn && pq.optsEn[idx]) ? `<span style="display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:2px;">EN: ${esc(pq.optsEn[idx])}</span>` : ''}
+                    </span>
                     <span style="color:var(--accent); opacity:0.8; flex-shrink:0;">${p1Icons[idx % p1Icons.length]}</span>
                   </button>
                 `).join('')}
@@ -7952,14 +7984,15 @@
                   <div class="sem-hdr" style="color:${ls.preCorrect ? 'var(--sem-emerald)' : 'var(--sem-amber)'};">
                     ${ls.preCorrect ? '✓ Buen criterio inicial' : 'Punto detectado para reforzar'}
                   </div>
-                  <div style="margin-bottom:10px;">${esc(pq.exp)}</div>
+                  <div style="margin-bottom:${(showEnCtx && pq.expEn) ? '6px' : '10px'};">${esc(pq.exp)}</div>
+                  ${(showEnCtx && pq.expEn) ? `<div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; padding-top:5px; border-top:1px dashed var(--border);"><strong>EN:</strong> ${esc(pq.expEn)}</div>` : ''}
                   <button class="btn btn-primary btn-block" onclick="app.jumpToPhase(2)">Comenzar Explicación (${totalCards} tarjetas paso a paso) →</button>
                 </div>
               ` : `
                 <div style="display:flex; gap:6px; margin-top:10px;">
                   <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="app.jumpToPhase(2)">Ir a Tarjetas (${totalCards})</button>
-                  <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="app.jumpToPhase(3)">Práctica (20)</button>
-                  <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="app.startOfficialExamNow()">Examen (35)</button>
+                  <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="app.jumpToPhase(3)">Práctica (${totalPrac})</button>
+                  <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="app.startOfficialExamNow()">Examen (${totalEx})</button>
                 </div>
               `}
             </div>
@@ -7995,9 +8028,13 @@
 
               <div class="study-card-stage">
                 <div>
-                  <h3 style="margin:0 0 8px; font-size:16px; font-weight:900; color:var(--accent); line-height:1.3;">${esc(card.title)}</h3>
+                  <h3 style="margin:0 0 ${(showEnCtx && card.titleEn) ? '3px' : '8px'}; font-size:16px; font-weight:900; color:var(--accent); line-height:1.3;">${esc(card.title)}</h3>
+                  ${(showEnCtx && card.titleEn) ? `<div style="font-size:11.5px; font-weight:700; color:var(--sem-emerald); margin-bottom:7px;">EN: ${esc(card.titleEn)}</div>` : ''}
                   ${this.renderCardVisualSvg(m.code, ci, card)}
-                  <div style="font-size:13.2px; line-height:1.58; color:var(--text);">${esc(card.body)}</div>
+                  ${isEnToEs ? `<div style="font-size:10px; font-weight:800; color:var(--muted); margin-bottom:4px;">👆 Toca cualquier palabra para verla en inglés · Tap any Spanish word for English</div>` : ''}
+                  <div style="font-size:13.2px; line-height:1.62; color:var(--text);">${isEnToEs ? this.renderInteractiveTargetText(card.body, 'es-MX') : esc(card.body)}</div>
+                  ${(isEnToEs && !card.registers) ? this.renderGlossTipBar() : ''}
+                  ${(showEnCtx && card.bodyEn) ? `<div style="font-size:11.5px; color:var(--muted); background:var(--surface); border-left:3px solid var(--sem-emerald); padding:6px 9px; border-radius:8px; margin-top:7px; line-height:1.45;"><strong style="color:var(--sem-emerald);">EN:</strong> ${esc(card.bodyEn)}</div>` : ''}
                   ${card.registers ? this.renderRegisterBridgeBox(card, m) : (card.targetText ? `
                     ${this.renderImmersionSceneSvg(card.targetText + ' ' + card.title, card.block)}
                     <div class="lang-target-box">
@@ -8048,6 +8085,7 @@
                     <div class="sem-box sem-amber" style="margin-top:10px; margin-bottom:0;">
                       <div class="sem-hdr" style="color:var(--sem-amber);">${PREPA_SVG_ICONS.alert} Clave práctica / Ojo en examen</div>
                       <div>${esc(card.example)}</div>
+                      ${(showEnCtx && card.exampleEn) ? `<div style="font-size:11px; color:var(--muted); margin-top:5px; padding-top:4px; border-top:1px dashed var(--border);"><strong>EN:</strong> ${esc(card.exampleEn)}</div>` : ''}
                     </div>
                   ` : ''}
                 </div>
@@ -8123,7 +8161,10 @@
                   return `
                     <button class="opt-3d ${clsExtra}" ${ls.showFeedback ? 'disabled' : ''} onclick="app.submitQuizAnswer(${idx})">
                       <span class="opt-3d-key">${String.fromCharCode(65 + idx)}</span>
-                      <span style="flex:1;">${esc(opt)}</span>
+                      <span style="flex:1;">
+                        <span style="display:block;">${esc(opt)}</span>
+                        ${(showEnCtx && qObj && qObj.optsEn && qObj.optsEn[idx]) ? `<span style="display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:2px;">EN: ${esc(qObj.optsEn[idx])}</span>` : ''}
+                      </span>
                     </button>
                   `;
                 }).join('')}
@@ -8250,7 +8291,10 @@
                   ${ls.showFeedback ? `<div style="margin-top:8px; font-size:11.5px; color:#bae6fd; border-top:1px solid rgba(56,189,248,0.28); padding-top:6px;"><strong>Transcripción revelada:</strong> "${esc(qObj.audioText)}"</div>` : ''}
                 </div>
               ` : ''}
-              <p style="font-size:14px; font-weight:800; line-height:1.45; margin-top:4px;">${esc(qObj ? qObj.q : '')}</p>
+              ${isEnToEs ? `<div style="font-size:10px; font-weight:800; color:var(--sem-emerald); margin-top:2px;">👆 Toca cualquier palabra en español para verla en inglés · Tap any word for English</div>` : ''}
+              <p style="font-size:14px; font-weight:800; line-height:1.55; margin-top:4px; margin-bottom:4px;">${(isEnToEs && qObj) ? this.renderInteractiveTargetText(qObj.q, 'es-MX') : esc(qObj ? qObj.q : '')}</p>
+              ${isEnToEs ? this.renderGlossTipBar() : ''}
+              ${(showEnCtx && qObj && qObj.qEn) ? `<div style="font-size:11.8px; color:var(--muted); background:var(--surface-2); border-left:3px solid var(--sem-emerald); padding:6px 9px; border-radius:8px; margin:5px 0 2px; line-height:1.42;"><strong style="color:var(--sem-emerald);">EN:</strong> ${esc(qObj.qEn)}</div>` : ''}
               ${qWidgetHtml}
 
               ${ls.showFeedback ? `
@@ -8258,7 +8302,8 @@
                   <div class="sem-hdr" style="color:${isOkAns ? 'var(--sem-emerald)' : 'var(--sem-coral)'};">
                     ${isOkAns ? '✓ Precisión validada · Por qué' : '✕ Corrección inmediata · Por qué'}
                   </div>
-                  <div style="margin-bottom:10px;">${esc(this.formatKoraFeedback(isOkAns, qObj ? qObj.exp : ''))}</div>
+                  <div style="margin-bottom:${(showEnCtx && qObj && qObj.expEn) ? '6px' : '10px'};">${esc(this.formatKoraFeedback(isOkAns, qObj ? qObj.exp : ''))}</div>
+                  ${(showEnCtx && qObj && qObj.expEn) ? `<div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; padding-top:5px; border-top:1px dashed var(--border);"><strong>EN:</strong> ${esc(qObj.expEn)}</div>` : ''}
                   <button class="btn btn-primary btn-block" onclick="app.nextQuizQuestion()">
                     ${curIdx + 1 < totalQ ? 'Siguiente Pregunta →' : (isPractice ? 'Terminar Práctica → Ir al Examen Real (${(m.quiz || []).length}) →' : 'Finalizar y Ver Calificación →')}
                   </button>
@@ -8339,7 +8384,10 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
             <button class="btn btn-ghost btn-sm" onclick="app.saveLessonSnapshot(); app.clearExamTimer(); app.stopSpeech(); app.subview='${(ls.isSpacedReview || this.offlineCoursesOnlyMode) ? '' : 'branch'}'; app.render();">← Salir</button>
             ${formDotsHtml}
-            <button class="btn ${this.state.settings.focusMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.toggleFocusMode()">${this.state.settings.focusMode ? 'Foco ON' : 'Foco'}</button>
+            <div style="display:flex; gap:5px; align-items:center;">
+              ${isEnToEs ? `<button class="btn ${this.esyEnSupport ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.toggleEsyEnSupport()" title="Mostrar u ocultar apoyo en inglés">${this.esyEnSupport ? 'EN ON' : 'Solo ES'}</button>` : ''}
+              <button class="btn ${this.state.settings.focusMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.toggleFocusMode()">${this.state.settings.focusMode ? 'Foco ON' : 'Foco'}</button>
+            </div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
             <span style="color:${m.color};">${getFieldIconSvg(m.area)}</span>
@@ -13167,7 +13215,7 @@
         const tokens = String(sentence || '').split(/(\s+)/);
         return tokens.map(tok => {
           if (/^\s+$/.test(tok)) return tok;
-          const clean = tok.replace(/^[^a-zA-Z'áéíóúÁÉÍÓÚ-]+|[^a-zA-Z'áéíóúÁÉÍÓÚ-]+$/g, '');
+          const clean = tok.replace(/^[^a-zA-Z'áéíóúÁÉÍÓÚñÑüÜ-]+|[^a-zA-Z'áéíóúÁÉÍÓÚñÑüÜ-]+$/g, '');
           if (!clean) return esc(tok);
           const isAct = this.activeGlossTip && this.activeGlossTip.word.toLowerCase() === clean.toLowerCase();
           return `<span class="tap-word ${isAct ? 'active-gloss' : ''}" onclick="app.tapGlossWord('${esc(clean)}', '${esc(langCode)}')">${esc(tok)}</span>`;
@@ -13222,8 +13270,18 @@
           cuenta:'me di cuenta = I realized (never say realizar!)',
           por:'between (in Yucatán street crossings: 23 x 26 y 28)'
         };
-        const low = String(word || '').toLowerCase();
-        const meaning = dict[low] || 'Toca "Nativo 1.0x" para oírla en contexto completo.';
+        const low = String(word || '').toLowerCase().replace(/^'+|'+$/g, '');
+        const modGloss = (this.activeModule && this.activeModule.wordGloss) || null;
+        let meaning = (modGloss && modGloss[low]) || dict[low] || '';
+        if (!meaning && modGloss) {
+          const norm = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const hitKey = Object.keys(modGloss).find(k => k.normalize('NFD').replace(/[\u0300-\u036f]/g, '') === norm);
+          if (hitKey) meaning = modGloss[hitKey];
+        }
+        if (!meaning) {
+          const isEsMod = this.activeModule && (this.activeModule.lang === 'es_yuc' || String(this.activeModule.code || '').startsWith('ESY'));
+          meaning = isEsMod ? 'Escuchando pronunciación en español (es-MX) · Activa EN ON para ver el contexto completo.' : 'Toca "Nativo 1.0x" para oírla en contexto completo.';
+        }
         this.activeGlossTip = { word, meaning };
         this.speakText(word, 0.92, langCode);
         this.render();
