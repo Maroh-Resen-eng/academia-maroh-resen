@@ -2762,10 +2762,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.9 Solstice (Inmersión Bilingüe ES→EN Palabra por Palabra + Contexto EN Toggleable en ESY01) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.10 Solstice (Explorar → Talleres Prácticos TL_EXP01 + Motor Vanguardia Neriage/CPA/Bianshi/Socrático/Micro-Brecha + Radar Palabras + Reto 45s→20s + Prueba #11) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.9-TWA';
-    const APP_VERSION = '6.9.0';
+    const APP_BUILD = 'MR26.1207.R9.10-TWA';
+    const APP_VERSION = '6.10.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3299,6 +3299,27 @@
             { q:'¿Cómo saludas con respeto en Maya Yucateco diciendo "¿Cómo estás?"?', opts:['Bix a beel?','Ma\'alob k\'iin','Dios bo\'otik'], ans:0, exp:'"Bix a beel?" significa literalmente "¿Cómo va tu camino?" y es el saludo tradicional más cercano.' },
             { q:'Al compartir un relato o testimonio personal con familias en México, ¿qué trato resulta más respetuoso con adultos mayores?', opts:['Trato de "usted", ritmo pausado y vocabulario claro sin modismos forzados','Hablar muy rápido con jerga técnica','Tuteo inmediato sin preguntar'], ans:0, exp:'El trato de "usted" y un lenguaje claro comunican respeto inmediato.' },
             { q:'¿Qué significa la expresión de gratitud en Maya Yucateco "Dios bo\'otik" o "Yum bo\'otik"?', opts:['Muchas gracias (que Dios se lo pague)','Buenas noches','Hasta la próxima semana'], ans:0, exp:'Es la forma tradicional y muy apreciada de agradecer en comunidades de Yucatán.' }
+          ]
+        }
+      ],
+      talleres: [
+        { code:'TL_EXP01', branch:'talleres', langCode:'es-MX', level:'Taller Piloto · Vanguardia', title:'Claridad Verbal y Expresión Consciente', area:'Talleres Prácticos · Comunicación', color:'#0ea5e9', gold:true,
+          critical:'Decodificar palabras nuevas por contexto/prefijos, ordenar la mente (Hecho / Idea / Emoción + P-R-E-P + Regla 10 → 4), cambiar de registro local a profesional sin fingir y hablar con serenidad en tribuna o presentaciones.',
+          official:'16 tarjetas CPA con comparativas Evitar vs. Aplicar, 20 ejercicios con tríos de variación Bianshi y Pista Socrática de Kōra, 4 Formas de examen (35 reactivos c/u), Rayos X de Micro-Brecha, Libreta de Palabras Radar y Micro-Proyecto oral 45 s → 20 s.',
+          bridge2026:'Taller práctico transversal para adultos (+18) diseñado con metodologías cognitivas internacionales (Singapur, Japón, China, Corea y EE. UU.) a prueba y error.',
+          sabias:'Una pausa consciente de 1.5 segundos le da a tu corteza prefrontal el tiempo exacto para elegir la palabra correcta, elimina muletillas y proyecta serenidad inmediata.',
+          preQ:{
+            neriageTag:'RETO NERIAGE (JAPÓN) · INTENTA ANTES DE VER LA REGLA',
+            q:"Intenta comprimir este mensaje enredado de 32 palabras en 1 frase clara (Regla 10 → 4): 'Pues mira, o sea, la cosa es que ayer estuvimos viendo ese rollo del proyecto y pues todavía faltan unas cositas, entonces a ver si mejor lo checamos mañana con calma'.",
+            opts:['Aún faltan ajustes en el proyecto; propongo revisarlo mañana con calma.','Pues ayer vimos la cosa del proyecto y todavía faltan varias cositas por ahí.','El proyecto ya está terminado hoy y no necesita ninguna revisión.','O sea, mejor dejamos todo ese rollo para el próximo mes sin avisar.'],
+            ans:0,
+            socraticHint:"Busca la opción que elimina 'pues/o sea/cosa/rollo' y conserva exactamente el estado real + la propuesta concreta.",
+            exp:'En el reto Neriage intentas primero con tu intuición: pasamos de 32 palabras de relleno a 12 palabras exactas conservando el 100 % del mensaje.'
+          },
+          quiz:[
+            { topic:'Decodificación', ref:'TL_EXP01 · T4', q:'Un compañero aclara cómo ocurrió un atraso y asume su parte para corregirlo. ¿Cuál palabra describe con exactitud lo que hace?', opts:['Explicar (aclarar hechos para resolver).','Justificar (buscar excusas para evadir responsabilidad).','Pelear (atacar personalmente).'], ans:0, socraticHint:'¿Está evadiendo responsabilidad o aclarando el proceso para resolverlo?', exp:'Explicar expone causas objetivas asumiendo responsabilidad; justificar busca excusas.' },
+            { topic:'Regla 10 → 4', ref:'TL_EXP01 · T6', q:'Al aplicar la estructura P-R-E-P para no trabarte al explicar, ¿con qué debes empezar?', opts:['Con el Punto central (conclusión o propuesta directa).','Con una historia larga de contexto.','Pidiendo disculpas por hablar.'], ans:0, socraticHint:'Mira la primera letra de P-R-E-P.', exp:'Abrir con el Punto central atrapa la atención y corta el bla bla bla.' },
+            { topic:'Registro y Dicción', ref:'TL_EXP01 · T10', q:'Auditoría RAE / FundéuRAE: selecciona la oración 100 % limpia de vicios:', opts:['Con base en los resultados, ojalá haya tiempo de revisar los ajustes.','En base a los resultados, ojalá haiga tiempo de revisar los ajustes.','Con base a los resultados, hubieron muchos avances.'], ans:0, socraticHint:'Verifica "con base en" y "haya".', exp:'Se recomienda "con base en" y "haya" (nunca "haiga").' }
           ]
         }
       ]
@@ -4840,12 +4861,20 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.9.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.10.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
       activeCardRegister: 'latam',
       esyEnSupport: true,
+      socraticHintVisible: false,
+      activeMicroProjectIdx: 0,
+      microCheckState: {},
+      _dualRec: null,
+      _dualStream: null,
+      _dualTimer: null,
+      _dualRound: 0,
+      _dualUrls: { 1: null, 2: null },
       remoteLangCatalog: null,
       remoteDiagEn: null,
       diagState: null,
@@ -4908,6 +4937,8 @@
             downloadedCourses: {},
             langDiagHistory: [],
             redesDiagHistory: [],
+            wordRadar: [],
+            pilotLogs: {},
             syncQueue: [],
             comprehension: {},
             ageProfile: '26-40',
@@ -6639,6 +6670,7 @@
       jumpToPhase(p) {
         const ls = this.lessonState;
         if (!ls) return;
+        this.socraticHintVisible = false;
         if (p === 4) {
           this.startOfficialExamNow();
           return;
@@ -6841,6 +6873,7 @@
         if (c.startsWith('ESY')) return `./cursos/idiomas/es_yuc/${c}.json`;
         if (c.startsWith('RS_PRO')) return `./cursos/redes/pro/${c}.json`;
         if (c.startsWith('RS_PER')) return `./cursos/redes/per/${c}.json`;
+        if (c.startsWith('TL_')) return `./cursos/talleres/${c}.json`;
         return `./cursos/prepa/${c}.json`;
       },
 
@@ -6895,7 +6928,7 @@
           }
         } catch (_) {}
         if (!this.state.learning.downloadedCourses) this.state.learning.downloadedCourses = {};
-        const bId = /^(EN|KR|ZH|FR)/i.test(modCode) ? 'idiomas' : (/^RS_/i.test(modCode) ? 'social' : 'prepa');
+        const bId = /^(EN|KR|ZH|FR|ESY)/i.test(modCode) ? 'idiomas' : (/^RS_/i.test(modCode) ? 'social' : (/^TL_/i.test(modCode) ? 'talleres' : 'prepa'));
         this.state.learning.downloadedCourses[modCode] = { version: APP_VERSION, branchId: bId, kb, ts: Date.now() };
         this.saveState();
         this.playTone('success');
@@ -7494,7 +7527,7 @@
         const formLetter = EXAM_FORMS[nextFormIdx];
 
         let remoteMod = this.loadedRemoteModules[mod.code] || null;
-        if (!remoteMod && (this.activeBranch === 'prepa' || this.activeBranch === 'idiomas' || this.activeBranch === 'social')) {
+        if (!remoteMod && (this.activeBranch === 'prepa' || this.activeBranch === 'idiomas' || this.activeBranch === 'social' || this.activeBranch === 'talleres')) {
           this.showToast(`Cargando ${mod.code} (Forma ${formLetter})...`, '⚡');
           remoteMod = await this.fetchCourseModule(mod.code);
         }
@@ -7524,6 +7557,10 @@
           langCode: (remoteMod && remoteMod.langCode) || mod.langCode || '',
           firewallAlert: (remoteMod && remoteMod.firewallAlert) || mod.firewallAlert || '',
           wordGloss: (remoteMod && remoteMod.wordGloss) || mod.wordGloss || null,
+          vanguardMethods: (remoteMod && remoteMod.vanguardMethods) || mod.vanguardMethods || null,
+          microProjects: (remoteMod && remoteMod.microProjects) || mod.microProjects || null,
+          selfAuditChecklist: (remoteMod && remoteMod.selfAuditChecklist) || mod.selfAuditChecklist || null,
+          pilotChecklist72h: (remoteMod && remoteMod.pilotChecklist72h) || mod.pilotChecklist72h || null,
           preQ: shuffleQuestionItem((remoteMod && remoteMod.preQ) || mod.preQ),
           studyCards,
           practiceQuiz: practiceQuestions,
@@ -7548,6 +7585,8 @@
           errorCount: savedSnap ? (savedSnap.errorCount || 0) : 0,
           streakErrors: 0,
           weakTopics: savedSnap && Array.isArray(savedSnap.weakTopics) ? [...savedSnap.weakTopics] : [],
+          topicStats: (savedSnap && savedSnap.topicStats && typeof savedSnap.topicStats === 'object') ? JSON.parse(JSON.stringify(savedSnap.topicStats)) : {},
+          isMicroGapDrill: false,
           selectedOpt: null,
           showFeedback: false,
           stars: 5,
@@ -7700,6 +7739,14 @@
         const ls = this.lessonState;
         const isPractice = (ls.phase === 3 && !ls.isSpacedReview);
         const lvl = PREPA_LEVELS.find(x => x.id === this.activeLevel) || PREPA_LEVELS[0];
+        this.socraticHintVisible = false;
+        if (!isPractice && qObj && qObj.topic) {
+          if (!ls.topicStats) ls.topicStats = {};
+          const tk = String(qObj.topic).trim();
+          if (!ls.topicStats[tk]) ls.topicStats[tk] = { ok: 0, total: 0 };
+          ls.topicStats[tk].total++;
+          if (ok) ls.topicStats[tk].ok++;
+        }
 
         if (ok) {
           if (isPractice) ls.practiceCorrect = (ls.practiceCorrect || 0) + 1;
@@ -7772,6 +7819,13 @@
         const passed = pct >= 80 && (ls.errorCount <= lvl.maxErrors);
         ls.passedFinal = passed;
         ls.phase = 5;
+        if (this.activeModule && String(this.activeModule.code || '').startsWith('TL_')) {
+          if (!this.state.learning.pilotLogs) this.state.learning.pilotLogs = {};
+          const pc = this.activeModule.code;
+          if (!this.state.learning.pilotLogs[pc]) this.state.learning.pilotLogs[pc] = { firstCompletedTs: Date.now(), entries: [] };
+          else if (!this.state.learning.pilotLogs[pc].firstCompletedTs) this.state.learning.pilotLogs[pc].firstCompletedTs = Date.now();
+          this.saveState();
+        }
 
         if (ls.isRecoverySession) {
           if (pct >= 60) {
@@ -7827,6 +7881,7 @@
 
       nextQuizQuestion() {
         const ls = this.lessonState;
+        this.socraticHintVisible = false;
         // Si estamos en Fase 3 (Práctica Guiada de 20 preguntas)
         if (ls.phase === 3 && !ls.isSpacedReview) {
           const pList = this.activeModule.practiceQuiz || [];
@@ -7951,9 +8006,10 @@
           bodyHtml = `
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-                <span class="chip">Fase 1 · Diagnóstico Rápido</span>
+                <span class="chip" style="${pq && pq.neriageTag ? 'background:var(--sem-violet-bg); color:var(--sem-violet);' : ''}">${pq && pq.neriageTag ? '⚡ Fase 1 · Reto Neriage (Japón)' : 'Fase 1 · Diagnóstico Rápido'}</span>
                 <span style="font-size:10.5px; font-weight:800; color:${lvl.color};">${esc(lvl.label)} · ${esc(lvl.eq)}</span>
               </div>
+              ${(pq && pq.neriageTag) ? `<div class="sem-box sem-violet" style="padding:7px 10px; margin:4px 0 8px; font-size:11.2px;"><strong>${esc(pq.neriageTag)}:</strong> intenta resolver con tu intuición antes de ver la teoría (no resta puntos; activa tu corteza prefrontal).</div>` : ''}
               <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
                 Ruta completa de este módulo: <strong>${totalCards} tarjetas paso a paso</strong> → <strong>${totalPrac} preguntas de práctica</strong> → <strong>Examen Real de ${totalEx} reactivos</strong>.
               </div>
@@ -7967,6 +8023,12 @@
               <p style="font-size:14px; font-weight:900; line-height:1.55; margin-top:4px; margin-bottom:4px;">${isEnToEs ? this.renderInteractiveTargetText(pq.q, 'es-MX') : esc(pq.q)}</p>
               ${isEnToEs ? this.renderGlossTipBar() : ''}
               ${(showEnCtx && pq.qEn) ? `<div style="font-size:11.8px; color:var(--muted); background:var(--surface-2); border-left:3px solid var(--sem-emerald); padding:6px 9px; border-radius:8px; margin:6px 0 2px; line-height:1.42;"><strong style="color:var(--sem-emerald);">EN:</strong> ${esc(pq.qEn)}</div>` : ''}
+              ${(!ls.preAnswered && pq && pq.socraticHint) ? `
+                <div style="margin:6px 0 2px;">
+                  <button type="button" class="btn btn-ghost btn-sm" style="font-size:11px; padding:4px 10px; border-color:var(--sem-amber); color:var(--sem-amber);" onclick="app.toggleSocraticHint()">💡 ${this.socraticHintVisible ? 'Ocultar Pista Socrática' : 'Pista Socrática (Kōra)'}</button>
+                  ${this.socraticHintVisible ? `<div class="sem-box sem-amber" style="margin-top:6px; margin-bottom:0; padding:7px 10px; font-size:11.5px;"><strong>Kōra (guía sin regalar respuesta):</strong> ${esc(pq.socraticHint)}</div>` : ''}
+                </div>
+              ` : ''}
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
                 ${pq.opts.map((opt, idx) => `
                   <button class="opt-3d" onclick="app.answerPreTest(${idx})">
@@ -8057,7 +8119,25 @@
                       </div>
                     </div>
                   ` : '')}
+                  ${card.cpaConcrete ? `
+                    <div class="sem-box sem-cyan" style="margin-top:9px; margin-bottom:0; padding:8px 10px;">
+                      <div class="sem-hdr" style="color:var(--sem-cyan);">1 · CONCRETO (Singapur CPA · Caso Real)</div>
+                      <div style="font-size:12.2px; line-height:1.48;">${esc(card.cpaConcrete)}</div>
+                    </div>
+                  ` : ''}
+                  ${card.cpaAbstract ? `
+                    <div class="sem-box sem-violet" style="margin-top:8px; margin-bottom:0; padding:8px 10px;">
+                      <div class="sem-hdr" style="color:var(--sem-violet);">3 · ABSTRACTO (Regla de 1 Línea)</div>
+                      <div style="font-size:12.2px; font-weight:800; line-height:1.45;">${esc(card.cpaAbstract)}</div>
+                    </div>
+                  ` : ''}
                   ${card.formula ? `<div class="study-formula-pill">${esc(card.formula)}</div>` : ''}
+                  ${(!card.registers && !card.targetText && card.voicePrompt) ? `
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
+                      <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:11px;" onclick="app.openCurrentCardVoiceMirror()">🎙 Practicar en Espejo de Voz</button>
+                      <button type="button" class="btn btn-ghost btn-sm" style="padding:5px 10px; font-size:11px;" onclick="app.openWordRadarModal()">📓 + Palabra Radar</button>
+                    </div>
+                  ` : ''}
                   ${(card.showDiagram && diagram) ? `
                     <div class="diag-svg-box" style="margin-top:10px;">
                       <div style="font-size:10.5px; font-weight:800; color:#7dd3fc; margin-bottom:4px;">${esc(diagram.title)}</div>
@@ -8292,7 +8372,14 @@
                 </div>
               ` : ''}
               ${isEnToEs ? `<div style="font-size:10px; font-weight:800; color:var(--sem-emerald); margin-top:2px;">👆 Toca cualquier palabra en español para verla en inglés · Tap any word for English</div>` : ''}
+              ${(qObj && qObj.bianshiGroup) ? `<div style="margin:2px 0 4px;"><span class="chip" style="font-size:9.8px; background:var(--sem-violet-bg); color:var(--sem-violet);">⚡ Variación Bianshi (China) · Observa el detalle que cambió</span></div>` : ''}
               <p style="font-size:14px; font-weight:800; line-height:1.55; margin-top:4px; margin-bottom:4px;">${(isEnToEs && qObj) ? this.renderInteractiveTargetText(qObj.q, 'es-MX') : esc(qObj ? qObj.q : '')}</p>
+              ${(isPractice && !ls.showFeedback && qObj && qObj.socraticHint) ? `
+                <div style="margin:4px 0 6px;">
+                  <button type="button" class="btn btn-ghost btn-sm" style="font-size:11px; padding:4px 10px; border-color:var(--sem-amber); color:var(--sem-amber);" onclick="app.toggleSocraticHint()">💡 ${this.socraticHintVisible ? 'Ocultar Pista Socrática' : 'Pista Socrática (Kōra)'}</button>
+                  ${this.socraticHintVisible ? `<div class="sem-box sem-amber" style="margin-top:6px; margin-bottom:0; padding:7px 10px; font-size:11.5px;"><strong>Kōra (sin regalar respuesta):</strong> ${esc(qObj.socraticHint)}</div>` : ''}
+                </div>
+              ` : ''}
               ${isEnToEs ? this.renderGlossTipBar() : ''}
               ${(showEnCtx && qObj && qObj.qEn) ? `<div style="font-size:11.8px; color:var(--muted); background:var(--surface-2); border-left:3px solid var(--sem-emerald); padding:6px 9px; border-radius:8px; margin:5px 0 2px; line-height:1.42;"><strong style="color:var(--sem-emerald);">EN:</strong> ${esc(qObj.qEn)}</div>` : ''}
               ${qWidgetHtml}
@@ -8358,6 +8445,20 @@
                 </div>
               ` : ''}
 
+              ${this.renderMicroGapXrayHtml(ls, m)}
+              ${(m.microProjects && m.microProjects.length) ? `
+                <div class="sem-box sem-cyan" style="text-align:left; margin-top:10px;">
+                  <div class="sem-hdr" style="color:var(--sem-cyan);">🎙 Cierre por Micro-Proyecto Real (EE. UU. / Finlandia)</div>
+                  <div style="font-size:11.8px; line-height:1.45; margin-bottom:8px;">
+                    Aterriza lo aprendido en tu voz real: grábate <strong>45 s</strong> explicando tu idea y luego comprímela en <strong>20 s (Regla 10 → 4)</strong> sin muletillas (100 % en RAM).
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.openMicroProjectModal('${esc(m.code)}')">🎙 Abrir Reto 45 s → 20 s</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.openPilotLogModal('${esc(m.code)}')">🧪 Bitácora 72 h</button>
+                  </div>
+                </div>
+              ` : ''}
+
               <div style="margin:12px 0;">
                 <div style="font-size:11.5px; font-weight:700; margin-bottom:6px;">Califica la claridad de este módulo:</div>
                 <div style="display:flex; justify-content:center; gap:6px;">
@@ -8374,7 +8475,7 @@
                 ${!passed && !freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Volver a presentar · Forma ${nextFormL} (35 reactivos) →</button>` : ''}
                 ${!passed && freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Entrar a Recuperación con Kōra ✦</button>` : ''}
                 <button class="btn btn-ghost btn-block btn-sm" onclick="app.openBugReportModal('${esc(m.code)}')">Reportar error o mejora pedagógica</button>
-                <button class="btn btn-ghost btn-block btn-sm" onclick="app.clearExamTimer(); app.subview='${(ls.isSpacedReview || this.offlineCoursesOnlyMode) ? '' : 'branch'}'; app.render();">Volver al listado de módulos</button>
+                <button class="btn btn-ghost btn-block btn-sm" onclick="app.exitLessonClean()">${this.activeBranch === 'talleres' ? 'Volver a Talleres Prácticos' : 'Volver al listado de módulos'}</button>
               </div>
             </div>
           `;
@@ -8382,7 +8483,7 @@
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-            <button class="btn btn-ghost btn-sm" onclick="app.saveLessonSnapshot(); app.clearExamTimer(); app.stopSpeech(); app.subview='${(ls.isSpacedReview || this.offlineCoursesOnlyMode) ? '' : 'branch'}'; app.render();">← Salir</button>
+            <button class="btn btn-ghost btn-sm" onclick="app.saveLessonSnapshot(); app.exitLessonClean();">← Salir</button>
             ${formDotsHtml}
             <div style="display:flex; gap:5px; align-items:center;">
               ${isEnToEs ? `<button class="btn ${this.esyEnSupport ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.toggleEsyEnSupport()" title="Mostrar u ocultar apoyo en inglés">${this.esyEnSupport ? 'EN ON' : 'Solo ES'}</button>` : ''}
@@ -8550,7 +8651,7 @@
       },
 
       renderExploradorView(vp) {
-        const cats = ['Todo', 'Catálogo', 'Libros', 'Podcasts', 'Bienestar (+18)'];
+        const cats = ['Todo', 'Talleres', 'Catálogo', 'Libros', 'Podcasts', 'Bienestar (+18)'];
         const filtered = EXPLORER_LIBRARY.filter(item => this.explorerFilter === 'Todo' || item.cat === this.explorerFilter);
 
         vp.innerHTML = `
@@ -8562,6 +8663,8 @@
           <div class="pill-row">
             ${cats.map(c => `<button class="pill-tab ${this.explorerFilter === c ? 'active' : ''}" onclick="app.explorerFilter='${c}'; app.render();">${esc(c)}</button>`).join('')}
           </div>
+
+          ${(this.explorerFilter === 'Todo' || this.explorerFilter === 'Talleres') ? this.renderTalleresSectionHtml() : ''}
 
           ${(this.explorerFilter === 'Todo' || this.explorerFilter === 'Catálogo') ? `
             <div class="card">
@@ -14603,6 +14706,26 @@
           add('Ruta ES · Maya (ESY01)', 'err', e.message || String(e), Math.round(performance.now() - t0));
         }
 
+        // 3e. Talleres Prácticos · Piloto Vanguardia (cursos/talleres/TL_EXP01.json)
+        t0 = performance.now();
+        try {
+          const rTl = await fetch('./cursos/talleres/TL_EXP01.json', { cache: 'no-store' });
+          const ms = Math.round(performance.now() - t0);
+          if (rTl.ok) {
+            const dTl = await rTl.json();
+            const vA = dTl.variants && dTl.variants.A;
+            const okCpa = !!(vA && Array.isArray(vA.cards) && vA.cards.length >= 16 && vA.cards[0].cpaConcrete);
+            const okBian = !!(vA && Array.isArray(vA.practice) && vA.practice.length >= 20 && vA.practice[0].socraticHint);
+            const formsCnt = dTl.variants ? Object.keys(dTl.variants).length : 0;
+            const okMp = !!(Array.isArray(dTl.microProjects) && dTl.microProjects.length >= 3);
+            add('Talleres Prácticos (TL_EXP01)', (okCpa && okBian && formsCnt >= 4 && okMp) ? 'ok' : 'warn', `TL_EXP01 · ${vA && vA.cards ? vA.cards.length : 0} CPA · ${vA && vA.practice ? vA.practice.length : 0} Bianshi · ${formsCnt} Formas · ${okMp ? '3 Retos 45→20s ✓' : 'Parcial'}`, ms);
+          } else {
+            add('Talleres Prácticos (TL_EXP01)', 'err', `HTTP ${rTl.status} en cursos/talleres/TL_EXP01.json`, ms);
+          }
+        } catch (e) {
+          add('Talleres Prácticos (TL_EXP01)', 'err', e.message || String(e), Math.round(performance.now() - t0));
+        }
+
         // 4. Service Worker & Cache API
         await this.mcInspectCaches();
         if ('serviceWorker' in navigator) {
@@ -14836,7 +14959,7 @@
           ${this.mcTab === 'diag' ? `
             <div class="mc-shell">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (10 Pruebas)</strong>
+                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (11 Pruebas)</strong>
                 <button class="btn btn-primary btn-sm" onclick="app.runMasterFullAudit()">${this.mcAuditRunning ? 'Probando...' : 'Auditar ▶'}</button>
               </div>
               ${this.mcAuditResults.length ? this.mcAuditResults.map(r => `
@@ -15181,6 +15304,459 @@
         this.pushLayer('modal');
       },
 
+
+      /* =========================================================================
+         PARCHE R9.10: TALLERES PRÁCTICOS (TL_EXP01) · VANGUARDIA GLOBAL ·
+         PISTA SOCRÁTICA · RAYOS X MICRO-BRECHA · RADAR PALABRAS · RETO 45s→20s · 72h
+      ========================================================================= */
+      exitLessonClean() {
+        this.clearExamTimer();
+        this.stopSpeech();
+        this.socraticHintVisible = false;
+        const ls = this.lessonState;
+        if (this.activeBranch === 'talleres') {
+          this.subview = null;
+          this.tab = 'explorador';
+          this.explorerFilter = 'Talleres';
+        } else {
+          this.subview = (ls && (ls.isSpacedReview || this.offlineCoursesOnlyMode)) ? '' : 'branch';
+        }
+        this.render();
+      },
+
+      toggleSocraticHint() {
+        this.socraticHintVisible = !this.socraticHintVisible;
+        this.playTone('tap');
+        this.render();
+      },
+
+      renderTalleresSectionHtml() {
+        const mods = BRANCH_MODULES.talleres || [];
+        const radarCount = ((this.state.learning && this.state.learning.wordRadar) || []).length;
+        const dlMap = (this.state.learning && this.state.learning.downloadedCourses) || {};
+        const pLog = (this.state.learning && this.state.learning.pilotLogs && this.state.learning.pilotLogs.TL_EXP01) || null;
+        const hrsSince = (pLog && pLog.firstCompletedTs) ? Math.floor((Date.now() - pLog.firstCompletedTs) / 3600000) : null;
+        const due72 = (hrsSince !== null && hrsSince >= 72 && !(pLog.entries && pLog.entries.length));
+
+        return `
+          <div class="card" style="border-color:var(--accent); background:linear-gradient(145deg, rgba(14,165,233,0.13), rgba(124,58,237,0.09));">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="ready-live-badge">★ TALLERES PRÁCTICOS · VANGUARDIA GLOBAL</span>
+              ${due72 ? `<span class="chip" style="background:var(--sem-amber-bg); color:var(--sem-amber); font-size:9.5px;">⏰ Bitácora 72 h lista</span>` : `<span style="font-size:10px; font-weight:800; color:var(--muted);">Laboratorio Piloto</span>`}
+            </div>
+            <div style="font-size:11.5px; color:var(--muted); line-height:1.45; margin-bottom:10px;">
+              Habilidades transversales para adultos (+18) aplicando mecánicas probadas de <strong>Japón (Neriage)</strong>, <strong>Singapur (CPA)</strong>, <strong>China (Bianshi)</strong>, <strong>Corea (Micro-Brecha)</strong> y <strong>EE. UU. (Socrático + Micro-Proyecto)</strong>.
+            </div>
+            ${mods.map(tm => {
+              const isDl = !!dlMap[tm.code];
+              const doneB = this.isLevelCompleted(tm.code, 'basico');
+              return `
+                <div style="padding:11px; border-radius:14px; background:var(--surface-solid); border:1.5px solid var(--border-strong); margin-bottom:8px;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div style="min-width:0;">
+                      <div style="font-size:10px; font-weight:900; color:var(--accent);">${esc(tm.code)} · ${esc(tm.level)} ${doneB ? '· ✓ ACREDITADO' : ''}</div>
+                      <div style="font-size:14px; font-weight:900; margin:2px 0 4px; line-height:1.25;">${esc(tm.title)}</div>
+                      <div style="font-size:11.2px; color:var(--muted); line-height:1.4;">16 tarjetas CPA · 20 práctica Bianshi + Pista Socrática · 4 Formas (35) · Rayos X Micro-Brecha · Reto oral 45 s → 20 s.</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
+                    <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.openModule('talleres', '${esc(tm.code)}', 'basico')">Abrir Taller →</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.openMicroProjectModal('${esc(tm.code)}')">🎙 45 s → 20 s</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.downloadCourseOffline('${esc(tm.code)}', event)">${isDl ? 'Offline ✓' : '⬇ Offline'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:4px;">
+              <button class="btn btn-ghost btn-sm" onclick="app.openWordRadarModal()">📓 Palabras Radar (${radarCount})</button>
+              <button class="btn btn-ghost btn-sm" onclick="app.openPilotLogModal('TL_EXP01')">🧪 Bitácora Piloto 72 h</button>
+            </div>
+          </div>
+        `;
+      },
+
+      renderMicroGapXrayHtml(ls, m) {
+        const stats = (ls && ls.topicStats) || {};
+        const rows = Object.keys(stats).map(k => {
+          const s = stats[k];
+          const p = Math.round((s.ok / Math.max(1, s.total)) * 100);
+          return { topic: k, ok: s.ok, total: s.total, pct: p };
+        }).sort((a, b) => a.pct - b.pct);
+        if (!rows.length) return '';
+        const weakest = rows[0];
+        const hasGap = weakest && weakest.pct < 85;
+        return `
+          <div class="sem-box sem-violet" style="text-align:left; margin-top:10px;">
+            <div class="sem-hdr" style="color:var(--sem-violet);">🩻 Rayos X de Micro-Brecha (Corea · Diagnóstico por Subtema)</div>
+            <div style="display:flex; flex-direction:column; gap:7px; margin-top:6px;">
+              ${rows.map(r => {
+                const barCol = r.pct >= 80 ? 'var(--sem-emerald)' : (r.pct >= 60 ? 'var(--sem-amber)' : 'var(--sem-coral)');
+                return `
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800; margin-bottom:2px;">
+                      <span>${esc(r.topic)}</span>
+                      <span style="color:${barCol};">${r.ok}/${r.total} (${r.pct}%)</span>
+                    </div>
+                    <div class="progress-track" style="height:7px;">
+                      <div style="height:100%; width:${r.pct}%; background:${barCol}; border-radius:999px;"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${hasGap ? `
+              <button class="btn btn-primary btn-block btn-sm" style="margin-top:9px;" onclick="app.startMicroGapDrill('${esc(weakest.topic)}')">
+                ⚡ Practicar solo mi Micro-Brecha: ${esc(weakest.topic)} (${weakest.pct}%) →
+              </button>
+            ` : `<div style="font-size:11.2px; color:var(--sem-emerald); font-weight:800; margin-top:7px;">✓ Sin micro-brechas críticas detectadas: dominio parejo en todos los subtemas.</div>`}
+          </div>
+        `;
+      },
+
+      startMicroGapDrill(topicName) {
+        const m = this.activeModule;
+        if (!m) return;
+        const pool = [...(m.quiz || []), ...(m.practiceQuiz || [])];
+        const seenQ = new Set();
+        const filtered = [];
+        pool.forEach(q => {
+          if (q && String(q.topic || '').trim() === String(topicName || '').trim() && !seenQ.has(q.q)) {
+            seenQ.add(q.q);
+            filtered.push({ ...shuffleQuestionItem(q), type: 'mcq' });
+          }
+        });
+        if (!filtered.length) return this.showToast('No hay reactivos adicionales para este subtema.');
+        m.practiceQuiz = filtered.slice(0, 8);
+        this.lessonState.phase = 3;
+        this.lessonState.practiceIndex = 0;
+        this.lessonState.practiceCorrect = 0;
+        this.lessonState.selectedOpt = null;
+        this.lessonState.showFeedback = false;
+        this.lessonState.interState = null;
+        this.lessonState.isMicroGapDrill = true;
+        this.socraticHintVisible = false;
+        this.playTone('magic');
+        this.showToast(`Micro-entrenamiento enfocado en "${topicName}" (${m.practiceQuiz.length} reactivos) ⚡`);
+        this.render();
+      },
+
+      /* --- LIBRETA DE PALABRAS RADAR (PALABRAS NUEVAS + MULETILLAS) --- */
+      openWordRadarModal() {
+        if (!this.state.learning.wordRadar) this.state.learning.wordRadar = [];
+        const list = this.state.learning.wordRadar;
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">📓 Libreta de Palabras Radar</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; line-height:1.4;">
+            Anota en 5 segundos cualquier palabra nueva que escuches o una muletilla que quieras limpiar en conversaciones reales.
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;">
+            <div style="display:flex; gap:6px;">
+              <input id="wr-word-inp" class="input" placeholder="Palabra o muletilla (ej. inviable / o sea)" style="flex:1;" />
+              <select id="wr-kind-sel" class="select" style="width:126px;">
+                <option value="palabra">Palabra nueva</option>
+                <option value="muletilla">Muletilla</option>
+              </select>
+            </div>
+            <input id="wr-note-inp" class="input" placeholder="Significado RAE o reemplazo limpio (opcional)" />
+            <button class="btn btn-primary btn-block btn-sm" onclick="app.addWordRadarEntry()">+ Guardar en mi Radar</button>
+          </div>
+          <div style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:7px;">
+            ${list.length ? list.map(it => `
+              <div style="padding:9px 10px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div style="min-width:0; flex:1;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <strong style="font-size:13px;">${esc(it.word)}</strong>
+                    <span class="chip" style="font-size:9px; padding:2px 6px; ${it.kind==='muletilla' ? 'background:var(--sem-amber-bg); color:var(--sem-amber);' : ''}">${it.kind==='muletilla' ? 'Muletilla' : 'Palabra'}</span>
+                  </div>
+                  <div style="font-size:11.3px; color:var(--muted); margin-top:3px;">${esc(it.note || 'Pendiente de verificar significado en RAE.')}</div>
+                  <div style="margin-top:4px;">
+                    <a href="https://dle.rae.es/${encodeURIComponent(it.word)}" target="_blank" rel="noopener" style="font-size:10.5px; font-weight:800; color:var(--accent); text-decoration:none;">Consultar en RAE (dle.rae.es) ↗</a>
+                  </div>
+                </div>
+                <button class="btn btn-ghost btn-sm" style="padding:3px 7px; font-size:11px; color:var(--danger);" onclick="app.deleteWordRadarEntry('${esc(it.id)}')">✕</button>
+              </div>
+            `).join('') : '<div style="font-size:12px; color:var(--muted); text-align:center; padding:14px 0;">Aún no has guardado palabras. Agrega la primera arriba.</div>'}
+          </div>
+        `);
+      },
+
+      addWordRadarEntry() {
+        const wEl = document.getElementById('wr-word-inp');
+        const kEl = document.getElementById('wr-kind-sel');
+        const nEl = document.getElementById('wr-note-inp');
+        const word = (wEl && wEl.value || '').trim();
+        if (!word) return this.showToast('Escribe una palabra o muletilla primero.');
+        if (!this.state.learning.wordRadar) this.state.learning.wordRadar = [];
+        this.state.learning.wordRadar.unshift({
+          id: 'wr_' + Date.now(),
+          word: word.slice(0, 60),
+          kind: (kEl && kEl.value) || 'palabra',
+          note: (nEl && nEl.value || '').trim().slice(0, 180),
+          ts: Date.now()
+        });
+        if (this.state.learning.wordRadar.length > 80) this.state.learning.wordRadar.length = 80;
+        this.saveState();
+        this.playTone('success');
+        this.openWordRadarModal();
+      },
+
+      deleteWordRadarEntry(id) {
+        this.state.learning.wordRadar = (this.state.learning.wordRadar || []).filter(x => x.id !== id);
+        this.saveState();
+        this.playTone('tap');
+        this.openWordRadarModal();
+      },
+
+      /* --- MICRO-PROYECTO ORAL DUAL (RETO 45 s → 20 s · REGLA 10 → 4 EN RAM) --- */
+      cleanupDualVoiceMirror() {
+        clearInterval(this._dualTimer);
+        this._dualTimer = null;
+        try { if (this._dualRec && this._dualRec.state === 'recording') this._dualRec.stop(); } catch (_) {}
+        if (this._dualStream) {
+          try { this._dualStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+          this._dualStream = null;
+        }
+        [1, 2].forEach(r => {
+          if (this._dualUrls && this._dualUrls[r]) {
+            try { URL.revokeObjectURL(this._dualUrls[r]); } catch (_) {}
+            this._dualUrls[r] = null;
+          }
+        });
+        this._dualRec = null;
+        this._dualRound = 0;
+      },
+
+      async openMicroProjectModal(modCode = 'TL_EXP01') {
+        this.cleanupDualVoiceMirror();
+        let remoteMod = this.loadedRemoteModules[modCode] || null;
+        if (!remoteMod && this.isOnline) {
+          remoteMod = await this.fetchCourseModule(modCode);
+        }
+        const fallbackProjects = [
+          { id:'mp_pitch', title:'Reto 1 · Presenta tu Proyecto (45 s → 20 s)', scenario:'Explica tu proyecto sin tecnicismos: Problema real → Qué hace → Cómo protege al usuario → Beneficio concreto.', r1Prompt:'Ronda 1 (45 s): Explica tu proyecto con naturalidad.', r2Prompt:'Ronda 2 (20 s · Regla 10 → 4): Di lo mismo en la mitad del tiempo, sin muletillas.' },
+          { id:'mp_10a4', title:'Reto 2 · Compresión 10 → 4 en Vida Diaria', scenario:'Elige un pendiente o límite real de esta semana. Separa Hecho, Idea y Acción concreta.', r1Prompt:'Ronda 1 (45 s): Cuéntalo como lo dirías normalmente.', r2Prompt:'Ronda 2 (20 s): Comprímelo a 2–3 frases limpias con pausa de 1.5 s.' },
+          { id:'mp_tribuna', title:'Reto 3 · Intervención Serena (Tribuna / Junta)', scenario:'Estructura en 3 partes: Situación real → Aprendizaje concreto → Cómo se vive hoy.', r1Prompt:'Ronda 1 (45 s): Ritmo tranquilo y respiración pausada.', r2Prompt:'Ronda 2 (20 s): Solo la esencia y cierre firme sin disculparte.' }
+        ];
+        const projects = (remoteMod && Array.isArray(remoteMod.microProjects) && remoteMod.microProjects.length) ? remoteMod.microProjects : fallbackProjects;
+        const checklist = (remoteMod && Array.isArray(remoteMod.selfAuditChecklist) && remoteMod.selfAuditChecklist.length) ? remoteMod.selfAuditChecklist : [
+          'Arranqué con el punto central claro (sin rodeos ni muletillas)',
+          'Usé verbos concretos en lugar de palabras vacías (cosa / algo / rollo)',
+          'Hice al menos una pausa silenciosa consciente de 1.5 s',
+          'Cerré con firmeza y serenidad sin disculparme'
+        ];
+        this._activeMicroProjects = projects;
+        this._activeMicroChecklist = checklist;
+        this._activeMicroModCode = modCode;
+        this.renderMicroProjectModalContent();
+      },
+
+      selectMicroProject(idx) {
+        this.activeMicroProjectIdx = Number(idx || 0);
+        this.playTone('tap');
+        this.renderMicroProjectModalContent();
+      },
+
+      toggleMicroCheck(idx) {
+        this.microCheckState[idx] = !this.microCheckState[idx];
+        this.playTone('tap');
+        this.renderMicroProjectModalContent();
+      },
+
+      renderMicroProjectModalContent() {
+        const projects = this._activeMicroProjects || [];
+        const checklist = this._activeMicroChecklist || [];
+        const p = projects[this.activeMicroProjectIdx] || projects[0];
+        if (!p) return;
+        const u1 = this._dualUrls && this._dualUrls[1];
+        const u2 = this._dualUrls && this._dualUrls[2];
+        const checkedCnt = checklist.filter((_, i) => !!this.microCheckState[i]).length;
+
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:15.5px;">🎙 Reto Oral · Regla 10 → 4</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="font-size:10.8px; color:var(--sem-emerald); font-weight:800; margin-bottom:8px;">
+            Privacidad LFPDPPP: tus 2 grabaciones viven solo en RAM y se destruyen al cerrar.
+          </div>
+
+          <div class="pill-row" style="margin-bottom:8px;">
+            ${projects.map((pr, i) => `
+              <button class="pill-tab ${this.activeMicroProjectIdx === i ? 'active' : ''}" style="font-size:11px; padding:5px 10px;" onclick="app.selectMicroProject(${i})">Reto ${i + 1}</button>
+            `).join('')}
+          </div>
+
+          <div class="sem-box sem-cyan" style="margin-top:0; padding:9px 11px;">
+            <div style="font-weight:900; font-size:12.5px; margin-bottom:3px;">${esc(p.title)}</div>
+            <div style="font-size:11.6px; line-height:1.45;">${esc(p.scenario)}</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:9px 0;">
+            <div style="padding:9px; border-radius:13px; background:var(--surface-2); border:1.5px solid ${this._dualRound===1?'var(--danger)':'var(--border)'}; text-align:center;">
+              <div style="font-size:10px; font-weight:900; color:var(--accent);">RONDA 1 · 45 s</div>
+              <div style="font-size:10.5px; color:var(--muted); margin:3px 0 6px; min-height:28px;">Explica normal tu idea</div>
+              <button id="dual-btn-1" class="btn ${this._dualRound===1?'btn-danger':'btn-primary'} btn-sm btn-block" onclick="app.toggleDualRec(1, 45)">${this._dualRound===1 ? '⏹ Detener' : '🎙 Grabar 45 s'}</button>
+              <div id="dual-st-1" style="font-size:10.5px; font-weight:800; color:var(--muted); margin-top:4px;">${u1 ? 'Grabado ✓' : 'Listo (máx. 45 s)'}</div>
+            </div>
+            <div style="padding:9px; border-radius:13px; background:var(--surface-2); border:1.5px solid ${this._dualRound===2?'var(--danger)':'var(--border)'}; text-align:center;">
+              <div style="font-size:10px; font-weight:900; color:var(--sem-emerald);">RONDA 2 · 20 s</div>
+              <div style="font-size:10.5px; color:var(--muted); margin:3px 0 6px; min-height:28px;">Misma idea en la mitad</div>
+              <button id="dual-btn-2" class="btn ${this._dualRound===2?'btn-danger':'btn-primary'} btn-sm btn-block" onclick="app.toggleDualRec(2, 20)">${this._dualRound===2 ? '⏹ Detener' : '⚡ Grabar 20 s'}</button>
+              <div id="dual-st-2" style="font-size:10.5px; font-weight:800; color:var(--muted); margin-top:4px;">${u2 ? 'Grabado ✓' : 'Listo (máx. 20 s)'}</div>
+            </div>
+          </div>
+
+          ${(u1 || u2) ? `
+            <div style="padding:9px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:9px;">
+              ${u1 ? `<div style="font-size:10.5px; font-weight:800; color:var(--accent); margin-bottom:2px;">Audio Ronda 1 (45 s):</div><audio controls src="${u1}" style="width:100%; height:32px; margin-bottom:6px;"></audio>` : ''}
+              ${u2 ? `<div style="font-size:10.5px; font-weight:800; color:var(--sem-emerald); margin-bottom:2px;">Audio Ronda 2 (20 s · 10 → 4):</div><audio controls src="${u2}" style="width:100%; height:32px;"></audio>` : ''}
+            </div>
+          ` : ''}
+
+          <div style="padding:9px 10px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+            <div style="font-size:11px; font-weight:900; margin-bottom:6px;">Autoevaluación rápida (${checkedCnt}/${checklist.length}):</div>
+            ${checklist.map((txt, i) => `
+              <label style="display:flex; align-items:flex-start; gap:7px; font-size:11.5px; margin-bottom:5px; cursor:pointer;">
+                <input type="checkbox" ${this.microCheckState[i] ? 'checked' : ''} onchange="app.toggleMicroCheck(${i})" style="margin-top:2px;" />
+                <span>${esc(txt)}</span>
+              </label>
+            `).join('')}
+          </div>
+        `);
+      },
+
+      async toggleDualRec(roundNum, maxSec) {
+        if (this._dualRec && this._dualRec.state === 'recording') {
+          this._dualRec.stop();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          return this.showToast('Este navegador no soporta grabación local MediaRecorder.');
+        }
+        try {
+          clearInterval(this._dualTimer);
+          if (this._dualStream) {
+            try { this._dualStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+          }
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          this._dualStream = stream;
+          this._dualRound = roundNum;
+          const chunks = [];
+          const rec = new MediaRecorder(stream);
+          this._dualRec = rec;
+          rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+          rec.onstop = () => {
+            clearInterval(this._dualTimer);
+            this._dualTimer = null;
+            this._dualRound = 0;
+            try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            this._dualStream = null;
+            if (chunks.length) {
+              if (this._dualUrls[roundNum]) {
+                try { URL.revokeObjectURL(this._dualUrls[roundNum]); } catch (_) {}
+              }
+              const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+              this._dualUrls[roundNum] = URL.createObjectURL(blob);
+              this.playTone('success');
+            }
+            this.renderMicroProjectModalContent();
+          };
+          rec.start();
+          this.renderMicroProjectModalContent();
+          let left = maxSec;
+          const updSt = () => {
+            const el = document.getElementById('dual-st-' + roundNum);
+            if (el) el.textContent = `Grabando · ${left} s`;
+          };
+          updSt();
+          this._dualTimer = setInterval(() => {
+            left--;
+            updSt();
+            if (left <= 0 && this._dualRec && this._dualRec.state === 'recording') {
+              this._dualRec.stop();
+            }
+          }, 1000);
+        } catch (_) {
+          this._dualRound = 0;
+          this.showToast('Activa el permiso de micrófono para usar el reto oral.');
+        }
+      },
+
+      /* --- BITÁCORA PILOTO A 72 HORAS (VALIDACIÓN A PRUEBA Y ERROR) --- */
+      openPilotLogModal(modCode = 'TL_EXP01') {
+        if (!this.state.learning.pilotLogs) this.state.learning.pilotLogs = {};
+        const rec = this.state.learning.pilotLogs[modCode] || { firstCompletedTs: null, entries: [] };
+        const hrs = rec.firstCompletedTs ? Math.floor((Date.now() - rec.firstCompletedTs) / 3600000) : null;
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:15.5px;">🧪 Bitácora Piloto (72 h)</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; line-height:1.45;">
+            ${hrs !== null
+              ? `Tiempo desde tu primer cierre de <strong>${esc(modCode)}</strong>: <strong>${hrs} h</strong> (meta de validación real: 72 h).`
+              : `Registra aquí tus hallazgos reales al probar <strong>${esc(modCode)}</strong> en conversaciones cotidianas para decidir qué mecánicas pasan al núcleo de LösenOS.`}
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px; font-weight:800;">1. ¿Te ayudó en una conversación real (calle, junta o tribuna)?</label>
+              <input id="pl-q1" class="input" placeholder="Ej. Sí, usé la pausa de 1.5 s y comprimí mi explicación" style="margin-top:3px;" />
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:800;">2. ¿Qué mecánica te sirvió MÁS?</label>
+              <select id="pl-q2" class="select" style="margin-top:3px;">
+                <option value="Neriage (intentar antes de ver la regla)">Neriage (intentar antes de ver la regla)</option>
+                <option value="Escalera CPA (Concreto → Pictórico → Abstracto)">Escalera CPA (Concreto → Pictórico → Abstracto)</option>
+                <option value="Tríos Bianshi (variación controlada)">Tríos Bianshi (variación controlada)</option>
+                <option value="Pista Socrática de Kōra">Pista Socrática de Kōra</option>
+                <option value="Rayos X de Micro-Brecha">Rayos X de Micro-Brecha</option>
+                <option value="Reto Oral 45 s → 20 s (Regla 10 → 4)">Reto Oral 45 s → 20 s (Regla 10 → 4)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:800;">3. ¿Qué sentiste pesado, largo o sobrante para recortar?</label>
+              <textarea id="pl-q3" class="textarea" rows="2" placeholder="Ej. Ninguno / recortar tal paso..." style="margin-top:3px;"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block btn-sm" onclick="app.savePilotLog('${esc(modCode)}')">Guardar Registro Piloto ✓</button>
+          </div>
+
+          ${(rec.entries && rec.entries.length) ? `
+            <div style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;">
+              ${rec.entries.map(e => `
+                <div style="padding:8px 10px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); font-size:11.2px; line-height:1.4;">
+                  <div style="font-weight:900; color:var(--accent);">${new Date(e.ts).toLocaleDateString('es-MX')} · Ganadora: ${esc(e.best)}</div>
+                  <div><strong>Uso real:</strong> ${esc(e.realUse)}</div>
+                  ${e.cut ? `<div><strong>Ajustar:</strong> ${esc(e.cut)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        `);
+      },
+
+      savePilotLog(modCode) {
+        const q1 = (document.getElementById('pl-q1') && document.getElementById('pl-q1').value || '').trim();
+        const q2 = (document.getElementById('pl-q2') && document.getElementById('pl-q2').value || '').trim();
+        const q3 = (document.getElementById('pl-q3') && document.getElementById('pl-q3').value || '').trim();
+        if (!q1) return this.showToast('Escribe brevemente cómo te fue en el punto 1.');
+        if (!this.state.learning.pilotLogs) this.state.learning.pilotLogs = {};
+        if (!this.state.learning.pilotLogs[modCode]) this.state.learning.pilotLogs[modCode] = { firstCompletedTs: Date.now(), entries: [] };
+        this.state.learning.pilotLogs[modCode].entries.unshift({
+          ts: Date.now(),
+          realUse: q1.slice(0, 240),
+          best: q2,
+          cut: q3.slice(0, 240)
+        });
+        this.saveState();
+        this.playTone('success');
+        this.showToast('Bitácora piloto guardada ✓');
+        this.openPilotLogModal(modCode);
+      },
+
       closeModal() {
         if (this._pulseGameRaf) {
           cancelAnimationFrame(this._pulseGameRaf);
@@ -15188,6 +15764,7 @@
         }
         this._pulseGame = null;
         this.cleanupVoiceMirror();
+        this.cleanupDualVoiceMirror();
         this.stopSpeech();
         const root = document.getElementById('modal-root');
         if (root) {
