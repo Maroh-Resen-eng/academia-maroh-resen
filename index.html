@@ -234,6 +234,48 @@
     .anim-reindeer-ride { transform-box: fill-box; transform-origin: bottom center; animation: reindeerGallop 1.35s ease-in-out infinite; }
     .anim-carrot { transform-box: fill-box; transform-origin: center; animation: carrotGlide 0.75s ease-in-out infinite alternate; }
 
+    /* PORTAL SOLSTICIO: VUELO COMPLETO DE BORDE A BORDE SIN CORTES */
+    @keyframes portalSantaFly {
+      0%   { transform: translate(-105%, 20px) rotate(-6deg); opacity: 0; }
+      10%  { opacity: 1; }
+      52%  { transform: translate(6%, -12px) rotate(-2deg); opacity: 1; }
+      88%  { opacity: 1; }
+      100% { transform: translate(115%, -26px) rotate(4deg); opacity: 0; }
+    }
+    .portal-sky-layer {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; overflow: hidden; z-index: 1;
+    }
+    .portal-santa-track {
+      position: absolute; top: 9%; left: 0; width: 100%;
+      overflow: visible;
+      animation: portalSantaFly 2.8s cubic-bezier(0.22, 0.1, 0.25, 1) forwards;
+      will-change: transform, opacity;
+    }
+    /* BARRA FLOTANTE GLOBAL DE CONTROL TTS (DETENER AUDIO EN 1 TOQUE) */
+    #tts-live-bar {
+      position: fixed;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9050;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    #tts-live-bar.hidden { display: none !important; }
+
     /* ERGONOMÍA TECLADO MÓVIL TWA */
     body.kbd-open .bottom-dock,
     body.kbd-open #resen-orb {
@@ -1016,6 +1058,7 @@
     .st-dot-estudiando{ background: #3b82f6; }
     .st-dot-ocupado   { background: #ef4444; }
     .st-dot-ausente   { background: #f59e0b; }
+    .st-dot-offline   { background: #94a3b8; }
     .status-dot-sm {
       width: 10px; height: 10px; border-radius: 50%; display: inline-block;
       border: 2px solid var(--surface-solid); flex-shrink: 0;
@@ -1711,113 +1754,114 @@
     </button>
   </div>
 
-  <!-- FASE 0: PORTAL NAVIDEÑO SOLSTICIO (2.6s) -->
-  <div id="galactic-portal" style="background:radial-gradient(circle at 50% 28%, #064e3b 0%, #091526 55%, #02050c 100%);">
-    <div class="shooting-star" style="top:16%; left:12%; background:linear-gradient(90deg, transparent, #fbbf24, #ffffff);"></div>
-    <div class="shooting-star" style="top:72%; left:22%; animation-delay:0.65s; background:linear-gradient(90deg, transparent, #34d399, #ffffff);"></div>
+  <!-- FASE 0: PORTAL NAVIDEÑO SOLSTICIO UNIFICADO (2.8s · BORDE A BORDE) -->
+  <div id="galactic-portal" style="background:radial-gradient(circle at 50% 30%, #064e3b 0%, #091526 56%, #02050c 100%);">
+    <div class="portal-sky-layer">
+      <div class="shooting-star" style="top:14%; left:10%; background:linear-gradient(90deg, transparent, #fbbf24, #ffffff);"></div>
+      <div class="shooting-star" style="top:74%; left:20%; animation-delay:0.65s; background:linear-gradient(90deg, transparent, #34d399, #ffffff);"></div>
+      <svg width="100%" height="100%" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" fill="none" style="position:absolute; inset:0; opacity:0.85;">
+        <polygon points="36,54 38,59 43,61 38,63 36,68 34,63 29,61 34,59" fill="#fde047" class="anim-pulse"/>
+        <polygon points="318,74 320,79 325,81 320,83 320,88 316,83 311,81 316,79" fill="#38bdf8" class="anim-spark-1"/>
+        <circle cx="145" cy="48" r="2.2" fill="#ffffff" class="anim-spark-2"/>
+        <circle cx="252" cy="42" r="2.2" fill="#fde047" class="anim-spark-3"/>
+        <circle cx="72" cy="148" r="1.8" fill="#a7f3d0" class="anim-spark-2"/>
+        <circle cx="298" cy="176" r="2" fill="#fde047" class="anim-pulse"/>
+        <circle cx="52" cy="490" r="2" fill="#38bdf8" class="anim-spark-1"/>
+        <circle cx="310" cy="510" r="2.2" fill="#fde047" class="anim-spark-3"/>
+      </svg>
 
-    <!-- Santa Claus bajando en su trineo con sus renos, "Jo, jo, jo" y regalos cayendo -->
-    <div style="width:100%; max-width:360px; padding:0 14px; margin-bottom:4px;">
-      <svg width="100%" height="118" viewBox="0 0 340 118" fill="none">
-        <!-- Estrellas brillantes -->
-        <polygon points="34,16 36,21 41,23 36,25 34,30 32,25 27,23 32,21" fill="#fde047" class="anim-pulse"/>
-        <polygon points="304,18 306,23 311,25 306,27 304,32 302,27 297,25 302,23" fill="#38bdf8" class="anim-spark-1"/>
-        <circle cx="155" cy="14" r="2.2" fill="#ffffff" class="anim-spark-2"/>
-        <circle cx="242" cy="12" r="2" fill="#fde047" class="anim-spark-3"/>
-
-        <!-- Grupo Santa + Trineo + Renos descendiendo en diagonal -->
-        <g class="anim-sleigh">
+      <!-- Santa Claus + Trineo + Renos cruzando toda la pantalla sin recortes -->
+      <div class="portal-santa-track">
+        <svg width="100%" height="148" viewBox="0 0 360 148" fill="none" style="overflow:visible; display:block;">
           <!-- Riendas doradas -->
-          <path d="M126 52 Q165 44 205 46 M126 56 Q165 48 258 42" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <path d="M132 76 Q172 66 212 68 M132 80 Q172 70 268 62" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/>
 
-          <!-- Reno 1 (Guía al frente con nariz luminosa) -->
-          <g transform="translate(248, 22)">
-            <ellipse cx="18" cy="24" rx="12" ry="7" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
-            <line x1="11" y1="29" x2="8" y2="39" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="25" y1="29" x2="29" y2="38" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="29" cy="15" r="6.5" fill="#b45309" stroke="#fbbf24" stroke-width="1.3"/>
-            <path d="M27 9 L24 1 M25 5 L21 4 M31 9 L34 1 M33 5 L37 4" stroke="#fde047" stroke-width="1.4" stroke-linecap="round"/>
-            <circle cx="35" cy="15" r="2.5" fill="#ef4444"/>
+          <!-- Reno 1 (Guía al frente con nariz roja luminosa) -->
+          <g transform="translate(256, 40)">
+            <ellipse cx="18" cy="24" rx="13" ry="7.5" fill="#92400e" stroke="#fbbf24" stroke-width="1.4"/>
+            <line x1="11" y1="29" x2="7" y2="41" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="25" y1="29" x2="30" y2="40" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="30" cy="15" r="7" fill="#b45309" stroke="#fbbf24" stroke-width="1.4"/>
+            <path d="M27 8 L24 0 M25 4 L21 3 M32 8 L35 0 M34 4 L38 3" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="37" cy="15" r="2.8" fill="#ef4444" class="anim-pulse"/>
           </g>
 
           <!-- Reno 2 (Segundo tiro) -->
-          <g transform="translate(194, 28)">
-            <ellipse cx="18" cy="24" rx="12" ry="7" fill="#78350f" stroke="#fbbf24" stroke-width="1.3"/>
-            <line x1="11" y1="29" x2="9" y2="39" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="25" y1="29" x2="28" y2="38" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="29" cy="15" r="6.5" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
-            <path d="M27 9 L24 2 M31 9 L34 2" stroke="#fde047" stroke-width="1.4" stroke-linecap="round"/>
+          <g transform="translate(200, 48)">
+            <ellipse cx="18" cy="24" rx="13" ry="7.5" fill="#78350f" stroke="#fbbf24" stroke-width="1.4"/>
+            <line x1="11" y1="29" x2="8" y2="41" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="25" y1="29" x2="29" y2="40" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="30" cy="15" r="7" fill="#92400e" stroke="#fbbf24" stroke-width="1.4"/>
+            <path d="M28 8 L25 1 M32 8 L35 1" stroke="#fde047" stroke-width="1.5" stroke-linecap="round"/>
           </g>
 
           <!-- Trineo clásico curvo con patines dorados -->
-          <path d="M36 74 Q88 84 140 66" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M134 68 Q146 62 142 52" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M52 72 L56 64 M114 70 L116 62" stroke="#fbbf24" stroke-width="2"/>
-          <path d="M40 44 C46 64, 122 64, 132 48 L124 64 L48 66 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.7"/>
+          <path d="M36 98 Q92 108 146 90" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M140 92 Q152 86 148 74" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M54 96 L58 88 M118 94 L120 86" stroke="#fbbf24" stroke-width="2.1"/>
+          <path d="M40 66 C48 88, 126 88, 138 72 L128 88 L48 90 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.8"/>
 
           <!-- Costal de regalos atrás -->
-          <circle cx="62" cy="44" r="12" fill="#991b1b" stroke="#fbbf24" stroke-width="1.3"/>
-          <rect x="55" y="31" width="9" height="8" rx="1.5" fill="#10b981" stroke="#fef08a" stroke-width="1"/>
-          <rect x="65" y="33" width="8" height="7" rx="1.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>
+          <circle cx="64" cy="68" r="13" fill="#991b1b" stroke="#fbbf24" stroke-width="1.4"/>
+          <rect x="56" y="54" width="10" height="9" rx="1.5" fill="#10b981" stroke="#fef08a" stroke-width="1.1"/>
+          <rect x="67" y="56" width="9" height="8" rx="1.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.1"/>
 
           <!-- Santa Claus conduciendo -->
-          <circle cx="96" cy="44" r="9" fill="#dc2626"/>
-          <circle cx="96" cy="33" r="6.5" fill="#fed7aa"/>
-          <path d="M90 35 Q96 44 102 35 Z" fill="#ffffff"/>
-          <path d="M90 29 C92 20, 102 20, 105 29 Z" fill="#dc2626"/>
-          <circle cx="106" cy="29" r="2.5" fill="#ffffff"/>
+          <circle cx="99" cy="68" r="9.5" fill="#dc2626"/>
+          <circle cx="99" cy="56" r="7" fill="#fed7aa"/>
+          <path d="M92 58 Q99 68 106 58 Z" fill="#ffffff"/>
+          <path d="M93 52 C95 42, 105 42, 109 52 Z" fill="#dc2626"/>
+          <circle cx="110" cy="52" r="2.6" fill="#ffffff"/>
 
-          <!-- Burbuja ¡Jo, jo, jo! -->
-          <rect x="114" y="10" width="68" height="20" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
-          <polygon points="118,30 111,35 125,30" fill="#ffffff"/>
-          <text x="148" y="23" fill="#b91c1c" font-size="10.5" font-weight="900" text-anchor="middle">¡Jo, jo, jo!</text>
-        </g>
+          <!-- Burbuja ¡Jo, jo, jo! con margen holgado arriba -->
+          <rect x="116" y="22" width="72" height="22" rx="11" fill="#ffffff" stroke="#fbbf24" stroke-width="1.6"/>
+          <polygon points="122,44 114,50 129,44" fill="#ffffff"/>
+          <text x="152" y="36.5" fill="#b91c1c" font-size="11" font-weight="900" text-anchor="middle">¡Jo, jo, jo!</text>
 
-        <!-- Regalos navideños cayendo del trineo -->
-        <g class="anim-spark-1">
-          <rect x="52" y="84" width="13" height="12" rx="2.5" fill="#10b981" stroke="#fde047" stroke-width="1.3"/>
-          <path d="M58.5 84v12M52 90h13" stroke="#fde047" stroke-width="1.3"/>
-        </g>
-        <g class="anim-spark-2">
-          <rect x="94" y="92" width="12" height="11" rx="2.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.3"/>
-          <path d="M100 92v11M94 97.5h12" stroke="#ffffff" stroke-width="1.3"/>
-        </g>
-        <g class="anim-spark-3">
-          <rect x="134" y="86" width="12" height="11" rx="2.5" fill="#38bdf8" stroke="#fde047" stroke-width="1.3"/>
-          <path d="M140 86v11M134 91.5h12" stroke="#fde047" stroke-width="1.3"/>
-        </g>
-      </svg>
+          <!-- Regalos cayendo con estela brillante -->
+          <g class="anim-spark-1">
+            <rect x="52" y="108" width="13" height="12" rx="2.5" fill="#10b981" stroke="#fde047" stroke-width="1.3"/>
+            <path d="M58.5 108v12M52 114h13" stroke="#fde047" stroke-width="1.3"/>
+          </g>
+          <g class="anim-spark-2">
+            <rect x="96" y="116" width="12" height="11" rx="2.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.3"/>
+            <path d="M102 116v11M96 121.5h12" stroke="#ffffff" stroke-width="1.3"/>
+          </g>
+          <g class="anim-spark-3">
+            <rect x="138" y="110" width="12" height="11" rx="2.5" fill="#38bdf8" stroke="#fde047" stroke-width="1.3"/>
+            <path d="M144 110v11M138 115.5h12" stroke="#fde047" stroke-width="1.3"/>
+          </g>
+        </svg>
+      </div>
     </div>
 
-    <!-- Corona Navideña + Emblema LösenOS 3.1 -->
-    <div class="galaxy-vortex" style="width:184px; height:184px;">
-      <div class="galaxy-ring-1" style="border-color:rgba(52,211,153,0.7);"></div>
-      <div class="galaxy-ring-2" style="border-color:rgba(251,191,36,0.75);"></div>
-      <svg width="144" height="144" viewBox="0 0 144 144" fill="none" class="anim-pulse">
-        <!-- Corona navideña de pino esmeralda -->
-        <circle cx="72" cy="72" r="54" stroke="#059669" stroke-width="13" stroke-dasharray="10 4"/>
-        <circle cx="72" cy="72" r="54" stroke="#34d399" stroke-width="5" stroke-dasharray="5 9"/>
-        <!-- Bayas rojas y esferas doradas en la corona -->
-        <circle cx="72" cy="18" r="4" fill="#ef4444"/><circle cx="110" cy="34" r="3.8" fill="#fbbf24"/>
-        <circle cx="126" cy="72" r="4" fill="#ef4444"/><circle cx="110" cy="110" r="3.8" fill="#fbbf24"/>
-        <circle cx="34" cy="110" r="3.8" fill="#fbbf24"/><circle cx="18" cy="72" r="4" fill="#ef4444"/>
-        <circle cx="34" cy="34" r="3.8" fill="#fbbf24"/>
-        <!-- Lazo rojo inferior -->
-        <polygon points="72,120 56,132 62,116" fill="#dc2626"/>
-        <polygon points="72,120 88,132 82,116" fill="#dc2626"/>
-        <circle cx="72" cy="120" r="4.5" fill="#fbbf24"/>
-        <!-- Núcleo LösenOS 3.1 -->
-        <circle cx="72" cy="72" r="32" fill="rgba(6,78,59,0.75)" stroke="#fbbf24" stroke-width="2"/>
-        <polygon points="72 48 78.5 65.5 96 72 78.5 78.5 72 96 65.5 78.5 48 72 65.5 65.5" fill="#ffffff"/>
-      </svg>
-    </div>
+    <!-- Corona Navideña + Emblema LösenOS 3.1 centrado -->
+    <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; margin-top:78px;">
+      <div class="galaxy-vortex" style="width:188px; height:188px;">
+        <div class="galaxy-ring-1" style="border-color:rgba(52,211,153,0.7);"></div>
+        <div class="galaxy-ring-2" style="border-color:rgba(251,191,36,0.75);"></div>
+        <svg width="146" height="146" viewBox="0 0 144 144" fill="none" class="anim-pulse">
+          <circle cx="72" cy="72" r="54" stroke="#059669" stroke-width="13" stroke-dasharray="10 4"/>
+          <circle cx="72" cy="72" r="54" stroke="#34d399" stroke-width="5" stroke-dasharray="5 9"/>
+          <circle cx="72" cy="18" r="4" fill="#ef4444"/><circle cx="110" cy="34" r="3.8" fill="#fbbf24"/>
+          <circle cx="126" cy="72" r="4" fill="#ef4444"/><circle cx="110" cy="110" r="3.8" fill="#fbbf24"/>
+          <circle cx="34" cy="110" r="3.8" fill="#fbbf24"/><circle cx="18" cy="72" r="4" fill="#ef4444"/>
+          <circle cx="34" cy="34" r="3.8" fill="#fbbf24"/>
+          <polygon points="72,120 56,132 62,116" fill="#dc2626"/>
+          <polygon points="72,120 88,132 82,116" fill="#dc2626"/>
+          <circle cx="72" cy="120" r="4.5" fill="#fbbf24"/>
+          <circle cx="72" cy="72" r="32" fill="rgba(6,78,59,0.75)" stroke="#fbbf24" stroke-width="2"/>
+          <polygon points="72 48 78.5 65.5 96 72 78.5 78.5 72 96 65.5 78.5 48 72 65.5 65.5" fill="#ffffff"/>
+        </svg>
+      </div>
 
-    <div style="margin-top:14px; text-align:center; padding:0 24px;">
-      <div style="font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; color:#fbbf24; font-weight:900;">LösenOS 3.1 · Edición Navideña</div>
-      <div id="portal-welcome-text" style="margin:6px 0 3px; font-size:19px; font-weight:900; color:#f8fafc;">Solsticio de Invierno 2026</div>
-      <div style="font-size:12px; color:#a7f3d0;">Academia Maroh Rēsen · Entorno Cognitivo +18</div>
+      <div style="margin-top:16px; text-align:center; padding:0 24px;">
+        <div style="font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; color:#fbbf24; font-weight:900;">LösenOS 3.1 · Edición Navideña</div>
+        <div id="portal-welcome-text" style="margin:6px 0 3px; font-size:19px; font-weight:900; color:#f8fafc;">Solsticio de Invierno 2026</div>
+        <div style="font-size:12px; color:#a7f3d0;">Academia Maroh Rēsen · Entorno Cognitivo +18</div>
+      </div>
+      <button onclick="app.finishPortal()" style="margin-top:20px; background:rgba(255,255,255,0.12); border:1px solid rgba(251,191,36,0.45); color:#fef3c7; padding:7px 18px; border-radius:999px; font-size:11.5px; font-weight:800; cursor:pointer;">Entrar ahora</button>
     </div>
-    <button onclick="app.finishPortal()" style="margin-top:18px; background:rgba(255,255,255,0.12); border:1px solid rgba(251,191,36,0.45); color:#fef3c7; padding:7px 18px; border-radius:999px; font-size:11.5px; font-weight:800; cursor:pointer;">Entrar ahora</button>
   </div>
 
   <!-- BLOQUEO PIN SHA-256 -->
@@ -2132,6 +2176,15 @@
     </div>
   </div>
 
+  <!-- BARRA FLOTANTE GLOBAL DE AUDIO TTS (DETENER EN 1 TOQUE) -->
+  <div id="tts-live-bar" class="hidden" role="status" aria-live="polite">
+    <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+      <span style="width:9px; height:9px; border-radius:50%; background:#38bdf8; display:inline-block; flex-shrink:0;" class="anim-pulse"></span>
+      <span id="tts-live-label" style="font-size:11.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Reproduciendo lectura por voz...</span>
+    </div>
+    <button type="button" class="btn btn-danger btn-sm" style="padding:5px 11px; border-radius:999px; flex-shrink:0; font-size:11px;" onclick="app.stopSpeech(true)">Detener ⏹</button>
+  </div>
+
   <!-- BANNER ACTUALIZACIÓN OTA DISPONIBLE -->
   <div id="ota-update-banner" class="hidden">
     <div style="min-width:0;">
@@ -2286,10 +2339,10 @@
           zodiac: d.zodiac || 'Libra',
           bio: d.bio || '',
           statusState: d.statusState || 'online',
-          statusMsg: d.statusMsg || '',
+          statusMsg: String(d.statusMsg || '').replace(/LösenOS\s*2\.0/gi, 'LösenOS 3.1'),
           kora: d.kora || null,
           completedCount: Number(d.completedCount || 0),
-          interests: Array.isArray(d.interests) ? d.interests : [],
+          interests: Array.isArray(d.interests) ? d.interests.map(t => /preparatoria\s*sep/i.test(String(t)) ? 'Bachillerato Integral' : t) : [],
           xp: Number(d.xp || 0),
           streak: Number(d.streak || 1),
           medals: Array.isArray(d.medals) ? d.medals : [],
@@ -2709,11 +2762,12 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.5 Solstice (Consola Maestra Revisor Docente) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.7 Solstice (Presencia Real Unificada + Portal 2.8s + TTS Exit Fix) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.5-TWA';
-    const APP_VERSION = '6.5.0';
+    const APP_BUILD = 'MR26.1207.R9.7-TWA';
+    const APP_VERSION = '6.7.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
+    const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
 
     const ZODIAC_PATHS = {
@@ -3230,6 +3284,18 @@
             { q:'¿Cómo dices "Me llamo Marco y soy estudiante" en francés?', opts:["Je m'appelle Marco et je suis étudiant.","Je suis s'appelle Marco.","Tu m'appelle Marco."], ans:0, exp:"Je m'appelle + nombre y je suis + ocupación (sin artículo)." },
             { q:'Al saludar a alguien por la tarde-noche al llegar, en francés dices:', opts:['Bonsoir','Bonne nuit','Bonjour demain'], ans:0, exp:'Bonsoir saluda al llegar de tarde/noche; Bonne nuit es solo al despedirse para dormir.' },
             { q:'Firewall fonético: en la palabra "beaucoup" (mucho), ¿cómo suena la "p" final?', opts:['Es muda (suena /boku/)','Suena fuerte como "pe"','Suena como "f"'], ans:0, exp:'Las consonantes finales p, t, s, d, x suelen ser mudas en francés.' }
+          ]
+        },
+        { code:'ESY01', lang:'es_yuc', langCode:'es-MX', level:'EN → ES/Maya', title:'Español (Latam / MX / Yucateco) & Maya Base', area:'Inmersión Comunidad · Yucatán', color:'#059669',
+          critical:'Puente práctico desde inglés hacia 4 registros reales en Yucatán: Español Latinoamericano neutro, Español Mexicano cotidiano, Español Yucateco regional y Maya Yucateco (Maaya t\'aan) de cortesía.',
+          official:'Presentación respetuosa, trato de usted/tú, diálogos comunitarios, relatos de vida y testimonios claros, expresiones yucatecas frecuentes y saludos básicos en lengua maya.',
+          bridge2026:'Preparado para carga modular en cursos/idiomas/es_yuc/ESY01.json con selector de variante, guías fonéticas validadas (INALI) y práctica oral.',
+          sabias:'Entender las diferencias entre español neutro, mexicano y yucateco —y saludar con respeto en maya— genera confianza inmediata en comunidades locales.',
+          preQ:{ q:'En Yucatán, si una persona te dice "te presto tu lápiz" o "ya me voy a quitar", ¿qué significa en español mexicano estándar?', opts:['"¿Me prestas tu lápiz?" y "ya me voy a retirar / ir"','Que te va a regalar un lápiz y quitarse la camisa','Que está molesta contigo'], ans:0, exp:'En el español yucateco, por influencia del maya, "prestar" suele usarse por "pedir prestado" y "quitarse" por "retirarse".' },
+          quiz:[
+            { q:'¿Cómo saludas con respeto en Maya Yucateco diciendo "¿Cómo estás?"?', opts:['Bix a beel?','Ma\'alob k\'iin','Dios bo\'otik'], ans:0, exp:'"Bix a beel?" significa literalmente "¿Cómo va tu camino?" y es el saludo tradicional más cercano.' },
+            { q:'Al compartir un relato o testimonio personal con familias en México, ¿qué trato resulta más respetuoso con adultos mayores?', opts:['Trato de "usted", ritmo pausado y vocabulario claro sin modismos forzados','Hablar muy rápido con jerga técnica','Tuteo inmediato sin preguntar'], ans:0, exp:'El trato de "usted" y un lenguaje claro comunican respeto inmediato.' },
+            { q:'¿Qué significa la expresión de gratitud en Maya Yucateco "Dios bo\'otik" o "Yum bo\'otik"?', opts:['Muchas gracias (que Dios se lo pague)','Buenas noches','Hasta la próxima semana'], ans:0, exp:'Es la forma tradicional y muy apreciada de agradecer en comunidades de Yucatán.' }
           ]
         }
       ]
@@ -4710,6 +4776,7 @@
       masterUnlocked: false,
       masterLastAct: 0,
       teacherMasterUnlocked: false,
+      ttsSpeaking: false,
       lastBackTs: 0,
       audioCtx: null,
       cloudUsers: {},
@@ -4742,7 +4809,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.5.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.7.0] Escribe "help" o toca un comando rápido.'],
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -4859,6 +4926,7 @@
             pinHash: '',
             teacherMasterHash: '',
             geminiKey: '',
+            aiBridgeUrl: '',
             redeemedCodes: [],
             offlineBranches: ['prepa', 'mente'],
             customIcons: {},
@@ -4917,8 +4985,8 @@
           if (this.state.user && Array.isArray(this.state.user.interests)) {
             this.state.user.interests = this.state.user.interests.map(t => /preparatoria\s*sep/i.test(t) ? 'Bachillerato Integral' : t);
           }
-          if (this.state.user && this.state.user.statusMsg === 'Listo para avanzar en LösenOS 2.0 ✦') {
-            this.state.user.statusMsg = 'Listo para avanzar en LösenOS 3.0 ✦';
+          if (this.state.user && /Listo para avanzar en LösenOS 2\.0/i.test(this.state.user.statusMsg || '')) {
+            this.state.user.statusMsg = 'Listo para avanzar en LösenOS 3.1 ✦';
           }
           // Purga automática de cuentas/posts/notificaciones falsas heredadas de versiones demo
           const isFake = (uid) => FAKE_DEMO_UIDS.includes(uid);
@@ -5116,6 +5184,28 @@
         }
       },
 
+      updateTtsLiveBar(active, label = '') {
+        this.ttsSpeaking = !!active;
+        const bar = document.getElementById('tts-live-bar');
+        const lbl = document.getElementById('tts-live-label');
+        if (lbl && label) lbl.textContent = label;
+        if (bar) bar.classList.toggle('hidden', !this.ttsSpeaking);
+      },
+
+      stopSpeech(showNotice = false) {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (_) {}
+        const was = this.ttsSpeaking;
+        this.updateTtsLiveBar(false);
+        if (showNotice && was) {
+          this.playTone('tap');
+          this.showToast('Lectura por voz detenida ⏹');
+        }
+        const cardBtn = document.getElementById('card-tts-btn');
+        if (cardBtn) cardBtn.textContent = 'Escuchar';
+      },
+
       speakText(text, rate = 1.0, forceLang = '') {
         if (!('speechSynthesis' in window)) {
           this.showToast('Tu navegador no soporta lectura por voz TTS.');
@@ -5137,17 +5227,37 @@
             .replace(/\b(de|la|el|en|por)\s+\1\b/gi, '$1')
             .replace(/\s{2,}/g, ' ')
             .trim();
+          if (!spoken) return;
           const curCode = this.activeModule && this.activeModule.code;
           const looksEnglish = (curCode === 'M05' || curCode === 'M12' || String(curCode || '').startsWith('EN')) && /\b(the|where|yesterday|would|she|they|going to|live|am|is|are|hello|morning)\b/i.test(spoken);
           const u = new SpeechSynthesisUtterance(spoken);
           u.lang = forceLang || (looksEnglish ? 'en-US' : 'es-MX');
           u.rate = rate;
+          const shortPreview = spoken.length > 42 ? spoken.slice(0, 42) + '…' : spoken;
+          u.onstart = () => {
+            this.updateTtsLiveBar(true, 'Leyendo: ' + shortPreview);
+            const cb = document.getElementById('card-tts-btn');
+            if (cb) cb.textContent = 'Detener ⏹';
+          };
+          u.onend = () => {
+            this.updateTtsLiveBar(false);
+            const cb = document.getElementById('card-tts-btn');
+            if (cb) cb.textContent = 'Escuchar';
+          };
+          u.onerror = () => {
+            this.updateTtsLiveBar(false);
+            const cb = document.getElementById('card-tts-btn');
+            if (cb) cb.textContent = 'Escuchar';
+          };
+          this.updateTtsLiveBar(true, 'Leyendo: ' + shortPreview);
           window.speechSynthesis.speak(u);
           if (this.state && this.state.metrics && !this.state.metrics.ttsUsed) {
             this.state.metrics.ttsUsed = true;
             this.saveState();
           }
-        } catch (_) {}
+        } catch (_) {
+          this.updateTtsLiveBar(false);
+        }
       },
 
       speakLessonTheory(rate = 1.0) {
@@ -5257,7 +5367,7 @@
 
         this.portalTimer = setTimeout(() => {
           this.finishPortal(hasLegacyUnlinked);
-        }, 2600);
+        }, 3000);
       },
 
       finishPortal(hasLegacyUnlinked = false) {
@@ -5333,7 +5443,7 @@
             if (this.subview === 'lesson') {
               this.saveLessonSnapshot();
               this.clearExamTimer();
-              if (window.speechSynthesis) window.speechSynthesis.cancel();
+              this.stopSpeech();
               this.subview = this.lessonState && this.lessonState.isSpacedReview ? null : (this.offlineCoursesOnlyMode ? null : 'course_welcome');
             } else if (this.subview === 'course_welcome') {
               this.subview = this.offlineCoursesOnlyMode ? null : 'branch';
@@ -5346,11 +5456,11 @@
               history.pushState({ layer: 'guard' }, '');
               return;
             } else if (this.subview === 'lang_diag') {
-              if (window.speechSynthesis) window.speechSynthesis.cancel();
+              this.stopSpeech();
               this.subview = 'branch';
               this.activeBranch = 'idiomas';
             } else if (this.subview === 'redes_diag') {
-              if (window.speechSynthesis) window.speechSynthesis.cancel();
+              this.stopSpeech();
               this.subview = 'branch';
               this.activeBranch = 'social';
             } else if (this.subview === 'teacher_studio' || this.subview === 'teacher_console') {
@@ -5457,8 +5567,10 @@
         };
         probe();
         document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) probe();
+          if (document.hidden) this.stopSpeech();
+          else probe();
         });
+        window.addEventListener('pagehide', () => this.stopSpeech());
       },
 
       showOtaBanner(msg) {
@@ -6024,6 +6136,7 @@
           if (gate) gate.classList.remove('hidden');
           return this.showToast('Esta sección requiere conexión a internet.', '⚡');
         }
+        this.stopSpeech();
         this.playTone('tap');
         if (window.FirebaseBridge) {
           window.FirebaseBridge.stopRoomListener();
@@ -6364,6 +6477,7 @@
           this.showToast(`${meta.name}: Beta incompleta · Próximamente. Por ahora explora Academia Integral e Inglés A1.1.`, '🔒');
           return;
         }
+        this.stopSpeech();
         this.playTone('tap');
         this.activeBranch = branchId;
         this.subview = 'branch';
@@ -6443,6 +6557,9 @@
       },
 
       speakCurrentCard(rate = 1.0) {
+        if (this.ttsSpeaking && rate === 1.0) {
+          return this.stopSpeech(true);
+        }
         const m = this.activeModule;
         const ls = this.lessonState;
         if (!m || !ls) return;
@@ -6455,6 +6572,7 @@
       prevStudyCard() {
         if (!this.lessonState) return;
         if (this.lessonState.cardIndex > 0) {
+          this.stopSpeech();
           this.lessonState.cardIndex--; this.activeGlossTip = null;
           this.playTone('tap');
           this.saveLessonSnapshot();
@@ -6466,6 +6584,7 @@
         const ls = this.lessonState;
         const cards = (this.activeModule && this.activeModule.studyCards) || [];
         if (!ls) return;
+        this.stopSpeech();
         if (ls.cardIndex + 1 < cards.length) {
           ls.cardIndex++; this.activeGlossTip = null;
           this.playTone('tap');
@@ -6669,6 +6788,7 @@
         if (c.startsWith('KR')) return `./cursos/idiomas/kr/${c}.json`;
         if (c.startsWith('ZH')) return `./cursos/idiomas/zh/${c}.json`;
         if (c.startsWith('FR')) return `./cursos/idiomas/fr/${c}.json`;
+        if (c.startsWith('ESY')) return `./cursos/idiomas/es_yuc/${c}.json`;
         if (c.startsWith('RS_PRO')) return `./cursos/redes/pro/${c}.json`;
         if (c.startsWith('RS_PER')) return `./cursos/redes/per/${c}.json`;
         return `./cursos/prepa/${c}.json`;
@@ -7836,7 +7956,7 @@
                 <span class="study-card-num">Tarjeta ${ci + 1} de ${cards.length}</span>
                 <span style="font-size:11px; font-weight:800; color:var(--muted);">${esc(card.block)}</span>
                 <div style="display:flex; gap:5px;">
-                  <button class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:11px;" onclick="app.speakCurrentCard(1.0)">Escuchar</button>
+                  <button id="card-tts-btn" class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:11px;" onclick="app.speakCurrentCard(1.0)">${this.ttsSpeaking ? 'Detener ⏹' : 'Escuchar'}</button>
                   <button class="btn btn-ghost btn-sm" style="padding:4px 8px; font-size:11px;" onclick="app.speakCurrentCard(1.25)">1.25x</button>
                 </div>
               </div>
@@ -8188,7 +8308,7 @@
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-            <button class="btn btn-ghost btn-sm" onclick="app.saveLessonSnapshot(); app.clearExamTimer(); window.speechSynthesis && window.speechSynthesis.cancel(); app.subview='${(ls.isSpacedReview || this.offlineCoursesOnlyMode) ? '' : 'branch'}'; app.render();">← Salir</button>
+            <button class="btn btn-ghost btn-sm" onclick="app.saveLessonSnapshot(); app.clearExamTimer(); app.stopSpeech(); app.subview='${(ls.isSpacedReview || this.offlineCoursesOnlyMode) ? '' : 'branch'}'; app.render();">← Salir</button>
             ${formDotsHtml}
             <button class="btn ${this.state.settings.focusMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.toggleFocusMode()">${this.state.settings.focusMode ? 'Foco ON' : 'Foco'}</button>
           </div>
@@ -8508,7 +8628,7 @@
         `;
 
         return `
-          <svg width="${sizePx + 46}" height="${sizePx}" viewBox="0 0 236 186" fill="none">
+          <svg width="${sizePx + 46}" height="${sizePx}" viewBox="0 -14 236 202" fill="none" style="overflow:visible;">
             <defs>
               <radialGradient id="koraHalo_${uidSuffix}" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="${hasSleigh ? '#fbbf24' : (hasAura ? '#ec4899' : pal.glow)}" stop-opacity="${hasAura ? '0.52' : '0.30'}"/>
@@ -9004,13 +9124,13 @@
               </div>
             </div>
 
-            <div class="card" style="background:var(--surface-2);">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div>
-                  <div style="font-weight:800; font-size:12.5px;">Gemini Cloud API (Beta)</div>
-                  <div style="font-size:11px; color:var(--muted);">${this.state.settings.geminiKey ? 'Clave API conectada ✓ (Modo Nube activo)' : 'Motor local offline activo gratis · Puedes vincular tu API Key en Ajustes → Acerca de LösenOS.'}</div>
+            <div class="card" style="background:var(--surface-2); padding:11px 13px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div style="min-width:0;">
+                  <div style="font-weight:800; font-size:12px;">Motor Cognitivo Kōra</div>
+                  <div style="font-size:11px; color:var(--muted);">${(AI_BRIDGE_URL || this.state.settings.aiBridgeUrl || this.state.settings.geminiKey) ? 'Enlace Nube IA conectado ✓ + Respaldo cognitivo local' : 'Motor cognitivo local inteligente activo ✓ (consulta tus 22 módulos, Inglés, Redes y biblioteca)'}</div>
                 </div>
-                <button class="btn btn-ghost btn-sm" onclick="app.openSettings(); app.settingsCat='prolabs'; app.render();">Ajustar</button>
+                <span class="chip" style="font-size:9.5px; flex-shrink:0;">${(AI_BRIDGE_URL || this.state.settings.aiBridgeUrl || this.state.settings.geminiKey) ? 'NUBE ✓' : 'ACTIVO ✓'}</span>
               </div>
             </div>
           ` : ''}
@@ -9112,6 +9232,104 @@
         requestAnimationFrame(drawWave);
       },
 
+      async resolveKoraAiReply(q, persona = 'Kōra') {
+        const cleanQ = String(q || '').trim();
+        const bridgeUrl = String((this.state && this.state.settings && this.state.settings.aiBridgeUrl) || AI_BRIDGE_URL || '').trim();
+        const key = String((this.state && this.state.settings && this.state.settings.geminiKey) || '').trim();
+        const uName = (this.state && this.state.user && this.state.user.name) || 'Estudiante';
+
+        // 1) Puente seguro en nube (Cloudflare Worker sin exponer claves en el repo)
+        if (bridgeUrl && this.isOnline) {
+          try {
+            const resp = await fetch(bridgeUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ prompt: cleanQ, persona, user: uName })
+            });
+            if (resp && resp.ok) {
+              const data = await resp.json();
+              const out = data && (data.reply || data.text || (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text));
+              if (out) return String(out).trim();
+            }
+          } catch (_) {}
+        }
+
+        // 2) Modo directo Arquitecto (solo si existe clave local)
+        if (key && this.isOnline) {
+          try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: `Eres ${persona}, tutor cognitivo adulto de Academia Maroh Rēsen. Responde en español claro, directo y basado en evidencia científica: ${cleanQ}` }] }]
+              })
+            });
+            const data = await resp.json();
+            const out = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            if (out) return String(out).trim();
+          } catch (_) {}
+        }
+
+        // 3) Motor Cognitivo Local Inteligente (consulta en vivo módulos, progreso real y biblioteca)
+        const low = cleanQ.toLowerCase();
+        const doneCount = Object.keys((this.state.learning && this.state.learning.completedModules) || {}).length;
+        const xp = (this.state.economy && this.state.economy.xp) || 0;
+        const coins = (this.state.economy && this.state.economy.coins) || 0;
+        const streak = (this.state.economy && this.state.economy.streak) || 1;
+
+        if (/^(hola|buenas|hey|qué tal|que tal|cómo estás|como estas|saludos)\b/.test(low)) {
+          return `¡Hola, ${uName.split(' ')[0]}! Llevas ${xp} XP, ${coins} ◈ y racha de ${streak} día(s) (${doneCount} niveles completados). Pregúntame por cualquier módulo (ej. M09, M22, Inglés, Redes Sociales, Maya/Yucateco) o pídeme un protocolo TCC o de enfoque.`;
+        }
+        if (/(mi progreso|cuánto llevo|cuanto llevo|mis puntos|monedas|xp|racha)/.test(low)) {
+          return `Resumen real de tu cuenta: ${xp} XP · ${coins} ◈ monedas · racha de ${streak} día(s) · ${doneCount} nivel(es) acreditado(s). Para subir más rápido, completa una práctica guiada o el Diagnóstico de Inglés / Redes Sociales.`;
+        }
+        if (/(maya|yucatec|bix a beel|dios bo)/.test(low)) {
+          return 'Puente Yucatán (EN → ES/Maya): en español yucateco "prestar" suele usarse por pedir prestado y "quitarse" por retirarse. En Maya Yucateco (Maaya t\'aan), "Bix a beel?" = ¿Cómo estás? y "Dios bo\'otik" = Muchas gracias.';
+        }
+        if (/(wi-fi|wifi|sim|prepago|pospago|datos libres|ilimitad|whatsapp|facebook|tianguis|paca|redes)/.test(low)) {
+          return 'Clave de Redes Sociales Pro (RS_PRO01): 1) Wi-Fi local no gasta los megas de tu chip SIM; datos libres cubren todo uso, mientras "redes ilimitadas" suelen tener letra chiquita en video/enlaces. 2) Facebook Business funciona como vitrina 24/7 y WhatsApp Business cierra pedidos uno a uno con saludo + precio claro + siguiente paso.';
+        }
+        if (/(ingl[eé]s|english|to be|do\/does|a1\.1|en01|pronunci)/.test(low)) {
+          return 'Firewall Inglés A1.1 (EN01): 1) Edad, hambre y frío usan TO BE ("I am 30", jamás "I have"). 2) Sujeto obligatorio ("It is hot"). 3) a/an depende del SONIDO ("a university", "an hour"). 4) Con "does" el verbo pierde la -s ("Does she work?"). Practica en Curso de Idiomas → Canción A1.1 y Espejo de Voz.';
+        }
+        if (/(tcc|estr[eé]s|ansiedad|calma|respir|l[ií]mite|emoci[oó]n|bloqueo)/.test(low)) {
+          return 'Protocolo TCC en 4 pasos: 1) Nombra con precisión qué sientes sin juzgarte. 2) Haz 2 respiraciones fisiológicas (doble inhalación nasal + exhalación lenta) para bajar activación. 3) Separa hechos verificables de suposiciones. 4) Elige una acción pequeña y concreta de 10–15 minutos.';
+        }
+        if (/(dopamina|h[aá]bito|foco|procrastin|concentr|20 min|estudiar)/.test(low)) {
+          return 'Protocolo de Foco (Active Recall): silencia notificaciones por 20 minutos, estudia 1 bloque de 4 tarjetas y al terminar explícalo en voz alta sin ver la pantalla. Ese esfuerzo consolida hasta 3× más que releer pasivamente.';
+        }
+
+        const allMods = [
+          ...PREPA_22_MODULES,
+          ...(BRANCH_MODULES.idiomas || []),
+          ...(BRANCH_MODULES.social || []),
+          ...(BRANCH_MODULES.mente || []),
+          ...(BRANCH_MODULES.codigo || [])
+        ];
+        const codeMatch = low.match(/\b(m(?:0[1-9]|1[0-9]|2[0-2])|en01|rs_pro01|esy01|n01|n02|c01|c02)\b/i);
+        let foundMod = codeMatch ? allMods.find(m => m.code.toLowerCase() === codeMatch[1].toLowerCase()) : null;
+        if (!foundMod) {
+          const tokens = low.split(/[^a-záéíóúñ0-9]+/).filter(w => w.length >= 4);
+          let bestScore = 0;
+          for (const m of allMods) {
+            const hay = `${m.code} ${m.title} ${m.area} ${m.critical} ${m.official}`.toLowerCase();
+            const sc = tokens.reduce((acc, tk) => acc + (hay.includes(tk) ? 1 : 0), 0);
+            if (sc > bestScore) { bestScore = sc; foundMod = m; }
+          }
+          if (bestScore === 0) foundMod = null;
+        }
+        if (foundMod) {
+          return `${foundMod.code} · ${foundMod.title}: ${foundMod.critical} Clave práctica 2026: ${foundMod.bridge2026}`;
+        }
+
+        const foundBook = EXPLORER_LIBRARY.find(it => low.includes(it.title.toLowerCase().split('·')[0].trim()) || it.tag.toLowerCase().split(' ').some(w => w.length > 4 && low.includes(w)));
+        if (foundBook) {
+          return `Biblioteca Explorar · ${foundBook.title} (${foundBook.tag}): ${foundBook.summary}`;
+        }
+
+        return `Entendido, ${uName.split(' ')[0]}. Puedo ayudarte con cualquier módulo de Academia (escribe ej. "M09", "M22" o un tema como "álgebra", "Kepler", "Excel"), Inglés A1.1, Redes Sociales (Wi-Fi/SIM/WhatsApp), Maya/Yucateco o regulación TCC. ¿Qué tema concreto revisamos ahora?`;
+      },
+
       async sendKoraBridgePrompt(presetText = '') {
         const inp = document.getElementById('kora-bridge-inp');
         const box = document.getElementById('kora-bridge-chat');
@@ -9119,29 +9337,8 @@
         if (!q || !box) return;
         if (inp) inp.value = '';
         box.innerHTML += `<div style="align-self:flex-end; max-width:85%; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; padding:8px 12px; border-radius:14px; font-size:12.5px;">${esc(q)}</div>`;
-        let reply = '';
-        const key = this.state.settings.geminiKey;
-        if (key) {
-          try {
-            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: `Eres Kōra, tutor cognitivo en español claro y basado en evidencia: ${q}` }] }] })
-            });
-            const data = await resp.json();
-            reply = data && data.candidates && data.candidates[0] && data.candidates[0].content.parts[0].text;
-          } catch (_) {}
-        }
-        if (!reply) {
-          const low = q.toLowerCase();
-          if (low.includes('m22') || low.includes('informática')) {
-            reply = 'M22 Puntos Críticos: 1) Jerarquía () → ^ → */ → +-. 2) Candado absoluto $D$1. 3) Hardware: Entrada → Salida → Almacenamiento no volátil (SSD). 4) Transición (entre diapositivas) vs Animación (objetos). 5) Rombo = Decisión Sí/No.';
-          } else if (low.includes('tcc') || low.includes('estrés')) {
-            reply = 'Ciclo TCC en 4 pasos: 1) Nombra la emoción exacta. 2) Dos inhalaciones nasales + exhalación larga. 3) Separa hechos de interpretaciones. 4) Ejecuta una acción concreta de 15 minutos.';
-          } else {
-            reply = 'Bloque recomendado: 20 minutos sin notificaciones sobre un solo módulo, cerrando con explicación en voz alta sin ver apuntes (Active Recall).';
-          }
-        }
+        box.scrollTop = box.scrollHeight;
+        const reply = await this.resolveKoraAiReply(q, 'Kōra');
         box.innerHTML += `<div style="align-self:flex-start; max-width:88%; background:var(--surface-2); padding:9px 12px; border-radius:14px; font-size:12.5px; line-height:1.45;"><strong>Kōra:</strong> ${esc(reply)}</div>`;
         box.scrollTop = box.scrollHeight;
       },
@@ -9149,6 +9346,21 @@
       /* =========================================================================
          3. @RED COMUNIDAD ADULTA + REACCIONES LONG-PRESS + SOLICITUDES + MESSENGER
       ========================================================================= */
+      isUserOnlineNow(u) {
+        if (!u) return false;
+        if (u.uid && this.state && this.state.user && u.uid === this.state.user.uid) {
+          return (this.state.user.statusState || 'online') !== 'ausente';
+        }
+        if (u.online === false) return false;
+        const ts = Number(u.updatedAt || 0);
+        return ts > 0 && (Date.now() - ts) < 180000 && (u.statusState !== 'ausente');
+      },
+
+      getPresenceDotClass(u) {
+        if (!this.isUserOnlineNow(u)) return 'st-dot-offline';
+        return 'st-dot-' + String((u && u.statusState) || 'online');
+      },
+
       getAllUsersMap() {
         const map = { ...DEMO_USERS, ...(this.cloudUsers || {}) };
         map[this.state.user.uid] = {
@@ -9413,8 +9625,8 @@
                     <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="app.visitUserProfile('${esc(u.uid)}')">
                       ${this.renderAvatarCircle(u, 42)}
                       <div>
-                        <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:5px;"><span>${esc(u.name)}</span><span style="width:9px; height:9px; border-radius:50%; display:inline-block; background:${u.online ? '#10b981' : '#94a3b8'};"></span></div>
-                        <div style="font-size:11px; color:var(--muted);">${esc(u.alias)} · ${u.online ? '<strong style="color:var(--sem-emerald);">Conectado</strong>' : `Desconectado${u.updatedAt ? ' · ' + fmtRelTime(u.updatedAt) : ''}`}</div>
+                        <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:5px;"><span>${esc(u.name)}</span><span style="width:9px; height:9px; border-radius:50%; display:inline-block; background:${this.isUserOnlineNow(u) ? '#10b981' : '#94a3b8'};"></span></div>
+                        <div style="font-size:11px; color:var(--muted);">${esc(u.alias)} · ${this.isUserOnlineNow(u) ? '<strong style="color:var(--sem-emerald);">Conectado</strong>' : `Desconectado${u.updatedAt ? ' · ' + fmtRelTime(u.updatedAt) : ''}`}</div>
                       </div>
                     </div>
                     <button class="btn btn-primary btn-sm" onclick="app.openChatWith('${esc(u.uid)}')">Mensaje</button>
@@ -9434,17 +9646,19 @@
                 const isFriend = this.state.social.friends.includes(u.uid);
                 const isSent = this.state.social.sentRequests.includes(u.uid);
                 const isIncoming = this.state.social.incomingRequests.includes(u.uid);
-                const isRecentOnline = u.updatedAt && (Date.now() - u.updatedAt) < 300000;
+                const isRecentOnline = this.isUserOnlineNow(u);
                 return `
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--border);">
                     <div style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer;" onclick="app.visitUserProfile('${esc(u.uid)}')">
-                      ${this.renderAvatarCircle(u, 44)}
+                      <div style="position:relative; flex-shrink:0;">
+                        ${this.renderAvatarCircle(u, 44)}
+                        <span class="status-dot-sm ${this.getPresenceDotClass(u)}" style="position:absolute; right:-1px; bottom:-1px;"></span>
+                      </div>
                       <div style="min-width:0;">
                         <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:5px;">
                           <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(u.name || 'Estudiante')}</span>
-                          ${isRecentOnline ? '<span class="online-dot"></span>' : ''}
                         </div>
-                        <div style="font-size:11px; color:var(--muted);">${esc(u.alias || '')}${u.zodiac ? ' · ' + esc(u.zodiac) : ''}</div>
+                        <div style="font-size:11px; color:var(--muted);">${esc(u.alias || '')}${u.zodiac ? ' · ' + esc(u.zodiac) : ''} · ${isRecentOnline ? '<strong style="color:var(--sem-emerald);">Conectado</strong>' : 'Desconectado'}</div>
                         ${u.bio ? `<div style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px;">${esc(u.bio)}</div>` : ''}
                       </div>
                     </div>
@@ -9498,7 +9712,7 @@
                   <div style="flex-shrink:0; width:62px; text-align:center; cursor:pointer;" onclick="app.openChatWith('${esc(u.uid)}')">
                     <div style="position:relative; display:inline-block;">
                       ${this.renderAvatarCircle(u, 48)}
-                      <span class="status-dot-sm st-dot-${esc(u.statusState || 'online')}" style="position:absolute; right:0; bottom:0; width:12px; height:12px;"></span>
+                      <span class="status-dot-sm ${this.getPresenceDotClass(u)}" style="position:absolute; right:0; bottom:0; width:12px; height:12px;"></span>
                     </div>
                     <div style="font-size:10.5px; font-weight:700; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc((u.name || 'User').split(' ')[0])}</div>
                   </div>
@@ -9526,7 +9740,7 @@
                     <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                       <div style="position:relative;">
                         ${this.renderAvatarCircle(u, 44)}
-                        <span class="status-dot-sm st-dot-${esc(u.statusState || 'online')}" style="position:absolute; right:-1px; bottom:-1px;"></span>
+                        <span class="status-dot-sm ${this.getPresenceDotClass(u)}" style="position:absolute; right:-1px; bottom:-1px;"></span>
                       </div>
                       <div style="min-width:0;">
                         <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:6px;">
@@ -9568,9 +9782,9 @@
                 <div>
                   <div style="font-weight:800; font-size:13px; display:flex; align-items:center; gap:5px;">
                     <span>${esc(u.name || 'Estudiante')}</span>
-                    ${u.online ? '<span class="online-dot"></span>' : ''}
+                    <span class="status-dot-sm ${this.getPresenceDotClass(u)}" style="width:9px; height:9px; border:none;"></span>
                   </div>
-                  <div style="font-size:11px; color:var(--muted);">${esc(u.alias || '')} · ${esc(u.zodiac || 'Libra')}</div>
+                  <div style="font-size:11px; color:var(--muted);">${esc(u.alias || '')} · ${esc(u.zodiac || 'Libra')} · ${this.isUserOnlineNow(u) ? '<strong style="color:var(--sem-emerald);">Conectado</strong>' : 'Desconectado'}</div>
                 </div>
               </div>
               <div style="display:flex; gap:6px;">
@@ -10187,7 +10401,8 @@
 
       renderChatRoom(vp) {
         const usersMap = this.getAllUsersMap();
-        const peer = usersMap[this.activeChatUid] || { uid: this.activeChatUid, name: 'Usuario', alias: '@user', online: true };
+        const peer = usersMap[this.activeChatUid] || { uid: this.activeChatUid, name: 'Usuario', alias: '@user', online: false };
+        const peerOnline = this.isUserOnlineNow(peer);
         const msgs = this.state.social.chats[this.activeChatUid] || [];
         const fSize = this.state.settings.chatFontSize === 'grande' ? '14.5px' : (this.state.settings.chatFontSize === 'pequena' ? '11.5px' : '12.5px');
 
@@ -10199,7 +10414,7 @@
                 ${this.renderAvatarCircle(peer, 36)}
                 <div>
                   <div style="font-weight:800; font-size:13px;">${esc(peer.name)}</div>
-                  <div style="font-size:10.5px; color:var(--ok);">${peer.online ? '● Conectado ahora' : 'Desconectado'} · Desliza un mensaje → para responder</div>
+                  <div style="font-size:10.5px; color:${peerOnline ? 'var(--ok)' : 'var(--muted)'};">${peerOnline ? '● Conectado ahora' : '○ Desconectado'} · Desliza un mensaje → para responder</div>
                 </div>
               </div>
             </div>
@@ -10761,7 +10976,7 @@
                   <div class="orbit-ring-a"></div>
                   <div class="orbit-ring-b"></div>
                   <div style="position:relative; z-index:2;">${this.renderAvatarCircle(prof, 66)}</div>
-                  <span class="status-dot-sm st-dot-${esc(prof.statusState || 'online')}" style="position:absolute; left:6px; bottom:6px; z-index:3; width:13px; height:13px;"></span>
+                  <span class="status-dot-sm ${this.getPresenceDotClass(prof)}" style="position:absolute; left:6px; bottom:6px; z-index:3; width:13px; height:13px;" title="${this.isUserOnlineNow(prof) ? 'Conectado' : 'Desconectado'}"></span>
                   ${isOwn ? `
                     <button type="button" onclick="event.stopPropagation(); app.openAvatarCropper('avatar')" title="Recortar foto" style="position:absolute; right:2px; bottom:2px; z-index:3; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; cursor:pointer; border:2px solid var(--surface-solid);">+</button>
                   ` : ''}
@@ -10787,12 +11002,12 @@
                 <span class="chip" style="font-size:10px;">+18 VERIFICADO</span>
                 <span class="chip" style="font-size:10px;">${ZODIAC_SVGS[prof.zodiac] || ''} ${esc(prof.zodiac || 'Libra')}</span>
               </div>
-              <div style="font-size:12px; color:var(--muted); margin:2px 0 4px;">${esc(prof.alias)} · ${prof.publicProfile !== false ? 'Perfil Público' : 'Perfil Privado'}</div>
-              ${prof.statusMsg ? `<div style="font-size:12px; color:var(--accent); font-weight:700; margin-bottom:5px;">♫ ${esc(prof.statusMsg)}</div>` : ''}
+              <div style="font-size:12px; color:var(--muted); margin:2px 0 4px;">${esc(prof.alias)} · ${prof.publicProfile !== false ? 'Perfil Público' : 'Perfil Privado'} · ${this.isUserOnlineNow(prof) ? '<strong style="color:var(--sem-emerald);">● Conectado</strong>' : `○ Desconectado${prof.updatedAt ? ' · ' + fmtRelTime(prof.updatedAt) : ''}`}</div>
+              ${prof.statusMsg ? `<div style="font-size:12px; color:var(--accent); font-weight:700; margin-bottom:5px;">♫ ${esc(String(prof.statusMsg).replace(/LösenOS\s*2\.0/gi, 'LösenOS 3.1'))}</div>` : ''}
               <p style="font-size:12.5px; line-height:1.45; margin:0 0 8px;">${esc(prof.bio || '')}</p>
 
               <div style="display:flex; flex-wrap:wrap; gap:5px;">
-                ${(prof.interests || []).map(tag => `<span class="chip" style="font-size:10.5px;">${esc(tag)}</span>`).join('')}
+                ${(prof.interests || []).map(tag => `<span class="chip" style="font-size:10.5px;">${esc(/preparatoria\s*sep/i.test(String(tag)) ? 'Bachillerato Integral' : tag)}</span>`).join('')}
               </div>
             </div>
           </div>
@@ -11831,10 +12046,14 @@
               <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogos Modulares Online</div><div class="set-sub">Academia (${(this.remoteCatalog && this.remoteCatalog.totalModules) || 22} módulos) + Idiomas (${langLiveLabel})</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Motor Pedagógico e Inmersión</div><div class="set-sub">4 Formas A–D · Escenas SVG 120 Hz · Canción Sincronizada · Voz local RAM</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad Aegis</div><div class="set-sub">Enforcing · PIN SHA-256 · LFPDPPP</div></div></div>
-              <div style="padding:10px 0;">
-                <div class="set-title" style="margin-bottom:5px;">Clave API Gemini (Opcional · Local)</div>
-                <input type="password" class="input" placeholder="AIza..." value="${esc(s.geminiKey || '')}" onchange="app.state.settings.geminiKey=this.value.trim(); app.saveState(); app.showToast('Clave Gemini guardada localmente.');" />
-              </div>
+              ${this.masterUnlocked ? `
+                <div style="padding:10px 0; border-top:1px solid var(--border);">
+                  <div class="set-title" style="margin-bottom:4px;">Enlace Seguro Puente IA (Cloudflare Worker)</div>
+                  <input type="url" class="input" placeholder="https://tu-worker.workers.dev" value="${esc(s.aiBridgeUrl || '')}" onchange="app.state.settings.aiBridgeUrl=this.value.trim(); app.saveState(); app.showToast('URL del puente IA guardada ✓');" style="margin-bottom:8px;" />
+                  <div class="set-title" style="margin-bottom:4px;">Clave API Gemini (Uso privado Arquitecto)</div>
+                  <input type="password" class="input" placeholder="AIza..." value="${esc(s.geminiKey || '')}" onchange="app.state.settings.geminiKey=this.value.trim(); app.saveState(); app.showToast('Clave local guardada.');" />
+                </div>
+              ` : ''}
               ${this.teacherMasterUnlocked && !this.masterUnlocked ? `
                 <div class="card" style="background:rgba(37,99,235,0.12); border-color:var(--accent); margin-top:8px;">
                   <div style="font-weight:900; font-size:12px; color:var(--accent); margin-bottom:4px;">CONSOLA MAESTRA · REVISOR DOCENTE ACTIVA</div>
@@ -13006,11 +13225,14 @@
       },
 
       renderPolyglotAcademyHeader() {
-        const langs = [
-          { id:'en', ready:true,  label:'Inglés',  badge:'A1.1 ORO ★', color:'#2563eb' },
-          { id:'kr', ready:false, label:'Coreano', badge:'Beta · Próx.', color:'#ec4899' },
-          { id:'zh', ready:false, label:'Chino',   badge:'Beta · Próx.', color:'#f59e0b' },
-          { id:'fr', ready:false, label:'Francés', badge:'Beta · Próx.', color:'#6366f1' }
+        const featuredLangs = [
+          { id:'en',     ready:true,  label:'Inglés',      badge:'A1.1 ORO ★', color:'#2563eb' },
+          { id:'es_yuc', ready:false, label:'ES · Maya',   badge:'EN→ES/Yuc · Próx.', color:'#059669' }
+        ];
+        const extraLangs = [
+          { id:'kr', ready:false, label:'Coreano', badge:'Beta', color:'#ec4899' },
+          { id:'zh', ready:false, label:'Chino',   badge:'Beta', color:'#f59e0b' },
+          { id:'fr', ready:false, label:'Francés', badge:'Beta', color:'#6366f1' }
         ];
         const cur = this.activeLangTab || 'en';
         const hist = (this.state.learning && this.state.learning.langDiagHistory) || [];
@@ -13019,11 +13241,19 @@
         const gain = (latest && first) ? (latest.pct - first.pct) : null;
 
         return `
-          <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
-            ${langs.map(l => `
-              <button class="pill-tab ${cur === l.id ? 'active' : ''}" style="justify-content:center; flex-direction:column; gap:1px; padding:7px 4px; border-radius:14px; font-size:11.5px;" onclick="app.activeLangTab='${l.id}'; app.playTone('tap'); app.render();">
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:6px;">
+            ${featuredLangs.map(l => `
+              <button class="pill-tab ${cur === l.id ? 'active' : ''}" style="justify-content:center; flex-direction:column; gap:1px; padding:8px 6px; border-radius:14px; font-size:12px;" onclick="app.activeLangTab='${l.id}'; app.playTone('tap'); app.render();">
                 <span style="font-weight:900;">${esc(l.label)}</span>
-                <span style="font-size:8.5px; opacity:0.86;">${esc(l.badge)}</span>
+                <span style="font-size:8.8px; opacity:0.88;">${esc(l.badge)}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
+            ${extraLangs.map(l => `
+              <button class="pill-tab ${cur === l.id ? 'active' : ''}" style="justify-content:center; flex-direction:column; gap:1px; padding:6px 4px; border-radius:12px; font-size:11px;" onclick="app.activeLangTab='${l.id}'; app.playTone('tap'); app.render();">
+                <span style="font-weight:900;">${esc(l.label)}</span>
+                <span style="font-size:8.3px; opacity:0.84;">${esc(l.badge)}</span>
               </button>
             `).join('')}
           </div>
@@ -13050,7 +13280,7 @@
           ` : `
             <div class="card" style="padding:13px; margin-bottom:10px; border-style:dashed; border-color:var(--sem-amber); background:var(--sem-amber-bg);">
               <span class="beta-lock-badge" style="margin-bottom:6px;">🔒 BETA INCOMPLETA · PRÓXIMAMENTE</span>
-              <div style="font-weight:900; font-size:14px;">Academia Independiente de ${cur==='kr'?'Coreano (Hangul · TOPIK I)':(cur==='zh'?'Chino Mandarín (Pinyin · HSK 1)':'Francés (A1.1–B1 · DELF)')}</div>
+              <div style="font-weight:900; font-size:14px;">${cur==='es_yuc'?'Ruta de Inmersión EN → Español (Latam / MX / Yucateco) &amp; Maya':('Academia Independiente de ' + (cur==='kr'?'Coreano (Hangul · TOPIK I)':(cur==='zh'?'Chino Mandarín (Pinyin · HSK 1)':'Francés (A1.1–B1 · DELF)')))}</div>
               <div style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
                 Estamos elevando este idioma al mismo <strong>Estándar Oro</strong> completo de Inglés (16 tarjetas con Firewall fonético, canción original, Espejo de Voz y 4 Formas). Mientras tanto, completa <strong>Inglés A1.1</strong>.
               </div>
@@ -13545,7 +13775,7 @@
       stopSongPlayback() {
         clearTimeout(this._songTimer);
         this._songTimer = null;
-        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        this.stopSpeech();
         if (this.songState) this.songState.playing = false;
       },
 
@@ -14711,34 +14941,8 @@
         if (!q || !box) return;
         inp.value = '';
         box.innerHTML += `<div style="margin-bottom:8px; text-align:right;"><span style="display:inline-block; padding:7px 11px; border-radius:12px; background:var(--accent); color:#fff;">${esc(q)}</span></div>`;
-
-        let reply = '';
-        const key = this.state.settings.geminiKey;
-        if (key) {
-          try {
-            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: `Responde en español, con rigor científico/educativo claro, tono táctico adulto y sin pseudociencia: ${q}` }] }]
-              })
-            });
-            const data = await resp.json();
-            reply = data && data.candidates && data.candidates[0] && data.candidates[0].content.parts[0].text;
-          } catch (_) {}
-        }
-
-        if (!reply) {
-          const low = q.toLowerCase();
-          if (low.includes('m22') || low.includes('informática')) {
-            reply = 'Módulo 22 (5 Puntos Críticos): 1) Jerarquía () → ^ → */ → +-. 2) Candado absoluto $D$1 vs relativo D1. 3) Hardware: Entrada → Salida → Almacenamiento no volátil. 4) Transición (entre diapositivas) vs Animación (objetos internos). 5) Rombo = Decisión Sí/No en diagramas de flujo.';
-          } else if (low.includes('tcc') || low.includes('estrés') || low.includes('fricción')) {
-            reply = 'Protocolo TCC en 4 pasos: 1) Identifica la emoción o bloqueo sin juzgarlo. 2) Ejecuta dos inhalaciones nasales + exhalación lenta para activar el freno vagal. 3) Separa hechos verificables de interpretaciones. 4) Redirige tu atención a una micro-acción de 15 minutos en tu proyecto actual.';
-          } else {
-            reply = 'Estructurado: 1) Define el objetivo concreto de los próximos 20 minutos. 2) Elimina notificaciones externas (fricción intencional). 3) Ejecuta recuperación activa al cerrar el bloque para fijar el aprendizaje.';
-          }
-        }
-
+        box.scrollTop = box.scrollHeight;
+        const reply = await this.resolveKoraAiReply(q, 'Rēsen');
         box.innerHTML += `<div style="margin-bottom:8px;"><strong>Rēsen:</strong> ${esc(reply)}</div>`;
         box.scrollTop = box.scrollHeight;
       },
@@ -14761,6 +14965,7 @@
         }
         this._pulseGame = null;
         this.cleanupVoiceMirror();
+        this.stopSpeech();
         const root = document.getElementById('modal-root');
         if (root) {
           root.classList.add('hidden');
