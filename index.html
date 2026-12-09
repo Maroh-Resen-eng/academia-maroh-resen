@@ -2222,6 +2222,7 @@
       _unsubPosts: null,
       _unsubRoom: null,
       _unsubDir: null,
+      _unsubGrants: null,
 
       async init() {
         try {
@@ -2271,10 +2272,10 @@
       },
 
       stopAllListeners() {
-        [this._unsubConns, this._unsubChats, this._unsubPosts, this._unsubRoom, this._unsubDir].forEach((u) => {
+        [this._unsubConns, this._unsubChats, this._unsubPosts, this._unsubRoom, this._unsubDir, this._unsubGrants].forEach((u) => {
           if (typeof u === 'function') try { u(); } catch (_) {}
         });
-        this._unsubConns = this._unsubChats = this._unsubPosts = this._unsubRoom = this._unsubDir = null;
+        this._unsubConns = this._unsubChats = this._unsubPosts = this._unsubRoom = this._unsubDir = this._unsubGrants = null;
       },
 
       stopFeedListener() {
@@ -2316,7 +2317,19 @@
           }, () => {});
         } catch (_) {}
 
-        // 3. Carga inicial del directorio real y reconexión si @Red ya estaba abierta
+        // 3. Buzón de abonos de economía en tiempo real (users/{uid}/grants)
+        try {
+          const qGrants = query(collection(this.db, 'users', uid, 'grants'), where('claimed', '==', false), limit(25));
+          this._unsubGrants = onSnapshot(qGrants, (snap) => {
+            const grants = [];
+            snap.forEach((d) => grants.push({ id: d.id, ...d.data() }));
+            if (grants.length && window.app && window.app.onCloudEconomyGrants) {
+              window.app.onCloudEconomyGrants(grants);
+            }
+          }, () => {});
+        } catch (_) {}
+
+        // 4. Carga inicial del directorio real y reconexión si @Red ya estaba abierta
         this.fetchDirectory();
         if (window.app && window.app.tab === 'red') {
           this.subscribeFeed();
@@ -2339,7 +2352,7 @@
           zodiac: d.zodiac || 'Libra',
           bio: d.bio || '',
           statusState: d.statusState || 'online',
-          statusMsg: String(d.statusMsg || '').replace(/LösenOS\s*2\.0/gi, 'LösenOS 3.1'),
+          statusMsg: String(d.statusMsg || '').replace(/LösenOS\s*[23]\.0/gi, 'LösenOS 3.1'),
           kora: d.kora || null,
           completedCount: Number(d.completedCount || 0),
           interests: Array.isArray(d.interests) ? d.interests.map(t => /preparatoria\s*sep/i.test(String(t)) ? 'Bachillerato Integral' : t) : [],
@@ -2710,20 +2723,57 @@
           return { ok: false, error: (err && (err.code || err.message)) || 'permission-denied', items: [] };
         }
       },
+      async claimEconomyGrant(uid, grantId) {
+        if (!this.ready || !uid || !grantId) return false;
+        try {
+          const ref = this.fsMod.doc(this.db, 'users', uid, 'grants', grantId);
+          await this.fsMod.setDoc(ref, { claimed: true, claimedAt: Date.now() }, { merge: true });
+          return true;
+        } catch (_) { return false; }
+      },
       async adminGrantUserEconomy(targetUid, deltaCoins, deltaXp) {
         if (!this.ready || !this.user || !targetUid) return { ok: false, error: 'Sin sesión Firebase' };
+        const { doc, getDoc, setDoc } = this.fsMod;
+        let grantOk = false;
+        let profileOk = false;
+        let lastErr = '';
+        let nextCoins = Number(deltaCoins || 0);
+        let nextXp = Number(deltaXp || 0);
+        const grantId = 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+        // 1) Ruta principal segura: buzón de abonos pendientes (users/{targetUid}/grants)
         try {
-          const { doc, getDoc, setDoc } = this.fsMod;
+          const gRef = doc(this.db, 'users', targetUid, 'grants', grantId);
+          await setDoc(gRef, {
+            id: grantId,
+            fromUid: this.user.uid,
+            deltaCoins: Number(deltaCoins || 0),
+            deltaXp: Number(deltaXp || 0),
+            claimed: false,
+            ts: Date.now()
+          });
+          grantOk = true;
+        } catch (err) {
+          lastErr = (err && (err.code || err.message)) || 'permission-denied';
+        }
+
+        // 2) Respaldo en perfil público (si las reglas lo permiten)
+        try {
           const ref = doc(this.db, 'users', targetUid);
           const snap = await getDoc(ref);
           const cur = snap.exists() ? snap.data() : {};
-          const nextCoins = Math.max(0, Number(cur.coins || 0) + Number(deltaCoins || 0));
-          const nextXp = Math.max(0, Number(cur.xp || 0) + Number(deltaXp || 0));
+          nextCoins = Math.max(0, Number(cur.coins || 0) + Number(deltaCoins || 0));
+          nextXp = Math.max(0, Number(cur.xp || 0) + Number(deltaXp || 0));
           await setDoc(ref, { coins: nextCoins, xp: nextXp, updatedAt: Date.now() }, { merge: true });
-          return { ok: true, coins: nextCoins, xp: nextXp };
+          profileOk = true;
         } catch (err) {
-          return { ok: false, error: (err && (err.code || err.message)) || 'permission-denied' };
+          if (!lastErr) lastErr = (err && (err.code || err.message)) || 'permission-denied';
         }
+
+        if (grantOk || profileOk) {
+          return { ok: true, via: grantOk ? 'grants' : 'profile', coins: nextCoins, xp: nextXp, deltaCoins: Number(deltaCoins || 0), deltaXp: Number(deltaXp || 0) };
+        }
+        return { ok: false, error: lastErr || 'permission-denied' };
       }
     };
 
@@ -2762,10 +2812,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.10 Solstice (Explorar → Talleres Prácticos TL_EXP01 + Motor Vanguardia Neriage/CPA/Bianshi/Socrático/Micro-Brecha + Radar Palabras + Reto 45s→20s + Prueba #11) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.11 Solstice (Todos los idiomas abiertos en paralelo KR/ZH/FR/EN/ESY + Buzón real de abonos grants + Blindaje anti-borrado de nube) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1207.R9.10-TWA';
-    const APP_VERSION = '6.10.0';
+    const APP_BUILD = 'MR26.1209.R9.11-TWA';
+    const APP_VERSION = '6.11.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3327,7 +3377,7 @@
 
     const BRANCHES_META = [
       { id:'prepa', ready:true, name:'Academia · 22 Módulos', desc:'22 módulos integrales (4 Formas A–D), Firewall Científico y Offline.', badge:'COMPLETO ★' },
-      { id:'idiomas', ready:true, name:'Curso de Idiomas', desc:'Inglés A1.1 Oro + Ruta ES · Maya (Latam / MX / Yucateco / Maya INALI).', badge:'COMPLETO ★' },
+      { id:'idiomas', ready:true, name:'Curso de Idiomas', desc:'Inglés A1.1 Oro, Ruta ES · Maya y Acceso Abierto a Coreano, Chino y Francés.', badge:'5 IDIOMAS ★' },
       { id:'social', ready:true, name:'Curso de Redes Sociales', desc:'Modo Profesional (WhatsApp y Facebook Business desde cero) y Uso Personal.', badge:'COMPLETO ★' },
       { id:'mente', ready:false, name:'Mente Maestra · Neurociencia', desc:'Dopamina, regulación autonómica, TCC y hábitos.', badge:'BETA INCOMPLETA' },
       { id:'codigo', ready:false, name:'Código, Apps & Poder IA', desc:'HTML5, CSS, JS, PWA Offline-First y Firebase.', badge:'BETA INCOMPLETA' },
@@ -4861,7 +4911,9 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.10.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.11.0] Escribe "help" o toca un comando rápido.'],
+      _cloudHydrating: false,
+      _claimedGrantIds: {},
       mcLiveFps: 0,
       _mcFpsRaf: null,
       activeLangTab: 'en',
@@ -4909,7 +4961,7 @@
             coverPreset: 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #4f46e5 100%)',
             coverImage: '',
             statusState: 'online',
-            statusMsg: 'Listo para avanzar en LösenOS 3.0 ✦',
+            statusMsg: 'Listo para avanzar en LösenOS 3.1 ✦',
             publicProfile: true,
             adultVerified: true,
             legalAccepted: null,
@@ -5049,7 +5101,7 @@
           if (this.state.user && Array.isArray(this.state.user.interests)) {
             this.state.user.interests = this.state.user.interests.map(t => /preparatoria\s*sep/i.test(t) ? 'Bachillerato Integral' : t);
           }
-          if (this.state.user && /Listo para avanzar en LösenOS 2\.0/i.test(this.state.user.statusMsg || '')) {
+          if (this.state.user && /Listo para avanzar en LösenOS [23]\.0/i.test(this.state.user.statusMsg || '')) {
             this.state.user.statusMsg = 'Listo para avanzar en LösenOS 3.1 ✦';
           }
           // Purga automática de cuentas/posts/notificaciones falsas heredadas de versiones demo
@@ -5075,6 +5127,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
         } catch (_) {}
+        if (this._cloudHydrating) return;
         if (window.FirebaseBridge && window.FirebaseBridge.user && this.state.user.provider !== 'local') {
           window.FirebaseBridge.syncProfile(window.FirebaseBridge.user.uid, {
             name: this.state.user.name,
@@ -5136,6 +5189,8 @@
                 langDiagHistory: (this.state.learning.langDiagHistory || []).slice(0, 20),
                 spacedQueue: (this.state.learning.spacedQueue || []).slice(0, 60),
                 comprehension: this.state.learning.comprehension || {},
+                wordRadar: (this.state.learning.wordRadar || []).slice(0, 120),
+                pilotLogs: this.state.learning.pilotLogs || {},
                 level0Done: !!this.state.learning.level0Done,
                 xp: this.state.economy.xp,
                 coins: this.state.economy.coins,
@@ -5943,14 +5998,35 @@
         if (!this.state.user.legalAccepted) {
           this.state.user.legalAccepted = { version: LEGAL_VERSION, betaAccepted: true, ts: Date.now() };
         }
+        const localIsFresh = !this.state.onboarded && Object.keys(this.state.learning.completedModules || {}).length === 0 && Object.keys(this.state.learning.inProgress || {}).length === 0 && (this.state.economy.xp || 0) <= 120;
         this.state.onboarded = true;
-        this.saveState();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); } catch (_) {}
 
-        // Sincronización bidireccional (descargar configuración + progreso desde Firestore)
+        // Sincronización bidireccional blindada: primero descargar nube, después sincronizar (cero sobrescritura en limpio)
         if (window.FirebaseBridge && window.FirebaseBridge.loadPrivateCloudState) {
+          this._cloudHydrating = true;
           window.FirebaseBridge.loadPrivateCloudState(fbUser.uid).then((cloud) => {
             if (!cloud) return;
             let changed = false;
+            if (cloud.profile) {
+              const pr = cloud.profile;
+              if (localIsFresh || this.state.user.name === 'Estudiante') {
+                if (pr.name) this.state.user.name = pr.name;
+                if (pr.alias) this.state.user.alias = pr.alias;
+                if (pr.bio) this.state.user.bio = pr.bio;
+                if (pr.zodiac) this.state.user.zodiac = pr.zodiac;
+                if (pr.avatar) this.state.user.avatar = pr.avatar;
+                if (pr.coverImage) this.state.user.coverImage = pr.coverImage;
+                if (pr.coverPreset) this.state.user.coverPreset = pr.coverPreset;
+                if (Array.isArray(pr.interests) && pr.interests.length) this.state.user.interests = pr.interests;
+                if (pr.statusState) this.state.user.statusState = pr.statusState;
+                if (pr.statusMsg) this.state.user.statusMsg = String(pr.statusMsg).replace(/LösenOS\s*[23]\.0/gi, 'LösenOS 3.1');
+              }
+              if (typeof pr.xp === 'number' && pr.xp > (this.state.economy.xp || 0)) this.state.economy.xp = pr.xp;
+              if (typeof pr.coins === 'number' && (localIsFresh || pr.coins > (this.state.economy.coins || 0))) this.state.economy.coins = pr.coins;
+              if (typeof pr.streak === 'number' && pr.streak > (this.state.economy.streak || 0)) this.state.economy.streak = pr.streak;
+              changed = true;
+            }
             if (cloud.config && cloud.config.settings) {
               this.state.settings = { ...this.state.settings, ...cloud.config.settings };
               if (cloud.config.ageProfile) this.state.learning.ageProfile = cloud.config.ageProfile;
@@ -5964,14 +6040,33 @@
               const cp = cloud.progress;
               this.state.learning.completedModules = { ...(cp.completedModules || {}), ...(this.state.learning.completedModules || {}) };
               this.state.learning.examTracker = { ...(cp.examTracker || {}), ...(this.state.learning.examTracker || {}) };
+              this.state.learning.inProgress = { ...(cp.inProgress || {}), ...(this.state.learning.inProgress || {}) };
               this.state.learning.seenIds = { ...(cp.seenIds || {}), ...(this.state.learning.seenIds || {}) };
               this.state.learning.sepAccredited = Array.from(new Set([...(cp.sepAccredited || []), ...(this.state.learning.sepAccredited || [])]));
               if (Array.isArray(cp.langDiagHistory) && cp.langDiagHistory.length > (this.state.learning.langDiagHistory || []).length) {
                 this.state.learning.langDiagHistory = cp.langDiagHistory;
               }
-              if (cp.xp && cp.xp > this.state.economy.xp) this.state.economy.xp = cp.xp;
-              if (cp.coins && cp.coins > this.state.economy.coins) this.state.economy.coins = cp.coins;
-              if (cp.streak && cp.streak > this.state.economy.streak) this.state.economy.streak = cp.streak;
+              if (Array.isArray(cp.spacedQueue) && cp.spacedQueue.length > (this.state.learning.spacedQueue || []).length) {
+                this.state.learning.spacedQueue = cp.spacedQueue;
+              }
+              if (cp.comprehension) this.state.learning.comprehension = { ...cp.comprehension, ...(this.state.learning.comprehension || {}) };
+              if (Array.isArray(cp.wordRadar) && cp.wordRadar.length > (this.state.learning.wordRadar || []).length) {
+                this.state.learning.wordRadar = cp.wordRadar;
+              }
+              if (cp.pilotLogs) this.state.learning.pilotLogs = { ...cp.pilotLogs, ...(this.state.learning.pilotLogs || {}) };
+              if (cp.level0Done) this.state.learning.level0Done = true;
+              if (cp.kora) {
+                const ownedMerged = Array.from(new Set([...(cp.kora.owned || []), ...(this.state.kora.owned || [])]));
+                this.state.kora = {
+                  ...this.state.kora,
+                  ...cp.kora,
+                  owned: ownedMerged,
+                  equipped: { ...(this.state.kora.equipped || {}), ...(cp.kora.equipped || {}) }
+                };
+              }
+              if (typeof cp.xp === 'number' && cp.xp > (this.state.economy.xp || 0)) this.state.economy.xp = cp.xp;
+              if (typeof cp.coins === 'number' && (localIsFresh || cp.coins > (this.state.economy.coins || 0))) this.state.economy.coins = cp.coins;
+              if (typeof cp.streak === 'number' && cp.streak > (this.state.economy.streak || 0)) this.state.economy.streak = cp.streak;
               changed = true;
             }
             if (changed) {
@@ -5979,7 +6074,12 @@
               this.applyThemeAndStyle();
               this.render();
             }
-          }).catch(() => {});
+          }).catch(() => {}).finally(() => {
+            this._cloudHydrating = false;
+            this.saveState();
+          });
+        } else {
+          this.saveState();
         }
 
         if (forceEnter) {
@@ -5988,6 +6088,44 @@
           this.showToast(`Sesión vinculada: ${this.state.user.name}`, '✓');
           this.render();
         }
+      },
+
+      async onCloudEconomyGrants(grantsList) {
+        if (!Array.isArray(grantsList) || !grantsList.length || !this.state || !this.state.economy) return;
+        if (!Array.isArray(this.state.economy.claimedGrants)) this.state.economy.claimedGrants = [];
+        let totalCoins = 0;
+        let totalXp = 0;
+        const newlyClaimed = [];
+        for (const g of grantsList) {
+          if (!g || !g.id || g.claimed) continue;
+          if (this._claimedGrantIds[g.id] || this.state.economy.claimedGrants.includes(g.id)) continue;
+          this._claimedGrantIds[g.id] = true;
+          this.state.economy.claimedGrants.push(g.id);
+          const dc = Number(g.deltaCoins || 0);
+          const dx = Number(g.deltaXp || 0);
+          this.state.economy.coins = Math.max(0, Number(this.state.economy.coins || 0) + dc);
+          this.state.economy.xp = Math.max(0, Number(this.state.economy.xp || 0) + dx);
+          totalCoins += dc;
+          totalXp += dx;
+          newlyClaimed.push(g.id);
+        }
+        if (!newlyClaimed.length) return;
+        if (this.state.economy.claimedGrants.length > 80) {
+          this.state.economy.claimedGrants = this.state.economy.claimedGrants.slice(-80);
+        }
+        this.saveState();
+        for (const gid of newlyClaimed) {
+          if (window.FirebaseBridge && window.FirebaseBridge.claimEconomyGrant && this.state.user.uid) {
+            window.FirebaseBridge.claimEconomyGrant(this.state.user.uid, gid);
+          }
+        }
+        window.__resenPushLog('ok', 'ECO', `Abono recibido en vivo: +${totalCoins} ◈, +${totalXp} XP`);
+        this.playTone('success');
+        const parts = [];
+        if (totalCoins) parts.push(`${totalCoins > 0 ? '+' : ''}${totalCoins} ◈`);
+        if (totalXp) parts.push(`${totalXp > 0 ? '+' : ''}${totalXp} XP`);
+        this.showToast(`Recibiste ${parts.join(' · ')} en tu cuenta ✦`, '◈');
+        this.render();
       },
 
       openTermsModal() {
@@ -7458,7 +7596,7 @@
           ${(() => {
             const fullReview = !!this.masterUnlocked || !!this.teacherMasterUnlocked;
             const visibleMods = (this.activeBranch === 'idiomas'
-              ? mods.filter(m => m.lang === (this.activeLangTab || 'en') && (m.gold || fullReview))
+              ? mods.filter(m => m.lang === (this.activeLangTab || 'en'))
               : (this.activeBranch === 'social'
                 ? mods.filter(m => (m.track || 'pro') === (this.activeSocialTab || 'pro') && (m.gold || fullReview))
                 : mods)
@@ -13434,9 +13572,9 @@
           { id:'es_yuc', ready:true,  label:'ES · Maya',   badge:'ORO ★ · EN→ES/Yuc', color:'#059669' }
         ];
         const extraLangs = [
-          { id:'kr', ready:false, label:'Coreano', badge:'Beta', color:'#ec4899' },
-          { id:'zh', ready:false, label:'Chino',   badge:'Beta', color:'#f59e0b' },
-          { id:'fr', ready:false, label:'Francés', badge:'Beta', color:'#6366f1' }
+          { id:'kr', ready:true, label:'Coreano', badge:'Abierto ★', color:'#ec4899' },
+          { id:'zh', ready:true, label:'Chino',   badge:'Abierto ★', color:'#f59e0b' },
+          { id:'fr', ready:true, label:'Francés', badge:'Abierto ★', color:'#6366f1' }
         ];
         const cur = this.activeLangTab || 'en';
         const hist = (this.state.learning && this.state.learning.langDiagHistory) || [];
@@ -13494,15 +13632,15 @@
               </div>
             </div>
           ` : `
-            <div class="card" style="padding:13px; margin-bottom:10px; border-style:dashed; border-color:var(--sem-amber); background:var(--sem-amber-bg);">
-              <span class="beta-lock-badge" style="margin-bottom:6px;">🔒 BETA INCOMPLETA · PRÓXIMAMENTE</span>
+            <div class="card" style="padding:13px; margin-bottom:10px; border-color:var(--accent); background:linear-gradient(135deg, rgba(236,72,153,0.12), rgba(37,99,235,0.10));">
+              <span class="ready-live-badge" style="margin-bottom:6px;">★ ACCESO ABIERTO · BETA INTERACTIVA</span>
               <div style="font-weight:900; font-size:14px;">${'Academia Independiente de ' + (cur==='kr'?'Coreano (Hangul · TOPIK I)':(cur==='zh'?'Chino Mandarín (Pinyin · HSK 1)':'Francés (A1.1–B1 · DELF)'))}</div>
               <div style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
-                Estamos elevando este idioma al mismo <strong>Estándar Oro</strong> completo de Inglés (16 tarjetas con Firewall fonético, canción original, Espejo de Voz y 4 Formas). Mientras tanto, completa <strong>Inglés A1.1</strong>.
+                Puedes explorar y practicar este idioma libremente sin necesidad de terminar Inglés primero: tarjetas paso a paso, práctica guiada, examen de 35 reactivos y <strong>Espejo de Voz nativo</strong>.
               </div>
               <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
-                <button class="btn btn-primary btn-sm" onclick="app.activeLangTab='en'; app.render();">Ir a Inglés A1.1 (Completo ★)</button>
-                <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('${cur==='kr'?'안녕하세요. 감사합니다.':(cur==='zh'?'你好，谢谢。':'Bonjour! Je suis étudiant.')}', '${cur==='kr'?'ko-KR':(cur==='zh'?'zh-CN':'fr-FR')}')">🎙 Probar Voz Nativa</button>
+                <button class="btn btn-primary btn-sm" onclick="app.openModule('idiomas', '${cur==='kr'?'KR01':(cur==='zh'?'ZH01':'FR01')}', 'basico')">Iniciar ${cur==='kr'?'KR01':(cur==='zh'?'ZH01':'FR01')} →</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('${cur==='kr'?'안녕하세요. 감사합니다.':(cur==='zh'?'你好，谢谢。':'Bonjour! Je suis étudiant.')}', '${cur==='kr'?'ko-KR':(cur==='zh'?'zh-CN':'fr-FR')}')">🎙 Espejo de Voz Nativa</button>
               </div>
             </div>
           `)}
@@ -14809,9 +14947,10 @@
         }
         const r = await window.FirebaseBridge.adminGrantUserEconomy(targetUid, dCoins, dXp);
         if (r.ok) {
-          window.__resenPushLog('ok', 'ECO', `Acreditado en Firestore a ${targetUid}: coins=${r.coins}, xp=${r.xp}`);
+          const viaTxt = r.via === 'grants' ? 'enviado al buzón en vivo (le caerá al instante)' : `Total: ${r.coins} ◈ / ${r.xp} XP`;
+          window.__resenPushLog('ok', 'ECO', `Acreditado en Firestore (${r.via || 'cloud'}) a ${targetUid}: +${dCoins} ◈, +${dXp} XP`);
           this.playTone('success');
-          this.showToast(`Acreditado en nube ✓ (Total: ${r.coins} ◈ / ${r.xp} XP)`);
+          this.showToast(`Abono enviado ✓ (${viaTxt})`);
           await window.FirebaseBridge.fetchDirectory();
           this.render();
         } else {
