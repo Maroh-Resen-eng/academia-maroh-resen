@@ -1718,6 +1718,28 @@
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0e7490 100%) !important;
     }
 
+    /* PARCHE R9.12: MODO SERVICIO MISIONAL (FIREWALL @RED + AVATAR ÉLDER/HERMANA) */
+    body.missionary-mode #dock-red,
+    body.missionary-mode #top-msg-btn {
+      display: none !important;
+    }
+    body.missionary-mode .bottom-dock {
+      grid-template-columns: repeat(4, 1fr) !important;
+    }
+    .mis-nameplate {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f172a; color: #f8fafc;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      border-radius: 8px; padding: 4px 10px;
+      font-size: 11px; font-weight: 900; letter-spacing: 0.03em;
+      box-shadow: 0 4px 12px rgba(2,6,23,0.35);
+    }
+    .mis-bridge-card {
+      border-radius: 16px; padding: 12px; margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(5,150,105,0.13), rgba(37,99,235,0.11));
+      border: 1.5px solid rgba(16,185,129,0.42);
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2087,7 +2109,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" onclick="app.openMessengerInbox()" aria-label="Mensajes">
+        <button class="icon-btn" id="top-msg-btn" onclick="app.openMessengerInbox()" aria-label="Mensajes">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
           </svg>
@@ -2122,7 +2144,7 @@
       </button>
       <button class="dock-btn" id="dock-kora" onclick="app.switchTab('kora')">
         <span class="ico-wrap" id="dock-ico-kora"></span>
-        <span>Kōra</span>
+        <span id="dock-kora-lbl">Kōra</span>
       </button>
       <button class="dock-btn" id="dock-red" onclick="app.switchTab('red')">
         <span class="ico-wrap" id="dock-ico-red"></span>
@@ -2812,10 +2834,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.11 Solstice (Todos los idiomas abiertos en paralelo KR/ZH/FR/EN/ESY + Buzón real de abonos grants + Blindaje anti-borrado de nube) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.12 Solstice (Modo Servicio Misional con firewall @Red + Avatar Élder/Hermana con apellido y bandera + ESY02 Pasajes EN→ES + 4 Subpaneles reales de Almacenamiento + Acerca de/Novedades dinámicos) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1209.R9.11-TWA';
-    const APP_VERSION = '6.11.0';
+    const APP_BUILD = 'MR26.1209.R9.12-TWA';
+    const APP_VERSION = '6.12.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3350,6 +3372,18 @@
             { q:'Al compartir un relato o testimonio personal con familias en México, ¿qué trato resulta más respetuoso con adultos mayores?', opts:['Trato de "usted", ritmo pausado y vocabulario claro sin modismos forzados','Hablar muy rápido con jerga técnica','Tuteo inmediato sin preguntar'], ans:0, exp:'El trato de "usted" y un lenguaje claro comunican respeto inmediato.' },
             { q:'¿Qué significa la expresión de gratitud en Maya Yucateco "Dios bo\'otik" o "Yum bo\'otik"?', opts:['Muchas gracias (que Dios se lo pague)','Buenas noches','Hasta la próxima semana'], ans:0, exp:'Es la forma tradicional y muy apreciada de agradecer en comunidades de Yucatán.' }
           ]
+        },
+        { code:'ESY02', lang:'es_yuc', langCode:'es-MX', level:'EN → ES · Servicio', title:'Servicio, Puentes Culturales y Pasajes EN → ES', area:'Inmersión Servicio · Yucatán', color:'#047857', gold:true,
+          critical:'Presentación respetuosa (Élder/Hermana + usted), puentes culturales (Norteamérica y Latinoamérica ↔ Yucatán), giros yucatecos y cortesía Maya (INALI), falsos amigos críticos y explicación natural en español de 5 pasajes clave (1 Nefi 3:7, 2 Nefi 2:25, Mosíah 2:17, Alma 32:21 y Moroni 10:4–5).',
+          official:'16 tarjetas bilingües con selector de 4 registros (Latam, MX, Yucateco, Maya INALI), toque palabra por palabra con traducción al inglés, 20 práctica guiada y 4 Formas A–D de 35 reactivos.',
+          bridge2026:'Recurso privado e independiente de apoyo lingüístico modular (cursos/idiomas/es_yuc/ESY02.json) diseñado para misioneros y comunidad en Yucatán.',
+          sabias:'Distinguir "gozo" de "diversión" y explicar términos clásicos como "os halláis" o "semejantes" en español cercano de México hace que cada conversación sea clara y respetuosa.',
+          preQ:{ q:'Puente EN → ES en Yucatán: si una persona dice "Ya me voy a quitar" y quieres explicar 2 Nefi 2:25 ("joy"), ¿cuál combinación es 100 % correcta?', opts:['"Quitarse" significa retirarse/irse y "joy" se explica como "gozo" (paz profunda, no solo diversión).','"Quitarse" significa enojarse y "joy" significa ir a una fiesta.','"Embarrassed" se dice "embarazado" y "prestar" significa regalar.'], ans:0, exp:'Dominar giros yucatecos y matices del español vuelve tu mensaje claro y respetuoso.' },
+          quiz:[
+            { q:'Al explicar Mosíah 2:17 ("cuando os halláis al servicio de vuestros semejantes") en español natural de México, ¿qué significa "semejantes"?', opts:['El prójimo y demás personas (familia, vecinos, comunidad).','Objetos parecidos en una tienda.','Solo personas del mismo país.'], ans:0, exp:'"Semejantes" equivale a prójimo / demás seres humanos.' },
+            { q:'Firewall EN → ES: quieres decir "Me dio un poco de pena equivocarme". ¿Qué palabra JAMÁS debes usar?', opts:['"Embarazado/a" (significa esperar un bebé; di "apenado/a" o "me dio pena").','"Apenado/a".','"Me dio pena".'], ans:0, exp:'"Embarrassed" es un falso amigo clásico; siempre se usa "apenado" o "tener pena".' },
+            { q:'En 2 Nefi 2:25 ("Existen los hombres para que tengan gozo"), ¿cómo se distingue "gozo" en español?', opts:['Paz y alegría profunda y duradera en el alma, distinta a la diversión pasajera.','Exactamente lo mismo que entretenimiento rápido.','Una palabra en desuso.'], ans:0, exp:'Explicar esa diferencia da profundidad real al pasaje.' }
+          ]
         }
       ],
       talleres: [
@@ -3416,6 +3450,65 @@
       { id:'sh_relic_orb', name:'Orbe Sináptico Flotante', slot:'relic', price:160, cat:'Reliquias', color:'#10b981', desc:'Esfera de datos que orbita junto a tu compañero.' },
       { id:'sh_aura_nova', name:'Aura Supernova Índigo', slot:'aura', price:240, cat:'Auras', color:'#ec4899', desc:'Halo radial luminoso de alta frecuencia alrededor de Kōra.' },
       { id:'sh_util_shield', name:'Escudo de Racha 24h', slot:'util', price:95, cat:'Utilidad', color:'#14b8a6', desc:'Protege tu racha diaria automáticamente si un día no puedes entrar.' }
+    ];
+
+    const MISSIONARY_COUNTRIES = [
+      { code:'CA', flag:'🇨🇦', name:'Canadá', region:'norteamerica', note:'Enfoque directo y puntualidad canadiense ↔ hospitalidad y saludo familiar primero en Yucatán.' },
+      { code:'US', flag:'🇺🇸', name:'Estados Unidos', region:'norteamerica', note:'Comunicación concisa y horarios exactos ↔ calidez, trato de usted y flexibilidad de "ahorita" en México.' },
+      { code:'MX', flag:'🇲🇽', name:'México', region:'latam', note:'Español mexicano general ↔ giros propios de Yucatán ("prestar", "quitarse", "buscar") y cortesía Maya.' },
+      { code:'GT', flag:'🇬🇹', name:'Guatemala', region:'latam', note:'Voseo/trato cálido centroamericano ↔ trato de usted mexicano y regionalismos yucatecos.' },
+      { code:'SV', flag:'🇸🇻', name:'El Salvador', region:'latam', note:'Expresiones salvadoreñas ↔ modismos cotidianos yucatecos y cortesía local.' },
+      { code:'HN', flag:'🇭🇳', name:'Honduras', region:'latam', note:'Español centroamericano ↔ vocabulario cotidiano de Mérida y comunidades de Yucatán.' },
+      { code:'CO', flag:'🇨🇴', name:'Colombia', region:'latam', note:'Trato cordial de usted colombiano ↔ "mande", "platicar" y giros yucatecos.' },
+      { code:'PE', flag:'🇵🇪', name:'Perú', region:'latam', note:'Español andino/peruano ↔ expresiones yucatecas y saludos en lengua maya.' },
+      { code:'EC', flag:'🇪🇨', name:'Ecuador', region:'latam', note:'Cortesía ecuatoriana ↔ ritmo conversacional y vocabulario regional de Yucatán.' },
+      { code:'CL', flag:'🇨🇱', name:'Chile', region:'latam', note:'Velocidad y modismos chilenos ↔ español pausado mexicano y términos yucatecos.' },
+      { code:'AR', flag:'🇦🇷', name:'Argentina', region:'latam', note:'Voseo rioplatense ↔ trato de usted/tú en México y expresiones yucatecas.' },
+      { code:'BR', flag:'🇧🇷', name:'Brasil', region:'brasil_eu', note:'Portugués ↔ falsos amigos en español (acordar, oficina, exquisito) + contexto yucateco.' },
+      { code:'ES', flag:'🇪🇸', name:'España', region:'brasil_eu', note:'Vosotros peninsular ↔ ustedes en México y traducción natural de pasajes clásicos.' },
+      { code:'GB', flag:'🇬🇧', name:'Reino Unido', region:'norteamerica', note:'Inglés británico ↔ español mexicano respetuoso y pronunciación clara.' },
+      { code:'AU', flag:'🇦🇺', name:'Australia', region:'norteamerica', note:'Inglés australiano ↔ calidez familiar y clima húmedo ("bochorno") en Yucatán.' },
+      { code:'OT', flag:'🌍', name:'Otro país', region:'norteamerica', note:'Puente cultural abierto hacia el español latinoamericano, mexicano, yucateco y maya.' }
+    ];
+
+    const CULTURAL_BRIDGES = {
+      norteamerica: {
+        title: 'Puente Cultural · Norteamérica / Anglófono ↔ Yucatán',
+        tips: [
+          'Saluda primero y pregunta por la familia antes de ir al mensaje: aquí el vínculo es respeto, no demora.',
+          '"Ahorita" es tiempo elástico en México; confirma siempre una hora concreta con amabilidad.',
+          'Con adultos usa siempre "usted" y "¿Mande?" en lugar de "¿Qué?".',
+          'Evita falsos amigos: embarrassed = apenado (nunca embarazado); realize = darse cuenta; introduce = presentar.'
+        ]
+      },
+      latam: {
+        title: 'Puente Cultural · Latinoamérica ↔ Español Yucateco',
+        tips: [
+          'En Yucatán "te presto tu pluma" suele significar "¿me prestas tu pluma?" y "ya me voy a quitar" significa "ya me retiro".',
+          '"Te paso a buscar" equivale a "paso por ti" y "bochorno" describe el calor húmedo.',
+          'Evita corregir giros locales de los anfitriones; escúchalos con naturalidad y aprecio.',
+          'Saludar con "Bix a beel?" o agradecer con "Dios bo'otik" genera cercanía inmediata.'
+        ]
+      },
+      brasil_eu: {
+        title: 'Puente Cultural · Brasil / Europa ↔ México y Yucatán',
+        tips: [
+          'En México no se usa "vosotros" al conversar; al leer pasajes como Mosíah 2:17, explica "os halláis" como "están".',
+          'Para hablantes de portugués: cuidado con "exquisito" (delicioso en MX, no extraño) y "oficina" (office, no taller).',
+          'El trato de "usted" y expresiones como "con permiso" y "para servirle" abren todas las puertas.'
+        ]
+      }
+    };
+
+    const MISSIONARY_SHOP_CATALOG = [
+      { id:'ms_badge_scriptures', name:'Insignia Estudio de Escrituras', slot:'badge', price:0, freeHonor:true, cat:'Honor (Gratis)', color:'#059669', desc:'Recompensa GRATUITA de constancia (0 ◈): emblema sobrio de estudio diario de escrituras y claridad verbal. Jamás se vende por monedas.' },
+      { id:'ms_outfit_formal', name:'Camisa / Blusa Formal de Servicio', slot:'outfit', price:0, cat:'Vestimenta', color:'#1e3a8a', desc:'Vestimenta clásica de servicio, limpia y sobria para visitas familiares y reuniones.' },
+      { id:'ms_outfit_guayabera', name:'Guayabera Yucateca Tradicional', slot:'outfit', price:160, cat:'Vestimenta', color:'#0ea5e9', desc:'Prenda tradicional de Yucatán ligera y respetuosa para el clima cálido de la península.' },
+      { id:'ms_outfit_blazer', name:'Saco / Blazer Ejecutivo Marino', slot:'outfit', price:210, cat:'Vestimenta', color:'#334155', desc:'Presentación formal sobria para conferencias, capacitaciones y reuniones dominicales.' },
+      { id:'ms_gear_notebook', name:'Cuaderno de Vocabulario Yucatán', slot:'gear', price:90, cat:'Estudio', color:'#059669', desc:'Libreta de bolsillo para anotar giros yucatecos, palabras maya (INALI) y bosquejos cortos.' },
+      { id:'ms_gear_umbrella', name:'Sombrilla Solar de Campo', slot:'gear', price:120, cat:'Campo', color:'#0284c7', desc:'Protección práctica contra el sol intenso y lluvias repentinas de la tarde en Mérida.' },
+      { id:'ms_item_backpack', name:'Mochila Ligera de Servicio', slot:'item', price:140, cat:'Campo', color:'#475569', desc:'Mochila cómoda y ergonómica para llevar agua, cuaderno y materiales ordenados.' },
+      { id:'ms_item_bike', name:'Bicicleta de Ruta Comunitaria', slot:'item', price:280, cat:'Campo', color:'#d97706', desc:'Compañera clásica de recorridos diarios por colonias y comunidades.' }
     ];
 
     const MEDALS_24 = [
@@ -4601,6 +4694,45 @@
           <circle cx="112" cy="44" r="4" fill="#fbbf24" class="anim-spark-2"/>
         </svg>`;
       }
+      if (code === 'ESY02') {
+        return `<svg width="132" height="68" viewBox="0 0 144 72" fill="none">
+          <!-- Capilla sobria al fondo -->
+          <path d="M58 58V32L72 20L86 32V58Z" fill="#1e293b" stroke="#93c5fd" stroke-width="1.4"/>
+          <path d="M72 20V8" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="68" y="42" width="8" height="16" rx="2" fill="#38bdf8" fill-opacity="0.45"/>
+          <!-- Misionero/a con placa sobria a la izquierda -->
+          <g class="anim-talk-a">
+            <circle cx="28" cy="34" r="8.5" fill="#fde68a" stroke="#fff" stroke-width="1.5"/>
+            <path d="M15 66c0-10 6-15 13-15s13 5 13 15" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"/>
+            <rect x="29" y="54" width="7" height="4" rx="1" fill="#0f172a"/>
+            <line x1="28" y1="51" x2="28" y2="62" stroke="#1d4ed8" stroke-width="2"/>
+          </g>
+          <!-- Vecino/a yucateco con guayabera a la derecha -->
+          <g class="anim-talk-b">
+            <circle cx="116" cy="34" r="8.5" fill="#fed7aa" stroke="#fbbf24" stroke-width="1.5"/>
+            <path d="M103 66c0-10 6-15 13-15s13 5 13 15" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <line x1="112" y1="53" x2="112" y2="64" stroke="#10b981" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <line x1="120" y1="53" x2="120" y2="64" stroke="#10b981" stroke-width="1.2" stroke-dasharray="2 2"/>
+          </g>
+          <!-- Burbujas bilingües rotando -->
+          <g class="lang-bub lang-bub-1">
+            <rect x="38" y="6" width="68" height="18" rx="8" fill="#047857" stroke="#a7f3d0" stroke-width="1.1"/>
+            <text x="72" y="18" fill="#fff" font-size="8.2" font-weight="900" text-anchor="middle">¡Buenos días!</text>
+          </g>
+          <g class="lang-bub lang-bub-2">
+            <rect x="38" y="6" width="68" height="18" rx="8" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.1"/>
+            <text x="72" y="18" fill="#fff" font-size="8.2" font-weight="900" text-anchor="middle">1 Nefi 3:7 ✦</text>
+          </g>
+          <g class="lang-bub lang-bub-3">
+            <rect x="38" y="6" width="68" height="18" rx="8" fill="#d97706" stroke="#fef3c7" stroke-width="1.1"/>
+            <text x="72" y="18" fill="#fff" font-size="8.2" font-weight="900" text-anchor="middle">Bix a beel?</text>
+          </g>
+          <g class="lang-bub lang-bub-4">
+            <rect x="38" y="6" width="68" height="18" rx="8" fill="#0f766e" stroke="#ccfbf1" stroke-width="1.1"/>
+            <text x="72" y="18" fill="#fff" font-size="8.2" font-weight="900" text-anchor="middle">Con permiso</text>
+          </g>
+        </svg>`;
+      }
       if (code.startsWith('ESY') || area.includes('Yucatán')) {
         return `<svg width="128" height="66" viewBox="0 0 140 70" fill="none">
           <g class="anim-talk-a">
@@ -4896,6 +5028,8 @@
       teacherSlideIdx: 0,
       myClassrooms: [],
       aboutSubTab: 'hub',
+      storageSubTab: 'hub',
+      storageCacheInspect: null,
       aboutMenuOpen: false,
       aboutOrbTaps: 0,
       aboutScanState: 'idle',
@@ -4911,7 +5045,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.11.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.12.0] Escribe "help" o toca un comando rápido.'],
       _cloudHydrating: false,
       _claimedGrantIds: {},
       mcLiveFps: 0,
@@ -5008,9 +5142,18 @@
             eggFinish: 'cielo',
             lastPulseDate: ''
           },
+          missionary: {
+            enabled: false,
+            title: 'Élder',
+            surname: '',
+            country: 'CA',
+            owned: ['ms_badge_scriptures', 'ms_outfit_formal'],
+            equipped: { outfit: 'ms_outfit_formal', gear: null, item: null, badge: 'ms_badge_scriptures' }
+          },
           metrics: {
             ttsUsed: false,
             backupExported: false,
+            lastBackupDate: '',
             explorerReads: [],
             reactionsGiven: 0,
             arcadeBest: 0
@@ -5087,6 +5230,7 @@
             economy: { ...def.economy, ...(parsed.economy || {}) },
             learning: { ...def.learning, ...(parsed.learning || {}) },
             kora: { ...def.kora, ...(parsed.kora || {}), equipped: { ...def.kora.equipped, ...((parsed.kora && parsed.kora.equipped) || {}) } },
+            missionary: { ...def.missionary, ...(parsed.missionary || {}), equipped: { ...def.missionary.equipped, ...((parsed.missionary && parsed.missionary.equipped) || {}) } },
             metrics: { ...def.metrics, ...(parsed.metrics || {}) },
             social: { ...def.social, ...(parsed.social || {}) },
             settings: { ...def.settings, ...(parsed.settings || {}) }
@@ -5177,7 +5321,8 @@
                 teacherMode: !!this.state.learning.teacherMode,
                 teacherGrade: this.state.learning.teacherGrade || 'preparatoria',
                 teacherProfile: this.state.user.teacherProfile || null,
-                legalAccepted: this.state.user.legalAccepted || null
+                legalAccepted: this.state.user.legalAccepted || null,
+                missionary: this.state.missionary || null
               },
               {
                 pace: this.state.learning.pace,
@@ -6034,6 +6179,10 @@
               if (cloud.config.teacherMode !== undefined) this.state.learning.teacherMode = !!cloud.config.teacherMode;
               if (cloud.config.teacherProfile) this.state.user.teacherProfile = cloud.config.teacherProfile;
               if (cloud.config.legalAccepted) this.state.user.legalAccepted = cloud.config.legalAccepted;
+              if (cloud.config.missionary) {
+                const defM = this.getDefaultState().missionary;
+                this.state.missionary = { ...defM, ...cloud.config.missionary, equipped: { ...defM.equipped, ...(cloud.config.missionary.equipped || {}) } };
+              }
               changed = true;
             }
             if (cloud.progress) {
@@ -6237,6 +6386,107 @@
 
         const orb = document.getElementById('resen-orb');
         if (orb) orb.classList.toggle('collapsed', !!s.orbCollapsed);
+
+        const isMis = this.isMissionaryMode();
+        document.body.classList.toggle('missionary-mode', isMis);
+        const kLbl = document.getElementById('dock-kora-lbl');
+        if (kLbl) kLbl.textContent = isMis ? 'Servicio' : 'Kōra';
+      },
+
+      isMissionaryMode() {
+        return !!(this.state && this.state.missionary && this.state.missionary.enabled);
+      },
+
+      getMissionaryCountryObj() {
+        const code = (this.state && this.state.missionary && this.state.missionary.country) || 'CA';
+        return MISSIONARY_COUNTRIES.find(c => c.code === code) || MISSIONARY_COUNTRIES[0];
+      },
+
+      getMissionaryDisplayName() {
+        const m = (this.state && this.state.missionary) || {};
+        const title = m.title === 'Hermana' ? 'Hermana' : 'Élder';
+        const rawSur = String(m.surname || '').trim();
+        if (rawSur) return `${title} ${rawSur}`;
+        const parts = String((this.state && this.state.user && this.state.user.name) || '').trim().split(/\s+/);
+        return `${title} ${parts.length > 1 ? parts[parts.length - 1] : (parts[0] || 'Servicio')}`;
+      },
+
+      openMissionarySetupModal() {
+        this.playTone('tap');
+        const m = (this.state && this.state.missionary) || this.getDefaultState().missionary;
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <span class="ready-live-badge">ENTORNO PROTEGIDO · SERVICIO</span>
+              <h3 style="margin:4px 0 0; font-size:16px;">¿Sirves en una misión de tiempo completo?</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="font-size:12px; color:var(--muted); line-height:1.48; margin-bottom:10px;">
+            Herramienta privada e independiente de apoyo lingüístico y cultural (Élderes y Hermanas). Al activar el <strong>Modo Servicio Misional</strong>:
+          </div>
+          <ul style="margin:0 0 12px; padding-left:18px; font-size:12px; line-height:1.5; color:var(--text);">
+            <li>Se <strong>bloquea y oculta por completo @Red y Messenger</strong> (cero muro social, cero chats abiertos).</li>
+            <li>Tu acompañante cambia al <strong>Avatar de Servicio (Élder o Hermana)</strong> con tu apellido, bandera de país y puente cultural hacia Yucatán.</li>
+            <li>Accedes directo a <strong>ESY01</strong> y <strong>ESY02</strong> (4 registros reales: Latam, MX, Yucateco, Maya INALI y pasajes EN → ES).</li>
+          </ul>
+
+          <div class="card" style="background:var(--surface-2); padding:11px; margin-bottom:10px;">
+            <label style="font-size:11.5px; font-weight:800; display:block; margin-bottom:5px;">Trato respetuoso</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+              <button type="button" id="mis-t-elder" class="btn btn-sm ${m.title !== 'Hermana' ? 'btn-primary' : 'btn-ghost'}" onclick="document.getElementById('mis-title-val').value='Élder'; this.className='btn btn-sm btn-primary'; document.getElementById('mis-t-hermana').className='btn btn-sm btn-ghost';">Élder</button>
+              <button type="button" id="mis-t-hermana" class="btn btn-sm ${m.title === 'Hermana' ? 'btn-primary' : 'btn-ghost'}" onclick="document.getElementById('mis-title-val').value='Hermana'; this.className='btn btn-sm btn-primary'; document.getElementById('mis-t-elder').className='btn btn-sm btn-ghost';">Hermana</button>
+            </div>
+            <input type="hidden" id="mis-title-val" value="${esc(m.title === 'Hermana' ? 'Hermana' : 'Élder')}" />
+
+            <label style="font-size:11.5px; font-weight:800; display:block; margin-bottom:4px;">Apellido para tu placa (ej. Smith, Novelo, Silva)</label>
+            <input id="mis-surname-inp" class="input" maxlength="28" value="${esc(m.surname || '')}" placeholder="Escribe tu apellido..." style="margin-bottom:10px;" />
+
+            <label style="font-size:11.5px; font-weight:800; display:block; margin-bottom:4px;">País de origen (para bandera y puente cultural)</label>
+            <select id="mis-country-sel" class="select">
+              ${MISSIONARY_COUNTRIES.map(c => `<option value="${c.code}" ${c.code === (m.country || 'CA') ? 'selected' : ''}>${c.flag} ${esc(c.name)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary btn-block" onclick="app.saveMissionaryMode(true)">${m.enabled ? 'Guardar Perfil de Servicio ✓' : 'Activar Modo Servicio Misional (Bloquear @Red) ✦'}</button>
+            ${m.enabled ? `<button class="btn btn-ghost btn-block btn-sm" onclick="app.saveMissionaryMode(false)">Volver a Modo Público General (Mostrar @Red y Kōra)</button>` : ''}
+          </div>
+        `);
+      },
+
+      saveMissionaryMode(enableFlag) {
+        if (!this.state.missionary) this.state.missionary = this.getDefaultState().missionary;
+        const tVal = (document.getElementById('mis-title-val')?.value || this.state.missionary.title || 'Élder');
+        const sVal = (document.getElementById('mis-surname-inp')?.value || '').trim();
+        const cVal = (document.getElementById('mis-country-sel')?.value || this.state.missionary.country || 'CA');
+        this.state.missionary.enabled = !!enableFlag;
+        this.state.missionary.title = tVal === 'Hermana' ? 'Hermana' : 'Élder';
+        this.state.missionary.surname = sVal;
+        this.state.missionary.country = cVal;
+        if (enableFlag) {
+          if (window.FirebaseBridge) {
+            window.FirebaseBridge.stopFeedListener();
+            window.FirebaseBridge.stopDirectoryListener();
+            window.FirebaseBridge.stopRoomListener();
+          }
+          if (this.tab === 'red' || this.subview === 'chat_room' || this.subview === 'visit_profile') {
+            this.tab = 'cursos';
+            this.subview = null;
+          }
+          this.shopSelectedId = 'ms_badge_scriptures';
+          this.shopCat = 'Todo';
+        } else {
+          this.shopSelectedId = 'sh_visor_cyber';
+          this.shopCat = 'Todo';
+        }
+        this.saveState();
+        this.closeModal();
+        this.playTone('success');
+        this.showToast(enableFlag
+          ? `Modo Servicio activo: ${this.getMissionaryDisplayName()} · @Red bloqueado ✓`
+          : 'Modo Público General restaurado ✓', '✦');
+        this.render();
       },
 
       renderDockIcons() {
@@ -6331,6 +6581,10 @@
          NAVEGACIÓN Y RENDERIZADO PRINCIPAL
       ========================================================================= */
       switchTab(t) {
+        if (this.isMissionaryMode() && t === 'red') {
+          this.playTone('tap');
+          return this.showToast('@Red está desactivado en Modo Servicio Misional.', '🛡');
+        }
         if ((!this.isOnline || this.offlineCoursesOnlyMode) && t !== 'cursos') {
           this.playTone('error');
           this.setOnlineState(false);
@@ -6358,6 +6612,9 @@
       },
 
       openMessengerInbox() {
+        if (this.isMissionaryMode()) {
+          return this.showToast('Messenger está desactivado en Modo Servicio Misional.', '🛡');
+        }
         this.redSubTab = 'chats';
         this.switchTab('red');
       },
@@ -8864,6 +9121,254 @@
         return map[key] || map.cielo;
       },
 
+      renderMissionaryFigure(previewItem = null, sizePx = 168) {
+        const m = (this.state && this.state.missionary) || this.getDefaultState().missionary;
+        const eq = { ...(m.equipped || {}) };
+        if (previewItem && previewItem.slot) eq[previewItem.slot] = previewItem.id;
+        const isSis = m.title === 'Hermana';
+        const country = this.getMissionaryCountryObj();
+        const label = this.getMissionaryDisplayName();
+        const hasGuayabera = eq.outfit === 'ms_outfit_guayabera';
+        const hasBlazer = eq.outfit === 'ms_outfit_blazer';
+        const hasBike = eq.item === 'ms_item_bike';
+        const hasBackpack = eq.item === 'ms_item_backpack';
+        const hasNotebook = eq.gear === 'ms_gear_notebook';
+        const hasUmbrella = eq.gear === 'ms_gear_umbrella';
+        const hasBadge = eq.badge === 'ms_badge_scriptures';
+
+        const shirtFill = hasGuayabera ? '#ecfdf5' : (hasBlazer ? '#1e293b' : '#f8fafc');
+        const shirtStroke = hasGuayabera ? '#10b981' : (hasBlazer ? '#64748b' : '#cbd5e1');
+
+        return `
+          <div style="display:inline-flex; flex-direction:column; align-items:center; gap:5px;">
+            <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 180 180" fill="none" style="display:block;">
+              <!-- Fondo suave Yucatan/Servicio -->
+              <circle cx="90" cy="94" r="70" fill="rgba(16,185,129,0.12)" stroke="rgba(56,189,248,0.38)" stroke-width="1.6" stroke-dasharray="6 5"/>
+              ${hasBike ? `
+                <g opacity="0.9">
+                  <circle cx="44" cy="148" r="15" stroke="#fbbf24" stroke-width="2.6" fill="none"/>
+                  <circle cx="136" cy="148" r="15" stroke="#fbbf24" stroke-width="2.6" fill="none"/>
+                  <path d="M44 148 L72 132 L114 132 L136 148 M72 132 L84 148 L114 132 M114 132 L118 118 L128 118" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              ` : ''}
+              ${hasUmbrella ? `
+                <g class="anim-float">
+                  <path d="M108 58 Q138 22 164 56 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1.8"/>
+                  <line x1="136" y1="56" x2="124" y2="112" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+              ` : ''}
+              ${hasBackpack ? `
+                <rect x="52" y="96" width="76" height="50" rx="14" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+              ` : ''}
+              <!-- Cuerpo / Vestimenta respetuosa -->
+              <path d="M56 154 C56 112, 68 98, 90 98 C112 98, 124 112, 124 154 Z" fill="${shirtFill}" stroke="${shirtStroke}" stroke-width="2"/>
+              ${hasGuayabera ? `
+                <line x1="74" y1="106" x2="74" y2="150" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <line x1="106" y1="106" x2="106" y2="150" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <rect x="66" y="132" width="14" height="10" rx="2" stroke="#10b981" stroke-width="1.2" fill="none"/>
+                <rect x="100" y="132" width="14" height="10" rx="2" stroke="#10b981" stroke-width="1.2" fill="none"/>
+              ` : (!isSis ? `
+                <!-- Corbata sobria Élder -->
+                <polygon points="90,101 86,110 90,142 94,110" fill="${hasBlazer ? '#38bdf8' : '#1d4ed8'}"/>
+                <path d="M78 100 L90 110 L102 100" stroke="#94a3b8" stroke-width="1.6" fill="none"/>
+              ` : `
+                <!-- Cuello elegante Hermana -->
+                <path d="M76 101 Q90 116 104 101" stroke="${hasBlazer ? '#38bdf8' : '#059669'}" stroke-width="2.4" fill="none"/>
+                <circle cx="90" cy="112" r="2.8" fill="#fbbf24"/>
+              `)}
+              <!-- Placa sobria sin logotipos institucionales -->
+              <rect x="94" y="114" width="22" height="10" rx="2.5" fill="#0f172a" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="97" y1="118" x2="113" y2="118" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="97" y1="121.5" x2="108" y2="121.5" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+
+              <!-- Cuello y Cabeza -->
+              <rect x="83" y="84" width="14" height="16" rx="6" fill="#fed7aa"/>
+              ${isSis ? `
+                <!-- Cabello largo estilizado Hermana -->
+                <path d="M62 66 C60 40, 120 40, 118 66 L122 104 C112 110, 68 110, 58 104 Z" fill="#451a03"/>
+              ` : ''}
+              <circle cx="90" cy="64" r="24" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+              ${!isSis ? `
+                <!-- Cabello corto Élder -->
+                <path d="M66 60 C66 36, 114 36, 114 60 C106 49, 74 49, 66 60 Z" fill="#1e293b"/>
+              ` : `
+                <path d="M66 58 C74 44, 106 44, 114 58 C104 51, 76 51, 66 58 Z" fill="#451a03"/>
+              `}
+              <!-- Ojos amables y sonrisa -->
+              <circle cx="81" cy="65" r="2.8" fill="#0f172a" class="kora-eye"/>
+              <circle cx="99" cy="65" r="2.8" fill="#0f172a" class="kora-eye"/>
+              <path d="M82 74 Q90 81 98 74" stroke="#92400e" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+
+              ${hasNotebook ? `
+                <g transform="translate(36, 110)">
+                  <rect x="0" y="0" width="22" height="28" rx="3" fill="#059669" stroke="#a7f3d0" stroke-width="1.5"/>
+                  <line x1="5" y1="8" x2="17" y2="8" stroke="#fff" stroke-width="1.4"/>
+                  <line x1="5" y1="14" x2="15" y2="14" stroke="#a7f3d0" stroke-width="1.2"/>
+                </g>
+              ` : ''}
+              ${hasBadge ? `
+                <g transform="translate(128, 102)" class="anim-pulse">
+                  <circle cx="14" cy="14" r="13" fill="rgba(5,150,105,0.28)" stroke="#34d399" stroke-width="1.5"/>
+                  <path d="M8 10h12v9H8z" fill="#10b981" stroke="#fff" stroke-width="1.2"/>
+                  <line x1="14" y1="10" x2="14" y2="19" stroke="#fff" stroke-width="1.1"/>
+                </g>
+              ` : ''}
+            </svg>
+            ${sizePx >= 110 ? `<div class="mis-nameplate"><span>${country.flag}</span><span>${esc(label)}</span></div>` : ''}
+          </div>
+        `;
+      },
+
+      buyOrEquipMissionaryItem(id) {
+        const item = MISSIONARY_SHOP_CATALOG.find(x => x.id === id);
+        if (!item) return;
+        const m = this.state.missionary || (this.state.missionary = this.getDefaultState().missionary);
+        if (!Array.isArray(m.owned)) m.owned = ['ms_badge_scriptures', 'ms_outfit_formal'];
+        if (!m.equipped) m.equipped = { outfit: 'ms_outfit_formal', gear: null, item: null, badge: 'ms_badge_scriptures' };
+        const owned = m.owned.includes(id);
+        if (!owned) {
+          if (item.price > 0 && this.state.economy.coins < item.price) {
+            this.playTone('error');
+            return this.showToast(`Te faltan ${item.price - this.state.economy.coins} monedas ◈.`);
+          }
+          if (item.price > 0) this.state.economy.coins -= item.price;
+          m.owned.push(id);
+          m.equipped[item.slot] = id;
+          this.saveState();
+          this.playTone('magic');
+          this.showToast(item.price === 0 ? `${item.name} desbloqueada gratis ✓` : `${item.name} adquirida y equipada ✓`, '✦');
+          this.render();
+          return;
+        }
+        const isEq = m.equipped[item.slot] === id;
+        m.equipped[item.slot] = isEq ? null : id;
+        this.saveState();
+        this.playTone('tap');
+        this.showToast(isEq ? `${item.name} guardada.` : `${item.name} equipada ✓`);
+        this.render();
+      },
+
+      renderMissionaryCompanionView(vp) {
+        const m = this.state.missionary || this.getDefaultState().missionary;
+        const country = this.getMissionaryCountryObj();
+        const bridge = CULTURAL_BRIDGES[country.region] || CULTURAL_BRIDGES.norteamerica;
+        const sel = MISSIONARY_SHOP_CATALOG.find(x => x.id === this.shopSelectedId) || MISSIONARY_SHOP_CATALOG[0];
+        const isOwned = (m.owned || []).includes(sel.id);
+        const isEq = (m.equipped || {})[sel.slot] === sel.id;
+        const canAfford = this.state.economy.coins >= sel.price;
+        const cats = ['Todo', 'Honor (Gratis)', 'Vestimenta', 'Estudio', 'Campo'];
+        const items = MISSIONARY_SHOP_CATALOG.filter(x =>
+          (this.shopCat === 'Todo' || x.cat === this.shopCat) &&
+          (!this.shopSearch || x.name.toLowerCase().includes(this.shopSearch.toLowerCase()))
+        );
+
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.tab='cursos'; app.render();">← Cursos</button>
+            <span style="font-weight:900; font-size:14px;">Compañero de Servicio</span>
+            <span class="chip" style="color:var(--warn);">${this.state.economy.coins} ◈</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
+            <button class="pill-tab ${this.koraSubTab==='habitat'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='habitat'; app.render();">
+              ${country.flag} <span>Perfil</span>
+            </button>
+            <button class="pill-tab ${this.koraSubTab==='bridge'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='bridge'; app.render();">
+              ${this.getIcon('explorador')} <span>Guía IA</span>
+            </button>
+            <button class="pill-tab ${this.koraSubTab==='tienda'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='tienda'; app.render();">
+              ${this.getIcon('shop')} <span>Equipo (${MISSIONARY_SHOP_CATALOG.length})</span>
+            </button>
+          </div>
+
+          ${this.koraSubTab === 'habitat' ? `
+            <div class="egg-hero-stage" style="background:linear-gradient(145deg, #064e3b 0%, #0f172a 60%, #1e3a8a 100%);">
+              <div style="position:relative; z-index:2;">
+                <span class="ready-live-badge" style="margin-bottom:6px;">MODO SERVICIO MISIONAL · @RED BLOQUEADO 🛡</span>
+                <div style="margin:6px auto;">${this.renderMissionaryFigure(null, 168)}</div>
+                <div style="font-size:12px; color:#cbd5e1; margin:8px 0 10px;">
+                  Origen: <strong>${country.flag} ${esc(country.name)}</strong> · ${esc(country.note)}
+                </div>
+                <div style="display:flex; gap:7px; justify-content:center; flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="app.openMissionarySetupModal()">Editar Placa y País</button>
+                  <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.24);" onclick="app.activeBranch='idiomas'; app.activeLangTab='es_yuc'; app.openModule('idiomas','ESY02','basico');">Practicar ESY02 →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mis-bridge-card">
+              <div style="font-weight:900; font-size:13px; color:var(--sem-emerald); margin-bottom:6px;">${esc(bridge.title)}</div>
+              <ul style="margin:0; padding-left:17px; font-size:12px; line-height:1.5; color:var(--text);">
+                ${bridge.tips.map(t => `<li style="margin-bottom:4px;">${esc(t)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          ${this.koraSubTab === 'bridge' ? `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3 style="margin:0; font-size:16px; font-weight:900;">Asistente de Idiomas y Servicio</h3>
+                <span class="chip" style="font-size:10px;">ENFOQUE</span>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Practica vocabulario de Yucatán, diferencias de registro y claridad verbal sin distracciones.</div>
+              <canvas id="kora-wave-cvs" width="440" height="64" style="width:100%; height:64px; border-radius:14px; background:#0b1224; display:block; margin-bottom:10px;"></canvas>
+              <div id="kora-bridge-chat" style="max-height:30dvh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+                <div style="background:var(--surface-2); padding:10px 12px; border-radius:14px; font-size:12.5px; line-height:1.45;">
+                  <strong>Guía:</strong> ¡Hola, ${esc(this.getMissionaryDisplayName())}! ¿Qué expresión yucateca, pasaje EN → ES o práctica de voz quieres repasar hoy?
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input id="kora-bridge-inp" class="input" placeholder="Pregunta sobre español de Yucatán o estudio..." onkeydown="if(event.key==='Enter') app.sendKoraBridgePrompt()" />
+                <button class="btn btn-primary btn-sm" onclick="app.sendKoraBridgePrompt()">Enviar</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${this.koraSubTab === 'tienda' ? `
+            <div class="shop-split" style="height:calc(100dvh - 196px - env(safe-area-inset-top) - env(safe-area-inset-bottom));">
+              <div class="shop-stage">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div style="flex-shrink:0;">${this.renderMissionaryFigure(sel, 132)}</div>
+                  <div style="flex:1; min-width:0;">
+                    <span class="chip" style="font-size:10px;">${esc(sel.cat)}</span>
+                    <div style="font-weight:900; font-size:14px; margin:3px 0;">${esc(sel.name)}</div>
+                    <div style="font-size:11.5px; color:var(--muted); line-height:1.35; margin-bottom:8px;">${esc(sel.desc)}</div>
+                    ${isOwned
+                      ? `<button class="btn btn-primary btn-sm btn-block" onclick="app.buyOrEquipMissionaryItem('${sel.id}')">${isEq ? 'Quitar artículo' : 'Equipar en Avatar ★'}</button>`
+                      : (canAfford || sel.price === 0
+                        ? `<button class="btn btn-primary btn-sm btn-block" onclick="app.buyOrEquipMissionaryItem('${sel.id}')">${sel.price === 0 ? 'Obtener Gratis (Honor) ✦' : 'Canjear por ' + sel.price + ' ◈'}</button>`
+                        : `<button class="btn btn-ghost btn-sm btn-block" onclick="app.subview=null; app.tab='cursos'; app.render();">Te faltan ${sel.price - this.state.economy.coins} ◈</button>`)
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="shop-scroll">
+                <div class="pill-row">
+                  ${cats.map(c => `<button class="pill-tab ${this.shopCat === c ? 'active' : ''}" onclick="app.shopCat='${c}'; app.render();">${esc(c)}</button>`).join('')}
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
+                  ${items.map(it => {
+                    const own = (m.owned || []).includes(it.id);
+                    const eq = (m.equipped || {})[it.slot] === it.id;
+                    return `
+                      <div class="card" style="margin:0; padding:10px; cursor:pointer; border-color:${sel.id === it.id ? 'var(--accent)' : 'var(--border)'};" onclick="app.shopSelectedId='${it.id}'; app.playTone('tap'); app.render();">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                          <span style="width:24px; height:24px; border-radius:8px; background:${it.color}; display:inline-block;"></span>
+                          <span style="font-size:10.5px; font-weight:800; color:${own || it.price === 0 ? 'var(--ok)' : 'var(--warn)'};">${eq ? 'EQUIPADO' : (own ? 'LISTO' : (it.price === 0 ? 'GRATIS ★' : it.price + ' ◈'))}</span>
+                        </div>
+                        <div style="font-weight:800; font-size:12px;">${esc(it.name)}</div>
+                        <div style="font-size:10px; color:var(--muted);">${esc(it.cat)}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        `;
+        if (this.koraSubTab === 'bridge') setTimeout(() => this.startKoraWaveAnim(), 20);
+      },
+
       renderKoraFigure(previewItem = null, customKora = null, sizePx = 168) {
         const srcKora = customKora || this.state.kora;
         const eq = { ...((srcKora && srcKora.equipped) || {}) };
@@ -9299,6 +9804,7 @@
       },
 
       renderShopView(vp) {
+        if (this.isMissionaryMode()) return this.renderMissionaryCompanionView(vp);
         const sel = SHOP_CATALOG.find(x => x.id === this.shopSelectedId) || SHOP_CATALOG[0];
         const isOwned = this.state.kora.owned.includes(sel.id);
         const isEquipped = this.state.kora.equipped[sel.slot] === sel.id;
@@ -11764,6 +12270,7 @@
         this.subview = 'settings';
         this.settingsCat = null;
         this.aboutSubTab = 'hub';
+        this.storageSubTab = 'hub';
         this.aboutMenuOpen = false;
         this.pushLayer('settings');
         this.render();
@@ -11790,14 +12297,23 @@
 
         const curCatObj = cats.find(c => c.id === this.settingsCat);
         const inAboutSub = (this.settingsCat === 'prolabs' && this.aboutSubTab && this.aboutSubTab !== 'hub');
+        const inStorageSub = (this.settingsCat === 'almacenamiento' && this.storageSubTab && this.storageSubTab !== 'hub');
         const aboutTitles = {
           update: 'Actualización de Software',
           status: 'Información de Estado',
           software: 'Información de Software',
           legal: 'Información Legal'
         };
-        const navBackLabel = inAboutSub ? '← Acerca de' : (this.settingsCat ? '← Ajustes' : '← Volver');
-        const navTitle = inAboutSub ? (aboutTitles[this.aboutSubTab] || 'Acerca de LösenOS') : (curCatObj ? curCatObj.title : 'Ajustes · LösenOS 3.0');
+        const storageTitles = {
+          export: 'Exportar Copia (.JSON)',
+          import: 'Importar Respaldo (.JSON)',
+          offline: 'Cursos Descargados Offline',
+          cache: 'Caché Web y Actualización'
+        };
+        const navBackLabel = inAboutSub ? '← Acerca de' : (inStorageSub ? '← Almacenamiento' : (this.settingsCat ? '← Ajustes' : '← Volver'));
+        const navTitle = inAboutSub
+          ? (aboutTitles[this.aboutSubTab] || 'Acerca de LösenOS')
+          : (inStorageSub ? (storageTitles[this.storageSubTab] || 'Almacenamiento') : (curCatObj ? curCatObj.title : 'Ajustes · LösenOS 3.1'));
         let navRight = `<span class="hz-pill">${s.hz} HZ</span>`;
         if (inAboutSub) {
           if (this.aboutSubTab === 'update') {
@@ -11880,6 +12396,14 @@
               </div>
             </div>
             <div class="settings-group">
+              <div class="settings-row settings-row-tap" onclick="app.openMissionarySetupModal()">
+                ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`, 'linear-gradient(135deg,#059669,#0284c7)')}
+                <div class="set-meta">
+                  <div class="set-title">Modo Servicio Misional (Élderes y Hermanas)</div>
+                  <div class="set-sub">${this.isMissionaryMode() ? `${this.getMissionaryCountryObj().flag} ${esc(this.getMissionaryDisplayName())} · @Red bloqueado ✓` : 'Desactiva @Red, activa Avatar con apellido y bandera'}</div>
+                </div>
+                <span class="chip" style="font-size:10px;">${this.isMissionaryMode() ? 'ACTIVO ✓' : 'Configurar ›'}</span>
+              </div>
               <div class="settings-row">
                 ${this.sIco(`<circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a14 14 0 0 1 0 20M12 2a14 14 0 0 0 0 20"/>`)}
                 <div class="set-meta"><div class="set-title">Perfil Público en Radar @Red</div><div class="set-sub">Permite que otros estudiantes te encuentren</div></div>
@@ -12216,6 +12740,123 @@
           const pctL = Math.min(40, Math.max(6, Math.round((kbLearn / 512) * 100)));
           const pctS = Math.min(40, Math.max(6, Math.round((kbSocial / 512) * 100)));
           const pctU = Math.min(35, Math.max(6, Math.round((kbUser / 512) * 100)));
+          const dlMap = (this.state.learning && this.state.learning.downloadedCourses) || {};
+          const dlKeys = Object.keys(dlMap);
+          const dlTotalKb = dlKeys.reduce((acc, k) => acc + Number((dlMap[k] && dlMap[k].kb) || 42), 0);
+          const compCount = Object.keys((this.state.learning && this.state.learning.completedModules) || {}).length;
+          const sSub = this.storageSubTab || 'hub';
+
+          if (sSub === 'export') {
+            return `
+              <div class="card">
+                <span class="chip" style="font-size:10px; margin-bottom:6px;">RESPALDO PORTABLE · ${usedKB} KB</span>
+                <div style="font-weight:900; font-size:15px; margin-bottom:4px;">Exportar Copia de Seguridad (.JSON)</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.48; margin-bottom:10px;">
+                  Descarga un archivo <code>.json</code> completo en tu dispositivo con todo tu progreso para restaurarlo si cambias de teléfono o limpias datos del navegador.
+                </div>
+                <div class="settings-group" style="margin-bottom:12px;">
+                  <div class="settings-row"><div class="set-meta"><div class="set-title">Perfil y Economía</div><div class="set-sub">${esc(this.state.user.name)} · ${this.state.economy.xp} XP · ${this.state.economy.coins} ◈ · Racha ${this.state.economy.streak} d</div></div></div>
+                  <div class="settings-row"><div class="set-meta"><div class="set-title">Progreso Académico</div><div class="set-sub">${compCount} niveles aprobados · ${dlKeys.length} cursos offline registrados</div></div></div>
+                  <div class="settings-row"><div class="set-meta"><div class="set-title">Kōra y Modo Servicio</div><div class="set-sub">${(this.state.kora.owned || []).length} artículos Kōra · Servicio: ${this.isMissionaryMode() ? 'Activo' : 'Público'}</div></div></div>
+                  <div class="settings-row"><div class="set-meta"><div class="set-title">Último respaldo exportado</div><div class="set-sub">${esc((this.state.metrics && this.state.metrics.lastBackupDate) || 'Aún no has exportado una copia en este dispositivo')}</div></div></div>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="app.exportBackupJson()">⬇ Exportar Copia .JSON Ahora</button>
+              </div>
+            `;
+          }
+
+          if (sSub === 'import') {
+            return `
+              <div class="card">
+                <span class="chip" style="font-size:10px; margin-bottom:6px;">RESTAURACIÓN SEGURA</span>
+                <div style="font-weight:900; font-size:15px; margin-bottom:4px;">Importar Respaldo (.JSON)</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.48; margin-bottom:10px;">
+                  Revisa tu estado actual antes de importar. Al elegir un archivo <code>losenos-respaldo-*.json</code> válido, tus datos locales se actualizarán y se sincronizarán con tu cuenta.
+                </div>
+                <div class="sem-box sem-amber" style="margin-bottom:12px; font-size:11.5px;">
+                  <strong>Estado actual en este equipo:</strong> ${usedKB} KB · ${this.state.economy.xp} XP · ${this.state.economy.coins} ◈ · ${compCount} niveles completados.
+                </div>
+                <label class="btn btn-primary btn-block" style="cursor:pointer;">
+                  ⬆ Seleccionar Archivo .JSON para Restaurar
+                  <input type="file" accept=".json,application/json" hidden onchange="app.importBackupFile(event, false)" />
+                </label>
+              </div>
+            `;
+          }
+
+          if (sSub === 'offline') {
+            const availList = [
+              ...PREPA_22_MODULES.map(m => ({ code: m.code, title: m.title, area: 'Academia' })),
+              { code: 'EN01', title: 'Inglés A1.1 · Primer Contacto Real', area: 'Idiomas' },
+              { code: 'ESY01', title: 'Español (Latam/MX/Yuc) & Maya Base', area: 'Idiomas' },
+              { code: 'ESY02', title: 'Servicio, Puentes Culturales y Pasajes', area: 'Idiomas' },
+              { code: 'RS_PRO01', title: 'Redes Sociales · Modo Profesional', area: 'Redes' },
+              { code: 'TL_EXP01', title: 'Claridad Verbal y Expresión Consciente', area: 'Talleres' }
+            ];
+            return `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                  <div>
+                    <span class="chip" style="font-size:10px;">${dlKeys.length} DE ${availList.length} DESCARGADOS · ~${dlTotalKb} KB</span>
+                    <div style="font-weight:900; font-size:15px; margin-top:4px;">Gestión de Bóveda Offline</div>
+                  </div>
+                </div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.45; margin-bottom:10px;">
+                  Elige qué cursos mantener guardados para estudiar sin señal, o descarga los 22 módulos de Academia en un paso.
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                  <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.downloadAllPrepaOffline()">⬇ Descargar 22 de Academia</button>
+                  ${dlKeys.length ? `<button class="btn btn-ghost btn-sm" onclick="app.clearOfflineCoursesOnly()">Vaciar cursos (${dlKeys.length})</button>` : ''}
+                </div>
+                <div class="settings-group" style="max-height:46dvh; overflow-y:auto;">
+                  ${availList.map(c => {
+                    const isD = !!dlMap[c.code];
+                    return `
+                      <div class="settings-row">
+                        <div class="set-meta">
+                          <div class="set-title">${esc(c.code)} · ${esc(c.title)}</div>
+                          <div class="set-sub">${esc(c.area)} · ${isD ? `Guardado offline (~${(dlMap[c.code] && dlMap[c.code].kb) || 42} KB)` : 'Solo en línea'}</div>
+                        </div>
+                        ${isD
+                          ? `<button class="btn btn-ghost btn-sm" style="color:var(--sem-coral); font-size:10.5px;" onclick="app.removeCourseOffline('${c.code}', event)">Quitar</button>`
+                          : `<button class="btn btn-primary btn-sm" style="font-size:10.5px;" onclick="app.downloadCourseOffline('${c.code}', event)">⬇ Bajar</button>`
+                        }
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          if (sSub === 'cache') {
+            const cInfo = this.storageCacheInspect;
+            return `
+              <div class="card">
+                <span class="chip" style="font-size:10px; margin-bottom:6px;">CACHÉ DEL NAVEGADOR · ${APP_BUILD}</span>
+                <div style="font-weight:900; font-size:15px; margin-bottom:4px;">Inspección y Limpieza de Caché Web</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.48; margin-bottom:10px;">
+                  Limpiar la caché web fuerza la descarga de la versión más reciente desde GitHub <strong>sin borrar tu progreso local, tu sesión ni tus cursos offline descargados</strong>.
+                </div>
+                <div class="settings-group" style="margin-bottom:12px;">
+                  ${cInfo && cInfo.length ? cInfo.map(ci => `
+                    <div class="settings-row">
+                      <div class="set-meta">
+                        <div class="set-title">${esc(ci.name)}</div>
+                        <div class="set-sub">${ci.count} archivo(s) · ${ci.name === COURSES_CACHE_NAME ? 'Bóveda protegida de cursos offline' : 'Caché del núcleo web'}</div>
+                      </div>
+                      <span class="chip" style="font-size:10px;">${ci.count}</span>
+                    </div>
+                  `).join('') : '<div class="settings-row"><div class="set-meta"><div class="set-title">Consultando cachés activas...</div><div class="set-sub">Toca actualizar si no aparecen en 1 segundo.</div></div></div>'}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <button class="btn btn-primary btn-block" onclick="app.purgeWebCachePreserveCourses()">↻ Limpiar Solo Caché Web (Conservar Cursos Offline)</button>
+                  <button class="btn btn-ghost btn-block btn-sm" onclick="app.purgeServiceWorkerCache()">Purgar Todas las Cachés y Recargar</button>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <div class="live-preview-box">
               <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
@@ -12234,25 +12875,24 @@
               </div>
             </div>
             <div class="settings-group">
-              <div class="settings-row settings-row-tap" onclick="app.exportBackupJson()">
+              <div class="settings-row settings-row-tap" onclick="app.openStorageSub('export')">
                 ${this.sIco(`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>`)}
-                <div class="set-meta"><div class="set-title">Exportar Copia de Seguridad (.JSON)</div><div class="set-sub">Guarda progreso, medallas y Kōra en tu dispositivo</div></div>
+                <div class="set-meta"><div class="set-title">Exportar Copia de Seguridad (.JSON)</div><div class="set-sub">Ver resumen de bóveda (${usedKB} KB) y descargar copia</div></div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
-              <label class="settings-row settings-row-tap" style="cursor:pointer;">
+              <div class="settings-row settings-row-tap" onclick="app.openStorageSub('import')">
                 ${this.sIco(`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>`)}
-                <div class="set-meta"><div class="set-title">Importar Respaldo (.JSON)</div><div class="set-sub">Restaura una bóveda guardada previamente</div></div>
-                <input type="file" accept=".json,application/json" hidden onchange="app.importBackupFile(event, false)" />
-                <span style="color:var(--accent); font-weight:800;">›</span>
-              </label>
-              <div class="settings-row settings-row-tap" onclick="app.downloadAllPrepaOffline()">
-                ${this.sIco(`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>`)}
-                <div class="set-meta"><div class="set-title">Cursos Descargados Offline (${Object.keys(this.state.learning.downloadedCourses || {}).length}/22)</div><div class="set-sub">Toca para descargar los 22 módulos en tu bóveda sin señal</div></div>
+                <div class="set-meta"><div class="set-title">Importar Respaldo (.JSON)</div><div class="set-sub">Revisar estado actual y restaurar bóveda guardada</div></div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
-              <div class="settings-row settings-row-tap" onclick="app.purgeServiceWorkerCache()">
+              <div class="settings-row settings-row-tap" onclick="app.openStorageSub('offline')">
+                ${this.sIco(`<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>`)}
+                <div class="set-meta"><div class="set-title">Cursos Descargados Offline (${dlKeys.length}/27)</div><div class="set-sub">Administrar descargas individuales (~${dlTotalKb} KB)</div></div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
+              <div class="settings-row settings-row-tap" onclick="app.openStorageSub('cache')">
                 ${this.sIco(`<polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/>`)}
-                <div class="set-meta"><div class="set-title">Limpiar Caché Web (Sin perder datos)</div><div class="set-sub">Fuerza la versión más reciente desde GitHub</div></div>
+                <div class="set-meta"><div class="set-title">Limpiar Caché Web (Sin perder datos)</div><div class="set-sub">Inspeccionar cachés del navegador y refrescar desde GitHub</div></div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
             </div>
@@ -12295,8 +12935,8 @@
         }
         const sub = this.aboutSubTab || 'hub';
         const dlCount = Object.keys((this.state.learning && this.state.learning.downloadedCourses) || {}).length;
-        const totalModularCount = ((this.remoteCatalog && this.remoteCatalog.totalModules) || 22) + 2;
-        const langLiveLabel = this.remoteLangCatalog ? '4 Academias · EN01 Oro + Diagnóstico ✓' : 'Inglés A1.1 Oro + Diagnóstico ✓';
+        const totalModularCount = ((this.remoteCatalog && this.remoteCatalog.totalModules) || 22) + 5;
+        const langLiveLabel = '5 Idiomas Abiertos (EN01 · ESY01/02 · KR01 · ZH01 · FR01) ✓';
         const upSec = Math.max(1, Math.floor((Date.now() - (this.sessionStartTs || Date.now())) / 1000));
         const upStr = `${String(Math.floor(upSec / 3600)).padStart(2,'0')}:${String(Math.floor((upSec % 3600) / 60)).padStart(2,'0')}:${String(upSec % 60).padStart(2,'0')}`;
         const bestScore = (this.state.metrics && this.state.metrics.arcadeBest) || 0;
@@ -12343,7 +12983,8 @@
             <div class="settings-group" style="padding:8px 14px;">
               <div class="settings-row"><div class="set-meta"><div class="set-title">Modo de Red</div><div class="set-sub">${this.isOnline ? 'Online-First conectado a nube' : 'Modo Offline (solo cursos descargados)'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Servicios Firebase (Auth / Firestore)</div><div class="set-sub">${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado y sincronizando ✓' : 'En espera de conexión'}</div></div></div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline Modular</div><div class="set-sub">${dlCount} de ${totalModularCount} módulos descargados (22 Academia + Inglés A1.1 + Redes PRO01)</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline Modular</div><div class="set-sub">${dlCount} de ${totalModularCount} módulos descargados (22 Academia + Idiomas EN/ESY + Redes Pro + Taller TL_EXP01)</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Modalidad Operativa</div><div class="set-sub">${this.isMissionaryMode() ? `Modo Servicio Misional (${esc(this.getMissionaryDisplayName())} · @Red bloqueado ✓)` : 'Acceso Público General (@Red + Kōra activos)'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Ecosistema de Idiomas</div><div class="set-sub">${langLiveLabel}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Tiempo de Conexión de Sesión</div><div class="set-sub">${upStr} · Motor ${s.hz || 120} Hz deltaTime</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad</div><div class="set-sub">Aegis Enforcing · Control Adulto (+18) · Oficial</div></div></div>
@@ -12361,8 +13002,8 @@
                 <div class="set-meta"><div class="set-title">Número de Compilación</div><div class="set-sub">${APP_BUILD}</div></div>
                 <span class="chip">TWA</span>
               </div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogos Modulares Online</div><div class="set-sub">Academia (${(this.remoteCatalog && this.remoteCatalog.totalModules) || 22} módulos) + Idiomas (${langLiveLabel})</div></div></div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Motor Pedagógico e Inmersión</div><div class="set-sub">4 Formas A–D · Escenas SVG 120 Hz · Canción Sincronizada · Voz local RAM</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Catálogos Modulares Online</div><div class="set-sub">Academia (${(this.remoteCatalog && this.remoteCatalog.totalModules) || 22} módulos) + ${langLiveLabel} + Redes Pro + Taller TL_EXP01</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Motor Pedagógico e Inmersión</div><div class="set-sub">4 Formas A–D · CPA/Neriage/Bianshi · Escenas 120 Hz · Voz local RAM · Buzón grants</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad Aegis</div><div class="set-sub">Enforcing · PIN SHA-256 · LFPDPPP</div></div></div>
               ${this.masterUnlocked ? `
                 <div style="padding:10px 0; border-top:1px solid var(--border);">
@@ -12450,7 +13091,7 @@
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='software'; app.render();">
               ${this.sIco(`<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>`, 'linear-gradient(135deg,#6366f1,#4f46e5)')}
-              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 7.1, compilación R9.2, catálogos y API Gemini</div></div>
+              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 7.1 · ${APP_BUILD} (v${APP_VERSION}) · Catálogos y puente IA</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='legal'; app.render();">
@@ -12460,8 +13101,8 @@
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openReleaseNotesModal()">
               ${this.sIco(`<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/>`, 'linear-gradient(135deg,#0ea5e9,#6366f1)')}
-              <div class="set-meta"><div class="set-title">Novedades de LösenOS 3.1</div><div class="set-sub">Edición Solsticio · Tema Navideño, Boutique Kōra y Redes Pro</div></div>
-              <span class="chip">3.1 ✦</span>
+              <div class="set-meta"><div class="set-title">Novedades de LösenOS 3.1 (v${APP_VERSION})</div><div class="set-sub">Historial vivo de parches · Modo Servicio, 5 Idiomas y Talleres</div></div>
+              <span class="chip">v${APP_VERSION} ✦</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openLosenPulseGame()">
               ${this.sIco(`<circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/>`, 'linear-gradient(135deg,#ec4899,#8b5cf6)')}
@@ -12634,25 +13275,41 @@
         this.render();
       },
 
-      openReleaseNotesModal() {
+      async openReleaseNotesModal() {
         this.playTone('magic');
+        let notesList = [
+          'Parche R9.12 · Modo Servicio Misional (Élderes y Hermanas) con firewall total sobre @Red, Avatar con apellido y bandera, puente cultural y módulo bilingüe ESY02 (pasajes EN → ES).',
+          'Almacenamiento y Respaldo rediseñado con 4 subpaneles de inspección real (Exportar, Importar, Bóveda Offline individual y Caché Web).',
+          'Acerca de LösenOS y Novedades conectados en vivo a version.json (cero textos desfasados).',
+          'Parche R9.11 · 5 idiomas abiertos en paralelo (EN, ES·Maya, KR, ZH, FR), buzón en vivo de abonos grants y blindaje anti-borrado de nube.',
+          'Parche R9.10 · Talleres Prácticos (TL_EXP01) con motor pedagógico internacional (Neriage, CPA, Bianshi, Pista Socrática y Micro-Brecha) + Consola Master 11/11 pruebas.'
+        ];
+        try {
+          if (this.isOnline) {
+            const r = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+            if (r.ok) {
+              const vData = await r.json();
+              if (Array.isArray(vData.notes) && vData.notes.length) {
+                notesList = vData.notes.slice(0, 8);
+              }
+            }
+          }
+        } catch (_) {}
+
         this.openModal(`
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <div>
-              <span class="chip" style="font-size:10px;">SALTO MAYOR · ${APP_BUILD}</span>
-              <h3 style="margin:5px 0 0;">LösenOS 3.0 · Horizon</h3>
+              <span class="chip" style="font-size:10px;">VERSIÓN ACTIVA · ${APP_BUILD}</span>
+              <h3 style="margin:5px 0 0;">LösenOS 3.1 · Solstice</h3>
             </div>
             <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
           </div>
           <div style="font-size:12.5px; line-height:1.5; color:var(--text);">
             <div class="sem-box sem-cyan" style="margin-top:0;">
-              <strong>Rēsen Kernel 7.1-Architect · v${APP_VERSION}:</strong> evolución integral desde 2.0 conservando 100 % de tus datos, XP, monedas, Kōra y comunidad @Red.
+              <strong>Rēsen Kernel 7.1-Architect · v${APP_VERSION}:</strong> historial dinámico sincronizado con <code>version.json</code> conservando el 100 % de tus datos locales y en nube.
             </div>
-            <ul style="padding-left:18px; margin:8px 0 12px; display:flex; flex-direction:column; gap:6px;">
-              <li><strong>Arquitectura Online-First + Bóveda Offline:</strong> carga modular de 22 módulos de Academia e Idiomas con descarga selectiva y sincronización automática.</li>
-              <li><strong>Curso de Idiomas Inmersivo (Inglés A1.1 Oro):</strong> Diagnóstico Adaptativo anti-azar en 2 etapas, 16 tarjetas con glosario al toque, Listening oculto, Espejo de Voz 100 % en RAM, Canción Sincronizada (85 BPM) y constructor por cápsulas.</li>
-              <li><strong>Interfaz Viva a 120 Hz:</strong> menú en cuadrícula 2× con banners ilustrados animados (conversación multilingüe EN/FR/KR/ZH), botones 3D táctiles y Kōra como co-anfitrión.</li>
-              <li><strong>Estudio Docente 16:9 + Blindaje Legal:</strong> aulas en línea, diapositivas descargables, privacidad LFPDPPP estricta y Consola Master de 8 pruebas en vivo.</li>
+            <ul style="padding-left:18px; margin:8px 0 12px; display:flex; flex-direction:column; gap:7px; max-height:46dvh; overflow-y:auto;">
+              ${notesList.map((n, idx) => `<li>${idx === 0 ? '<span class="ready-live-badge" style="margin-right:4px;">NUEVO</span>' : ''}${esc(n)}</li>`).join('')}
             </ul>
             <button class="btn btn-primary btn-block btn-sm" onclick="app.closeModal()">Entendido ✦</button>
           </div>
@@ -12972,6 +13629,11 @@
         if (this.settingsCat === 'prolabs' && this.aboutSubTab && this.aboutSubTab !== 'hub') {
           this.aboutSubTab = 'hub';
           this.aboutMenuOpen = false;
+          this.render();
+          return;
+        }
+        if (this.settingsCat === 'almacenamiento' && this.storageSubTab && this.storageSubTab !== 'hub') {
+          this.storageSubTab = 'hub';
           this.render();
           return;
         }
@@ -13445,7 +14107,7 @@
         return `
           <div class="kora-cohost-row">
             <div style="flex-shrink:0; width:56px; height:56px; display:grid; place-items:center;">
-              ${this.renderKoraFigure(null, null, 56)}
+              ${this.isMissionaryMode() ? this.renderMissionaryFigure(null, 56) : this.renderKoraFigure(null, null, 56)}
             </div>
             <div class="kora-bubble ${cls}">${esc(msg)}</div>
           </div>
@@ -13621,14 +14283,24 @@
             </div>
           ` : (cur === 'es_yuc' ? `
             <div class="card" style="border-color:var(--sem-emerald); background:linear-gradient(135deg, rgba(5,150,105,0.15), rgba(37,99,235,0.10)); margin-bottom:10px;">
-              <span class="ready-live-badge" style="margin-bottom:5px;">★ RUTA ACTIVA · 4 REGISTROS REALES</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+                <span class="ready-live-badge">★ RUTA ACTIVA · 4 REGISTROS REALES</span>
+                ${this.isMissionaryMode() ? `<span class="chip" style="font-size:9.5px;">${this.getMissionaryCountryObj().flag} ${esc(this.getMissionaryDisplayName())}</span>` : ''}
+              </div>
               <div style="font-weight:900; font-size:14.5px; margin:2px 0 3px;">Inmersión EN → Español &amp; Maya (Yucatán)</div>
               <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
-                16 tarjetas interactivas con selector en vivo entre <strong>Latinoamericano</strong>, <strong>Mexicano</strong>, <strong>Yucateco</strong> y <strong>Maya (INALI)</strong>, Firewall de falsos amigos y 4 Formas (A–D).
+                Selector en vivo entre <strong>Latinoamericano</strong>, <strong>Mexicano</strong>, <strong>Yucateco</strong> y <strong>Maya (INALI)</strong>, toque palabra por palabra con inglés, puentes culturales y pasajes EN → ES (<strong>ESY01</strong> + <strong>ESY02</strong>).
               </div>
               <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
-                <button class="btn btn-primary btn-sm" onclick="app.openModule('idiomas', 'ESY01', 'basico')">Iniciar ESY01 →</button>
+                <button class="btn btn-primary btn-sm" onclick="app.openModule('idiomas', 'ESY01', 'basico')">ESY01 Comunidad →</button>
+                <button class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#047857,#0284c7);" onclick="app.openModule('idiomas', 'ESY02', 'basico')">ESY02 Servicio y Pasajes →</button>
                 <button class="btn btn-ghost btn-sm" onclick="app.openVoiceMirrorModal('Buenos días, ¿cómo amaneció usted? Mucho gusto, para servirle.', 'es-MX')">🎙 Espejo ES-MX</button>
+              </div>
+              <div style="margin-top:9px; padding-top:9px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div style="font-size:11px; color:var(--text);">
+                  <strong>¿Sirves en una misión de tiempo completo?</strong> ${this.isMissionaryMode() ? 'Modo Servicio activo (@Red bloqueado ✓).' : 'Activa tu placa Élder/Hermana y bloquea @Red.'}
+                </div>
+                <button class="btn ${this.isMissionaryMode() ? 'btn-ghost' : 'btn-primary'} btn-sm" style="flex-shrink:0; font-size:10.5px;" onclick="app.openMissionarySetupModal()">${this.isMissionaryMode() ? 'Configurar' : 'Activar 🛡'}</button>
               </div>
             </div>
           ` : `
@@ -15349,8 +16021,53 @@
         a.download = `losenos-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        if (this.state.metrics) { this.state.metrics.backupExported = true; this.saveState(); }
+        if (this.state.metrics) {
+          this.state.metrics.backupExported = true;
+          this.state.metrics.lastBackupDate = new Date().toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+          this.saveState();
+        }
         this.showToast('Respaldo JSON descargado ✓');
+        if (this.subview === 'settings' && this.settingsCat === 'almacenamiento') this.render();
+      },
+
+      async openStorageSub(subName) {
+        this.playTone('tap');
+        this.storageSubTab = subName || 'hub';
+        if (subName === 'cache' && 'caches' in window) {
+          try {
+            const keys = await caches.keys();
+            const list = [];
+            for (const k of keys) {
+              const c = await caches.open(k);
+              const reqs = await c.keys();
+              list.push({ name: k, count: reqs.length });
+            }
+            this.storageCacheInspect = list;
+          } catch (_) {
+            this.storageCacheInspect = [];
+          }
+        }
+        this.render();
+      },
+
+      async clearOfflineCoursesOnly() {
+        if ('caches' in window) {
+          try { await caches.delete(COURSES_CACHE_NAME); } catch (_) {}
+        }
+        this.state.learning.downloadedCourses = {};
+        this.saveState();
+        this.playTone('tap');
+        this.showToast('Bóveda de cursos offline vaciada ✓');
+        this.render();
+      },
+
+      async purgeWebCachePreserveCourses() {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.filter(k => k !== COURSES_CACHE_NAME).map(k => caches.delete(k)));
+        }
+        this.showToast('Caché web limpiado (cursos offline intactos). Recargando...');
+        setTimeout(() => location.reload(), 800);
       },
 
       importBackupFile(ev, fromLogin = false) {
