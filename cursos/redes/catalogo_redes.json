@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "3.1-redes",
+  "schemaVersion": "3.2-redes",
   "osTarget": "LösenOS 3.1 · Solstice Deluxe",
   "kernelTarget": "Rēsen Kernel 7.1-Architect",
   "updatedAt": "2026-12-10",
@@ -7,16 +7,16 @@
     {
       "id": "pro",
       "title": "Modo Profesional (Negocio y Ventas)",
-      "subtitle": "Desde cero: Conexión MX, WhatsApp/Facebook Business, Fotografía con celular, Identidad y Catálogo",
+      "subtitle": "Ruta completa 3/3: Conexión MX, Fotos/Identidad/Catálogo y Operación/Cierre Seguro",
       "ready": true,
-      "badge": "2 MÓDULOS ★"
+      "badge": "COMPLETO 3/3 ★"
     },
     {
       "id": "per",
       "title": "Uso Personal (Conciencia y Criterio)",
-      "subtitle": "Entender redes sociales, botones básicos, privacidad, 2FA y calma digital",
+      "subtitle": "Ruta completa 2/2: Botones/Privacidad/2FA, Estafas/IA 2026, Convivencia y Calma Digital",
       "ready": true,
-      "badge": "ACTIVO ★"
+      "badge": "COMPLETO 2/2 ★"
     }
   ],
   "modules": [
@@ -62,6 +62,30 @@
       "tarlBridge": "Si nunca has tomado fotos para vender, aplica hoy solo 3 pasos en 60 segundos: (1) limpia el lente del celular con una tela suave, (2) acerca tu producto a una ventana con luz de día sin flash y (3) quita todo lo que estorbe atrás antes de tocar la pantalla para enfocar."
     },
     {
+      "code": "RS_PRO03",
+      "track": "pro",
+      "level": "Operación y Cierre",
+      "title": "Publicar, Atender Clientes y Cerrar Ventas de Punta a Punta",
+      "area": "Redes Sociales · Modo Profesional",
+      "color": "#d97706",
+      "gold": true,
+      "file": "./cursos/redes/pro/RS_PRO03.json",
+      "cardsCount": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "critical": "1) Rutina semanal sostenible 3-2-1, puente directo Facebook → WhatsApp (wa.me), grupos locales sin spam y Estados limpios; 2) Operación ágil en WhatsApp Business (Respuestas rápidas /, Ausencia honesta, Etiquetas de colores y Difusión con permiso); 3) Cierre en 4 datos, verificación real SPEI/CEP Banxico y entregas seguras; 4) Manejo de objeciones ('está caro'), quejas con Control Adulto y tablero semanal de 4 números.",
+      "official": "Publicación orgánica constante, gestión profesional de WhatsApp Business y Facebook Business, protocolos de cobro y entrega seguros en México, manejo consultivo de objeciones/quejas y medición básica de conversión.",
+      "bridge2026": "Cierre operativo del Modo Profesional para negocios reales en México (2026): proteger el flujo de efectivo frente a estafas de transferencias editadas y convertir consultas en clientes recurrentes sin quemar tu tiempo.",
+      "sabias": "Responder en los primeros 5 minutos usando Respuestas Rápidas y confirmar los 4 datos del pedido antes de preparar reduce errores en cocina/taller y eleva drásticamente la tasa de cierre.",
+      "tarlBridge": "Si hoy te sientes rebasado contestando mensajes en hora pico, empieza solo con 2 herramientas hoy: crea 3 Respuestas Rápidas (/menu, /envio, /ubicacion) y activa 2 etiquetas de color (Amarillo = Pedido en curso, Rojo = Pago pendiente). Solo eso ordena tu jornada desde el primer día."
+    },
+    {
       "code": "RS_PER01",
       "track": "per",
       "level": "Conciencia Base",
@@ -84,6 +108,30 @@
       "bridge2026": "Autonomía digital adulta en México (2026): proteger tus cuentas contra robo de WhatsApp/Facebook por código SMS, frenar desinformación y usar las redes sin perder paz ni sueño.",
       "sabias": "Configurar privacidad en 'Solo amigos', activar verificación en dos pasos (2FA) y apagar notificaciones de gancho toma menos de 5 minutos y previene más del 90 % de los problemas cotidianos en redes.",
       "tarlBridge": "Si nunca has tocado ajustes de privacidad, empieza por esta regla sencilla: busca siempre el ícono de Engrane (⚙) o tres rayas; ahí viven los controles de quién ve tus fotos (👥 Amigos) y tu seguridad (2FA). Tocar el engrane o la lupa nunca publica ni borra nada."
+    },
+    {
+      "code": "RS_PER02",
+      "track": "per",
+      "level": "Criterio y Blindaje",
+      "title": "Convivencia Digital, Estafas/IA 2026 e Higiene de Atención",
+      "area": "Redes Sociales · Uso Personal",
+      "color": "#0ea5e9",
+      "gold": true,
+      "file": "./cursos/redes/per/RS_PER02.json",
+      "cardsCount": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "critical": "1) Detectar estafas cotidianas en México (Marketplace/cheques salvo buen cobro, smishing de paquetería, apps montadeudas y falsos empleos de likes); 2) Regla de 3 verificaciones contra noticias falsas, deepfakes de IA 2026 y palabra clave familiar ante clonación de voz; 3) Convivencia adulta en grupos, límites ante acoso/DARVO, cero hipervigilancia relacional y protección de menores; 4) Balanza placer-dolor, Regla 30/30 y auditoría semanal en Bienestar Digital.",
+      "official": "Prevención de fraudes digitales en México, alfabetización ante contenido sintético (IA/deepfakes), ética de convivencia en redes y neurociencia práctica de higiene atencional.",
+      "bridge2026": "Escudo actualizado a 2026: clonación de voz con IA, deepfakes publicitarios, smishing bancario y gestión consciente de la dopamina frente al scroll infinito.",
+      "sabias": "Acordar hoy una palabra clave familiar (que jamás se escribe en redes) y activar el botón de congelar tarjeta en tu app bancaria toma menos de 3 minutos y bloquea las dos estafas más peligrosas de 2026.",
+      "tarlBridge": "Si te abruman los términos como phishing, smishing o deepfake, quédate con una sola regla de oro: cuando cualquier mensaje, video o llamada te meta PRISA EXTREMA para dar dinero, códigos o datos, detente, cuelga o cierra, y verifica por tu propia cuenta en el canal oficial."
     }
   ]
 }
