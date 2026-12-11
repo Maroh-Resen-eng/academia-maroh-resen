@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0-talleres",
+  "osTarget": "LösenOS 3.1 · Solstice Deluxe",
+  "kernelTarget": "Rēsen Kernel 7.1-Architect",
+  "updatedAt": "2026-12-10",
+  "modules": [
+    {
+      "code": "TL_EXP01",
+      "branch": "talleres",
+      "level": "Taller Piloto · Vanguardia",
+      "title": "Claridad Verbal y Expresión Consciente",
+      "area": "Talleres Prácticos · Comunicación",
+      "color": "#0ea5e9",
+      "gold": true,
+      "langCode": "es-MX",
+      "shortSpec": "16 tarjetas CPA · 20 práctica Bianshi + Pista Socrática · 4 Formas (35) · Rayos X Micro-Brecha · Reto oral 45 s → 20 s.",
+      "file": "./cursos/talleres/TL_EXP01.json",
+      "cardsCount": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "critical": "Decodificar palabras nuevas por contexto/prefijos, ordenar la mente (Hecho / Idea / Emoción + P-R-E-P + Regla 10 → 4), cambiar de registro local a profesional sin fingir y hablar con serenidad en tribuna o presentaciones.",
+      "official": "16 tarjetas CPA con comparativas Evitar vs. Aplicar, 20 ejercicios con tríos de variación Bianshi y Pista Socrática de Kōra, 4 Formas de examen (35 reactivos c/u), Rayos X de Micro-Brecha, Libreta de Palabras Radar y Micro-Proyecto oral 45 s → 20 s.",
+      "bridge2026": "Taller práctico transversal para adultos (+18) diseñado con metodologías cognitivas internacionales (Singapur, Japón, China, Corea y EE. UU.) a prueba y error.",
+      "sabias": "Una pausa consciente de 1.5 segundos le da a tu corteza prefrontal el tiempo exacto para elegir la palabra correcta, elimina muletillas y proyecta serenidad inmediata."
+    },
+    {
+      "code": "TL_APR01",
+      "branch": "talleres",
+      "level": "Taller Vanguardia · Neuroeducación",
+      "title": "Arquitectura de Enfoque y Aprendizaje Acelerado",
+      "area": "Talleres Prácticos · Meta-Aprendizaje",
+      "color": "#059669",
+      "gold": true,
+      "langCode": "es-MX",
+      "shortSpec": "16 tarjetas CPA (Dehaene + Modelos Mundiales) · 20 práctica Bianshi + Pista Socrática · 4 Formas (35) · Efecto Tutor · Reto 45 s → 20 s.",
+      "file": "./cursos/talleres/TL_APR01.json",
+      "cardsCount": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "critical": "1) Aplicar los 4 Pilares de Dehaene (Atención limpia, Compromiso Activo, Feedback del Error y Consolidación nocturna); 2) Dominar Recuperación Activa, Repaso Espaciado, Práctica Intercalada y Doble Codificación; 3) Integrar Fallo Productivo (Neriage), CPA/Bianshi, TaRL, ritmo flexible (Escuela Nueva) y Efecto Tutor (México); 4) Diseñar tu sistema adulto de 2 focos/día, IA con Andamiaje Activo y Auditoría Dominical de 5 min.",
+      "official": "Neuroeducación aplicada, técnicas de retención basadas en evidencia (metaanálisis), pedagogías internacionales de alto impacto y arquitectura de hábitos de estudio para adultos (+18).",
+      "bridge2026": "Basado en el escaneo científico y pedagógico mundial (2025–2026): Stanislas Dehaene, Manu Kapur, Pratham (TaRL), Vicky Colbert (Escuela Nueva), Gabriel Cámara (Redes de Tutoría) y revisión Stanford SCALE sobre IA educativa.",
+      "sabias": "Estudiar 15 minutos diarios con recuperación activa, repaso espaciado y 7–8 horas de sueño consolida más memoria a largo plazo que 4 horas seguidas de lectura pasiva en vela.",
+      "tarlBridge": "Si sientes que 'no se te queda nada al estudiar', empieza hoy con un solo cambio de 3 minutos: después de leer cualquier tarjeta, cierra los ojos o toma una hoja en blanco y di en voz alta 2 ideas clave sin mirar. Ese pequeño esfuerzo activa la memoria real."
+    }
+  ]
+}
