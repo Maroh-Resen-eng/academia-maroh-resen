@@ -1,22 +1,22 @@
 {
-  "schemaVersion": "3.0-redes",
-  "osTarget": "LösenOS 3.0 · Horizon",
-  "kernelTarget": "Rēsen Kernel 7.0-Architect",
-  "updatedAt": "2026-12-06",
+  "schemaVersion": "3.1-redes",
+  "osTarget": "LösenOS 3.1 · Solstice Deluxe",
+  "kernelTarget": "Rēsen Kernel 7.1-Architect",
+  "updatedAt": "2026-12-10",
   "tracks": [
     {
       "id": "pro",
       "title": "Modo Profesional (Negocio y Ventas)",
-      "subtitle": "Desde cero: Internet/Wi-Fi/SIM/Paquetes MX, WhatsApp Business y Facebook Business",
+      "subtitle": "Desde cero: Conexión MX, WhatsApp/Facebook Business, Fotografía con celular, Identidad y Catálogo",
       "ready": true,
-      "badge": "COMPLETO ★"
+      "badge": "2 MÓDULOS ★"
     },
     {
       "id": "per",
       "title": "Uso Personal (Conciencia y Criterio)",
-      "subtitle": "Entender redes sociales, privacidad, seguridad y calma digital",
-      "ready": false,
-      "badge": "BETA · PRÓX."
+      "subtitle": "Entender redes sociales, botones básicos, privacidad, 2FA y calma digital",
+      "ready": true,
+      "badge": "ACTIVO ★"
     }
   ],
   "modules": [
@@ -26,11 +26,64 @@
       "level": "Inicio Real",
       "title": "Conexión Desde Cero, WhatsApp Business y Facebook Business",
       "area": "Redes Sociales · Modo Profesional",
+      "color": "#d97706",
       "gold": true,
       "file": "./cursos/redes/pro/RS_PRO01.json",
       "cardsCount": 12,
       "practiceCount": 12,
-      "examCount": 20
+      "examCount": 20,
+      "critical": "1) Diferenciar Internet, Wi-Fi y Datos móviles (SIM); 2) Prepago vs. pospago y cómo leer la letra chiquita de 'redes sociales ilimitadas' frente a datos libres; 3) Qué es y cómo funciona WhatsApp enfocado en negocio y Facebook Business; 4) Comparar 'Evitar vs. Aplicar' en mensajes, fotos y ofertas para comida, tianguis, paca y oficios.",
+      "official": "Diagnóstico de mensajes y catálogo (fijo vs. variable), conexión celular en México, función de WhatsApp Business y Facebook Business, y pasos prácticos de inicio a fin.",
+      "bridge2026": "Operación real en México (2026): cuidar datos móviles y vigencia de recargas en campo, separar vida personal de atención comercial y usar ejemplos visuales claros sin tecnicismos.",
+      "sabias": "Aprender una herramienta nueva no depende de saberse términos técnicos de memoria: depende de entender qué hace cada pieza y probarla en un caso real paso a paso."
+    },
+    {
+      "code": "RS_PRO02",
+      "track": "pro",
+      "level": "Imagen y Catálogo",
+      "title": "Fotografía con Celular, Identidad Visual y Catálogo que Vende",
+      "area": "Redes Sociales · Modo Profesional",
+      "color": "#d97706",
+      "gold": true,
+      "file": "./cursos/redes/pro/RS_PRO02.json",
+      "cardsCount": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "critical": "1) Fotografía limpia con cualquier celular (lente limpio, luz natural lateral, fondo despejado, ángulo correcto y zona segura); 2) Identidad sencilla sin jerga (2 colores + 1 letra legible + Prueba del Pulgar + bio de 4 respuestas); 3) Catálogo fijo vs. variable y ficha de 4 datos en WhatsApp/Facebook Business; 4) Textos 10 → 4, prueba social real y ahorro de datos móviles.",
+      "official": "Fotografía comercial con celular, encuadre móvil, identidad visual accesible, organización de catálogo en WhatsApp Business y Facebook Business, redacción clara y checklist previo a publicar.",
+      "bridge2026": "Aplicado a negocios reales en México (comida, antojitos, paca, tianguis y oficios técnicos): lograr presentación profesional sin equipo caro y cuidando tus datos móviles en campo.",
+      "sabias": "Una foto nítida con luz natural de ventana y fondo limpio puede duplicar los mensajes de clientes frente a una foto oscura con flash, usando exactamente el mismo celular.",
+      "tarlBridge": "Si nunca has tomado fotos para vender, aplica hoy solo 3 pasos en 60 segundos: (1) limpia el lente del celular con una tela suave, (2) acerca tu producto a una ventana con luz de día sin flash y (3) quita todo lo que estorbe atrás antes de tocar la pantalla para enfocar."
+    },
+    {
+      "code": "RS_PER01",
+      "track": "per",
+      "level": "Conciencia Base",
+      "title": "Conciencia Digital, Privacidad y Botones Básicos",
+      "area": "Redes Sociales · Uso Personal",
+      "color": "#0ea5e9",
+      "gold": true,
+      "file": "./cursos/redes/per/RS_PER01.json",
+      "cardsCount": 16,
+      "practiceCount": 20,
+      "examCount": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "critical": "1) Reconocer los 6 íconos universales y diferenciar Muro fijo, Historia (24 h) y Mensaje privado; 2) Configurar privacidad (Público/Amigos/Solo yo), contraseñas fuertes y verificación en dos pasos (2FA); 3) Detectar enlaces falsos (phishing), perfiles falsos y cadenas sin fuente; 4) Practicar higiene de notificaciones y pausa TCC ante provocaciones.",
+      "official": "Mapa de botones básicos, visibilidad y datos sensibles, blindaje 2FA, huella digital, bloqueo/reporte sano, verificación de información e higiene de atención.",
+      "bridge2026": "Autonomía digital adulta en México (2026): proteger tus cuentas contra robo de WhatsApp/Facebook por código SMS, frenar desinformación y usar las redes sin perder paz ni sueño.",
+      "sabias": "Configurar privacidad en 'Solo amigos', activar verificación en dos pasos (2FA) y apagar notificaciones de gancho toma menos de 5 minutos y previene más del 90 % de los problemas cotidianos en redes.",
+      "tarlBridge": "Si nunca has tocado ajustes de privacidad, empieza por esta regla sencilla: busca siempre el ícono de Engrane (⚙) o tres rayas; ahí viven los controles de quién ve tus fotos (👥 Amigos) y tu seguridad (2FA). Tocar el engrane o la lupa nunca publica ni borra nada."
     }
   ]
 }
