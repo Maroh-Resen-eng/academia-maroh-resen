@@ -1740,10 +1740,90 @@
       border: 1.5px solid rgba(16,185,129,0.42);
     }
 
+    /* PARCHE R9.14: SOLSTICE DELUXE (TRINEO EN VIVO + REGALO + BIBLIOTECA EDITORIAL) */
+    #festive-sleigh-layer {
+      position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden;
+    }
+    #festive-sleigh-layer.hidden { display: none !important; }
+    @keyframes sleighCruiseSky {
+      0%   { transform: translate(-260px, 14px) rotate(-4deg); opacity: 0; }
+      8%   { opacity: 1; }
+      50%  { transform: translate(calc(50vw - 100px), -10px) rotate(-1deg); opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translate(calc(100vw + 80px), -22px) rotate(3deg); opacity: 0; }
+    }
+    .festive-sleigh-runner {
+      position: absolute; top: calc(66px + env(safe-area-inset-top)); left: 0;
+      width: 220px; pointer-events: none;
+      animation: sleighCruiseSky 7.2s cubic-bezier(0.25, 0.08, 0.25, 1) forwards;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.36));
+    }
+    @keyframes giftParachuteDrop {
+      0%   { transform: translate(-50%, -40px) rotate(-8deg) scale(0.7); opacity: 0; }
+      15%  { opacity: 1; }
+      50%  { transform: translate(-50%, 62px) rotate(7deg) scale(1); opacity: 1; }
+      85%  { transform: translate(-50%, 145px) rotate(-6deg) scale(1.03); opacity: 1; }
+      100% { transform: translate(-50%, 195px) rotate(4deg) scale(0.92); opacity: 0; }
+    }
+    .festive-gift-btn {
+      position: absolute; top: calc(116px + env(safe-area-inset-top)); left: 50%;
+      pointer-events: auto; cursor: pointer; border: none; background: transparent; padding: 4px;
+      animation: giftParachuteDrop 6.6s ease-in-out forwards;
+      filter: drop-shadow(0 8px 18px rgba(217, 119, 6, 0.55));
+    }
+    .festive-gift-btn:active { transform: scale(1.18) !important; }
+    .festive-spark-pop {
+      position: fixed; pointer-events: none; z-index: 60;
+      width: 12px; height: 12px;
+      animation: starBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* BIBLIOTECA EDITORIAL LIMPIA (PORTADAS VERTICALES SVG + SCROLL PÍLDORAS) */
+    .pill-scroll-wrap {
+      position: relative; margin-bottom: 10px;
+    }
+    .pill-scroll-wrap .pill-row {
+      margin-bottom: 0; padding-right: 28px;
+    }
+    .pill-scroll-fade {
+      position: absolute; right: 0; top: 0; bottom: 6px; width: 32px;
+      pointer-events: none; display: flex; align-items: center; justify-content: flex-end;
+      padding-right: 3px; font-size: 13px; font-weight: 900; color: var(--accent);
+      background: linear-gradient(90deg, transparent, var(--bg) 72%);
+    }
+    .book-cover-svg {
+      width: 58px; height: 78px; border-radius: 5px 11px 11px 5px; flex-shrink: 0;
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 7px 6px 6px 11px; color: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22), inset 5px 0 0 rgba(0, 0, 0, 0.24), inset 6px 0 0 rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .book-cover-spine {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .exp-action-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+    }
+    .exp-ico-btn {
+      width: 34px; height: 34px; padding: 0; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center;
+    }
+    .exp-spec-btn {
+      justify-content: space-between !important; padding: 9px 10px !important;
+      align-items: center !important; gap: 6px !important;
+    }
+    .exp-spec-btn.is-beta {
+      opacity: 0.72; border-style: dashed !important;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
   <canvas id="cyber-bg-canvas"></canvas>
+  <div id="festive-sleigh-layer" class="hidden" aria-hidden="true"></div>
   <div id="screen-dimmer"></div>
 
   <!-- TOAST NO BLOQUEANTE -->
@@ -2834,10 +2914,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.13 Solstice (Acceso destacado Modo Servicio + Personalizador completo de Avatar cabello/piel/ojos + Boutique de Servicio 15 piezas ilustradas con Libro de Mormón y Capilla + Doble audio y explicación bilingüe EN/ES en ESY02) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.14 Solstice Deluxe (Tema Navideño con 5 íconos exclusivos Santa/Reno/Corona/Estrella/Esfera, nieve y estrellas fugaces 120 Hz + Trineo con regalo diario, Biblioteca Editorial Activa de 8 libros con Modal y Reto, Efecto Tutor/TaRL y carga dinámica de catálogos Redes/Talleres) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1209.R9.13-TWA';
-    const APP_VERSION = '6.13.0';
+    const APP_BUILD = 'MR26.1210.R9.14-TWA';
+    const APP_VERSION = '6.14.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -2907,11 +2987,16 @@
     };
 
     const HOLIDAY_SVGS = {
-      cursos: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="12 2.5 14 7.5 19.5 8 15.3 11.5 16.6 17 12 14 7.4 17 8.7 11.5 4.5 8 10 7.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 17v4M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-      explorador: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6"/></svg>`,
-      kora: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="9" width="17" height="11" rx="2.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v11M3.5 13.5h17" stroke="currentColor" stroke-width="1.8"/><path d="M12 9c-1.5-3-5-3.2-5-.8 0 1.8 3.2 1.3 5 .8zm0 0c1.5-3 5-3.2 5-.8 0 1.8-3.2 1.3-5 .8z" stroke="currentColor" stroke-width="1.7"/></svg>`,
-      red: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3.5 2.5"/><circle cx="12" cy="4" r="2" fill="currentColor"/><circle cx="5.2" cy="16" r="2" fill="currentColor"/><circle cx="18.8" cy="16" r="2" fill="currentColor"/><polygon points="12 8.5 13.2 11 16 12 13.2 13 12 15.5 10.8 13 8 12 10.8 11" fill="currentColor"/></svg>`,
-      perfil: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 10l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="4.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="3.5" r="1.5" fill="currentColor"/></svg>`,
+      // Estrella Polar Navideña (Cursos)
+      cursos: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><polygon points="12 2 14.3 8.4 21 9.2 15.9 13.6 17.5 20.2 12 16.6 6.5 20.2 8.1 13.6 3 9.2 9.7 8.4" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="11.5" r="2" fill="currentColor"/></svg>`,
+      // Corona de Pino con Lazo (Explorar)
+      explorador: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="11" r="7.2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.2 1.8"/><circle cx="12" cy="3.8" r="1.4" fill="currentColor"/><circle cx="6.2" cy="14.2" r="1.3" fill="currentColor"/><circle cx="17.8" cy="14.2" r="1.3" fill="currentColor"/><path d="M12 17.5l-3.5 4 1.6-4.4M12 17.5l3.5 4-1.6-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="17.2" r="1.8" fill="currentColor"/></svg>`,
+      // Reno Estelar (Kōra)
+      kora: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M8.5 8.5L6 4M7 6L4.5 6.5M15.5 8.5L18 4M17 6L19.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="12" cy="14" rx="5.5" ry="6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 11.2c-1.8-.3-2.5.8-1.6 1.9M17.2 11.2c1.8-.3 2.5.8 1.6 1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="12.8" r="1" fill="currentColor"/><circle cx="14" cy="12.8" r="1" fill="currentColor"/><circle cx="12" cy="16.4" r="1.8" fill="#ef4444" stroke="currentColor" stroke-width="0.9"/></svg>`,
+      // Santa Claus (Silueta vectorial limpia · @Red)
+      red: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M5.5 10.5C6.2 5.2 11 3.5 16.2 5.4c1.3.5 2.2 1.8 2.4 3.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="19.2" cy="9.4" r="1.5" fill="currentColor"/><rect x="5" y="9.8" width="12.8" height="2.6" rx="1.3" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 12.6v2.2c0 3.3 2.3 5.8 5 5.8s5-2.5 5-5.8v-2.2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 15.2c1.2 1.6 2.7 2.2 4 2.2s2.8-.6 4-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.6" cy="14" r="0.9" fill="currentColor"/><circle cx="13.4" cy="14" r="0.9" fill="currentColor"/></svg>`,
+      // Esfera Navideña Dorada (Perfil)
+      perfil: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M9.5 6.5h5v-2a2.5 2.5 0 0 0-5 0v2z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14" r="7" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M5.6 12.2c2.2 1.4 4.3 1.4 6.4 0s4.2-1.4 6.4 0" stroke="currentColor" stroke-width="1.4"/><polygon points="12 14.2 12.9 16 14.8 16.5 12.9 17 12 18.8 11.1 17 9.2 16.5 11.1 16" fill="currentColor"/></svg>`,
       shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l2-5h14l2 5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.8"/><path d="M5 11.5V20h14v-8.5" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="14.5" width="4" height="5.5" rx="1" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/></svg>`
     };
 
@@ -3420,12 +3505,134 @@
     ];
 
     const EXPLORER_LIBRARY = [
-      { id:'b1', cat:'Libros', title:'¡A Cerebrear! · Raquel Mascaraque', tag:'Neurociencia Aplicada', summary:'Cómo funcionan tus circuitos de atención, emoción y memoria para tomar decisiones con claridad sin secuestro emocional.' },
-      { id:'b2', cat:'Libros', title:'Dopamine Nation · Anna Lembke', tag:'Equilibrio Dopaminérgico', summary:'El balance placer-dolor en el cerebro moderno y protocolos prácticos de ayuno dopaminérgico para recuperar motivación real.' },
-      { id:'b3', cat:'Libros', title:'Hábitos Atómicos · James Clear', tag:'Sistemas y Fricción', summary:'Por qué no subes al nivel de tus metas sino que caes al nivel de tus sistemas: las 4 leyes del cambio conductual.' },
-      { id:'b4', cat:'Libros', title:'Encuentra tu persona vitamina · Marian Rojas Estapé', tag:'Vínculos y Cortisol', summary:'Impacto neurobiológico de las relaciones sanas frente a vínculos tóxicos, oxitocina y gestión del apego.' },
-      { id:'b5', cat:'Libros', title:'Los 4 pilares para una vida con sentido · Emily Esfahani Smith', tag:'Propósito y Resiliencia', summary:'Pertenencia, propósito, narrativa personal y trascendencia como antídoto frente al vacío existencial.' },
-      { id:'b6', cat:'Libros', title:'El hombre en busca de sentido · Viktor Frankl', tag:'Logoterapia', summary:'Entre el estímulo y la respuesta existe un espacio donde reside tu libertad de elegir actitud y dirección.' },
+      {
+        id:'b1', cat:'Libros', title:'¡A Cerebrear!', author:'Raquel Mascaraque', tag:'Neurociencia Aplicada', readMin:4,
+        palette:['#0f766e','#0284c7'], emblem:'brain',
+        summary:'Cómo funcionan tus circuitos de atención, emoción y memoria para tomar decisiones con claridad sin secuestro emocional.',
+        ideas:[
+          'Tu cerebro prioriza ahorrar energía y predecir amenazas antes que darte la razón; por eso automatiza hábitos aunque ya no te sirvan.',
+          'Nombrar una emoción concreta activa la corteza prefrontal y frena el secuestro de la amígdala en cuestión de segundos.',
+          'La neuroplasticidad sigue abierta en la edad adulta, pero solo recablea circuitos cuando combinas atención enfocada + repetición + descanso.'
+        ],
+        protocolToday:'Antes de responder un mensaje tenso hoy, haz una pausa de 10 segundos y escribe en una frase qué emoción exacta sientes y qué hecho concreto ocurrió.',
+        quiz:[
+          { q:'¿Qué ocurre a nivel cerebral cuando etiquetas con precisión la emoción que estás sintiendo?', opts:['Se activa la corteza prefrontal y baja la reactividad impulsiva de la amígdala','La emoción desaparece para siempre sin esfuerzo','Se apaga la memoria de trabajo'], ans:0, exp:'Poner palabras precisas a la emoción regula la respuesta límbica y te devuelve criterio adulto.' },
+          { q:'¿Qué combinación exige la neuroplasticidad adulta para consolidar un cambio real?', opts:['Atención deliberada, práctica repetida y sueño reparador','Solo motivación momentánea sin repetición','Multitarea constante con notificaciones activas'], ans:0, exp:'Sin foco y sueño de ondas lentas, las conexiones nuevas no se estabilizan.' }
+        ],
+        tutorPrompt:'Explícale a un amigo en 2 o 3 líneas por qué pausar y nombrar una emoción cambia cómo decides.'
+      },
+      {
+        id:'b2', cat:'Libros', title:'Dopamine Nation', author:'Anna Lembke', tag:'Equilibrio Dopaminérgico', readMin:5,
+        palette:['#b45309','#1e293b'], emblem:'balance',
+        summary:'El balance placer-dolor en el cerebro moderno y protocolos prácticos de ayuno dopaminérgico para recuperar motivación real.',
+        ideas:[
+          'El placer y el dolor se procesan en el mismo circuito como una balanza: cada pico fácil y artificial inclina después la balanza hacia el malestar y la apatía.',
+          'La disponibilidad ilimitada de estímulos rápidos (scroll infinito, azúcar, notificaciones) sube tu tolerancia y vuelve aburrido el esfuerzo valioso.',
+          'La autolimitación consciente (fricción física, tiempo definido y esfuerzo voluntario) restaura la sensibilidad natural a la recompensa.'
+        ],
+        protocolToday:'Define hoy un bloque de 45 minutos sin teléfono a la vista mientras avanzas en tu proyecto prioritario; observa cómo baja la ansiedad tras los primeros 10 minutos.',
+        quiz:[
+          { q:'Según la metáfora de la balanza placer-dolor de Anna Lembke, ¿qué provoca abusar de estímulos rápidos sin esfuerzo?', opts:['Desplaza la balanza hacia el lado del dolor/apatía para compensar, bajando tu motivación basal','Mantiene la dopamina alta de forma permanente','Mejora la concentración profunda'], ans:0, exp:'Por homeostasis, tras picos fáciles el cerebro reduce receptores y cae debajo de tu línea base.' },
+          { q:'¿Qué estrategia práctica recomienda el libro para proteger tu atención?', opts:['Crear fricción física y límites claros de acceso (autolimitación) en lugar de confiar solo en fuerza de voluntad','Mantener todas las apps abiertas para resistir la tentación','Aumentar la dosis de estímulos cortos'], ans:0, exp:'Cambiar el entorno físico reduce el desgaste de autocontrol.' }
+        ],
+        tutorPrompt:'Resume en tus palabras qué significa la balanza placer-dolor y qué hábito de fricción aplicarás hoy.'
+      },
+      {
+        id:'b3', cat:'Libros', title:'Hábitos Atómicos', author:'James Clear', tag:'Sistemas y Fricción', readMin:4,
+        palette:['#059669','#0f172a'], emblem:'atoms',
+        summary:'Por qué no subes al nivel de tus metas sino que caes al nivel de tus sistemas: las 4 leyes del cambio conductual.',
+        ideas:[
+          'Las metas fijan la dirección, pero los sistemas diarios determinan el resultado; mejorar 1 % constante supera a los arranques heroicos esporádicos.',
+          'Las 4 leyes para construir un buen hábito: hacerlo obvio, atractivo, sencillo (regla de los 2 minutos) y satisfactorio.',
+          'Cada acción repetida es un voto por tu identidad: no estudias solo "para pasar", te conviertes en alguien que cumple sus bloques.'
+        ],
+        protocolToday:'Aplica la regla de los 2 minutos a una tarea que estés posponiendo: deja lista la herramienta hoy y comprométete únicamente a abrirla y trabajar 2 minutos.',
+        quiz:[
+          { q:'¿Cómo se invierten las 4 leyes de James Clear para desarmar un mal hábito?', opts:['Hacerlo invisible, poco atractivo, difícil (más fricción) e insatisfactorio','Repetirlo más rápido hasta cansarte','Escribir una meta más grande sin cambiar tu entorno'], ans:0, exp:'Invertir las 4 leyes corta el circuito señal → anhelo → respuesta → recompensa.' },
+          { q:'¿Cuál es el propósito real de la "Regla de los 2 minutos"?', opts:['Vencer la fricción de arranque para entrar en acción y consolidar la rutina de empezar','Terminar proyectos complejos en 120 segundos','Evitar planificar la semana'], ans:0, exp:'El obstáculo más grande suele ser cruzar la puerta de inicio, no continuar.' }
+        ],
+        tutorPrompt:'Describe en 2 líneas un sistema sencillo (señal + paso de 2 min) que vas a instalar esta semana.'
+      },
+      {
+        id:'b4', cat:'Libros', title:'Encuentra tu persona vitamina', author:'Marian Rojas Estapé', tag:'Vínculos y Cortisol', readMin:4,
+        palette:['#be185d','#9f1239'], emblem:'pulse',
+        summary:'Impacto neurobiológico de las relaciones sanas frente a vínculos tóxicos, oxitocina y gestión del apego.',
+        ideas:[
+          'Los vínculos seguros liberan oxitocina y amortiguan el cortisol; las relaciones caóticas mantienen el sistema nervioso en alerta crónica.',
+          'Entender tu estilo de apego evita repetir dinámicas de control, hipervigilancia o culpa disfrazada de empatía.',
+          'Poner límites claros a personas que drenan tu energía no es egoísmo: es higiene neurobiológica.'
+        ],
+        protocolToday:'Identifica hoy a 1 persona vitamina en tu entorno (alguien que suma calma o claridad) y envíale un mensaje genuino de reconocimiento.',
+        quiz:[
+          { q:'¿Qué hormona se asocia con la confianza, el vínculo seguro y la reducción fisiológica del cortisol?', opts:['Oxitocina','Adrenalina pura','Cortisol sostenido'], ans:0, exp:'La oxitocina fortalece la sensación de seguridad y regula la respuesta al estrés.' },
+          { q:'¿Cuál es una señal clara de un vínculo saludable frente a uno desgastante?', opts:['Te permite conversar con calma, respetar límites y mantener tu claridad mental','Te mantiene en alerta constante esperando conflictos','Exige que anules tus proyectos personales'], ans:0, exp:'Los vínculos sanos amplían tu serenidad y agencia.' }
+        ],
+        tutorPrompt:'¿Qué diferencia concreta notas en tu cuerpo cuando convives con una persona que suma calma frente a una que drena tu energía?'
+      },
+      {
+        id:'b5', cat:'Libros', title:'Los 4 pilares para una vida con sentido', author:'Emily Esfahani Smith', tag:'Propósito y Resiliencia', readMin:4,
+        palette:['#4f46e5','#312e81'], emblem:'pillars',
+        summary:'Pertenencia, propósito, narrativa personal y trascendencia como antídoto frente al vacío existencial.',
+        ideas:[
+          'Perseguir solo "felicidad inmediata" genera fragilidad; construir sentido da estabilidad incluso en semanas difíciles.',
+          'Los 4 pilares prácticos son: Pertenencia (vínculos mutuos), Propósito (aportar algo útil), Narrativa (dar coherencia a tu historia) y Trascendencia.',
+          'Reescribir tu narrativa desde la agencia (qué aprendí y qué construyo hoy) rompe el estancamiento.'
+        ],
+        protocolToday:'Escribe una frase de propósito concreto para esta semana: "Lo que estoy construyendo hoy sirve para ayudar a ___ en ___".',
+        quiz:[
+          { q:'¿Cuáles son los 4 pilares del sentido identificados por Emily Esfahani Smith?', opts:['Pertenencia, propósito, narrativa y trascendencia','Fama, lujo, velocidad y control','Suerte, talento, dinero y estatus'], ans:0, exp:'Esos cuatro ejes sostienen el bienestar profundo más allá del ánimo del día.' },
+          { q:'¿Qué distingue al propósito de una meta puramente egoísta?', opts:['Conecta tus fortalezas con una contribución útil hacia otras personas o tu comunidad','Elimina todo cansancio físico','Solo depende de reconocimiento externo'], ans:0, exp:'El propósito une capacidad personal con servicio real.' }
+        ],
+        tutorPrompt:'De los 4 pilares (pertenencia, propósito, narrativa, trascendencia), ¿cuál quieres fortalecer este mes y cómo?'
+      },
+      {
+        id:'b6', cat:'Libros', title:'El hombre en busca de sentido', author:'Viktor Frankl', tag:'Logoterapia', readMin:5,
+        palette:['#334155','#0f172a'], emblem:'lighthouse',
+        summary:'Entre el estímulo y la respuesta existe un espacio donde reside tu libertad de elegir actitud y dirección.',
+        ideas:[
+          'Quien tiene un "por qué" claro para vivir soporta casi cualquier "cómo" en el proceso.',
+          'Entre el estímulo externo y tu respuesta existe un espacio: ahí vive tu libertad y tu responsabilidad adulta.',
+          'El sentido se descubre en 3 vías: crear una obra/trabajo, vivir un vínculo o experiencia valiosa y elegir tu actitud ante lo inevitable.'
+        ],
+        protocolToday:'Ante un contratiempo hoy, pregunta en lugar de "¿por qué a mí?": "¿Qué respuesta digna y útil me está pidiendo esta situación ahora?"',
+        quiz:[
+          { q:'Según Viktor Frankl, ¿dónde reside la libertad interior que nadie puede arrebatarte?', opts:['En la actitud y respuesta que eliges frente a las circunstancias externas','En controlar todas las decisiones de los demás','En evitar cualquier dificultad en la vida'], ans:0, exp:'Cuando no puedes cambiar una situación externa, aún puedes transformar tu respuesta.' },
+          { q:'¿Qué tres fuentes de sentido propone la logoterapia?', opts:['Crear/trabajar con propósito, amar/experimentar algo valioso y la postura ante la adversidad','Aislamiento, silencio y evasión','Competencia, prisa y acumulación'], ans:0, exp:'Las tres vías permiten hallar sentido en distintas etapas de la vida.' }
+        ],
+        tutorPrompt:'Explica con tus palabras la frase "entre el estímulo y la respuesta hay un espacio" aplicada a tu semana.'
+      },
+      {
+        id:'b7', cat:'Libros', title:'¿Cómo aprendemos?', author:'Stanislas Dehaene', tag:'4 Pilares · Neuroeducación', readMin:5,
+        palette:['#1d4ed8','#0e7490'], emblem:'synapse',
+        summary:'Los 4 pilares neurobiológicos que multiplican la memoria real: atención, compromiso activo, feedback del error y consolidación nocturna.',
+        ideas:[
+          'Leer pasivamente crea ilusión de saber: el cerebro solo recablea si genera hipótesis y se prueba a sí mismo (compromiso activo).',
+          'El error sin castigo emocional es combustible neuronal: la señal de sorpresa entre lo que predijiste y lo correcto ajusta tus sinapsis.',
+          'El sueño profundo reproduce a cámara rápida lo estudiado en el día y lo transfiere a la memoria de largo plazo.'
+        ],
+        protocolToday:'Al terminar tu próxima sesión de 15 minutos, cierra la pantalla y anota 3 puntos clave de memoria antes de volver a revisar.',
+        quiz:[
+          { q:'¿Cuáles son los 4 pilares del aprendizaje descubiertos por la neurociencia cognitiva (Dehaene)?', opts:['Atención, compromiso activo, retroalimentación del error y consolidación (sueño/repaso)','Subrayar, releer, copiar y trasnochar','Escuchar música alta, multitarea, prisa y memoria literal'], ans:0, exp:'Los cuatro pilares operan en secuencia: si falla uno, la retención se desploma.' },
+          { q:'¿Por qué equivocarse en práctica (con corrección inmediata) mejora el aprendizaje?', opts:['Genera una señal de error predictivo que obliga a la red neuronal a recalibrar su modelo','Demuestra falta de capacidad intelectual','Borra lo que ya sabías'], ans:0, exp:'Sin retroalimentación del error no hay ajuste fino del conocimiento.' }
+        ],
+        tutorPrompt:'Si tuvieras que enseñar a alguien a estudiar mejor usando los 4 pilares de Dehaene, ¿qué 2 cambios le darías primero?'
+      },
+      {
+        id:'b8', cat:'Libros', title:'Redes de Tutoría y Aprendizaje Profundo', author:'G. Cámara · M. Fullan', tag:'Efecto Tutor · México y Canadá', readMin:4,
+        palette:['#047857','#b45309'], emblem:'network',
+        summary:'Por qué explicar lo aprendido a otra persona (México) y resolver problemas reales (Canadá) supera a la memorización escolar.',
+        ideas:[
+          'Efecto Tutor (Redes de Tutoría · México): cuando sabes que tendrás que explicar un tema con claridad a otro, tu cerebro lo organiza mucho más profundo.',
+          'Aprendizaje Profundo (Canadá · NPDL): la motivación despierta cuando el conocimiento se conecta con retos reales de tu trabajo y comunidad.',
+          'Ritmo flexible sin castigo (Escuela Nueva · Colombia): avanzar por dominio real y no por edad o reloj permite que adultos trabajadores concluyan con éxito.'
+        ],
+        protocolToday:'Elige un tema que domines hoy y explícalo en 60 segundos (en voz alta o en 3 líneas) como si se lo enseñaras a alguien que empieza desde cero.',
+        quiz:[
+          { q:'¿Qué principio central impulsa el modelo mexicano de Redes de Tutoría (Gabriel Cámara)?', opts:['Quien aprende un tema en diálogo profundo luego se convierte en tutor de otro aprendiz','Memorizar páginas completas en silencio absoluto','Evaluar solo con castigos por tiempo'], ans:0, exp:'Enseñar a otro exige ordenar mentalmente las causas, ejemplos y dudas.' },
+          { q:'¿Qué aporta el enfoque de Nivelación al Nivel Real (TaRL) frente a agrupar solo por edad?', opts:['Detecta brechas fundacionales reales y nivela desde el punto exacto de cada persona','Salta los conceptos básicos sin comprobarlos','Obliga a todos a ir al mismo ritmo rígido'], ans:0, exp:'Partir del nivel real destraba el aprendizaje sin frustración.' }
+        ],
+        tutorPrompt:'¿Qué tema que ya dominas podrías explicar hoy en 3 líneas para ayudar a otro estudiante en tu comunidad?'
+      },
       { id:'p1', cat:'Podcasts', title:'Protocolo de Enfoque Profundo (90 min)', tag:'Audio-Guía · 14 min', summary:'Cómo preparar luz, postura, hidratación y bloqueo de notificaciones antes de una sesión de estudio de alto rendimiento.' },
       { id:'p2', cat:'Podcasts', title:'Regulación TCC en 4 Pasos ante Sabotaje Externo', tag:'Audio-Guía · 11 min', summary:'Protocolo práctico para no regalar tu ancho de banda emocional ante provocaciones y volver al Control Adulto.' },
       { id:'w1', cat:'Bienestar (+18)', title:'Respiración Fisiológica + Reset TCC', tag:'Herramienta Activa', summary:'Doble inhalación nasal seguida de exhalación lenta para activar el freno vagal en 60 segundos.' },
@@ -5085,7 +5292,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.13.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.14.0] Escribe "help" o toca un comando rápido.'],
       _cloudHydrating: false,
       _claimedGrantIds: {},
       mcLiveFps: 0,
@@ -5106,6 +5313,7 @@
       diagState: null,
       activeSocialTab: 'pro',
       remoteRedesCatalog: null,
+      remoteTalleresCatalog: null,
       remoteDiagRedes: null,
       redesDiagState: null,
       songState: null,
@@ -5165,6 +5373,7 @@
             redesDiagHistory: [],
             wordRadar: [],
             pilotLogs: {},
+            tutorNotes: {},
             syncQueue: [],
             comprehension: {},
             ageProfile: '26-40',
@@ -5199,6 +5408,9 @@
             backupExported: false,
             lastBackupDate: '',
             explorerReads: [],
+            bookNotes: {},
+            bookQuizzes: {},
+            lastSleighGiftDate: '',
             reactionsGiven: 0,
             arcadeBest: 0
           },
@@ -5241,7 +5453,8 @@
             privacyStatus: true,
             privacyReadReceipts: true,
             focusMode: false,
-            visualIntensity: 'auto'
+            visualIntensity: 'auto',
+            festiveEffects: true
           }
         };
       },
@@ -5380,6 +5593,10 @@
                 comprehension: this.state.learning.comprehension || {},
                 wordRadar: (this.state.learning.wordRadar || []).slice(0, 120),
                 pilotLogs: this.state.learning.pilotLogs || {},
+                tutorNotes: this.state.learning.tutorNotes || {},
+                bookNotes: (this.state.metrics && this.state.metrics.bookNotes) || {},
+                bookQuizzes: (this.state.metrics && this.state.metrics.bookQuizzes) || {},
+                lastSleighGiftDate: (this.state.metrics && this.state.metrics.lastSleighGiftDate) || '',
                 level0Done: !!this.state.learning.level0Done,
                 xp: this.state.economy.xp,
                 coins: this.state.economy.coins,
@@ -5662,6 +5879,7 @@
         this.renderInterestCheckboxes();
         this.updateBadges();
         this.initAmbientCanvas();
+        this.initFestiveSleighScheduler();
         this.initPopState();
         this.initNetworkMonitor();
         this.checkRemoteVersion();
@@ -6247,6 +6465,10 @@
                 this.state.learning.wordRadar = cp.wordRadar;
               }
               if (cp.pilotLogs) this.state.learning.pilotLogs = { ...cp.pilotLogs, ...(this.state.learning.pilotLogs || {}) };
+              if (cp.tutorNotes) this.state.learning.tutorNotes = { ...cp.tutorNotes, ...(this.state.learning.tutorNotes || {}) };
+              if (cp.bookNotes) this.state.metrics.bookNotes = { ...cp.bookNotes, ...(this.state.metrics.bookNotes || {}) };
+              if (cp.bookQuizzes) this.state.metrics.bookQuizzes = { ...cp.bookQuizzes, ...(this.state.metrics.bookQuizzes || {}) };
+              if (cp.lastSleighGiftDate && !this.state.metrics.lastSleighGiftDate) this.state.metrics.lastSleighGiftDate = cp.lastSleighGiftDate;
               if (cp.level0Done) this.state.learning.level0Done = true;
               if (cp.kora) {
                 const ownedMerged = Array.from(new Set([...(cp.kora.owned || []), ...(this.state.kora.owned || [])]));
@@ -6557,6 +6779,148 @@
         });
       },
 
+      initFestiveSleighScheduler() {
+        if (this._sleighInterval) clearInterval(this._sleighInterval);
+        this._sleighLastRun = 0;
+        setTimeout(() => {
+          this.triggerFestiveSleighFlyby(false);
+        }, 14000);
+        this._sleighInterval = setInterval(() => {
+          this.triggerFestiveSleighFlyby(false);
+        }, 75000);
+      },
+
+      triggerFestiveSleighFlyby(manual = false) {
+        const s = this.state && this.state.settings;
+        if (!s || s.iconPack !== 'navidad' || s.festiveEffects === false) {
+          if (manual) this.showToast('Activa primero el Tema Navideño y los Efectos Festivos.', '✨');
+          return;
+        }
+        if (document.hidden || !this.state.onboarded) return;
+        if (!manual) {
+          if (this.subview === 'lesson' || this.subview === 'settings' || this.subview === 'master_console') return;
+          if (document.body.classList.contains('age-read-clean')) return;
+          const modalRoot = document.getElementById('modal-root');
+          if (modalRoot && !modalRoot.classList.contains('hidden')) return;
+          if (Date.now() - (this._sleighLastRun || 0) < 55000) return;
+        }
+        const layer = document.getElementById('festive-sleigh-layer');
+        if (!layer) return;
+        this._sleighLastRun = Date.now();
+        clearTimeout(this._sleighHideTimer);
+        clearTimeout(this._sleighGiftTimer);
+
+        const today = new Date().toISOString().slice(0, 10);
+        const canClaimGift = !((this.state.metrics && this.state.metrics.lastSleighGiftDate) === today);
+
+        layer.classList.remove('hidden');
+        layer.innerHTML = `
+          <div class="festive-sleigh-runner">
+            <svg width="220" height="86" viewBox="0 0 360 140" fill="none" style="overflow:visible;">
+              <path d="M132 76 Q172 66 212 68 M132 80 Q172 70 268 62" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+              <g transform="translate(256, 38)">
+                <ellipse cx="18" cy="24" rx="13" ry="7.5" fill="#92400e" stroke="#fbbf24" stroke-width="1.6"/>
+                <line x1="11" y1="29" x2="7" y2="41" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                <line x1="25" y1="29" x2="30" y2="40" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="30" cy="15" r="7" fill="#b45309" stroke="#fbbf24" stroke-width="1.6"/>
+                <path d="M27 8 L24 0 M32 8 L35 0" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="37" cy="15" r="3" fill="#ef4444"/>
+              </g>
+              <g transform="translate(200, 46)">
+                <ellipse cx="18" cy="24" rx="13" ry="7.5" fill="#78350f" stroke="#fbbf24" stroke-width="1.6"/>
+                <line x1="11" y1="29" x2="8" y2="41" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                <line x1="25" y1="29" x2="29" y2="40" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="30" cy="15" r="7" fill="#92400e" stroke="#fbbf24" stroke-width="1.6"/>
+                <path d="M28 8 L25 1 M32 8 L35 1" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <path d="M36 98 Q92 108 146 90" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 66 C48 88, 126 88, 138 72 L128 88 L48 90 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="2"/>
+              <circle cx="64" cy="68" r="13" fill="#991b1b" stroke="#fbbf24" stroke-width="1.5"/>
+              <circle cx="99" cy="68" r="9.5" fill="#dc2626"/>
+              <circle cx="99" cy="56" r="7" fill="#fed7aa"/>
+              <path d="M92 58 Q99 68 106 58 Z" fill="#ffffff"/>
+              <path d="M93 52 C95 42, 105 42, 109 52 Z" fill="#dc2626"/>
+              <circle cx="110" cy="52" r="2.6" fill="#ffffff"/>
+              <rect x="112" y="16" width="84" height="25" rx="12" fill="#ffffff" stroke="#fbbf24" stroke-width="1.8"/>
+              <polygon points="122,41 114,48 129,41" fill="#ffffff"/>
+              <text x="154" y="33" fill="#b91c1c" font-size="12" font-weight="900" text-anchor="middle">¡Jo, jo, jo!</text>
+              <circle cx="24" cy="84" r="3" fill="#fde047" opacity="0.9"/>
+              <circle cx="10" cy="92" r="2.2" fill="#34d399" opacity="0.8"/>
+              <circle cx="32" cy="102" r="2.4" fill="#ffffff" opacity="0.85"/>
+            </svg>
+          </div>
+        `;
+
+        this._sleighGiftTimer = setTimeout(() => {
+          if (!layer || layer.classList.contains('hidden')) return;
+          const gift = document.createElement('button');
+          gift.type = 'button';
+          gift.className = 'festive-gift-btn';
+          gift.setAttribute('aria-label', 'Abrir regalo de Santa');
+          gift.onclick = (ev) => this.claimFestiveSleighGift(ev);
+          gift.innerHTML = `
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="18" width="32" height="24" rx="5" fill="#dc2626" stroke="#fde047" stroke-width="2.2"/>
+                <rect x="6" y="13" width="36" height="8" rx="3" fill="#b91c1c" stroke="#fde047" stroke-width="2"/>
+                <line x1="24" y1="13" x2="24" y2="42" stroke="#fde047" stroke-width="4"/>
+                <line x1="8" y1="29" x2="40" y2="29" stroke="#fde047" stroke-width="3.5"/>
+                <path d="M24 13c-3-6-10-6-10-1.5 0 3.2 6 2.2 10 1.5zm0 0c3-6 10-6 10-1.5 0 3.2-6 2.2-10 1.5z" fill="#10b981" stroke="#fde047" stroke-width="1.6"/>
+              </svg>
+              <span style="margin-top:2px; padding:2px 8px; border-radius:999px; background:rgba(15,23,42,0.9); color:#fde047; font-size:9.5px; font-weight:900; border:1px solid #fbbf24;">${canClaimGift ? '¡Toca el regalo!' : '¡Chispas! ✨'}</span>
+            </div>
+          `;
+          layer.appendChild(gift);
+        }, 2100);
+
+        this._sleighHideTimer = setTimeout(() => {
+          if (layer) {
+            layer.classList.add('hidden');
+            layer.innerHTML = '';
+          }
+        }, 9200);
+      },
+
+      claimFestiveSleighGift(ev) {
+        if (ev) ev.stopPropagation();
+        const cx = (ev && ev.clientX) ? ev.clientX : (window.innerWidth / 2);
+        const cy = (ev && ev.clientY) ? ev.clientY : 180;
+        const layer = document.getElementById('festive-sleigh-layer');
+        if (layer) {
+          const btn = layer.querySelector('.festive-gift-btn');
+          if (btn) btn.remove();
+        }
+        const colors = ['#fde047', '#34d399', '#38bdf8', '#f87171', '#ffffff'];
+        for (let i = 0; i < 14; i++) {
+          const sp = document.createElement('div');
+          sp.className = 'festive-spark-pop';
+          const ang = (Math.PI * 2 * i) / 14;
+          const dist = 42 + (i % 3) * 26;
+          sp.style.left = `${cx}px`;
+          sp.style.top = `${cy}px`;
+          sp.style.setProperty('--dx', `${Math.round(Math.cos(ang) * dist)}px`);
+          sp.style.setProperty('--dy', `${Math.round(Math.sin(ang) * dist)}px`);
+          sp.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" fill="${colors[i % colors.length]}"/></svg>`;
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 950);
+        }
+        this.playHolidayChime();
+        if (this.state.settings.haptics && navigator.vibrate) navigator.vibrate([18, 25, 22]);
+
+        const today = new Date().toISOString().slice(0, 10);
+        if (!this.state.metrics) this.state.metrics = {};
+        if (this.state.metrics.lastSleighGiftDate !== today) {
+          this.state.metrics.lastSleighGiftDate = today;
+          this.state.economy.coins += 25;
+          this.state.economy.xp += 15;
+          this.saveState();
+          this.applyThemeAndStyle();
+          this.showToast('¡Jo, jo, jo! Regalo diario de Solsticio: +25 ◈ y +15 XP ✦', '🎁');
+        } else {
+          this.showToast('¡Jo, jo, jo! Felices fiestas · Tu regalo diario ya fue abierto hoy ✨', '✦');
+        }
+      },
+
       toggleOrbCollapse() {
         this.state.settings.orbCollapsed = !this.state.settings.orbCollapsed;
         this.saveState();
@@ -6588,6 +6952,17 @@
           hue: i % 3 === 0 ? 195 : (i % 3 === 1 ? 225 : 270)
         }));
 
+        const snowFlakes = Array.from({ length: 42 }, (_, i) => ({
+          x: ((i * 53 + 17) % 100) / 100,
+          y: ((i * 29 + 11) % 100) / 100,
+          r: (i % 3 === 0) ? 3.2 : (i % 2 === 0 ? 2.1 : 1.3),
+          vy: (18 + (i % 5) * 9) / 1000,
+          drift: 0.4 + (i % 4) * 0.25,
+          seed: i * 1.7,
+          star: i % 6 === 0
+        }));
+        let shootStar = { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.9, cooldown: 5.5 };
+
         let lastTime = performance.now();
         let phase = 0;
 
@@ -6604,35 +6979,115 @@
 
           const intensity = (this.state && this.state.settings && this.state.settings.auraIntensity) || 'vivas';
           ctx.clearRect(0, 0, w, h);
-          if (intensity === 'off') return;
+          const isFestiveTheme = !!(this.state && this.state.settings && this.state.settings.iconPack === 'navidad');
+          const festiveAllowed = isFestiveTheme
+            && this.state.settings.festiveEffects !== false
+            && this.subview !== 'lesson'
+            && !document.body.classList.contains('age-read-clean');
+
+          if (intensity === 'off' && !festiveAllowed) return;
 
           const isDark = document.body.classList.contains('dark');
-          const alphaMult = intensity === 'vivas' ? (isDark ? 0.24 : 0.22) : (isDark ? 0.11 : 0.10);
+          const alphaMult = intensity === 'vivas' ? (isDark ? 0.24 : 0.22) : (intensity === 'sutil' ? (isDark ? 0.11 : 0.10) : 0);
           phase += dt * 0.55;
 
-          const auras = [
-            { x: w * (0.25 + 0.14 * Math.sin(phase)), y: h * (0.22 + 0.10 * Math.cos(phase * 0.8)), r: Math.max(w, h) * 0.48, c: isDark ? '56, 189, 248' : '37, 99, 235' },
-            { x: w * (0.78 + 0.12 * Math.cos(phase * 0.9)), y: h * (0.68 + 0.12 * Math.sin(phase * 0.7)), r: Math.max(w, h) * 0.52, c: isDark ? '129, 140, 248' : '6, 182, 212' },
-            { x: w * (0.50 + 0.15 * Math.sin(phase * 0.6)), y: h * (0.85 + 0.08 * Math.cos(phase)), r: Math.max(w, h) * 0.42, c: isDark ? '168, 85, 247' : '99, 102, 241' }
-          ];
+          if (alphaMult > 0) {
+            const auras = isFestiveTheme ? [
+              { x: w * (0.22 + 0.14 * Math.sin(phase)), y: h * (0.18 + 0.10 * Math.cos(phase * 0.8)), r: Math.max(w, h) * 0.50, c: isDark ? '16, 185, 129' : '5, 150, 105' },
+              { x: w * (0.78 + 0.12 * Math.cos(phase * 0.9)), y: h * (0.65 + 0.12 * Math.sin(phase * 0.7)), r: Math.max(w, h) * 0.48, c: isDark ? '251, 191, 36' : '217, 119, 6' },
+              { x: w * (0.48 + 0.15 * Math.sin(phase * 0.6)), y: h * (0.88 + 0.08 * Math.cos(phase)), r: Math.max(w, h) * 0.42, c: isDark ? '56, 189, 248' : '14, 165, 233' }
+            ] : [
+              { x: w * (0.25 + 0.14 * Math.sin(phase)), y: h * (0.22 + 0.10 * Math.cos(phase * 0.8)), r: Math.max(w, h) * 0.48, c: isDark ? '56, 189, 248' : '37, 99, 235' },
+              { x: w * (0.78 + 0.12 * Math.cos(phase * 0.9)), y: h * (0.68 + 0.12 * Math.sin(phase * 0.7)), r: Math.max(w, h) * 0.52, c: isDark ? '129, 140, 248' : '6, 182, 212' },
+              { x: w * (0.50 + 0.15 * Math.sin(phase * 0.6)), y: h * (0.85 + 0.08 * Math.cos(phase)), r: Math.max(w, h) * 0.42, c: isDark ? '168, 85, 247' : '99, 102, 241' }
+            ];
 
-          for (const a of auras) {
-            const g = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.r);
-            g.addColorStop(0, `rgba(${a.c}, ${alphaMult})`);
-            g.addColorStop(1, `rgba(${a.c}, 0)`);
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, w, h);
+            for (const a of auras) {
+              const g = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.r);
+              g.addColorStop(0, `rgba(${a.c}, ${alphaMult})`);
+              g.addColorStop(1, `rgba(${a.c}, 0)`);
+              ctx.fillStyle = g;
+              ctx.fillRect(0, 0, w, h);
+            }
           }
 
-          for (const p of particles) {
-            p.x = (p.x + p.vx * dt + 1) % 1;
-            p.y = (p.y + p.vy * dt + 1) % 1;
-            ctx.beginPath();
-            ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = isDark
-              ? `hsla(${p.hue}, 90%, 70%, ${alphaMult * 1.6})`
-              : `hsla(${p.hue}, 85%, 52%, ${alphaMult * 1.4})`;
-            ctx.fill();
+          if (festiveAllowed) {
+            for (const f of snowFlakes) {
+              f.y = (f.y + f.vy * dt) % 1;
+              f.x = (f.x + Math.sin(phase * f.drift + f.seed) * 0.008 * dt + 1) % 1;
+              const px = f.x * w;
+              const py = f.y * h;
+              if (f.star) {
+                const tw = 0.45 + 0.55 * Math.abs(Math.sin(phase * 2.2 + f.seed));
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.fillStyle = isDark ? `rgba(254, 240, 138, ${tw * 0.9})` : `rgba(217, 119, 6, ${tw * 0.62})`;
+                ctx.beginPath();
+                ctx.moveTo(0, -4.5); ctx.lineTo(1.2, -1.2); ctx.lineTo(4.5, 0); ctx.lineTo(1.2, 1.2);
+                ctx.lineTo(0, 4.5); ctx.lineTo(-1.2, 1.2); ctx.lineTo(-4.5, 0); ctx.lineTo(-1.2, -1.2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              } else {
+                ctx.beginPath();
+                ctx.arc(px, py, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.72)' : 'rgba(255, 255, 255, 0.88)';
+                ctx.fill();
+                if (!isDark && f.r > 2) {
+                  ctx.strokeStyle = 'rgba(14, 116, 144, 0.22)';
+                  ctx.lineWidth = 0.8;
+                  ctx.stroke();
+                }
+              }
+            }
+
+            if (!shootStar.active) {
+              shootStar.cooldown -= dt;
+              if (shootStar.cooldown <= 0) {
+                shootStar.active = true;
+                shootStar.x = w * (0.08 + Math.random() * 0.42);
+                shootStar.y = h * (0.06 + Math.random() * 0.24);
+                shootStar.vx = 420 + Math.random() * 180;
+                shootStar.vy = 140 + Math.random() * 90;
+                shootStar.life = 0;
+                shootStar.maxLife = 0.85;
+              }
+            } else {
+              shootStar.life += dt;
+              shootStar.x += shootStar.vx * dt;
+              shootStar.y += shootStar.vy * dt;
+              const p = shootStar.life / shootStar.maxLife;
+              if (p >= 1 || shootStar.x > w + 120) {
+                shootStar.active = false;
+                shootStar.cooldown = 9 + Math.random() * 8;
+              } else {
+                const a = Math.sin(p * Math.PI);
+                const tailX = shootStar.x - shootStar.vx * 0.14;
+                const tailY = shootStar.y - shootStar.vy * 0.14;
+                const grad = ctx.createLinearGradient(tailX, tailY, shootStar.x, shootStar.y);
+                grad.addColorStop(0, 'rgba(254, 240, 138, 0)');
+                grad.addColorStop(0.65, isDark ? `rgba(56, 189, 248, ${a * 0.8})` : `rgba(217, 119, 6, ${a * 0.75})`);
+                grad.addColorStop(1, `rgba(255, 255, 255, ${a})`);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2.2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(tailX, tailY);
+                ctx.lineTo(shootStar.x, shootStar.y);
+                ctx.stroke();
+              }
+            }
+          } else if (alphaMult > 0) {
+            for (const p of particles) {
+              p.x = (p.x + p.vx * dt + 1) % 1;
+              p.y = (p.y + p.vy * dt + 1) % 1;
+              ctx.beginPath();
+              ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = isDark
+                ? `hsla(${p.hue}, 90%, 70%, ${alphaMult * 1.6})`
+                : `hsla(${p.hue}, 85%, 52%, ${alphaMult * 1.4})`;
+              ctx.fill();
+            }
           }
         };
         requestAnimationFrame(loop);
@@ -6728,7 +7183,39 @@
          1. VISTA CURSOS + VENTAJA DE 2 SEGUNDOS + MÓDULO 0 + REPASO ESPACIADO
       ========================================================================= */
       getBranchModules(branchId) {
-        return branchId === 'prepa' ? PREPA_22_MODULES : (BRANCH_MODULES[branchId] || []);
+        if (branchId === 'prepa') return PREPA_22_MODULES;
+        const base = [...(BRANCH_MODULES[branchId] || [])];
+        if (branchId === 'social' && this.remoteRedesCatalog && Array.isArray(this.remoteRedesCatalog.modules)) {
+          const map = new Map(base.map(m => [m.code, { ...m }]));
+          this.remoteRedesCatalog.modules.forEach(rm => {
+            if (!rm || !rm.code) return;
+            const prev = map.get(rm.code) || {};
+            map.set(rm.code, {
+              color: rm.track === 'per' ? '#0ea5e9' : '#d97706',
+              langCode: 'es-MX',
+              ...prev,
+              ...rm,
+              gold: rm.gold !== undefined ? !!rm.gold : !!prev.gold
+            });
+          });
+          return Array.from(map.values());
+        }
+        if (branchId === 'talleres' && this.remoteTalleresCatalog && Array.isArray(this.remoteTalleresCatalog.modules)) {
+          const map = new Map(base.map(m => [m.code, { ...m }]));
+          this.remoteTalleresCatalog.modules.forEach(tm => {
+            if (!tm || !tm.code) return;
+            const prev = map.get(tm.code) || {};
+            map.set(tm.code, {
+              branch: 'talleres',
+              langCode: 'es-MX',
+              color: '#0ea5e9',
+              ...prev,
+              ...tm
+            });
+          });
+          return Array.from(map.values());
+        }
+        return base;
       },
 
       renderHeroScene(branchId) {
@@ -7378,15 +7865,17 @@
 
       async fetchRemoteCatalog() {
         try {
-          const [rPrepa, rLang, rRedes] = await Promise.all([
+          const [rPrepa, rLang, rRedes, rTall] = await Promise.all([
             fetch(`./cursos/catalogo.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
             fetch(`./cursos/idiomas/catalogo_idiomas.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
-            fetch(`./cursos/redes/catalogo_redes.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+            fetch(`./cursos/redes/catalogo_redes.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+            fetch(`./cursos/talleres/catalogo_talleres.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
           ]);
           if (rPrepa && rPrepa.ok) this.remoteCatalog = await rPrepa.json();
           if (rLang && rLang.ok) this.remoteLangCatalog = await rLang.json();
           if (rRedes && rRedes.ok) this.remoteRedesCatalog = await rRedes.json();
-          if (this.subview === 'branch' || this.subview === 'course_welcome') this.render();
+          if (rTall && rTall.ok) this.remoteTalleresCatalog = await rTall.json();
+          if (this.subview === 'branch' || this.subview === 'course_welcome' || this.tab === 'explorador') this.render();
         } catch (_) {}
       },
 
@@ -8547,6 +9036,11 @@
                   </div>
                   <div style="margin-bottom:${(showEnCtx && pq.expEn) ? '6px' : '10px'};">${esc(pq.exp)}</div>
                   ${(showEnCtx && pq.expEn) ? `<div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; padding-top:5px; border-top:1px dashed var(--border);"><strong>EN:</strong> ${esc(pq.expEn)}</div>` : ''}
+                  ${(m.tarlBridge && !ls.preCorrect) ? `
+                    <div style="margin:8px 0 10px; padding:8px 10px; border-radius:10px; background:var(--surface-solid); border:1.5px solid var(--sem-violet); font-size:11.5px; line-height:1.45;">
+                      <strong style="color:var(--sem-violet);">🧭 Micro-Puente TaRL (Nivelación rápida):</strong> ${esc(m.tarlBridge)}
+                    </div>
+                  ` : ''}
                   <button class="btn btn-primary btn-block" onclick="app.jumpToPhase(2)">Comenzar Explicación (${totalCards} tarjetas paso a paso) →</button>
                 </div>
               ` : `
@@ -8972,6 +9466,24 @@
                 </div>
               ` : ''}
 
+              ${(() => {
+                const savedTut = (this.state.learning && this.state.learning.tutorNotes && this.state.learning.tutorNotes[m.code]) || null;
+                const isMis5 = this.isMissionaryMode();
+                return `
+                  <div class="sem-box sem-violet" style="text-align:left; margin-top:10px;">
+                    <div class="sem-hdr" style="color:var(--sem-violet);">🎓 Efecto Tutor (Redes de Tutoría · México)</div>
+                    <div style="font-size:11.6px; line-height:1.45; margin-bottom:6px;">
+                      La mejor prueba de dominio real es poder explicarlo sencillo: escribe en <strong>2 o 3 líneas</strong> la regla clave de <strong>${esc(m.code)}</strong> como si se la enseñaras a otro estudiante.
+                    </div>
+                    <textarea id="lesson-tutor-note" class="textarea" rows="2" maxlength="320" placeholder="Ej. Lo más importante que entendí es...">${esc(savedTut ? savedTut.text : '')}</textarea>
+                    <div style="display:flex; gap:6px; margin-top:7px;">
+                      <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.saveTutorNote('${esc(m.code)}')">${savedTut ? 'Actualizar explicación ✓' : 'Guardar explicación (+10 XP)'}</button>
+                      ${!isMis5 ? `<button class="btn btn-ghost btn-sm" onclick="app.saveTutorNote('${esc(m.code)}', true)">Compartir en @Red</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              })()}
+
               <div style="margin:12px 0;">
                 <div style="font-size:11.5px; font-weight:700; margin-bottom:6px;">Califica la claridad de este módulo:</div>
                 <div style="display:flex; justify-content:center; gap:6px;">
@@ -9141,79 +9653,332 @@
       },
 
       /* =========================================================================
-         2. EXPLORADOR (CATÁLOGO, LIBROS, PODCASTS, BIENESTAR +18)
+         2. EXPLORADOR (CATÁLOGO, BIBLIOTECA EDITORIAL ACTIVA, PODCASTS, BIENESTAR +18)
       ========================================================================= */
       renderExplorerIcon(item) {
         if (item.cat === 'Libros') {
-          return `<div class="exp-cover-ico" style="background:linear-gradient(135deg,#2563eb,#7c3aed);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="anim-float"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12.5" cy="9.5" r="2.2" fill="#38bdf8" stroke="none"/></svg></div>`;
+          const pal = item.palette || ['#2563eb', '#1e3a8a'];
+          const embMap = {
+            brain: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M9.5 4.5A4 4 0 0 0 5.5 8.5c0 1 .4 1.9 1 2.6A3.6 3.6 0 0 0 8 18h3.5V4.5h-2zM14.5 4.5A4 4 0 0 1 18.5 8.5c0 1-.4 1.9-1 2.6A3.6 3.6 0 0 1 16 18h-3.5V4.5h2z"/></svg>`,
+            balance: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.7"><line x1="12" y1="4" x2="12" y2="19"/><line x1="6" y1="8" x2="18" y2="8"/><path d="M6 8l-2.5 5h5L6 8zM18 8l-2.5 5h5L18 8z"/><line x1="8" y1="19" x2="16" y2="19"/></svg>`,
+            atoms: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="1.7"><circle cx="12" cy="12" r="2.2" fill="#fff"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(-30 12 12)"/></svg>`,
+            pulse: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbcfe8" stroke-width="1.8"><path d="M12 20s-6.5-4.1-8-7.8A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8 5.4C18.5 15.9 12 20 12 20z"/><polyline points="7.5 12 10 12 11.2 9.5 12.8 14.5 14 12 16.5 12" stroke="#fff" stroke-width="1.5"/></svg>`,
+            pillars: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="1.7"><path d="M4 19h16M5 7h14M7 7v12M10.3 7v12M13.7 7v12M17 7v12M4 7l8-3.5L20 7"/></svg>`,
+            lighthouse: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bae6fd" stroke-width="1.7"><path d="M9.5 19l1-9h3l1 9M8 19h8M10 10l2-4 2 4"/><line x1="15.5" y1="7" x2="20" y2="5.5" stroke="#fde047"/><line x1="15.5" y1="8.8" x2="20" y2="9.5" stroke="#fde047"/></svg>`,
+            synapse: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.7"><circle cx="6" cy="7" r="2.2" fill="#fff"/><circle cx="18" cy="7" r="2.2" fill="#fde047"/><circle cx="6" cy="17" r="2.2" fill="#34d399"/><circle cx="18" cy="17" r="2.2" fill="#fff"/><path d="M8 8l8 8M16 8l-8 8M8 7h8M8 17h8"/></svg>`,
+            network: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fef08a" stroke-width="1.7"><circle cx="12" cy="5.5" r="2.4" fill="#fff"/><circle cx="6" cy="16.5" r="2.4" fill="#a7f3d0"/><circle cx="18" cy="16.5" r="2.4" fill="#fde68a"/><line x1="10.7" y1="7.6" x2="7.2" y2="14.2"/><line x1="13.3" y1="7.6" x2="16.8" y2="14.2"/><line x1="8.4" y1="16.5" x2="15.6" y2="16.5"/></svg>`
+          };
+          const emb = embMap[item.emblem] || embMap.brain;
+          const initials = String(item.author || 'MR').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+          return `
+            <div class="book-cover-svg" style="background:linear-gradient(155deg, ${pal[0]}, ${pal[1]});" onclick="app.openBookModal('${esc(item.id)}')">
+              <div class="book-cover-spine"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <span style="font-size:8px; font-weight:900; letter-spacing:0.06em; opacity:0.88;">${esc(initials)}</span>
+                <span style="width:6px; height:6px; border-radius:50%; background:#fde047; opacity:0.9;"></span>
+              </div>
+              <div style="display:grid; place-items:center; margin:2px 0;">${emb}</div>
+              <div style="height:2px; width:100%; border-radius:99px; background:rgba(255,255,255,0.45);"></div>
+            </div>
+          `;
         }
         if (item.cat === 'Podcasts') {
+          if (item.id === 'p2') {
+            return `<div class="exp-cover-ico" style="background:linear-gradient(135deg,#0f766e,#2563eb);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.5C8 19.2 5 15.6 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>`;
+          }
           return `<div class="exp-cover-ico" style="background:linear-gradient(135deg,#0891b2,#10b981);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="anim-pulse"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>`;
+        }
+        if (item.id === 'w2') {
+          return `<div class="exp-cover-ico" style="background:linear-gradient(135deg,#f59e0b,#dc2626);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h5M8 17l1.5 1.5L12.5 15.5"/></svg></div>`;
         }
         return `<div class="exp-cover-ico" style="background:linear-gradient(135deg,#ec4899,#f59e0b);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="anim-pulse"><path d="M12 21s-6.5-4.3-8.2-8.2A5 5 0 0 1 12 6.8a5 5 0 0 1 8.2 6C18.5 16.7 12 21 12 21z"/></svg></div>`;
       },
 
       shareExplorerToRed(itemId) {
+        if (this.isMissionaryMode()) {
+          return this.showToast('@Red está desactivado en Modo Servicio Misional.', '🛡');
+        }
         const item = EXPLORER_LIBRARY.find(x => x.id === itemId);
         if (!item) return;
-        localStorage.setItem('draft_red_post', `Recomiendo esta ficha de ${item.cat}: "${item.title}" — ${item.summary}`);
+        const note = (this.state.metrics && this.state.metrics.bookNotes && this.state.metrics.bookNotes[itemId]) || '';
+        const text = note
+          ? `Mi síntesis de "${item.title}" (${item.author || item.tag}): ${note}`
+          : `Recomiendo esta ficha de ${item.cat}: "${item.title}" — ${item.summary}`;
+        localStorage.setItem('draft_red_post', text);
         localStorage.setItem('draft_red_tag', 'Aporte');
         this.redSubTab = 'muro';
         this.switchTab('red');
         this.showToast('Borrador listo en Muro @Red para compartir ✓');
       },
 
+      openBookModal(bookId) {
+        const book = EXPLORER_LIBRARY.find(x => x.id === bookId && x.cat === 'Libros');
+        if (!book) return;
+        this.playTone('tap');
+        if (!this.state.metrics.explorerReads) this.state.metrics.explorerReads = [];
+        if (!this.state.metrics.explorerReads.includes(bookId)) {
+          this.state.metrics.explorerReads.push(bookId);
+          this.saveState();
+        }
+        this._activeBookId = bookId;
+        this._bookQuizAns = this._bookQuizAns || {};
+        this._bookQuizAns[bookId] = this._bookQuizAns[bookId] || {};
+        const savedNote = (this.state.metrics.bookNotes && this.state.metrics.bookNotes[bookId]) || '';
+        const quizDone = !!(this.state.metrics.bookQuizzes && this.state.metrics.bookQuizzes[bookId]);
+        const pal = book.palette || ['#2563eb', '#1e3a8a'];
+        const isMis = this.isMissionaryMode();
+
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;">
+            <div style="display:flex; gap:10px; align-items:center; min-width:0;">
+              ${this.renderExplorerIcon(book)}
+              <div style="min-width:0;">
+                <span class="chip" style="font-size:9.5px; margin-bottom:4px;">${esc(book.tag)} · ${book.readMin || 4} min</span>
+                <h3 style="margin:0; font-size:15.5px; line-height:1.25;">${esc(book.title)}</h3>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${esc(book.author || '')}</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+
+          <div style="display:flex; gap:7px; margin-bottom:11px;">
+            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.speakBookFull('${esc(book.id)}')">🎧 Escuchar ficha completa</button>
+            ${quizDone ? `<span class="ready-live-badge" style="align-self:center;">Reto ✓</span>` : ''}
+          </div>
+
+          <div class="sem-box sem-cyan" style="margin-top:0;">
+            <div class="sem-hdr" style="color:var(--sem-cyan);">1. Esencia · 3 Ideas Clave</div>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              ${(book.ideas || []).map((idTxt, i) => `
+                <div style="padding:7px 9px; border-radius:10px; background:var(--surface-solid); border:1px solid var(--border); font-size:12px; line-height:1.45;">
+                  <strong style="color:${pal[0]};">${i + 1}.</strong> ${esc(idTxt)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sem-box sem-ok">
+            <div class="sem-hdr" style="color:var(--sem-emerald);">2. Protocolo Aplicable Hoy (&lt;5 min)</div>
+            <div style="font-size:12.2px; line-height:1.48;">${esc(book.protocolToday || book.summary)}</div>
+          </div>
+
+          <div class="card" style="background:var(--surface-2); padding:11px; margin:10px 0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div style="font-weight:900; font-size:12.5px; color:var(--accent);">3. Reto Relámpago · Recuperación Activa</div>
+              <span style="font-size:10px; font-weight:800; color:var(--warn);">+15 XP · +10 ◈</span>
+            </div>
+            ${(book.quiz || []).map((q, qi) => {
+              const picked = this._bookQuizAns[bookId][qi];
+              const answered = picked !== undefined;
+              return `
+                <div style="margin-bottom:${qi === 0 ? '10px' : '0'}; padding-bottom:${qi === 0 ? '10px' : '0'}; border-bottom:${qi === 0 ? '1px dashed var(--border)' : 'none'};">
+                  <div style="font-size:12px; font-weight:800; margin-bottom:6px; line-height:1.4;">${qi + 1}. ${esc(q.q)}</div>
+                  <div style="display:flex; flex-direction:column; gap:5px;">
+                    ${q.opts.map((op, oi) => {
+                      let st = 'justify-content:flex-start; text-align:left; font-weight:700; font-size:11.5px; white-space:normal;';
+                      if (answered) {
+                        if (oi === q.ans) st += ' border-color:var(--sem-emerald); background:var(--sem-emerald-bg); color:var(--text);';
+                        else if (oi === picked) st += ' border-color:var(--sem-coral); background:var(--sem-coral-bg); color:var(--text);';
+                      }
+                      return `<button type="button" class="btn btn-ghost btn-sm" style="${st}" onclick="app.answerBookQuiz('${esc(book.id)}', ${qi}, ${oi})">${String.fromCharCode(65 + oi)}) ${esc(op)}</button>`;
+                    }).join('')}
+                  </div>
+                  ${answered ? `<div style="font-size:11.2px; color:var(--muted); margin-top:5px; line-height:1.4;"><strong>${picked === q.ans ? '✓ Correcto:' : '💡 Ajuste:'}</strong> ${esc(q.exp)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="sem-box sem-violet" style="margin-bottom:0;">
+            <div class="sem-hdr" style="color:var(--sem-violet);">4. Tu Síntesis (Efecto Tutor · Redes de Tutoría)</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">${esc(book.tutorPrompt || 'Explica con tus propias palabras la idea más útil de esta ficha:')}</div>
+            <textarea id="book-tutor-note" class="textarea" rows="3" maxlength="320" placeholder="Escribe en 2 o 3 líneas cómo lo aplicarías o explicarías a alguien más...">${esc(savedNote)}</textarea>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.saveBookTutorNote('${esc(book.id)}')">Guardar síntesis ✓</button>
+              ${!isMis ? `<button class="btn btn-ghost btn-sm" onclick="app.saveBookTutorNote('${esc(book.id)}', true)">Compartir en @Red</button>` : ''}
+            </div>
+          </div>
+        `);
+      },
+
+      speakBookFull(bookId) {
+        const book = EXPLORER_LIBRARY.find(x => x.id === bookId);
+        if (!book) return;
+        const txt = `${book.title}${book.author ? ' de ' + book.author : ''}. ${(book.ideas || []).join(' ')} Protocolo para hoy: ${book.protocolToday || book.summary}`;
+        this.speakText(txt, 1.0);
+      },
+
+      answerBookQuiz(bookId, qIdx, optIdx) {
+        const book = EXPLORER_LIBRARY.find(x => x.id === bookId);
+        if (!book || !book.quiz || !book.quiz[qIdx]) return;
+        this._bookQuizAns = this._bookQuizAns || {};
+        this._bookQuizAns[bookId] = this._bookQuizAns[bookId] || {};
+        this._bookQuizAns[bookId][qIdx] = optIdx;
+        const isOk = optIdx === book.quiz[qIdx].ans;
+        this.playTone(isOk ? 'success' : 'error');
+
+        const allOk = book.quiz.every((q, i) => this._bookQuizAns[bookId][i] === q.ans);
+        if (allOk) {
+          if (!this.state.metrics.bookQuizzes) this.state.metrics.bookQuizzes = {};
+          if (!this.state.metrics.bookQuizzes[bookId]) {
+            this.state.metrics.bookQuizzes[bookId] = { ts: Date.now() };
+            this.state.economy.xp += 15;
+            this.state.economy.coins += 10;
+            this.saveState();
+            this.applyThemeAndStyle();
+            this.showToast('Reto de lectura completado: +15 XP y +10 ◈ ✓', '★');
+          }
+        }
+        this.openBookModal(bookId);
+      },
+
+      saveBookTutorNote(bookId, alsoShare = false) {
+        const el = document.getElementById('book-tutor-note');
+        const txt = String((el && el.value) || '').trim();
+        if (txt.length < 8) {
+          return this.showToast('Escribe al menos una frase breve con tus palabras.', '!');
+        }
+        if (!this.state.metrics.bookNotes) this.state.metrics.bookNotes = {};
+        const isFirst = !this.state.metrics.bookNotes[bookId];
+        this.state.metrics.bookNotes[bookId] = txt;
+        if (isFirst) {
+          this.state.economy.xp += 10;
+        }
+        this.saveState();
+        this.applyThemeAndStyle();
+        this.playTone('success');
+        if (alsoShare && !this.isMissionaryMode()) {
+          this.closeModal();
+          this.shareExplorerToRed(bookId);
+          return;
+        }
+        this.showToast(isFirst ? 'Síntesis guardada (+10 XP · Efecto Tutor) ✓' : 'Síntesis actualizada ✓', '✦');
+      },
+
+      saveTutorNote(modCode, alsoShare = false) {
+        const el = document.getElementById('lesson-tutor-note');
+        const txt = String((el && el.value) || '').trim();
+        if (txt.length < 10) {
+          return this.showToast('Escribe una explicación breve (mín. 10 caracteres) como si se lo enseñaras a alguien.', '!');
+        }
+        if (!this.state.learning.tutorNotes) this.state.learning.tutorNotes = {};
+        const isFirst = !this.state.learning.tutorNotes[modCode];
+        this.state.learning.tutorNotes[modCode] = { text: txt, ts: Date.now() };
+        if (isFirst) {
+          this.state.economy.xp += 10;
+        }
+        this.saveState();
+        this.applyThemeAndStyle();
+        this.playTone('success');
+        if (alsoShare && !this.isMissionaryMode()) {
+          const m = this.activeModule;
+          localStorage.setItem('draft_red_post', `Efecto Tutor (${modCode}${m ? ' · ' + m.title : ''}): ${txt}`);
+          localStorage.setItem('draft_red_tag', 'Aporte');
+          this.redSubTab = 'muro';
+          this.exitLessonClean();
+          this.switchTab('red');
+          this.showToast('Explicación lista en @Red para apoyar a otros ✓');
+          return;
+        }
+        this.showToast(isFirst ? 'Explicación guardada (+10 XP · Efecto Tutor) ✓' : 'Explicación actualizada ✓', '🎓');
+      },
+
       renderExploradorView(vp) {
         const cats = ['Todo', 'Talleres', 'Catálogo', 'Libros', 'Podcasts', 'Bienestar (+18)'];
         const filtered = EXPLORER_LIBRARY.filter(item => this.explorerFilter === 'Todo' || item.cat === this.explorerFilter);
+        const isMis = this.isMissionaryMode();
+        const reads = (this.state.metrics && this.state.metrics.explorerReads) || [];
+        const bQuizzes = (this.state.metrics && this.state.metrics.bookQuizzes) || {};
+        const bNotes = (this.state.metrics && this.state.metrics.bookNotes) || {};
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h3 style="margin:0; font-size:16px;">Explorador Cognitivo</h3>
-            <button class="btn btn-primary btn-sm" onclick="app.koraSubTab='tienda'; app.switchTab('kora');">${this.getIcon('shop')} Tienda Kōra</button>
+            <button class="btn btn-primary btn-sm" onclick="app.koraSubTab='tienda'; app.switchTab('kora');">${this.getIcon('shop')} ${isMis ? 'Boutique' : 'Tienda Kōra'}</button>
           </div>
 
-          <div class="pill-row">
-            ${cats.map(c => `<button class="pill-tab ${this.explorerFilter === c ? 'active' : ''}" onclick="app.explorerFilter='${c}'; app.render();">${esc(c)}</button>`).join('')}
+          <div class="pill-scroll-wrap">
+            <div class="pill-row">
+              ${cats.map(c => `<button class="pill-tab ${this.explorerFilter === c ? 'active' : ''}" onclick="app.explorerFilter='${c}'; app.render();">${esc(c)}</button>`).join('')}
+            </div>
+            <div class="pill-scroll-fade" aria-hidden="true">›</div>
           </div>
 
           ${(this.explorerFilter === 'Todo' || this.explorerFilter === 'Talleres') ? this.renderTalleresSectionHtml() : ''}
 
           ${(this.explorerFilter === 'Todo' || this.explorerFilter === 'Catálogo') ? `
             <div class="card">
-              <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Acceso Directo por Especialidad</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="font-weight:800; font-size:13px;">Acceso Directo por Especialidad</div>
+                <span style="font-size:10px; font-weight:800; color:var(--muted);">✓ Activos · 🔒 Beta</span>
+              </div>
               <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
-                ${BRANCHES_META.map(b => `
-                  <button class="btn btn-ghost" style="justify-content:flex-start; padding:9px;" onclick="app.openBranch('${b.id}')">
-                    <span style="width:24px; height:24px; display:grid; place-items:center;">${this.getIcon(b.id)}</span>
-                    <span style="font-size:11.5px; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(b.name.split('·')[0])}</span>
-                  </button>
-                `).join('')}
+                ${BRANCHES_META.map(b => {
+                  const isOpen = !!b.ready || !!this.masterUnlocked || !!this.teacherMasterUnlocked;
+                  return `
+                    <button class="btn btn-ghost exp-spec-btn ${b.ready ? '' : 'is-beta'}" onclick="app.openBranch('${b.id}')">
+                      <span style="display:flex; align-items:center; gap:7px; min-width:0;">
+                        <span style="width:22px; height:22px; display:grid; place-items:center; flex-shrink:0;">${this.getIcon(b.id)}</span>
+                        <span style="font-size:11.3px; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(b.name.split('·')[0])}</span>
+                      </span>
+                      <span style="font-size:10px; font-weight:900; flex-shrink:0; color:${b.ready ? 'var(--ok)' : 'var(--muted)'};">${b.ready ? '✓' : (isOpen ? '★' : '🔒')}</span>
+                    </button>
+                  `;
+                }).join('')}
               </div>
             </div>
           ` : ''}
 
-          ${filtered.map(item => `
-            <div class="card" style="display:flex; gap:12px; align-items:flex-start;">
-              ${this.renderExplorerIcon(item)}
-              <div style="flex:1; min-width:0;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
-                  <span class="chip" style="font-size:10px;">${esc(item.cat)} · ${esc(item.tag)}</span>
-                  ${(this.state.metrics && (this.state.metrics.explorerReads || []).includes(item.id)) ? '<span style="font-size:10px; font-weight:800; color:var(--ok);">Leído ✓</span>' : ''}
-                </div>
-                <div style="font-weight:800; font-size:14px; margin-bottom:4px;">${esc(item.title)}</div>
-                <div style="font-size:12px; color:var(--muted); line-height:1.45; margin-bottom:9px;">${esc(item.summary)}</div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" onclick="app.speakExplorerItem('${esc(item.id)}')">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-                    Escuchar
-                  </button>
-                  <button class="btn btn-ghost btn-sm" onclick="app.shareExplorerToRed('${esc(item.id)}')">Compartir en @Red</button>
-                  ${item.cat === 'Bienestar (+18)' ? `<button class="btn btn-ghost btn-sm" style="border-color:var(--accent); color:var(--accent);" onclick="app.triggerTccPauseModal()">Ejecutar</button>` : ''}
+          ${this.explorerFilter === 'Libros' ? `
+            <div class="sem-box sem-cyan" style="margin-top:0; margin-bottom:10px; padding:8px 11px; font-size:11.5px;">
+              <strong>Biblioteca Activa (${EXPLORER_LIBRARY.filter(x => x.cat === 'Libros').length} obras):</strong> toca cualquier portada o <em>Abrir Ficha</em> para ver sus 3 ideas clave, protocolo de hoy, reto relámpago (+15 XP) y tu síntesis de Efecto Tutor.
+            </div>
+          ` : ''}
+
+          ${filtered.map(item => {
+            const isBook = item.cat === 'Libros';
+            const isWell = item.cat === 'Bienestar (+18)';
+            const isRead = reads.includes(item.id);
+            const hasQuiz = !!bQuizzes[item.id];
+            const hasNote = !!bNotes[item.id];
+            return `
+              <div class="card" style="display:flex; gap:12px; align-items:flex-start;">
+                ${this.renderExplorerIcon(item)}
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
+                    <span class="chip" style="font-size:10px;">${esc(item.tag)}${item.readMin ? ` · ${item.readMin} min` : ''}</span>
+                    <span style="font-size:10px; font-weight:800; color:var(--ok);">
+                      ${hasQuiz ? 'Reto ✓' : (isRead ? 'Leído ✓' : '')}${hasNote ? ' · Nota' : ''}
+                    </span>
+                  </div>
+                  <div style="font-weight:900; font-size:14px; line-height:1.25; margin-bottom:2px;">${esc(item.title)}</div>
+                  ${item.author ? `<div style="font-size:11px; font-weight:700; color:var(--accent); margin-bottom:4px;">${esc(item.author)}</div>` : ''}
+                  <div style="font-size:11.8px; color:var(--muted); line-height:1.45; margin-bottom:9px;">${esc(item.summary)}</div>
+                  <div class="exp-action-row">
+                    ${isBook ? `
+                      <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.openBookModal('${esc(item.id)}')">Abrir Ficha →</button>
+                      <button class="btn btn-ghost exp-ico-btn" title="Escuchar resumen" onclick="app.speakExplorerItem('${esc(item.id)}')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                      </button>
+                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en @Red" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
+                    ` : (isWell ? `
+                      <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.triggerTccPauseModal()">Ejecutar →</button>
+                      <button class="btn btn-ghost exp-ico-btn" title="Escuchar guía" onclick="app.speakExplorerItem('${esc(item.id)}')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                      </button>
+                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en @Red" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
+                    ` : `
+                      <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.speakExplorerItem('${esc(item.id)}')">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                        Escuchar Audio-Guía
+                      </button>
+                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en @Red" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
+                    `)}
+                  </div>
                 </div>
               </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         `;
       },
 
@@ -12838,11 +13603,22 @@
               </div>
 
               <div class="set-title" style="margin-bottom:6px;">Intensidad de Aureolas Ambientales</div>
-              <select class="select" onchange="app.state.settings.auraIntensity=this.value; app.saveState(); app.render();">
+              <select class="select" style="margin-bottom:12px;" onchange="app.state.settings.auraIntensity=this.value; app.saveState(); app.render();">
                 <option value="vivas" ${s.auraIntensity==='vivas'?'selected':''}>Vivas (Predeterminado)</option>
                 <option value="sutil" ${s.auraIntensity==='sutil'?'selected':''}>Sutil</option>
                 <option value="off" ${s.auraIntensity==='off'?'selected':''}>Apagado (Ahorro máximo)</option>
               </select>
+
+              <div class="settings-row" style="padding:10px 0 4px; border-top:1px solid var(--border); border-bottom:none;">
+                <div class="set-meta">
+                  <div class="set-title">Efectos Festivos · Solsticio Deluxe</div>
+                  <div class="set-sub">Nieve, estrellas fugaces y paso del Trineo con regalo diario (se pausa al estudiar y en perfil 61–80).</div>
+                </div>
+                <button type="button" class="pill-switch ${s.festiveEffects !== false ? 'on' : ''}" onclick="app.state.settings.festiveEffects = (app.state.settings.festiveEffects === false); app.saveState(); app.applyThemeAndStyle(); app.render();"></button>
+              </div>
+              ${s.iconPack === 'navidad' ? `
+                <button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-top:8px; border-color:var(--accent-2); color:var(--accent-2);" onclick="app.triggerFestiveSleighFlyby(true)">✨ Probar paso del Trineo de Santa ahora</button>
+              ` : ''}
             </div>
           `;
         }
@@ -13579,6 +14355,7 @@
       async openReleaseNotesModal() {
         this.playTone('magic');
         let notesList = [
+          'Parche R9.14 · LösenOS 3.1 Solstice Deluxe: Tema Navideño renovado con 5 íconos exclusivos en barra inferior (Estrella Polar, Corona, Reno, Santa Claus y Esfera), nieve y estrellas fugaces en canvas 120 Hz, paso interactivo del Trineo de Santa ("¡Jo, jo, jo!") con regalo diario controlado (+25 ◈ / +15 XP) y pausa automática al estudiar; Biblioteca Editorial Activa en Explorador con 8 libros (sumando Stanislas Dehaene y Redes de Tutoría), portadas SVG propias, Modal de Lectura Activa (3 ideas, protocolo hoy, reto relámpago y síntesis), botones alineados en Bienestar (+18), badges sincronizados en Acceso Directo, soporte nativo de Efecto Tutor + Micro-Puente TaRL + catálogos dinámicos Redes/Talleres y Consola Master 12/12 pruebas.',
           'Parche R9.13 · Acceso destacado al Modo Servicio en Inicio, Personalizador completo de Avatar (6 estilos y 6 colores de cabello, 5 tonos de piel, 5 colores de ojos), Boutique de Servicio de 15 piezas ilustradas (Libro de Mormón gratis, Capilla, Parque de Mérida, lentes y más) y doble voz + explicación bilingüe EN/ES en ESY02.',
           'Parche R9.12 · Modo Servicio Misional (Élderes y Hermanas) con firewall total sobre @Red, Avatar con apellido y bandera, puente cultural y módulo bilingüe ESY02 (pasajes EN → ES).',
           'Almacenamiento y Respaldo rediseñado con 4 subpaneles de inspección real (Exportar, Importar, Bóveda Offline individual y Caché Web).',
@@ -14622,9 +15399,13 @@
       },
 
       renderSocialHubHeader() {
+        const remTracks = (this.remoteRedesCatalog && Array.isArray(this.remoteRedesCatalog.tracks)) ? this.remoteRedesCatalog.tracks : [];
+        const remPro = remTracks.find(t => t.id === 'pro');
+        const remPer = remTracks.find(t => t.id === 'per');
+        const perReady = !!(remPer && remPer.ready);
         const tracks = [
-          { id:'pro', ready:true,  label:'Modo Profesional', sub:'Negocio y Ventas', badge:'COMPLETO ★' },
-          { id:'per', ready:false, label:'Uso Personal',     sub:'Conciencia y Privacidad', badge:'Beta · Próx.' }
+          { id:'pro', ready:true,     label:'Modo Profesional', sub:'Negocio y Ventas', badge:(remPro && remPro.badge) || 'COMPLETO ★' },
+          { id:'per', ready:perReady, label:'Uso Personal',     sub:'Conciencia y Privacidad', badge:(remPer && remPer.badge) || (perReady ? 'ACTIVO ★' : 'Beta · Próx.') }
         ];
         const cur = this.activeSocialTab || 'pro';
         const hist = (this.state.learning && this.state.learning.redesDiagHistory) || [];
@@ -14654,6 +15435,17 @@
                 <button class="btn btn-ghost btn-sm" onclick="app.openDataPlanSimulatorModal()">📶 Simulador Wi-Fi / Datos MX</button>
               </div>
             </div>
+          ` : (perReady ? `
+            <div class="card" style="border-color:var(--accent); background:linear-gradient(135deg, rgba(14,165,233,0.14), rgba(16,185,129,0.10)); margin-bottom:10px;">
+              <span class="ready-live-badge" style="margin-bottom:5px;">✓ RUTA ACTIVA · USO PERSONAL</span>
+              <div style="font-weight:900; font-size:14px;">Conciencia Digital, Privacidad y Criterio Adulto</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.45;">
+                Aprende desde cero a configurar privacidad, bloquear intentos de fraude, cuidar tu atención y dominar botones básicos sin perderte.
+              </div>
+              <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:9px;">
+                <button class="btn btn-ghost btn-sm" onclick="app.openDataPlanSimulatorModal()">📶 Simulador Wi-Fi / Datos MX</button>
+              </div>
+            </div>
           ` : `
             <div class="card" style="padding:13px; margin-bottom:10px; border-style:dashed; border-color:var(--sem-amber); background:var(--sem-amber-bg);">
               <span class="beta-lock-badge" style="margin-bottom:6px;">🔒 BETA INCOMPLETA · ENTREGA 2</span>
@@ -14666,7 +15458,7 @@
                 <button class="btn btn-ghost btn-sm" onclick="app.openDataPlanSimulatorModal()">📶 Simulador Wi-Fi / Datos</button>
               </div>
             </div>
-          `}
+          `)}
         `;
       },
 
@@ -15876,6 +16668,13 @@
         const ttsOk = ('speechSynthesis' in window);
         add('APIs Dispositivo', ttsOk ? 'ok' : 'warn', `Notificaciones=${nPerm} · TTS=${ttsOk ? 'OK' : 'NO'} · Red=${navigator.onLine ? 'Online' : 'Offline'}`);
 
+        // 8. Biblioteca Editorial Activa & Tema Navideño Solstice Deluxe (#12)
+        const booksAll = EXPLORER_LIBRARY.filter(x => x.cat === 'Libros');
+        const booksRich = booksAll.filter(b => Array.isArray(b.ideas) && b.ideas.length >= 3 && Array.isArray(b.quiz) && b.quiz.length >= 2);
+        const hIconsOk = !!(HOLIDAY_SVGS && HOLIDAY_SVGS.cursos && HOLIDAY_SVGS.explorador && HOLIDAY_SVGS.kora && HOLIDAY_SVGS.red && HOLIDAY_SVGS.perfil);
+        const sleighOk = !!document.getElementById('festive-sleigh-layer') && typeof this.triggerFestiveSleighFlyby === 'function';
+        add('Biblioteca Activa & Solstice Deluxe', (booksRich.length === booksAll.length && booksAll.length >= 8 && hIconsOk && sleighOk) ? 'ok' : 'warn', `${booksRich.length}/${booksAll.length} libros con ficha+quiz · 5 íconos navideños=${hIconsOk ? 'OK' : 'NO'} · Trineo=${sleighOk ? 'OK' : 'NO'}`);
+
         this.mcAuditResults = res;
         this.mcAuditRunning = false;
         window.__resenPushLog('info', 'AUDIT', `Auditoría completada: ${res.filter(x => x.status === 'ok').length}/${res.length} OK`);
@@ -16489,7 +17288,7 @@
       },
 
       renderTalleresSectionHtml() {
-        const mods = BRANCH_MODULES.talleres || [];
+        const mods = this.getBranchModules('talleres');
         const radarCount = ((this.state.learning && this.state.learning.wordRadar) || []).length;
         const dlMap = (this.state.learning && this.state.learning.downloadedCourses) || {};
         const pLog = (this.state.learning && this.state.learning.pilotLogs && this.state.learning.pilotLogs.TL_EXP01) || null;
@@ -16503,7 +17302,7 @@
               ${due72 ? `<span class="chip" style="background:var(--sem-amber-bg); color:var(--sem-amber); font-size:9.5px;">⏰ Bitácora 72 h lista</span>` : `<span style="font-size:10px; font-weight:800; color:var(--muted);">Laboratorio Piloto</span>`}
             </div>
             <div style="font-size:11.5px; color:var(--muted); line-height:1.45; margin-bottom:10px;">
-              Habilidades transversales para adultos (+18) aplicando mecánicas probadas de <strong>Japón (Neriage)</strong>, <strong>Singapur (CPA)</strong>, <strong>China (Bianshi)</strong>, <strong>Corea (Micro-Brecha)</strong> y <strong>EE. UU. (Socrático + Micro-Proyecto)</strong>.
+              Habilidades transversales para adultos (+18) integrando vanguardia global: <strong>Japón (Neriage)</strong>, <strong>Singapur (CPA)</strong>, <strong>China (Bianshi)</strong>, <strong>Corea (Micro-Brecha)</strong>, <strong>India (TaRL)</strong>, <strong>Colombia (ritmo flexible)</strong> y <strong>México (Efecto Tutor)</strong>.
             </div>
             ${mods.map(tm => {
               const isDl = !!dlMap[tm.code];
@@ -16514,7 +17313,7 @@
                     <div style="min-width:0;">
                       <div style="font-size:10px; font-weight:900; color:var(--accent);">${esc(tm.code)} · ${esc(tm.level)} ${doneB ? '· ✓ ACREDITADO' : ''}</div>
                       <div style="font-size:14px; font-weight:900; margin:2px 0 4px; line-height:1.25;">${esc(tm.title)}</div>
-                      <div style="font-size:11.2px; color:var(--muted); line-height:1.4;">16 tarjetas CPA · 20 práctica Bianshi + Pista Socrática · 4 Formas (35) · Rayos X Micro-Brecha · Reto oral 45 s → 20 s.</div>
+                      <div style="font-size:11.2px; color:var(--muted); line-height:1.4;">${esc(tm.shortSpec || "16 tarjetas CPA · 20 práctica Bianshi + Pista Socrática · 4 Formas (35) · Rayos X Micro-Brecha · Reto oral 45 s → 20 s.")}</div>
                     </div>
                   </div>
                   <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
