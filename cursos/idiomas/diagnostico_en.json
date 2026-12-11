@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "1.0.0",
-  "build": "MR26.1205.R8.8.6-TWA",
+  "schemaVersion": "1.1.0",
+  "build": "MR26.1210.R9.14-TWA",
   "id": "DIAG_EN_A1_B1",
   "title": "Diagnóstico Adaptativo de Inglés (A1.1 – B1.3)",
-  "subtitle": "Instrumento propio de Academia Maroh Rēsen · Con botón 'No la sé' para evitar aciertos al azar",
+  "subtitle": "Instrumento calibrado de 45 reactivos por sesión (12 filtro + 33 rama adaptativa · pool de 111 ítems) con botón 'No la sé' para evitar aciertos al azar",
   "audioCheckPhrase": "Hello! Welcome to Academia Maroh Resen. If you can hear this voice clearly, you are ready to start.",
   "stage1": [
     {
@@ -452,6 +452,231 @@
         ],
         "ans": 0,
         "exp": "It is on your right, across from the small park."
+      },
+      {
+        "id": "D2L_U9",
+        "skill": "use",
+        "band": "A1.1",
+        "q": "Choose the correct plural sentence: 'Those two ___ are my coworkers.'",
+        "opts": [
+          "women",
+          "womans",
+          "woman",
+          "womens"
+        ],
+        "ans": 0,
+        "exp": "'Woman' has the irregular plural 'women'."
+      },
+      {
+        "id": "D2L_U10",
+        "skill": "use",
+        "band": "A1.1",
+        "q": "Complete with the right possessive: 'Ana loves ___ new job in Mérida.'",
+        "opts": [
+          "her",
+          "his",
+          "she",
+          "hers"
+        ],
+        "ans": 0,
+        "exp": "For a female subject ('Ana'), the possessive adjective before a noun is 'her'."
+      },
+      {
+        "id": "D2L_U11",
+        "skill": "use",
+        "band": "A1.2",
+        "q": "Select the correct Firewall L1→L2 phrase for hunger: 'I ___ hungry after work.'",
+        "opts": [
+          "am",
+          "have",
+          "has",
+          "do"
+        ],
+        "ans": 0,
+        "exp": "In English, hunger, thirst, cold, and age use 'to be' (I am hungry), never 'have'."
+      },
+      {
+        "id": "D2L_U12",
+        "skill": "use",
+        "band": "A1.2",
+        "q": "Complete the present continuous action happening right now: 'Listen! She ___ a voice note.'",
+        "opts": [
+          "is recording",
+          "records",
+          "record",
+          "recording"
+        ],
+        "ans": 0,
+        "exp": "Actions happening right now use 'am/is/are + verb-ing'."
+      },
+      {
+        "id": "D2L_U13",
+        "skill": "use",
+        "band": "A1.3",
+        "q": "Choose the correct time preposition: 'Our English workshop starts ___ 7:00 p.m. on Mondays.'",
+        "opts": [
+          "at",
+          "in",
+          "on",
+          "for"
+        ],
+        "ans": 0,
+        "exp": "Exact clock times always use 'at' (at 7:00 p.m.)."
+      },
+      {
+        "id": "D2L_R6",
+        "skill": "reading",
+        "band": "A1.1",
+        "passage": "Store Hours: Open Tuesday to Sunday, 10:00 a.m. – 8:00 p.m. Closed on Mondays for cleaning.",
+        "q": "When is the store closed?",
+        "opts": [
+          "On Mondays",
+          "On Sundays",
+          "On Tuesdays",
+          "Every afternoon"
+        ],
+        "ans": 0,
+        "exp": "The sign states: 'Closed on Mondays for cleaning.'"
+      },
+      {
+        "id": "D2L_R7",
+        "skill": "reading",
+        "band": "A1.2",
+        "passage": "Mateo lives in Hunucmá, but he works at a design studio in Mérida. He takes the bus at 7:15 a.m. and gets home at 6:30 p.m.",
+        "q": "Where is Mateo's workplace?",
+        "opts": [
+          "In Mérida",
+          "In Hunucmá",
+          "At the bus station",
+          "In Progreso"
+        ],
+        "ans": 0,
+        "exp": "Mateo lives in Hunucmá and works at a studio in Mérida."
+      },
+      {
+        "id": "D2L_R8",
+        "skill": "reading",
+        "band": "A1.2",
+        "passage": "Recipe note: Mix two cups of flour, one cup of warm water, and a spoon of salt. Let the dough rest for thirty minutes before baking.",
+        "q": "How long must the dough rest before baking?",
+        "opts": [
+          "Thirty minutes",
+          "Two hours",
+          "Ten minutes",
+          "One day"
+        ],
+        "ans": 0,
+        "exp": "The note says to let the dough rest for thirty minutes."
+      },
+      {
+        "id": "D2L_R9",
+        "skill": "reading",
+        "band": "A1.3",
+        "passage": "Community Library Rule: Members can borrow up to three books for fourteen days. Please return them on time so other neighbors can read them.",
+        "q": "How many books can a member borrow at once?",
+        "opts": [
+          "Up to three books",
+          "Up to fourteen books",
+          "Only one book",
+          "Five books"
+        ],
+        "ans": 0,
+        "exp": "Members can borrow up to three books for fourteen days."
+      },
+      {
+        "id": "D2L_R10",
+        "skill": "reading",
+        "band": "A1.3",
+        "passage": "Hi Pedro, I bought the blue notebooks you asked for, but the shop had no black pens left. I will look for them tomorrow morning.",
+        "q": "What item was sold out at the shop?",
+        "opts": [
+          "Black pens",
+          "Blue notebooks",
+          "Red folders",
+          "Pencils"
+        ],
+        "ans": 0,
+        "exp": "The shop had no black pens left."
+      },
+      {
+        "id": "D2L_L6",
+        "skill": "listening",
+        "band": "A1.1",
+        "audioLang": "en-US",
+        "audioText": "Good evening! My name is Rosa and my last name is spelled P-E-R-E-Z.",
+        "q": "How is Rosa's last name spelled?",
+        "opts": [
+          "P-E-R-E-Z",
+          "P-E-R-E-S",
+          "B-E-R-E-Z",
+          "P-A-R-E-Z"
+        ],
+        "ans": 0,
+        "exp": "She spells it P-E-R-E-Z."
+      },
+      {
+        "id": "D2L_L7",
+        "skill": "listening",
+        "band": "A1.2",
+        "audioLang": "en-US",
+        "audioText": "I have two sisters and one younger brother. My brother is twenty-two years old and studies medicine.",
+        "q": "What does the speaker's brother study?",
+        "opts": [
+          "Medicine",
+          "Engineering",
+          "Architecture",
+          "Music"
+        ],
+        "ans": 0,
+        "exp": "The speaker says: 'My brother ... studies medicine.'"
+      },
+      {
+        "id": "D2L_L8",
+        "skill": "listening",
+        "band": "A1.2",
+        "audioLang": "en-US",
+        "audioText": "Today it is sunny and warm in the morning, but the forecast says heavy rain after five in the afternoon.",
+        "q": "When is heavy rain expected?",
+        "opts": [
+          "After 5:00 p.m.",
+          "Early in the morning",
+          "At noon",
+          "Tomorrow night"
+        ],
+        "ans": 0,
+        "exp": "Heavy rain is expected after five in the afternoon."
+      },
+      {
+        "id": "D2L_L9",
+        "skill": "listening",
+        "band": "A1.3",
+        "audioLang": "en-US",
+        "audioText": "Attention customers: fresh bread is ready at counter number three. Please pay at the front register first.",
+        "q": "Where should customers pay first?",
+        "opts": [
+          "At the front register",
+          "At counter number three",
+          "Outside the door",
+          "At the bakery oven"
+        ],
+        "ans": 0,
+        "exp": "Customers are asked to pay at the front register first."
+      },
+      {
+        "id": "D2L_L10",
+        "skill": "listening",
+        "band": "A1.3",
+        "audioLang": "en-US",
+        "audioText": "Can you meet me on Thursday instead of Wednesday? I have a dentist appointment on Wednesday afternoon.",
+        "q": "Why does the speaker want to meet on Thursday?",
+        "opts": [
+          "Because of a dentist appointment on Wednesday",
+          "Because Thursday is a holiday",
+          "Because they are leaving town",
+          "Because the office is closed on Wednesday"
+        ],
+        "ans": 0,
+        "exp": "The speaker has a dentist appointment on Wednesday afternoon."
       }
     ],
     "mid": [
@@ -721,6 +946,231 @@
         ],
         "ans": 0,
         "exp": "They substituted chamomile at no extra charge and offered a refund option."
+      },
+      {
+        "id": "D2M_U9",
+        "skill": "use",
+        "band": "A2.1",
+        "q": "Choose the correct irregular past verb: 'She ___ an honest message to the client yesterday.'",
+        "opts": [
+          "wrote",
+          "writed",
+          "written",
+          "writes"
+        ],
+        "ans": 0,
+        "exp": "The past simple of 'write' is 'wrote'."
+      },
+      {
+        "id": "D2M_U10",
+        "skill": "use",
+        "band": "A2.1",
+        "q": "Select the right pronoun: 'I don't see my keys anywhere; I think I left ___ in the car.'",
+        "opts": [
+          "them",
+          "it",
+          "they",
+          "their"
+        ],
+        "ans": 0,
+        "exp": "'Keys' is plural, so the object pronoun is 'them'."
+      },
+      {
+        "id": "D2M_U11",
+        "skill": "use",
+        "band": "A2.2",
+        "q": "Complete the first conditional: 'If we finish early today, we ___ review the budget together.'",
+        "opts": [
+          "will",
+          "would",
+          "did",
+          "are going"
+        ],
+        "ans": 0,
+        "exp": "First conditional for real future possibilities uses 'If + present simple, will + base verb'."
+      },
+      {
+        "id": "D2M_U12",
+        "skill": "use",
+        "band": "A2.2",
+        "q": "Choose the correct preposition after the verb: 'Thank you for waiting; I am really interested ___ learning design.'",
+        "opts": [
+          "in",
+          "on",
+          "at",
+          "to"
+        ],
+        "ans": 0,
+        "exp": "'Interested' is always followed by 'in' + noun or -ing verb."
+      },
+      {
+        "id": "D2M_U13",
+        "skill": "use",
+        "band": "A2.3",
+        "q": "Select the right adverb of frequency position: 'He ___ forgets to double-check the final numbers.'",
+        "opts": [
+          "never",
+          "doesn't never",
+          "no ever",
+          "ever not"
+        ],
+        "ans": 0,
+        "exp": "English avoids double negatives: 'He never forgets...' is accurate."
+      },
+      {
+        "id": "D2M_R6",
+        "skill": "reading",
+        "band": "A2.1",
+        "passage": "Last month our neighborhood café replaced paper menus with a clean QR code and two large boards on the wall. Older visitors loved the big wall boards because they didn't need to scan anything.",
+        "q": "Why did older visitors like the wall boards?",
+        "opts": [
+          "They could read the menu without scanning a QR code",
+          "The coffee became free",
+          "They received paper coupons",
+          "The boards were outside the café"
+        ],
+        "ans": 0,
+        "exp": "The large boards let older visitors read the menu easily without scanning."
+      },
+      {
+        "id": "D2M_R7",
+        "skill": "reading",
+        "band": "A2.2",
+        "passage": "To avoid losing customer orders during busy Friday nights, Rosa started labeling every chat by color: yellow for confirmed orders and green for paid deliveries.",
+        "q": "What does a yellow label mean in Rosa's system?",
+        "opts": [
+          "A confirmed order",
+          "A paid delivery",
+          "A cancelled request",
+          "A supplier message"
+        ],
+        "ans": 0,
+        "exp": "Yellow indicates confirmed orders; green indicates paid deliveries."
+      },
+      {
+        "id": "D2M_R8",
+        "skill": "reading",
+        "band": "A2.2",
+        "passage": "Notice to passengers: Route 14 will take a short detour around Central Plaza from 8:00 a.m. to 11:00 a.m. this Sunday due to the charity run. Expect five extra minutes of travel time.",
+        "q": "How much extra travel time should passengers expect on Sunday morning?",
+        "opts": [
+          "About five minutes",
+          "Three hours",
+          "Thirty minutes",
+          "Service is cancelled all day"
+        ],
+        "ans": 0,
+        "exp": "The notice mentions five extra minutes of travel time during the detour."
+      },
+      {
+        "id": "D2M_R9",
+        "skill": "reading",
+        "band": "A2.3",
+        "passage": "Before buying secondhand tools online, always inspect them in daylight at a public place and test that every switch works properly before handing over cash.",
+        "q": "What is the main purpose of this advice?",
+        "opts": [
+          "To help buyers avoid scams and broken items",
+          "To teach sellers how to ship internationally",
+          "To explain how to repair electric switches",
+          "To advertise a new hardware store"
+        ],
+        "ans": 0,
+        "exp": "Inspecting in daylight and testing before paying protects buyers from scams and defects."
+      },
+      {
+        "id": "D2M_R10",
+        "skill": "reading",
+        "band": "A2.3",
+        "passage": "Even though Carla studied grammar for two years, she only started feeling confident when she practiced speaking for ten minutes aloud every evening.",
+        "q": "What finally gave Carla confidence in English?",
+        "opts": [
+          "Practicing speaking aloud for ten minutes every evening",
+          "Studying silently for ten years",
+          "Stopping all listening exercises",
+          "Reading only long novels"
+        ],
+        "ans": 0,
+        "exp": "Daily ten-minute aloud speaking practice built her confidence."
+      },
+      {
+        "id": "D2M_L6",
+        "skill": "listening",
+        "band": "A2.1",
+        "audioLang": "en-US",
+        "audioText": "Hey Luis, I'm at the hardware store. Did you say we need two cans of white paint and one roller, or two rollers?",
+        "q": "What is the speaker trying to confirm?",
+        "opts": [
+          "Whether they need one roller or two rollers",
+          "Which color of paint to buy",
+          "What time the store closes",
+          "How much cash Luis has"
+        ],
+        "ans": 0,
+        "exp": "The speaker asks if they need one roller or two rollers."
+      },
+      {
+        "id": "D2M_L7",
+        "skill": "listening",
+        "band": "A2.2",
+        "audioLang": "en-US",
+        "audioText": "Our flight was delayed by forty minutes because of wind, so we will probably arrive at the hotel around nine-thirty instead of eight-fifty.",
+        "q": "Why was the flight delayed?",
+        "opts": [
+          "Because of wind",
+          "Because of a lost ticket",
+          "Because the hotel was full",
+          "Because they missed the bus"
+        ],
+        "ans": 0,
+        "exp": "The flight was delayed forty minutes due to wind."
+      },
+      {
+        "id": "D2M_L8",
+        "skill": "listening",
+        "band": "A2.2",
+        "audioLang": "en-US",
+        "audioText": "If you want to save mobile data while working outside, download the course modules over Wi-Fi at home before leaving.",
+        "q": "What does the speaker recommend to save mobile data?",
+        "opts": [
+          "Download the course modules over Wi-Fi at home first",
+          "Turn off the screen permanently",
+          "Delete all courses every day",
+          "Never use Wi-Fi at home"
+        ],
+        "ans": 0,
+        "exp": "Downloading modules over home Wi-Fi avoids spending mobile data outside."
+      },
+      {
+        "id": "D2M_L9",
+        "skill": "listening",
+        "band": "A2.3",
+        "audioLang": "en-US",
+        "audioText": "I really enjoyed the workshop today, especially the part where we compressed a long explanation into twenty clear seconds.",
+        "q": "Which part of the workshop did the speaker like most?",
+        "opts": [
+          "Compressing a long explanation into twenty clear seconds",
+          "Writing a ten-page essay",
+          "Listening to a two-hour lecture",
+          "Taking a break outside"
+        ],
+        "ans": 0,
+        "exp": "The speaker highlights compressing a long explanation into twenty clear seconds."
+      },
+      {
+        "id": "D2M_L10",
+        "skill": "listening",
+        "band": "A2.3",
+        "audioLang": "en-US",
+        "audioText": "Remember that the bank transfer only counts once the balance actually appears in your own app—never rely on a screenshot alone.",
+        "q": "When does the speaker say a bank transfer counts as confirmed?",
+        "opts": [
+          "Once the balance appears in your own banking app",
+          "As soon as the buyer sends a screenshot",
+          "Before the buyer makes the transfer",
+          "After one full week"
+        ],
+        "ans": 0,
+        "exp": "Only the balance reflected in your own app confirms payment."
       }
     ],
     "high": [
@@ -990,6 +1440,231 @@
         ],
         "ans": 0,
         "exp": "Two minutes of daily self-recording broke the hesitation."
+      },
+      {
+        "id": "D2H_U9",
+        "skill": "use",
+        "band": "B1.1",
+        "q": "Choose the accurate phrasal verb: 'We had to ___ the outdoor inspection until Friday because of the storm.'",
+        "opts": [
+          "put off",
+          "put on",
+          "give up to",
+          "turn into"
+        ],
+        "ans": 0,
+        "exp": "'Put off' means to postpone or reschedule for a later time."
+      },
+      {
+        "id": "D2H_U10",
+        "skill": "use",
+        "band": "B1.1",
+        "q": "Complete the structure with 'used to': 'Before switching to spaced repetition, I ___ reread my notes five times without remembering much.'",
+        "opts": [
+          "used to",
+          "am used to",
+          "use to",
+          "was using to"
+        ],
+        "ans": 0,
+        "exp": "Past habits that no longer happen use 'used to + base verb'."
+      },
+      {
+        "id": "D2H_U11",
+        "skill": "use",
+        "band": "B1.2",
+        "q": "Select the correct contrast structure: '___ the tight budget, the team delivered every milestone ahead of schedule.'",
+        "opts": [
+          "Despite",
+          "Although",
+          "Even though",
+          "However"
+        ],
+        "ans": 0,
+        "exp": "'Despite' is followed by a noun phrase ('the tight budget'), whereas 'although' requires a clause."
+      },
+      {
+        "id": "D2H_U12",
+        "skill": "use",
+        "band": "B1.2",
+        "q": "Complete the third conditional reflection: 'If we had checked the measurements earlier, we ___ avoided that rework.'",
+        "opts": [
+          "would have",
+          "will have",
+          "had",
+          "would"
+        ],
+        "ans": 0,
+        "exp": "Third conditional (past hypothetical) uses 'If + past perfect, would have + past participle'."
+      },
+      {
+        "id": "D2H_U13",
+        "skill": "use",
+        "band": "B1.3",
+        "q": "Identify the accurate Firewall L1→L2 choice: 'The supervisor gave us very ___ advice about documenting site discrepancies.'",
+        "opts": [
+          "sensible",
+          "sensitive",
+          "actually",
+          "embarrassed"
+        ],
+        "ans": 0,
+        "exp": "'Sensible' means wise/practical (sensato), whereas 'sensitive' means emotionally delicate (sensible)."
+      },
+      {
+        "id": "D2H_R6",
+        "skill": "reading",
+        "band": "B1.1",
+        "passage": "Research on productive failure shows that struggling briefly with a challenging problem before seeing the formal formula helps learners notice key gaps in their thinking, leading to deeper transfer later.",
+        "q": "Why can brief initial struggle before receiving a formula be beneficial?",
+        "opts": [
+          "It helps learners spot gaps in their understanding and improves deeper transfer",
+          "It eliminates the need for any explanation afterward",
+          "It guarantees zero errors on the first try",
+          "It works only when learners receive no feedback"
+        ],
+        "ans": 0,
+        "exp": "Productive failure activates prior knowledge and highlights gaps before formal instruction."
+      },
+      {
+        "id": "D2H_R7",
+        "skill": "reading",
+        "band": "B1.2",
+        "passage": "Because sleep plays a direct role in transferring short-term traces into long-term memory, pulling an all-nighter before an exam often backfires by weakening both recall and emotional control.",
+        "q": "What negative effect of skipping sleep before an exam does the passage highlight?",
+        "opts": [
+          "It weakens both memory recall and emotional regulation",
+          "It permanently deletes long-term skills",
+          "It doubles study speed the next morning",
+          "It only affects physical strength"
+        ],
+        "ans": 0,
+        "exp": "Skipping sleep impairs consolidation, recall, and emotional regulation."
+      },
+      {
+        "id": "D2H_R8",
+        "skill": "reading",
+        "band": "B1.2",
+        "passage": "Teaching a concept to a peer forces you to reorganize vague impressions into clear steps. Whenever you stumble while explaining, you immediately uncover which link in your own reasoning is still weak.",
+        "q": "According to the passage, what happens when you stumble while explaining a topic to someone else?",
+        "opts": [
+          "You pinpoint the exact weak link in your own understanding",
+          "You prove you should stop studying that subject",
+          "You confuse your peer permanently",
+          "You lose the knowledge you already had"
+        ],
+        "ans": 0,
+        "exp": "The tutor effect exposes weak links so you can repair them directly."
+      },
+      {
+        "id": "D2H_R9",
+        "skill": "reading",
+        "band": "B1.3",
+        "passage": "While AI assistants can accelerate formative feedback, recent classroom trials warn that students who let AI draft their entire work miss the cognitive effort required to build durable skill.",
+        "q": "What condition determines whether AI actually helps learners build durable skill?",
+        "opts": [
+          "Students must still perform the core cognitive effort instead of outsourcing the whole task",
+          "Students should avoid all feedback completely",
+          "AI must write every final draft automatically",
+          "Teachers must ban all digital tools"
+        ],
+        "ans": 0,
+        "exp": "AI adds value as formative feedback, not when it replaces the learner's own cognitive work."
+      },
+      {
+        "id": "D2H_R10",
+        "skill": "reading",
+        "band": "B1.3",
+        "passage": "Grouping learners strictly by age assumes everyone shares the same starting foundation. Periodic brief diagnostics let programs target each student's actual skill level without stigma.",
+        "q": "What flaw of strict age-based grouping does the text point out?",
+        "opts": [
+          "It wrongly assumes every learner of the same age shares the same foundation",
+          "It makes diagnostics impossible to grade",
+          "It prevents students from collaborating",
+          "It requires expensive hardware"
+        ],
+        "ans": 0,
+        "exp": "Teaching at the Right Level (TaRL) targets real mastery rather than assumed age-grade baselines."
+      },
+      {
+        "id": "D2H_L6",
+        "skill": "listening",
+        "band": "B1.1",
+        "audioLang": "en-US",
+        "audioText": "We noticed that users abandoned long signup forms on mobile phones. Once we broke onboarding into three clear steps, completion jumped by forty percent.",
+        "q": "What caused onboarding completion to jump by forty percent?",
+        "opts": [
+          "Breaking the long form into three clear steps",
+          "Removing mobile support completely",
+          "Adding more mandatory fields",
+          "Hiding the progress indicator"
+        ],
+        "ans": 0,
+        "exp": "Splitting a long form into three clear steps reduced friction and boosted completion."
+      },
+      {
+        "id": "D2H_L7",
+        "skill": "listening",
+        "band": "B1.2",
+        "audioLang": "en-US",
+        "audioText": "Whenever a client challenges our price, I avoid getting defensive. Instead, I walk through the exact materials and warranty included so they can compare apples to apples.",
+        "q": "How does the speaker handle price objections?",
+        "opts": [
+          "By calmly detailing the included materials and warranty for a fair comparison",
+          "By lowering the price immediately without explanation",
+          "By ending the conversation right away",
+          "By criticizing competitors aggressively"
+        ],
+        "ans": 0,
+        "exp": "Detailing scope, materials, and warranty lets clients compare real value."
+      },
+      {
+        "id": "D2H_L8",
+        "skill": "listening",
+        "band": "B1.2",
+        "audioLang": "en-US",
+        "audioText": "At first I thought highlighting entire textbook pages meant I was studying hard. Only after switching to closed-book self-testing did my exam scores actually climb.",
+        "q": "What change actually raised the speaker's exam scores?",
+        "opts": [
+          "Switching from highlighting to closed-book self-testing",
+          "Using brighter highlighters on every line",
+          "Studying without ever testing recall",
+          "Reading twice as fast without pausing"
+        ],
+        "ans": 0,
+        "exp": "Active retrieval (closed-book self-testing) outperformed passive highlighting."
+      },
+      {
+        "id": "D2H_L9",
+        "skill": "listening",
+        "band": "B1.3",
+        "audioLang": "en-US",
+        "audioText": "Before launching a new feature, we run a quick pre-mortem: we assume the rollout failed and list the top three ways real users might get confused, then fix those flaws beforehand.",
+        "q": "What is the goal of the team's pre-mortem exercise?",
+        "opts": [
+          "To anticipate and fix likely user confusion points before launch",
+          "To celebrate after a failed launch",
+          "To skip testing with real users",
+          "To write longer technical manuals"
+        ],
+        "ans": 0,
+        "exp": "A pre-mortem identifies and resolves probable failure modes prior to release."
+      },
+      {
+        "id": "D2H_L10",
+        "skill": "listening",
+        "band": "B1.3",
+        "audioLang": "en-US",
+        "audioText": "Even on exhausting days when I sleep less than six hours, I protect my habit by doing a five-minute maintenance review rather than forcing a heavy two-hour study block.",
+        "q": "How does the speaker handle days with less than six hours of sleep?",
+        "opts": [
+          "By doing a brief five-minute maintenance review instead of forcing a heavy session",
+          "By studying three extra hours late at night",
+          "By quitting the course completely",
+          "By skipping sleep again the next night"
+        ],
+        "ans": 0,
+        "exp": "Switching to a brief maintenance review preserves continuity without burnout."
       }
     ]
   },
@@ -1016,5 +1691,6 @@
       "so",
       "but"
     ]
-  }
+  },
+  "updatedAt": "2026-12-10"
 }

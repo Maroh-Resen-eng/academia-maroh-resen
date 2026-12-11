@@ -1,14 +1,14 @@
 {
-  "schemaVersion": "1.0.0",
-  "os": "LösenOS 2.0 · Políglota Pro",
-  "build": "MR26.1205.R8.8.6-TWA",
-  "updatedAt": "2026-12-05",
+  "schemaVersion": "1.2.0",
+  "os": "LösenOS 3.1 · Solstice Deluxe",
+  "build": "MR26.1210.R9.14-TWA",
+  "updatedAt": "2026-12-10",
   "diagnostic": {
     "id": "DIAG_EN_A1_B1",
     "path": "./cursos/idiomas/diagnostico_en.json",
-    "kb": 34,
-    "totalQuestions": 30,
-    "poolSize": 66
+    "kb": 59,
+    "totalQuestions": 45,
+    "poolSize": 111
   },
   "languages": [
     {
@@ -16,6 +16,12 @@
       "name": "Inglés",
       "tts": "en-US",
       "badge": "A1.1–B1.3"
+    },
+    {
+      "id": "es_yuc",
+      "name": "ES · Maya Yucatán",
+      "tts": "es-MX",
+      "badge": "EN → ES/Maya · Servicio"
     },
     {
       "id": "kr",
@@ -98,6 +104,52 @@
       "status": "LIVE_BASE",
       "kb": 18,
       "path": ""
+    },
+    {
+      "code": "ESY01",
+      "lang": "es_yuc",
+      "langCode": "es-MX",
+      "level": "EN → ES/Maya",
+      "title": "Español (Latam / MX / Yucateco) & Maya Base",
+      "area": "Inmersión Comunidad · Yucatán",
+      "color": "#059669",
+      "gold": true,
+      "status": "LIVE",
+      "kb": 390,
+      "path": "./cursos/idiomas/es_yuc/ESY01.json",
+      "hasSong": false,
+      "cards": 16,
+      "practice": 20,
+      "exam": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "code": "ESY02",
+      "lang": "es_yuc",
+      "langCode": "es-MX",
+      "level": "EN → ES · Servicio",
+      "title": "Servicio, Puentes Culturales y Pasajes EN → ES",
+      "area": "Inmersión Servicio · Yucatán",
+      "color": "#047857",
+      "gold": true,
+      "status": "LIVE",
+      "kb": 376,
+      "path": "./cursos/idiomas/es_yuc/ESY02.json",
+      "hasSong": false,
+      "cards": 16,
+      "practice": 20,
+      "exam": 35,
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
     }
   ],
   "roadmapEn": [
