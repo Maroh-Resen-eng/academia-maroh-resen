@@ -1819,6 +1819,183 @@
       opacity: 0.72; border-style: dashed !important;
     }
 
+    /* =========================================================================
+       PARCHE R9.15 (v6.15.0): REDISEÑO MINIMALISTA + MENÚ ☰ ANIMADO +
+       DOCK OPCIÓN A + CUARTITO NAVIDEÑO VIVO DE KŌRA + CICLO MÁGICO DE REGALOS
+    ========================================================================= */
+    .top-bar-min {
+      justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px !important;
+      min-height: 54px;
+    }
+    .brand-title-min {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* MENÚ SÁNDWICH DESLIZABLE ☰ CON TRANSICIÓN GPU 120 HZ */
+    #resen-drawer-backdrop {
+      position: fixed; inset: 0; z-index: 9150;
+      background: rgba(2, 6, 23, 0.56);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+    }
+    #resen-drawer-backdrop.open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+    }
+    #resen-nav-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 9160;
+      width: min(84vw, 336px);
+      background: var(--surface-solid);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -16px 0 42px rgba(2, 6, 23, 0.38);
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      transform: translateX(104%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #resen-nav-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-item {
+      width: 100%; border: 1px solid transparent; background: transparent;
+      color: var(--text); border-radius: 14px; padding: 10px 11px;
+      display: flex; align-items: center; gap: 11px; text-align: left;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+      transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+    .drawer-item:active { transform: scale(0.98); background: var(--accent-soft); }
+    .drawer-item-ico {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .drawer-section-lbl {
+      font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin: 12px 6px 5px;
+    }
+
+    /* MODO SERVICIO MISIONAL CON NUEVO DOCK OPCIÓN A */
+    body.missionary-mode #dock-mensajes,
+    body.missionary-mode #dock-red,
+    body.missionary-mode #top-msg-btn,
+    body.missionary-mode .drawer-social-item {
+      display: none !important;
+    }
+
+    /* INICIO VISUAL LIMPIO + CUARTITO NAVIDEÑO VIVO DE KŌRA */
+    .home-min-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .home-quick-icons {
+      display: flex; align-items: center; gap: 7px;
+    }
+    .home-ico-pill {
+      height: 38px; padding: 0 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .home-ico-pill:active { transform: scale(0.94); }
+
+    .kora-living-room {
+      position: relative; overflow: hidden; border-radius: 22px;
+      margin-bottom: 11px;
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      background: linear-gradient(180deg, #0b162c 0%, #1a243b 48%, #3b2416 100%);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.28);
+      user-select: none;
+    }
+    .room-photo-frame {
+      position: absolute; top: 10px; left: 10px; z-index: 6;
+      padding: 3px; border-radius: 50%;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .room-top-pills {
+      position: absolute; top: 10px; right: 10px; z-index: 6;
+      display: flex; gap: 5px; align-items: center;
+    }
+    .room-mini-btn {
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      background: rgba(15, 23, 42, 0.72); color: #fef3c7;
+      border-radius: 999px; padding: 4px 9px; font-size: 10px; font-weight: 900;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+    .room-mini-btn:active { transform: scale(0.93); }
+    .room-fx-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.94; }
+      35%      { transform: scaleY(1.14) scaleX(0.92); opacity: 1; }
+      70%      { transform: scaleY(0.88) scaleX(1.06); opacity: 0.88; }
+    }
+    @keyframes santaPeekCycle {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      30%      { transform: translate(6px, -3px) rotate(4deg); }
+      65%      { transform: translate(-4px, -2px) rotate(-3deg); }
+    }
+    @keyframes treeTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50%      { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes roomSleighPass {
+      0%   { transform: translate(-110px, 4px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translate(390px, -8px); opacity: 0; }
+    }
+    @keyframes chimneyGiftDrop {
+      0%   { transform: translate(0px, -54px) scale(0.75) rotate(-10deg); opacity: 0; }
+      20%  { opacity: 1; }
+      75%  { transform: translate(0px, 52px) scale(1.08) rotate(8deg); opacity: 1; }
+      100% { transform: translate(0px, 68px) scale(0.35) rotate(18deg); opacity: 0; }
+    }
+    @keyframes giftPopUnderTree {
+      0%   { transform: scale(0.15) translateY(-16px); opacity: 0; }
+      65%  { transform: scale(1.14) translateY(0px); opacity: 1; }
+      100% { transform: scale(1) translateY(0px); opacity: 1; }
+    }
+    @keyframes giftVanishStars {
+      0%   { transform: scale(1) translateY(0px); opacity: 1; filter: brightness(1.4); }
+      50%  { transform: scale(1.15) translateY(-8px); opacity: 0.9; filter: brightness(2); }
+      100% { transform: scale(0.2) translateY(-28px); opacity: 0; }
+    }
+    .anim-flame { transform-box: fill-box; transform-origin: bottom center; animation: flameFlicker 0.9s ease-in-out infinite; }
+    .anim-flame-2 { transform-box: fill-box; transform-origin: bottom center; animation: flameFlicker 0.72s ease-in-out 0.25s infinite; }
+    .anim-santa-peek { transform-box: fill-box; transform-origin: bottom center; animation: santaPeekCycle 4.2s ease-in-out infinite; }
+    .anim-twinkle { transform-box: fill-box; transform-origin: center; animation: treeTwinkle 1.8s ease-in-out infinite; }
+    .anim-twinkle-2 { transform-box: fill-box; transform-origin: center; animation: treeTwinkle 2.1s ease-in-out 0.6s infinite; }
+    .anim-twinkle-3 { transform-box: fill-box; transform-origin: center; animation: treeTwinkle 1.6s ease-in-out 1.1s infinite; }
+    .room-sleigh-mini { animation: roomSleighPass 4.4s linear forwards; }
+    .room-chimney-gift { animation: chimneyGiftDrop 1.35s cubic-bezier(0.35, 0, 0.25, 1) forwards; }
+    .tree-gift-pop { transform-box: fill-box; transform-origin: bottom center; animation: giftPopUnderTree 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .tree-gift-vanish { transform-box: fill-box; transform-origin: center; animation: giftVanishStars 0.95s ease-in forwards; }
+
+    .compact-cont-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 16px; margin-bottom: 11px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .lvl-row-locked {
+      opacity: 0.62;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2169,43 +2346,22 @@
     </div>
   </div>
 
+  <!-- MENÚ DESLIZABLE ☰ ANIMADO (v6.15.0) -->
+  <div id="resen-drawer-backdrop" onclick="app.closeMainDrawer()"></div>
+  <aside id="resen-nav-drawer" aria-label="Menú principal"></aside>
+
   <!-- APP SHELL PRINCIPAL -->
   <div class="app-shell">
-    <header class="top-bar">
-      <div class="brand-cluster">
-        <div class="brand-logo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/>
-            <polygon points="12 5.5 13.7 10.3 18.5 12 13.7 13.7 12 18.5 10.3 13.7 5.5 12 10.3 10.3" fill="#fff"/>
-          </svg>
-        </div>
-        <div style="min-width:0;">
-          <div class="brand-title">Academia Maroh Rēsen</div>
-          <div class="brand-sub">
-            <span>LösenOS 3.1</span>
-            <span class="hz-pill" id="top-hz-badge">120 HZ</span>
-            <span id="top-coins-pill" style="font-weight:800; color:var(--warn);">0 ◈</span>
-          </div>
-        </div>
+    <header class="top-bar top-bar-min">
+      <div class="brand-cluster" style="cursor:pointer;" onclick="app.switchTab('cursos')">
+        <div class="brand-title-min">Academia Maroh Rēsen</div>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="top-msg-btn" onclick="app.openMessengerInbox()" aria-label="Mensajes">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-          <span id="top-msg-badge" class="badge-dot hidden">0</span>
-        </button>
-        <button class="icon-btn" onclick="app.openNotifications()" aria-label="Notificaciones">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-          <span id="notif-badge" class="badge-dot hidden">0</span>
-        </button>
-        <button class="icon-btn" onclick="app.openSettings()" aria-label="Configuración">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        <button class="icon-btn" id="top-menu-btn" onclick="app.toggleMainDrawer()" aria-label="Menú principal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
         </button>
       </div>
@@ -2222,14 +2378,15 @@
         <span class="ico-wrap" id="dock-ico-explorador"></span>
         <span>Explorar</span>
       </button>
-      <button class="dock-btn" id="dock-kora" onclick="app.switchTab('kora')">
-        <span class="ico-wrap" id="dock-ico-kora"></span>
-        <span id="dock-kora-lbl">Kōra</span>
-      </button>
-      <button class="dock-btn" id="dock-red" onclick="app.switchTab('red')">
-        <span class="ico-wrap" id="dock-ico-red"></span>
-        <span>@Red</span>
+      <button class="dock-btn" id="dock-mensajes" onclick="app.switchTab('mensajes')">
+        <span class="ico-wrap" id="dock-ico-mensajes"></span>
+        <span>Mensajes</span>
         <span id="msg-badge" class="badge-dot hidden" style="top:2px; right:10px;">0</span>
+      </button>
+      <button class="dock-btn" id="dock-notificaciones" onclick="app.switchTab('notificaciones')">
+        <span class="ico-wrap" id="dock-ico-notificaciones"></span>
+        <span>Alertas</span>
+        <span id="notif-badge" class="badge-dot hidden" style="top:2px; right:10px;">0</span>
       </button>
       <button class="dock-btn" id="dock-perfil" onclick="app.switchTab('perfil')">
         <span class="ico-wrap" id="dock-ico-perfil"></span>
@@ -2914,10 +3071,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.14 Solstice Deluxe (Tema Navideño con 5 íconos exclusivos Santa/Reno/Corona/Estrella/Esfera, nieve y estrellas fugaces 120 Hz + Trineo con regalo diario, Biblioteca Editorial Activa de 8 libros con Modal y Reto, Efecto Tutor/TaRL y carga dinámica de catálogos Redes/Talleres) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.15 Solstice Living Room (Encabezado minimalista + Menú ☰ animado, Dock Opción A [Cursos/Explorar/Mensajes/Alertas/Perfil], Cuartito Navideño Vivo de Kōra con ciclo mágico de regalos Santa→Chimenea→Árbol, candados progresivos Nivel 1→5, confirmación al retroceder tarjetas y 5.º Examen Integrador con doble barajado) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1210.R9.14-TWA';
-    const APP_VERSION = '6.14.0';
+    const APP_BUILD = 'MR26.1211.R9.15-TWA';
+    const APP_VERSION = '6.15.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -2966,6 +3123,26 @@
       return copy;
     }
 
+    function shuffleExamWithAntiStreak(questions) {
+      const shuffledQs = shuffleArray(questions || []);
+      let prevAns = -1;
+      let sameRun = 0;
+      return shuffledQs.map((item) => {
+        if (!item || (item.type && item.type !== 'mcq') || !Array.isArray(item.opts) || item.opts.length < 2) {
+          return item ? JSON.parse(JSON.stringify(item)) : item;
+        }
+        let q = shuffleQuestionItem(item);
+        let tries = 0;
+        while (q.opts.length >= 3 && q.ans === prevAns && sameRun >= 1 && tries < 6) {
+          q = shuffleQuestionItem(item);
+          tries++;
+        }
+        if (q.ans === prevAns) sameRun++;
+        else { prevAns = q.ans; sameRun = 1; }
+        return { ...q, type: 'mcq' };
+      });
+    }
+
     /* =========================================================================
        DICCIONARIO DE ÍCONOS VECTORIALES MULTICAPA (ZERO EMOJIS SUELTOS)
        Soporta customIcons definidos por el usuario en localStorage
@@ -2975,6 +3152,8 @@
       explorador: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3" fill="currentColor"/></svg>`,
       kora: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/><polygon points="12 5.5 13.9 10.1 18.5 12 13.9 13.9 12 18.5 10.1 13.9 5.5 12 10.1 10.1" fill="currentColor"/></svg>`,
       red: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5.5" r="2.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.9" stroke="currentColor" stroke-width="1.8"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.1" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      mensajes: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      notificaciones: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       perfil: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       prepa: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 8l10 5 10-5-10-5z" fill="#38bdf8" fill-opacity="0.3" stroke="#2563eb" stroke-width="1.8"/><path d="M6 10.5v5.5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5.5" stroke="#2563eb" stroke-width="1.8"/></svg>`,
       mente: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9.5 4A4.5 4.5 0 0 0 5 8.5c0 1.1.4 2.1 1.1 2.9A4 4 0 0 0 8 19h3.5V4h-2z" fill="#a855f7" fill-opacity="0.28" stroke="#9333ea" stroke-width="1.8"/><path d="M14.5 4A4.5 4.5 0 0 1 19 8.5c0 1.1-.4 2.1-1.1 2.9A4 4 0 0 1 16 19h-3.5V4h2z" stroke="#9333ea" stroke-width="1.8"/></svg>`,
@@ -2995,6 +3174,10 @@
       kora: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M8.5 8.5L6 4M7 6L4.5 6.5M15.5 8.5L18 4M17 6L19.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="12" cy="14" rx="5.5" ry="6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 11.2c-1.8-.3-2.5.8-1.6 1.9M17.2 11.2c1.8-.3 2.5.8 1.6 1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="12.8" r="1" fill="currentColor"/><circle cx="14" cy="12.8" r="1" fill="currentColor"/><circle cx="12" cy="16.4" r="1.8" fill="#ef4444" stroke="currentColor" stroke-width="0.9"/></svg>`,
       // Santa Claus (Silueta vectorial limpia · @Red)
       red: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M5.5 10.5C6.2 5.2 11 3.5 16.2 5.4c1.3.5 2.2 1.8 2.4 3.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="19.2" cy="9.4" r="1.5" fill="currentColor"/><rect x="5" y="9.8" width="12.8" height="2.6" rx="1.3" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 12.6v2.2c0 3.3 2.3 5.8 5 5.8s5-2.5 5-5.8v-2.2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 15.2c1.2 1.6 2.7 2.2 4 2.2s2.8-.6 4-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.6" cy="14" r="0.9" fill="currentColor"/><circle cx="13.4" cy="14" r="0.9" fill="currentColor"/></svg>`,
+      // Reno Mensajero Navideño (Mensajes)
+      mensajes: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M8.5 8.5L6 4M7 6L4.5 6.5M15.5 8.5L18 4M17 6L19.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="12" cy="14" rx="5.5" ry="6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12.8" r="1" fill="currentColor"/><circle cx="14" cy="12.8" r="1" fill="currentColor"/><circle cx="12" cy="16.4" r="1.8" fill="#ef4444" stroke="currentColor" stroke-width="0.9"/></svg>`,
+      // Campana Navideña (Notificaciones)
+      notificaciones: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M18 9A6 6 0 0 0 6 9c0 6-2.5 8-2.5 8h17S18 15 18 9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 20.5a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="currentColor"/></svg>`,
       // Esfera Navideña Dorada (Perfil)
       perfil: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M9.5 6.5h5v-2a2.5 2.5 0 0 0-5 0v2z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14" r="7" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M5.6 12.2c2.2 1.4 4.3 1.4 6.4 0s4.2-1.4 6.4 0" stroke="currentColor" stroke-width="1.4"/><polygon points="12 14.2 12.9 16 14.8 16.5 12.9 17 12 18.8 11.1 17 9.2 16.5 11.1 16" fill="currentColor"/></svg>`,
       shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l2-5h14l2 5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.8"/><path d="M5 11.5V20h14v-8.5" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="14.5" width="4" height="5.5" rx="1" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/></svg>`
@@ -5292,7 +5475,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.14.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.15.0] Escribe "help" o toca un comando rápido.'],
       _cloudHydrating: false,
       _claimedGrantIds: {},
       mcLiveFps: 0,
@@ -5411,6 +5594,7 @@
             bookNotes: {},
             bookQuizzes: {},
             lastSleighGiftDate: '',
+            holidayRoomUnlocked: false,
             reactionsGiven: 0,
             arcadeBest: 0
           },
@@ -5597,6 +5781,7 @@
                 bookNotes: (this.state.metrics && this.state.metrics.bookNotes) || {},
                 bookQuizzes: (this.state.metrics && this.state.metrics.bookQuizzes) || {},
                 lastSleighGiftDate: (this.state.metrics && this.state.metrics.lastSleighGiftDate) || '',
+                holidayRoomUnlocked: !!(this.state.metrics && this.state.metrics.holidayRoomUnlocked),
                 level0Done: !!this.state.learning.level0Done,
                 xp: this.state.economy.xp,
                 coins: this.state.economy.coins,
@@ -5942,6 +6127,12 @@
         history.replaceState({ layer: 'root', tab: 'cursos' }, '');
         history.pushState({ layer: 'guard' }, '');
         window.addEventListener('popstate', () => {
+          const dr = document.getElementById('resen-nav-drawer');
+          if (dr && dr.classList.contains('open')) {
+            this.closeMainDrawer();
+            history.pushState({ layer: 'guard' }, '');
+            return;
+          }
           const picker = document.getElementById('reaction-picker');
           if (picker && picker.classList.contains('show')) {
             picker.classList.remove('show');
@@ -5994,7 +6185,7 @@
             } else if (this.subview === 'chat_room') {
               if (window.FirebaseBridge) window.FirebaseBridge.stopRoomListener();
               this.subview = null;
-              this.tab = 'red';
+              this.tab = 'mensajes';
               this.redSubTab = 'chats';
             } else {
               this.subview = null;
@@ -6469,6 +6660,7 @@
               if (cp.bookNotes) this.state.metrics.bookNotes = { ...cp.bookNotes, ...(this.state.metrics.bookNotes || {}) };
               if (cp.bookQuizzes) this.state.metrics.bookQuizzes = { ...cp.bookQuizzes, ...(this.state.metrics.bookQuizzes || {}) };
               if (cp.lastSleighGiftDate && !this.state.metrics.lastSleighGiftDate) this.state.metrics.lastSleighGiftDate = cp.lastSleighGiftDate;
+              if (cp.holidayRoomUnlocked) this.state.metrics.holidayRoomUnlocked = true;
               if (cp.level0Done) this.state.learning.level0Done = true;
               if (cp.kora) {
                 const ownedMerged = Array.from(new Set([...(cp.kora.owned || []), ...(this.state.kora.owned || [])]));
@@ -6773,36 +6965,166 @@
       },
 
       renderDockIcons() {
-        ['cursos', 'explorador', 'kora', 'red', 'perfil'].forEach(k => {
+        ['cursos', 'explorador', 'mensajes', 'notificaciones', 'perfil'].forEach(k => {
           const el = document.getElementById('dock-ico-' + k);
           if (el) el.innerHTML = this.getIcon(k);
         });
       },
 
+      toggleMainDrawer(forceState = null) {
+        const dr = document.getElementById('resen-nav-drawer');
+        const bd = document.getElementById('resen-drawer-backdrop');
+        if (!dr || !bd) return;
+        const willOpen = forceState !== null ? !!forceState : !dr.classList.contains('open');
+        if (willOpen) {
+          this.renderMainDrawer();
+          dr.classList.add('open');
+          bd.classList.add('open');
+          this.playTone('tap');
+          this.pushLayer('drawer');
+        } else {
+          dr.classList.remove('open');
+          bd.classList.remove('open');
+        }
+      },
+
+      closeMainDrawer() {
+        this.toggleMainDrawer(false);
+      },
+
+      renderMainDrawer() {
+        const dr = document.getElementById('resen-nav-drawer');
+        if (!dr || !this.state) return;
+        const isMis = this.isMissionaryMode();
+        const spacedCount = (this.state.learning && this.state.learning.spacedQueue || []).length;
+        const ageObj = AGE_PROFILES[(this.state.learning && this.state.learning.ageProfile) || '26-40'] || AGE_PROFILES['26-40'];
+        const roomOpen = !!(this.state.metrics && this.state.metrics.holidayRoomUnlocked);
+
+        dr.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:12px; font-weight:900; letter-spacing:0.06em; color:var(--accent);">MENÚ · LÖSENOS 3.1</span>
+            <button type="button" class="icon-btn" style="width:32px; height:32px;" onclick="app.closeMainDrawer()" aria-label="Cerrar menú">✕</button>
+          </div>
+
+          <div class="card" style="padding:11px; margin-bottom:10px; cursor:pointer; background:linear-gradient(135deg, var(--accent-soft), var(--surface-2));" onclick="app.closeMainDrawer(); app.switchTab('perfil');">
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${this.renderAvatarCircle(this.state.user, 44)}
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:14px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(this.state.user.name)}</div>
+                <div style="font-size:11px; color:var(--muted);">${esc(this.state.user.alias)}</div>
+              </div>
+              <span style="font-weight:900; color:var(--accent);">›</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
+              <span class="chip" style="font-size:10px;">${this.state.economy.xp} XP</span>
+              <span class="chip" style="font-size:10px; color:var(--warn); background:var(--sem-amber-bg);">${this.state.economy.coins} ◈</span>
+              <span class="chip" style="font-size:10px;">🔥 ${this.state.economy.streak}d</span>
+              <span class="hz-pill">${this.state.settings.hz || 120} HZ</span>
+            </div>
+          </div>
+
+          <div class="drawer-section-lbl">Ecosistema</div>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('perfil');">
+            <span class="drawer-item-ico">${this.getIcon('perfil')}</span>
+            <span>Mi Perfil</span>
+          </button>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('kora');">
+            <span class="drawer-item-ico">${this.getIcon('kora')}</span>
+            <span>${isMis ? 'Avatar de Servicio 🛡' : 'Kōra · Hábitat y Tienda ✦'}</span>
+          </button>
+          <button class="drawer-item drawer-social-item" onclick="app.closeMainDrawer(); app.redSubTab='muro'; app.switchTab('red');">
+            <span class="drawer-item-ico">${this.getIcon('red')}</span>
+            <span>@Red · Muro y Comunidad</span>
+          </button>
+          <button class="drawer-item drawer-social-item" onclick="app.closeMainDrawer(); app.switchTab('mensajes');">
+            <span class="drawer-item-ico">${this.getIcon('mensajes')}</span>
+            <span>Mensajes · Messenger</span>
+          </button>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('notificaciones');">
+            <span class="drawer-item-ico">${this.getIcon('notificaciones')}</span>
+            <span>Notificaciones</span>
+          </button>
+
+          <div class="drawer-section-lbl">Herramientas de Estudio</div>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openMissionarySetupModal();">
+            <span class="drawer-item-ico">🛡</span>
+            <span style="flex:1;">Modo Servicio Misional<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${isMis ? 'Activo · @Red bloqueado ✓' : 'Élderes y Hermanas · Yucatán'}</div></span>
+          </button>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLevel0Modal();">
+            <span class="drawer-item-ico">🧭</span>
+            <span style="flex:1;">Módulo 0 · Inducción DUA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.learning.level0Done ? 'Completado ✓' : 'Calibrar método y ritmo'}</div></span>
+          </button>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.startSpacedReview();">
+            <span class="drawer-item-ico">⚡</span>
+            <span style="flex:1;">Repaso Espaciado<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${spacedCount ? `${spacedCount} reactivos pendientes` : 'Cola al día ✓'}</div></span>
+          </button>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLearningProfileModal();">
+            <span class="drawer-item-ico">🧠</span>
+            <span style="flex:1;">Perfil de Edad (+18–80)<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${esc(ageObj.label)}</div></span>
+          </button>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openTeacherStudio();">
+            <span class="drawer-item-ico">🎓</span>
+            <span>Estudio Docente 16:9</span>
+          </button>
+
+          <div class="drawer-section-lbl">Sistema y Escena</div>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openSettings();">
+            <span class="drawer-item-ico">⚙</span>
+            <span>Configuración</span>
+          </button>
+          ${roomOpen ? `
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('cursos'); setTimeout(()=>app.triggerRoomChimneyDrop(true), 250);">
+              <span class="drawer-item-ico">🎄</span>
+              <span>Lanzar regalo mágico en Cuartito</span>
+            </button>
+          ` : `
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.triggerFestiveSleighFlyby(true);">
+              <span class="drawer-item-ico">🛷</span>
+              <span>Ver paso del Trineo de Santa</span>
+            </button>
+          `}
+        `;
+      },
+
       initFestiveSleighScheduler() {
         if (this._sleighInterval) clearInterval(this._sleighInterval);
+        if (this._roomGiftInterval) clearInterval(this._roomGiftInterval);
         this._sleighLastRun = 0;
+        this._roomTreeGifts = 0;
+        this._roomDropping = false;
         setTimeout(() => {
-          this.triggerFestiveSleighFlyby(false);
-        }, 14000);
+          const unlocked = !!(this.state && this.state.metrics && this.state.metrics.holidayRoomUnlocked);
+          if (!unlocked) this.triggerFestiveSleighFlyby(false);
+          else this.triggerRoomChimneyDrop(false);
+        }, 6500);
         this._sleighInterval = setInterval(() => {
-          this.triggerFestiveSleighFlyby(false);
-        }, 75000);
+          const unlocked = !!(this.state && this.state.metrics && this.state.metrics.holidayRoomUnlocked);
+          if (!unlocked) {
+            this.triggerFestiveSleighFlyby(false);
+          } else {
+            this.triggerRoomChimneyDrop(false);
+          }
+        }, 28000);
       },
 
       triggerFestiveSleighFlyby(manual = false) {
         const s = this.state && this.state.settings;
-        if (!s || s.iconPack !== 'navidad' || s.festiveEffects === false) {
-          if (manual) this.showToast('Activa primero el Tema Navideño y los Efectos Festivos.', '✨');
+        if (!s || s.festiveEffects === false) {
+          if (manual) this.showToast('Activa primero los Efectos Festivos en Configuración → Pantalla.', '✨');
           return;
         }
         if (document.hidden || !this.state.onboarded) return;
+        const alreadyUnlocked = !!(this.state.metrics && this.state.metrics.holidayRoomUnlocked);
+        if (alreadyUnlocked && !manual) {
+          this.triggerRoomChimneyDrop(false);
+          return;
+        }
         if (!manual) {
           if (this.subview === 'lesson' || this.subview === 'settings' || this.subview === 'master_console') return;
           if (document.body.classList.contains('age-read-clean')) return;
           const modalRoot = document.getElementById('modal-root');
           if (modalRoot && !modalRoot.classList.contains('hidden')) return;
-          if (Date.now() - (this._sleighLastRun || 0) < 55000) return;
+          if (Date.now() - (this._sleighLastRun || 0) < 22000) return;
         }
         const layer = document.getElementById('festive-sleigh-layer');
         if (!layer) return;
@@ -6856,29 +7178,46 @@
           const gift = document.createElement('button');
           gift.type = 'button';
           gift.className = 'festive-gift-btn';
-          gift.setAttribute('aria-label', 'Abrir regalo de Santa');
+          gift.setAttribute('aria-label', 'Abrir regalo mágico de Santa');
           gift.onclick = (ev) => this.claimFestiveSleighGift(ev);
           gift.innerHTML = `
             <div style="display:flex; flex-direction:column; align-items:center;">
-              <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
                 <rect x="8" y="18" width="32" height="24" rx="5" fill="#dc2626" stroke="#fde047" stroke-width="2.2"/>
                 <rect x="6" y="13" width="36" height="8" rx="3" fill="#b91c1c" stroke="#fde047" stroke-width="2"/>
                 <line x1="24" y1="13" x2="24" y2="42" stroke="#fde047" stroke-width="4"/>
                 <line x1="8" y1="29" x2="40" y2="29" stroke="#fde047" stroke-width="3.5"/>
                 <path d="M24 13c-3-6-10-6-10-1.5 0 3.2 6 2.2 10 1.5zm0 0c3-6 10-6 10-1.5 0 3.2-6 2.2-10 1.5z" fill="#10b981" stroke="#fde047" stroke-width="1.6"/>
               </svg>
-              <span style="margin-top:2px; padding:2px 8px; border-radius:999px; background:rgba(15,23,42,0.9); color:#fde047; font-size:9.5px; font-weight:900; border:1px solid #fbbf24;">${canClaimGift ? '¡Toca el regalo!' : '¡Chispas! ✨'}</span>
+              <span style="margin-top:2px; padding:2px 9px; border-radius:999px; background:rgba(15,23,42,0.92); color:#fde047; font-size:9.5px; font-weight:900; border:1px solid #fbbf24;">${!alreadyUnlocked ? '¡Abre la sorpresa! ✨' : (canClaimGift ? '¡Toca el regalo!' : '¡Magia! ✨')}</span>
             </div>
           `;
           layer.appendChild(gift);
-        }, 2100);
+        }, 1900);
 
         this._sleighHideTimer = setTimeout(() => {
           if (layer) {
             layer.classList.add('hidden');
             layer.innerHTML = '';
           }
-        }, 9200);
+        }, 9000);
+      },
+
+      spawnMagicStarBurst(cx, cy, count = 18) {
+        const colors = ['#fde047', '#34d399', '#38bdf8', '#f87171', '#ffffff', '#f59e0b'];
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement('div');
+          sp.className = 'festive-spark-pop';
+          const ang = (Math.PI * 2 * i) / count + (i % 2) * 0.14;
+          const dist = 36 + (i % 4) * 24;
+          sp.style.left = `${cx}px`;
+          sp.style.top = `${cy}px`;
+          sp.style.setProperty('--dx', `${Math.round(Math.cos(ang) * dist)}px`);
+          sp.style.setProperty('--dy', `${Math.round(Math.sin(ang) * dist)}px`);
+          sp.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" fill="${colors[i % colors.length]}"/></svg>`;
+          document.body.appendChild(sp);
+          setTimeout(() => sp.remove(), 950);
+        }
       },
 
       claimFestiveSleighGift(ev) {
@@ -6890,35 +7229,296 @@
           const btn = layer.querySelector('.festive-gift-btn');
           if (btn) btn.remove();
         }
-        const colors = ['#fde047', '#34d399', '#38bdf8', '#f87171', '#ffffff'];
-        for (let i = 0; i < 14; i++) {
-          const sp = document.createElement('div');
-          sp.className = 'festive-spark-pop';
-          const ang = (Math.PI * 2 * i) / 14;
-          const dist = 42 + (i % 3) * 26;
-          sp.style.left = `${cx}px`;
-          sp.style.top = `${cy}px`;
-          sp.style.setProperty('--dx', `${Math.round(Math.cos(ang) * dist)}px`);
-          sp.style.setProperty('--dy', `${Math.round(Math.sin(ang) * dist)}px`);
-          sp.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" fill="${colors[i % colors.length]}"/></svg>`;
-          document.body.appendChild(sp);
-          setTimeout(() => sp.remove(), 950);
-        }
+        this.spawnMagicStarBurst(cx, cy, 22);
         this.playHolidayChime();
         if (this.state.settings.haptics && navigator.vibrate) navigator.vibrate([18, 25, 22]);
 
         const today = new Date().toISOString().slice(0, 10);
         if (!this.state.metrics) this.state.metrics = {};
+        const firstUnlock = !this.state.metrics.holidayRoomUnlocked;
+        this.state.metrics.holidayRoomUnlocked = true;
         if (this.state.metrics.lastSleighGiftDate !== today) {
           this.state.metrics.lastSleighGiftDate = today;
           this.state.economy.coins += 25;
           this.state.economy.xp += 15;
           this.saveState();
           this.applyThemeAndStyle();
-          this.showToast('¡Jo, jo, jo! Regalo diario de Solsticio: +25 ◈ y +15 XP ✦', '🎁');
+          this.showToast(firstUnlock ? '🎄 ¡Se abrió el Cuartito Navideño de Kōra! +25 ◈ y +15 XP ✨' : '¡Jo, jo, jo! Regalo diario de Solsticio: +25 ◈ y +15 XP ✦', '🎁');
         } else {
-          this.showToast('¡Jo, jo, jo! Felices fiestas · Tu regalo diario ya fue abierto hoy ✨', '✦');
+          this.saveState();
+          this.showToast(firstUnlock ? '🎄 ¡Cuartito Navideño de Kōra desbloqueado! ✨' : '¡Jo, jo, jo! Magia navideña activa ✨', '✦');
         }
+        if (this.tab === 'cursos' && !this.subview) {
+          this.render();
+          setTimeout(() => this.triggerRoomChimneyDrop(true), 700);
+        }
+      },
+
+      renderTreeGiftsSvg(count, vanishing = false) {
+        const gifts = [
+          { x: 46, y: 152, w: 18, h: 15, fill: '#ef4444', rib: '#fde047' },
+          { x: 67, y: 150, w: 20, h: 17, fill: '#10b981', rib: '#ffffff' },
+          { x: 90, y: 153, w: 17, h: 14, fill: '#38bdf8', rib: '#fde047' },
+          { x: 56, y: 141, w: 16, h: 13, fill: '#f59e0b', rib: '#dc2626' },
+          { x: 78, y: 140, w: 17, h: 14, fill: '#a855f7', rib: '#fde047' }
+        ];
+        const cls = vanishing ? 'tree-gift-vanish' : 'tree-gift-pop';
+        return gifts.slice(0, Math.min(5, Math.max(0, count || 0))).map((g, idx) => `
+          <g class="${cls}" style="animation-delay:${vanishing ? (idx * 0.08) : 0}s;">
+            <rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="3" fill="${g.fill}" stroke="#fef3c7" stroke-width="1"/>
+            <line x1="${g.x + g.w / 2}" y1="${g.y}" x2="${g.x + g.w / 2}" y2="${g.y + g.h}" stroke="${g.rib}" stroke-width="2.2"/>
+            <line x1="${g.x}" y1="${g.y + g.h / 2}" x2="${g.x + g.w}" y2="${g.y + g.h / 2}" stroke="${g.rib}" stroke-width="2"/>
+            <path d="M${g.x + g.w / 2} ${g.y} c-2.5-3.5-6-3-5.5-.5c.3 1.4 3.2 1 5.5.5zm0 0 c2.5-3.5 6-3 5.5-.5c-.3 1.4-3.2 1-5.5.5z" fill="${g.rib}"/>
+          </g>
+        `).join('');
+      },
+
+      triggerRoomChimneyDrop(manual = false) {
+        if (document.hidden || this.tab !== 'cursos' || this.subview) return;
+        const s = this.state && this.state.settings;
+        if (!s || s.festiveEffects === false) return;
+        if (!(this.state.metrics && this.state.metrics.holidayRoomUnlocked)) return;
+        const fx = document.getElementById('room-fx-layer');
+        const treeSlot = document.getElementById('room-tree-gifts');
+        if (!fx || !treeSlot) return;
+        if (this._roomDropping && !manual) return;
+        this._roomDropping = true;
+
+        fx.innerHTML = `
+          <svg width="100%" height="100%" viewBox="0 0 360 192" fill="none" style="position:absolute; inset:0; overflow:visible;">
+            <g class="room-sleigh-mini">
+              <path d="M12 24 Q28 29 44 21" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 14 C18 22, 38 22, 42 16 L38 22 L16 23 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.2"/>
+              <circle cx="30" cy="12" r="3.4" fill="#fed7aa"/>
+              <path d="M27 10 C28 6, 33 6, 34 10 Z" fill="#dc2626"/>
+              <path d="M44 18 Q56 15 68 16" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <ellipse cx="75" cy="18" rx="6" ry="3.5" fill="#92400e" stroke="#fbbf24" stroke-width="1"/>
+              <circle cx="82" cy="14" r="3" fill="#b45309"/>
+              <circle cx="85" cy="14" r="1.4" fill="#ef4444"/>
+            </g>
+          </svg>
+        `;
+
+        clearTimeout(this._roomStep1Timer);
+        clearTimeout(this._roomStep2Timer);
+        clearTimeout(this._roomStep3Timer);
+        this._roomStep1Timer = setTimeout(() => {
+          const curFx = document.getElementById('room-fx-layer');
+          if (!curFx) { this._roomDropping = false; return; }
+          curFx.insertAdjacentHTML('beforeend', `
+            <svg width="100%" height="100%" viewBox="0 0 360 192" fill="none" style="position:absolute; inset:0;">
+              <g class="room-chimney-gift" transform="translate(294, 72)">
+                <rect x="-10" y="-8" width="20" height="17" rx="3.5" fill="#ef4444" stroke="#fde047" stroke-width="1.6"/>
+                <line x1="0" y1="-8" x2="0" y2="9" stroke="#fde047" stroke-width="2.8"/>
+                <line x1="-10" y1="0.5" x2="10" y2="0.5" stroke="#fde047" stroke-width="2.4"/>
+              </g>
+            </svg>
+          `);
+        }, 1650);
+
+        this._roomStep2Timer = setTimeout(() => {
+          const roomEl = document.getElementById('kora-living-room');
+          const curTree = document.getElementById('room-tree-gifts');
+          const curCnt = document.getElementById('room-gift-counter');
+          if (roomEl) {
+            const rect = roomEl.getBoundingClientRect();
+            this.spawnMagicStarBurst(rect.left + rect.width * 0.80, rect.top + rect.height * 0.72, 16);
+          }
+          if (manual) this.playHolidayChime();
+          else this.playTone('magic');
+
+          this._roomTreeGifts = (this._roomTreeGifts || 0) + 1;
+          if (curTree) curTree.innerHTML = this.renderTreeGiftsSvg(this._roomTreeGifts, false);
+          if (curCnt) curCnt.textContent = `🎁 ${Math.min(5, this._roomTreeGifts)}/5`;
+
+          if (this._roomTreeGifts >= 5) {
+            this._roomStep3Timer = setTimeout(() => {
+              const tEl = document.getElementById('room-tree-gifts');
+              const rEl = document.getElementById('kora-living-room');
+              const cEl = document.getElementById('room-gift-counter');
+              if (tEl) tEl.innerHTML = this.renderTreeGiftsSvg(5, true);
+              if (rEl) {
+                const rr = rEl.getBoundingClientRect();
+                this.spawnMagicStarBurst(rr.left + rr.width * 0.22, rr.top + rr.height * 0.78, 22);
+              }
+              setTimeout(() => {
+                this._roomTreeGifts = 0;
+                const t2 = document.getElementById('room-tree-gifts');
+                const c2 = document.getElementById('room-gift-counter');
+                if (t2) t2.innerHTML = '';
+                if (c2) c2.textContent = '🎁 0/5';
+                this._roomDropping = false;
+              }, 1050);
+            }, 2400);
+          } else {
+            setTimeout(() => { this._roomDropping = false; }, 1400);
+          }
+        }, 2800);
+      },
+
+      tapLivingRoomElement(kind, ev) {
+        if (ev) ev.stopPropagation();
+        const cx = (ev && ev.clientX) ? ev.clientX : (window.innerWidth / 2);
+        const cy = (ev && ev.clientY) ? ev.clientY : 160;
+        if (kind === 'santa') {
+          this.spawnMagicStarBurst(cx, cy, 12);
+          this.triggerRoomChimneyDrop(true);
+          return this.showToast('¡Jo, jo, jo! Santa soltó un regalo mágico por la chimenea ✨', '🎅');
+        }
+        if (kind === 'tree') {
+          this.spawnMagicStarBurst(cx, cy, 14);
+          this.playHolidayChime();
+          return this.showToast('✨ El árbol de Kōra brilla con tu constancia de estudio.', '🎄');
+        }
+        if (kind === 'cookies') {
+          this.playTone('success');
+          return this.showToast('🍪 Galletitas calientes y leche listas para Santa y Kōra.', '🥛');
+        }
+        if (kind === 'kora') {
+          this.playTone('magic');
+          return this.showToast('✦ Kōra y su reno descansan junto a la chimenea esperando tu siguiente bloque.', '🦌');
+        }
+      },
+
+      renderHolidayLivingRoom() {
+        const pal = this.getKoraFinishPalette();
+        const giftCount = this._roomTreeGifts || 0;
+        const userPhoto = this.renderAvatarCircle(this.state.user, 40);
+        return `
+          <div id="kora-living-room" class="kora-living-room">
+            <div class="room-photo-frame" title="Ir a tu Perfil" onclick="app.switchTab('perfil')">
+              ${userPhoto}
+            </div>
+            <div class="room-top-pills">
+              <span id="room-gift-counter" class="room-mini-btn" onclick="app.triggerRoomChimneyDrop(true)" title="Regalos acumulados bajo el árbol">🎁 ${giftCount}/5</span>
+              <button type="button" class="room-mini-btn" onclick="app.switchTab('kora')" title="Abrir Hábitat Kōra">✦ Kōra</button>
+            </div>
+            <div id="room-fx-layer" class="room-fx-layer"></div>
+
+            <svg width="100%" viewBox="0 0 360 192" fill="none" style="display:block; width:100%; height:auto;">
+              <defs>
+                <linearGradient id="roomWallGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#172554"/>
+                  <stop offset="68%" stop-color="#2b1e2e"/>
+                  <stop offset="100%" stop-color="#3f2417"/>
+                </linearGradient>
+                <linearGradient id="roomFloorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5c341d"/>
+                  <stop offset="100%" stop-color="#361c0f"/>
+                </linearGradient>
+                <radialGradient id="hearthGlow" cx="50%" cy="60%" r="55%">
+                  <stop offset="0%" stop-color="#fb923c" stop-opacity="0.65"/>
+                  <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <rect x="0" y="0" width="360" height="142" fill="url(#roomWallGrad)"/>
+              <rect x="0" y="142" width="360" height="50" fill="url(#roomFloorGrad)"/>
+              <line x1="0" y1="142" x2="360" y2="142" stroke="#7c4727" stroke-width="2"/>
+              <ellipse cx="184" cy="166" rx="92" ry="18" fill="#7f1d1d" fill-opacity="0.58" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.4"/>
+
+              <g style="cursor:pointer;" onclick="app.tapLivingRoomElement('santa', event)">
+                <rect x="132" y="20" width="94" height="68" rx="9" fill="#061229" stroke="#92400e" stroke-width="4"/>
+                <circle cx="148" cy="34" r="1.6" fill="#fde047" class="anim-twinkle"/>
+                <circle cx="176" cy="28" r="1.4" fill="#ffffff" class="anim-twinkle-2"/>
+                <circle cx="206" cy="36" r="1.8" fill="#38bdf8" class="anim-twinkle-3"/>
+                <circle cx="162" cy="48" r="1.4" fill="#ffffff" class="anim-twinkle"/>
+                <circle cx="192" cy="52" r="1.5" fill="#fde047" class="anim-twinkle-2"/>
+                <g class="anim-santa-peek" transform="translate(184, 48)">
+                  <circle cx="12" cy="24" r="11" fill="#dc2626"/>
+                  <circle cx="12" cy="14" r="7.5" fill="#fed7aa"/>
+                  <path d="M5 16 Q12 25 19 16 Z" fill="#ffffff"/>
+                  <circle cx="9.5" cy="13" r="1" fill="#0f172a"/>
+                  <circle cx="14.5" cy="13" r="1" fill="#0f172a"/>
+                  <path d="M5 11 C7 2, 17 2, 20 11 Z" fill="#dc2626"/>
+                  <rect x="4" y="10" width="16" height="3" rx="1.5" fill="#ffffff"/>
+                  <circle cx="21" cy="10" r="2.3" fill="#ffffff"/>
+                </g>
+                <line x1="179" y1="20" x2="179" y2="88" stroke="#92400e" stroke-width="3"/>
+                <line x1="132" y1="54" x2="226" y2="54" stroke="#92400e" stroke-width="3"/>
+                <path d="M134 86 Q156 80 178 86 Q202 81 224 86 L224 88 L134 88 Z" fill="#e2e8f0" opacity="0.85"/>
+              </g>
+
+              <path d="M8 14 Q90 30 180 14 Q270 30 352 14" stroke="#065f46" stroke-width="3.2" fill="none"/>
+              <circle cx="62" cy="21" r="2.5" fill="#fde047" class="anim-twinkle"/>
+              <circle cx="118" cy="20" r="2.5" fill="#ef4444" class="anim-twinkle-2"/>
+              <circle cx="242" cy="20" r="2.5" fill="#38bdf8" class="anim-twinkle-3"/>
+              <circle cx="298" cy="21" r="2.5" fill="#fde047" class="anim-twinkle"/>
+
+              <g style="cursor:pointer;" onclick="app.tapLivingRoomElement('tree', event)">
+                <rect x="69" y="138" width="14" height="18" rx="2" fill="#78350f"/>
+                <polygon points="76,42 42,92 110,92" fill="#047857" stroke="#34d399" stroke-width="1"/>
+                <polygon points="76,66 36,118 116,118" fill="#065f46" stroke="#34d399" stroke-width="1"/>
+                <polygon points="76,90 30,144 122,144" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+                <polygon points="76,27 79,35 87,36 81,41 83,49 76,44 69,49 71,41 65,36 73,35" fill="#fde047" class="anim-pulse"/>
+                <circle cx="66" cy="78" r="3" fill="#ef4444" class="anim-twinkle"/>
+                <circle cx="86" cy="84" r="2.8" fill="#fde047" class="anim-twinkle-2"/>
+                <circle cx="58" cy="108" r="3" fill="#38bdf8" class="anim-twinkle-3"/>
+                <circle cx="78" cy="104" r="3" fill="#fbbf24" class="anim-twinkle"/>
+                <circle cx="96" cy="112" r="2.8" fill="#ef4444" class="anim-twinkle-2"/>
+                <circle cx="50" cy="132" r="3" fill="#fde047" class="anim-twinkle-3"/>
+                <circle cx="74" cy="128" r="3.2" fill="#ec4899" class="anim-twinkle"/>
+                <circle cx="100" cy="134" r="3" fill="#38bdf8" class="anim-twinkle-2"/>
+              </g>
+
+              <g id="room-tree-gifts">${this.renderTreeGiftsSvg(giftCount, false)}</g>
+
+              <g style="cursor:pointer;" onclick="app.tapLivingRoomElement('santa', event)">
+                <ellipse cx="294" cy="138" rx="58" ry="38" fill="url(#hearthGlow)"/>
+                <rect x="272" y="20" width="44" height="54" fill="#7c2d12" stroke="#431407" stroke-width="1.5"/>
+                <rect x="252" y="74" width="84" height="72" rx="4" fill="#9a3412" stroke="#431407" stroke-width="1.6"/>
+                <rect x="246" y="70" width="96" height="8" rx="3" fill="#78350f" stroke="#fde047" stroke-opacity="0.45" stroke-width="1"/>
+                <path d="M262 78 v10 q0 4 4 4 h3 v-4 h-3 v-10 z" fill="#dc2626" stroke="#fff" stroke-width="0.9"/>
+                <path d="M318 78 v10 q0 4 4 4 h3 v-4 h-3 v-10 z" fill="#10b981" stroke="#fff" stroke-width="0.9"/>
+                <path d="M268 146 V106 Q294 94 320 106 V146 Z" fill="#1c1917" stroke="#fbbf24" stroke-opacity="0.4" stroke-width="1.2"/>
+                <rect x="278" y="138" width="32" height="5" rx="2" fill="#78350f"/>
+                <path d="M282 140 C280 124, 290 116, 294 108 C299 118, 308 124, 306 140 Z" fill="#f97316" class="anim-flame"/>
+                <path d="M288 140 C287 129, 292 124, 294 118 C297 125, 302 129, 300 140 Z" fill="#fde047" class="anim-flame-2"/>
+              </g>
+
+              <g style="cursor:pointer;" onclick="app.tapLivingRoomElement('kora', event)">
+                <g transform="translate(138, 108)">
+                  <ellipse cx="22" cy="48" rx="18" ry="5" fill="rgba(0,0,0,0.35)"/>
+                  <ellipse cx="22" cy="33" rx="16" ry="15" fill="${pal.body || '#38bdf8'}" stroke="#ffffff" stroke-width="1.6"/>
+                  <path d="M10 21 C14 8, 28 8, 34 21 Z" fill="#dc2626"/>
+                  <rect x="9" y="19" width="26" height="4.5" rx="2.2" fill="#ffffff"/>
+                  <circle cx="35" cy="19" r="3" fill="#ffffff"/>
+                  <circle cx="16.5" cy="31" r="2.2" fill="#0f172a" class="kora-eye"/>
+                  <circle cx="27.5" cy="31" r="2.2" fill="#0f172a" class="kora-eye"/>
+                  <path d="M18.5 36.5 Q22 40 25.5 36.5" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+                  <circle cx="13" cy="34.5" r="2" fill="#f472b6" opacity="0.55"/>
+                  <circle cx="31" cy="34.5" r="2" fill="#f472b6" opacity="0.55"/>
+                </g>
+                <g transform="translate(184, 114)">
+                  <ellipse cx="18" cy="42" rx="15" ry="4.5" fill="rgba(0,0,0,0.35)"/>
+                  <ellipse cx="18" cy="30" rx="13" ry="10" fill="#92400e" stroke="#fbbf24" stroke-width="1.2"/>
+                  <circle cx="24" cy="18" r="8.5" fill="#b45309" stroke="#fbbf24" stroke-width="1.2"/>
+                  <path d="M20 10 L17 2 M19 6 L15 5 M27 10 L30 2 M28 6 L32 5" stroke="#fde047" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="22" cy="17" r="1.2" fill="#0f172a"/>
+                  <circle cx="27" cy="17" r="1.2" fill="#0f172a"/>
+                  <circle cx="29.5" cy="20" r="2.5" fill="#ef4444" class="anim-pulse"/>
+                  <path d="M12 24 Q18 28 25 25" stroke="#10b981" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <g style="cursor:pointer;" onclick="app.tapLivingRoomElement('cookies', event)" transform="translate(218, 134)">
+                <rect x="4" y="16" width="38" height="5" rx="2" fill="#b45309" stroke="#fde047" stroke-opacity="0.5" stroke-width="1"/>
+                <rect x="8" y="21" width="4" height="17" rx="1.5" fill="#78350f"/>
+                <rect x="34" y="21" width="4" height="17" rx="1.5" fill="#78350f"/>
+                <ellipse cx="17" cy="15" rx="9" ry="2.6" fill="#e2e8f0"/>
+                <circle cx="14" cy="13.5" r="3" fill="#d97706"/>
+                <circle cx="20" cy="13.5" r="3" fill="#b45309"/>
+                <circle cx="17" cy="11.5" r="2.8" fill="#f59e0b"/>
+                <circle cx="13.5" cy="13" r="0.6" fill="#451a03"/>
+                <circle cx="17.5" cy="11" r="0.6" fill="#451a03"/>
+                <circle cx="20.5" cy="13.5" r="0.6" fill="#451a03"/>
+                <rect x="29" y="5" width="9" height="11" rx="2" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+                <rect x="30" y="7" width="7" height="8" rx="1" fill="#f8fafc"/>
+              </g>
+            </svg>
+          </div>
+        `;
       },
 
       toggleOrbCollapse() {
@@ -7097,9 +7697,9 @@
          NAVEGACIÓN Y RENDERIZADO PRINCIPAL
       ========================================================================= */
       switchTab(t) {
-        if (this.isMissionaryMode() && t === 'red') {
+        if (this.isMissionaryMode() && (t === 'red' || t === 'mensajes')) {
           this.playTone('tap');
-          return this.showToast('@Red está desactivado en Modo Servicio Misional.', '🛡');
+          return this.showToast('Mensajes y @Red están desactivados en Modo Servicio Misional.', '🛡');
         }
         if ((!this.isOnline || this.offlineCoursesOnlyMode) && t !== 'cursos') {
           this.playTone('error');
@@ -7108,11 +7708,15 @@
           if (gate) gate.classList.remove('hidden');
           return this.showToast('Esta sección requiere conexión a internet.', '⚡');
         }
+        this.closeMainDrawer();
         this.stopSpeech();
         this.playTone('tap');
+        if (t === 'mensajes') {
+          this.redSubTab = 'chats';
+        }
         if (window.FirebaseBridge) {
           window.FirebaseBridge.stopRoomListener();
-          if (t === 'red') {
+          if (t === 'red' || t === 'mensajes') {
             window.FirebaseBridge.subscribeFeed();
             window.FirebaseBridge.subscribeDirectory();
             window.FirebaseBridge.fetchDirectory();
@@ -7132,16 +7736,17 @@
           return this.showToast('Messenger está desactivado en Modo Servicio Misional.', '🛡');
         }
         this.redSubTab = 'chats';
-        this.switchTab('red');
+        this.switchTab('mensajes');
       },
 
       render() {
         this.applyThemeAndStyle();
         this.updateBadges();
 
-        ['cursos', 'explorador', 'kora', 'red', 'perfil'].forEach(k => {
+        ['cursos', 'explorador', 'mensajes', 'notificaciones', 'perfil'].forEach(k => {
           const btn = document.getElementById('dock-' + k);
-          if (btn) btn.classList.toggle('active', !this.subview && this.tab === k);
+          const isMatch = !this.subview && (this.tab === k || (k === 'mensajes' && this.tab === 'red'));
+          if (btn) btn.classList.toggle('active', isMatch);
         });
 
         const vp = document.getElementById('main-viewport');
@@ -7175,7 +7780,8 @@
         if (this.tab === 'cursos') return this.renderCursosHome(vp);
         if (this.tab === 'explorador') return this.renderExploradorView(vp);
         if (this.tab === 'kora') return this.renderShopView(vp);
-        if (this.tab === 'red') return this.renderRedView(vp);
+        if (this.tab === 'mensajes' || this.tab === 'red') return this.renderRedView(vp);
+        if (this.tab === 'notificaciones') return this.renderNotificationsView(vp);
         if (this.tab === 'perfil') return this.renderProfileView(vp, this.state.user.uid);
       },
 
@@ -7340,94 +7946,52 @@
 
       renderCursosHome(vp) {
         const last = this.state.learning.lastVisited || { branchId: 'prepa', modCode: 'M22' };
-        const totalCompleted = Object.keys(this.state.learning.completedModules).length;
         const prepaDone = PREPA_22_MODULES.filter(m =>
           ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(lvl => this.state.learning.completedModules[`${m.code}_${lvl}`])
         ).length;
-        const pctPrepa = Math.round((prepaDone / 22) * 100);
         const spacedCount = this.state.learning.spacedQueue.length;
+        const isMis = this.isMissionaryMode();
+        const roomUnlocked = !!(this.state.metrics && this.state.metrics.holidayRoomUnlocked);
 
         vp.innerHTML = `
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-            <div style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer;" onclick="app.switchTab('perfil')">
-              ${this.renderAvatarCircle(this.state.user, 42)}
-              <div style="min-width:0;">
-                <div style="font-size:15px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hola, ${esc(this.state.user.name)}</div>
-                <div style="font-size:11px; color:var(--muted);">${esc(this.state.user.alias)} · <strong>${this.state.economy.xp} XP</strong> · ${this.state.user.provider === 'local' ? 'Modo Local' : 'Nube Activa ✓'}</div>
+          ${roomUnlocked ? this.renderHolidayLivingRoom() : `
+            <div class="home-min-strip">
+              <div style="display:flex; align-items:center; gap:9px; cursor:pointer;" onclick="app.switchTab('perfil')">
+                ${this.renderAvatarCircle(this.state.user, 42)}
+                ${this.state.settings.showStreak ? `<span class="chip" style="font-size:11px; color:var(--warn); background:var(--sem-amber-bg);">🔥 ${this.state.economy.streak}d</span>` : ''}
+              </div>
+              <div class="home-quick-icons">
+                <button type="button" class="home-ico-pill" onclick="app.switchTab('kora')" title="Kōra">${this.getIcon('kora')}<span>${isMis ? 'Servicio' : 'Kōra'}</span></button>
+                ${!isMis ? `<button type="button" class="home-ico-pill" onclick="app.redSubTab='muro'; app.switchTab('red')" title="Publicar en @Red">${this.getIcon('red')}<span>@Red</span></button>` : ''}
+                <button type="button" class="home-ico-pill" style="padding:0 10px;" onclick="app.triggerFestiveSleighFlyby(true)" title="Sorpresa de Santa">🎁</button>
               </div>
             </div>
-            <button class="btn btn-ghost btn-sm" onclick="app.switchTab('kora')">${this.isMissionaryMode() ? 'Servicio 🛡' : 'Kōra ✦'}</button>
-          </div>
+          `}
+
+          ${roomUnlocked ? `
+            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
+              <button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.switchTab('kora')">✦ ${isMis ? 'Servicio' : 'Kōra'}</button>
+              ${!isMis
+                ? `<button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.redSubTab='muro'; app.switchTab('red')">✎ @Red</button>`
+                : `<button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.openMissionarySetupModal()">🛡 Modo</button>`
+              }
+              <button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px; ${spacedCount ? 'border-color:var(--warn); color:var(--warn);' : ''}" onclick="app.startSpacedReview()">⚡ ${spacedCount || 'Al día'}</button>
+              <button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.openShop()">🛍 Tienda</button>
+            </div>
+          ` : ''}
 
           ${this.state.settings.showContinuity ? `
-          <div class="card" style="background:linear-gradient(135deg, rgba(37,99,235,0.18), rgba(6,182,212,0.14)); border-color:var(--border-strong);">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div>
-                <span class="chip">Continuidad Inmediata · ${this.state.learning.pace.toUpperCase()}</span>
-                <h3 style="margin:6px 0 3px; font-size:16px;">Retomar Módulo ${esc(last.modCode)}</h3>
-                <div style="font-size:12px; color:var(--muted);">Academia: <strong>${prepaDone}/22</strong> dominados (${pctPrepa}%) · Total dominados: <strong>${totalCompleted}</strong></div>
-              </div>
-              ${this.state.settings.showStreak ? `<div style="text-align:right; flex-shrink:0;"><div style="font-size:18px; font-weight:900; color:var(--warn);">${this.state.economy.streak}d</div><div style="font-size:10px; color:var(--muted); font-weight:700;">RACHA</div></div>` : ''}
-            </div>
-            <div class="progress-track" style="margin:10px 0;">
-              <div class="progress-fill" style="width:${Math.max(pctPrepa, 5)}%;"></div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="app.openModule('${esc(last.branchId)}', '${esc(last.modCode)}')">Continuar ahora</button>
-              <button class="btn btn-ghost btn-sm" onclick="app.openShop()">${this.getIcon('shop')} Tienda Kōra</button>
-            </div>
-          </div>` : ''}
-
-          <!-- ACCESO DIRECTO Y LEGIBLE: MODO SERVICIO MISIONAL (ÉLDERES Y HERMANAS) -->
-          <div class="card" style="padding:13px 14px; margin-bottom:10px; border:1.8px solid ${this.isMissionaryMode() ? 'var(--sem-emerald)' : 'var(--border-strong)'}; background:linear-gradient(135deg, rgba(5,150,105,0.14), rgba(37,99,235,0.11));">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div style="min-width:0;">
-                <span class="ready-live-badge" style="font-size:10px;">${this.isMissionaryMode() ? `${this.getMissionaryCountryObj().flag} ${esc(this.getMissionaryDisplayName())} · @RED BLOQUEADO` : 'MODO SERVICIO · ÉLDERES Y HERMANAS'}</span>
-                <div style="font-size:14.5px; font-weight:900; margin:5px 0 3px; line-height:1.25;">${this.isMissionaryMode() ? 'Entorno Protegido de Servicio Activo' : '¿Sirves en una misión de tiempo completo?'}</div>
-                <div style="font-size:12px; color:var(--muted); line-height:1.45;">
-                  ${this.isMissionaryMode()
-                    ? 'Inmersión EN → Español/Maya (ESY01 y ESY02), pasajes bilingües y Avatar personalizable sin distracciones sociales.'
-                    : 'Activa tu Avatar (Élder o Hermana) con apellido y bandera, bloquea @Red y estudia español de Yucatán y pasajes EN → ES.'}
+            <div class="compact-cont-bar">
+              <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                <span style="width:32px; height:32px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; font-weight:900; flex-shrink:0;">▶</span>
+                <div style="min-width:0;">
+                  <div style="font-size:12.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Retomar ${esc(last.modCode)}</div>
+                  <div style="font-size:10.5px; color:var(--muted);">${prepaDone}/22 Academia · ${this.state.economy.coins} ◈</div>
                 </div>
               </div>
+              <button class="btn btn-primary btn-sm" style="flex-shrink:0; padding:6px 12px; font-size:11.5px;" onclick="app.openModule('${esc(last.branchId)}', '${esc(last.modCode)}')">Seguir →</button>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-              ${this.isMissionaryMode() ? `
-                <button class="btn btn-primary btn-sm" style="padding:8px 13px; font-size:12px;" onclick="app.activeBranch='idiomas'; app.activeLangTab='es_yuc'; app.openModule('idiomas','ESY02','basico');">Estudiar ESY02 (EN→ES) →</button>
-                <button class="btn btn-ghost btn-sm" style="padding:8px 12px; font-size:12px;" onclick="app.koraSubTab='habitat'; app.switchTab('kora');">Personalizar Avatar</button>
-                <button class="btn btn-ghost btn-sm" style="padding:8px 10px; font-size:11.5px;" onclick="app.openMissionarySetupModal()">Cambiar Modo</button>
-              ` : `
-                <button class="btn btn-primary btn-sm" style="padding:8px 14px; font-size:12.5px;" onclick="app.openMissionarySetupModal()">Activar Modo Servicio 🛡</button>
-                <button class="btn btn-ghost btn-sm" style="padding:8px 12px; font-size:12px;" onclick="app.activeBranch='idiomas'; app.activeLangTab='es_yuc'; app.subview='branch'; app.render();">Ver ESY01 / ESY02 →</button>
-              `}
-            </div>
-          </div>
-
-          <!-- PERFIL NEURO-ANDRAGÓGICO (+18-80) + PANEL DOCENTE -->
-          <div class="card" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; border-color:var(--sem-cyan); background:var(--sem-cyan-bg);">
-            <div style="min-width:0; cursor:pointer;" onclick="app.openLearningProfileModal()">
-              <div style="font-size:10px; font-weight:900; color:var(--sem-cyan);">ADAPTACIÓN NEURO-ANDRAGÓGICA · 5 NIVELES</div>
-              <div style="font-size:12px; font-weight:800;">${esc((AGE_PROFILES[this.state.learning.ageProfile || '26-40'] || AGE_PROFILES['26-40']).label)} · ${esc((AGE_PROFILES[this.state.learning.ageProfile || '26-40'] || AGE_PROFILES['26-40']).badge)}</div>
-            </div>
-            <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button class="btn btn-ghost btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.openLearningProfileModal()">Edad</button>
-              <button class="btn ${this.state.learning.teacherMode ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 8px; font-size:10.5px;" onclick="app.openTeacherStudio()">${this.state.user.teacherProfile ? 'Estudio ✦' : 'Docente'}</button>
-            </div>
-          </div>
-
-          <!-- MÓDULO 0 DUA + REPASO ESPACIADO -->
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
-            <div class="card" style="margin:0; padding:11px; cursor:pointer;" onclick="app.openLevel0Modal()">
-              <div style="font-size:10px; font-weight:800; color:var(--accent);">DUA · INDUCCIÓN</div>
-              <div style="font-size:13px; font-weight:800; margin:2px 0;">Módulo 0 (15 min)</div>
-              <div style="font-size:11px; color:var(--muted);">${this.state.learning.level0Done ? 'Completado ✓' : 'Calibrar método y ritmo'}</div>
-            </div>
-            <div class="card" style="margin:0; padding:11px; cursor:pointer; border-color:${spacedCount ? 'var(--warn)' : 'var(--border)'};" onclick="app.startSpacedReview()">
-              <div style="font-size:10px; font-weight:800; color:var(--warn);">ACTIVE RECALL</div>
-              <div style="font-size:13px; font-weight:800; margin:2px 0;">Repaso Espaciado</div>
-              <div style="font-size:11px; color:var(--muted);">${spacedCount ? `${spacedCount} reactivos pendientes` : 'Cola al día ✓'}</div>
-            </div>
-          </div>
+          ` : ''}
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h4 style="margin:0; font-size:14px;">7 Ramas del Ecosistema</h4>
@@ -7540,12 +8104,12 @@
           const cyc = (tr.attempts || []).filter(a => a.cycle === (tr.cycle || 1));
           if (!done && cyc.length > 0) {
             const last = cyc[cyc.length - 1];
-            const rem = Math.max(0, 4 - cyc.length);
+            const rem = Math.max(0, 5 - cyc.length);
             if (tr.recoveryRequired) {
-              return { kind:'fail', levelId: lv.id, levelLabel: lv.label, text: `4/4 usadas en ${lv.label} (último ${last.score}%) · Repaso Kōra`, cta: 'Recuperar ✦' };
+              return { kind:'fail', levelId: lv.id, levelLabel: lv.label, text: `5/5 usadas en ${lv.label} (último ${last.score}%) · Repaso Kōra`, cta: 'Recuperar ✦' };
             }
-            const nextF = EXAM_FORMS[Math.min(3, cyc.length)];
-            return { kind:'fail', levelId: lv.id, levelLabel: lv.label, text: `No acreditado en ${lv.label} (${last.score}%) · Te quedan ${rem} oport.`, cta: `Volver a presentar (${nextF})` };
+            const nextF = this.getNextExamFormLetter(tr);
+            return { kind:'fail', levelId: lv.id, levelLabel: lv.label, text: `No acreditado en ${lv.label} (${last.score}%) · Te quedan ${rem} oport.`, cta: nextF === 'M' ? '5.º Examen Integrador →' : `Volver a presentar (${nextF})` };
           }
         }
         // 3) Revisar último nivel acreditado
@@ -7572,6 +8136,7 @@
           this.state.learning.inProgress[key] = {
             phase: ls.phase,
             cardIndex: ls.cardIndex || 0,
+            maxCardIndex: Math.max(ls.cardIndex || 0, ls.maxCardIndex || 0),
             totalCards: (m.studyCards || []).length,
             practiceIndex: ls.practiceIndex || 0,
             practiceCorrect: ls.practiceCorrect || 0,
@@ -7620,14 +8185,45 @@
       },
 
       prevStudyCard() {
-        if (!this.lessonState) return;
-        if (this.lessonState.cardIndex > 0) {
-          this.stopSpeech();
-          this.lessonState.cardIndex--; this.activeGlossTip = null;
-          this.playTone('tap');
-          this.saveLessonSnapshot();
-          this.render();
+        const ls = this.lessonState;
+        if (!ls) return;
+        const maxC = Math.max(ls.cardIndex || 0, ls.maxCardIndex || 0);
+        const minAllowed = Math.max(0, maxC - 1);
+        if ((ls.cardIndex || 0) <= 0) return;
+        if ((ls.cardIndex || 0) <= minAllowed) {
+          return this.showToast('Solo puedes regresar 1 tarjeta atrás. Si quieres volver al inicio usa "Reiniciar".', '🔒');
         }
+        this.losenConfirm(
+          '¿Regresar a la tarjeta anterior?',
+          '¿Seguro que deseas regresar a la tarjeta anterior? Tu avance máximo se mantendrá guardado.',
+          () => {
+            if (!this.lessonState) return;
+            this.stopSpeech();
+            this.lessonState.cardIndex = Math.max(minAllowed, (this.lessonState.cardIndex || 0) - 1);
+            this.activeGlossTip = null;
+            this.playTone('tap');
+            this.saveLessonSnapshot();
+            this.render();
+          }
+        );
+      },
+
+      restartStudyCards() {
+        if (!this.lessonState) return;
+        this.losenConfirm(
+          '¿Reiniciar tarjetas desde el principio?',
+          'Volverás a la Tarjeta 1 y el avance de tarjetas de esta sesión comenzará desde el inicio.',
+          () => {
+            if (!this.lessonState) return;
+            this.stopSpeech();
+            this.lessonState.cardIndex = 0;
+            this.lessonState.maxCardIndex = 0;
+            this.activeGlossTip = null;
+            this.playTone('tap');
+            this.saveLessonSnapshot();
+            this.render();
+          }
+        );
       },
 
       nextStudyCard() {
@@ -7636,11 +8232,14 @@
         if (!ls) return;
         this.stopSpeech();
         if (ls.cardIndex + 1 < cards.length) {
-          ls.cardIndex++; this.activeGlossTip = null;
+          ls.cardIndex++;
+          ls.maxCardIndex = Math.max(ls.maxCardIndex || 0, ls.cardIndex);
+          this.activeGlossTip = null;
           this.playTone('tap');
           this.saveLessonSnapshot();
           this.render();
         } else {
+          ls.maxCardIndex = Math.max(ls.maxCardIndex || 0, cards.length - 1);
           ls.phase = 3;
           ls.practiceIndex = 0;
           ls.practiceCorrect = 0;
@@ -7695,9 +8294,85 @@
         if (!this.state.learning.examTracker) this.state.learning.examTracker = {};
         const key = `${modCode}_${levelId}`;
         if (!this.state.learning.examTracker[key]) {
-          this.state.learning.examTracker[key] = { attempts: [], cycle: 1, recoveryRequired: false, recoveryDone: false };
+          this.state.learning.examTracker[key] = { attempts: [], cycle: 1, formOrder: shuffleArray(EXAM_FORMS), recoveryRequired: false, recoveryDone: false };
         }
-        return this.state.learning.examTracker[key];
+        const tr = this.state.learning.examTracker[key];
+        if (!Array.isArray(tr.formOrder) || tr.formOrder.length !== 4) {
+          tr.formOrder = shuffleArray(EXAM_FORMS);
+        }
+        return tr;
+      },
+
+      getNextExamFormLetter(track) {
+        const cyc = (track.attempts || []).filter(a => a.cycle === (track.cycle || 1));
+        const order = (Array.isArray(track.formOrder) && track.formOrder.length === 4) ? track.formOrder : EXAM_FORMS;
+        if (cyc.length < 4) return order[cyc.length];
+        return 'M';
+      },
+
+      isLevelUnlocked(modCode, levelId) {
+        const norm = levelId === 'intermedio' ? 'medio' : levelId;
+        if (norm === 'basico') return true;
+        if (this.masterUnlocked || this.teacherMasterUnlocked) return true;
+        const idx = PREPA_LEVELS.findIndex(l => l.id === norm);
+        if (idx <= 0) return true;
+        return this.isLevelCompleted(modCode, PREPA_LEVELS[idx - 1].id);
+      },
+
+      buildIntegratorExam5(mod, levelId, remoteMod, weakTopics = []) {
+        const targetCount = (remoteMod && remoteMod.variants && remoteMod.variants.A && Array.isArray(remoteMod.variants.A.exam) && remoteMod.variants.A.exam.length >= 15)
+          ? remoteMod.variants.A.exam.length
+          : (String(mod.code || '').startsWith('RS_') ? 20 : 35);
+        const perForm = Math.max(5, Math.ceil(targetCount / 4));
+        const combined = [];
+        const seenQ = new Set();
+        const weakLower = (weakTopics || []).map(w => String(w || '').toLowerCase());
+
+        const addPool = (list, fl) => {
+          const ordered = shuffleArray(list || []);
+          if (weakLower.length) {
+            ordered.sort((a, b) => {
+              const aW = weakLower.some(w => String(a.topic || '').toLowerCase().includes(w)) ? 0 : 1;
+              const bW = weakLower.some(w => String(b.topic || '').toLowerCase().includes(w)) ? 0 : 1;
+              return aW - bW;
+            });
+          }
+          let added = 0;
+          for (const item of ordered) {
+            if (added >= perForm) break;
+            const k = String((item && item.q) || '').trim().toLowerCase();
+            if (!k || seenQ.has(k)) continue;
+            seenQ.add(k);
+            combined.push({ ...item, ref: `${item.ref || mod.code} · Mix ${fl}` });
+            added++;
+          }
+        };
+
+        EXAM_FORMS.forEach((fl, fIdx) => {
+          const v = remoteMod && remoteMod.variants && remoteMod.variants[fl];
+          const src = (v && Array.isArray(v.exam) && v.exam.length >= 10)
+            ? v.exam
+            : buildOfficialExam35(mod, levelId, fIdx);
+          addPool(src, fl);
+        });
+
+        if (combined.length < targetCount) {
+          EXAM_FORMS.forEach((fl, fIdx) => {
+            if (combined.length >= targetCount) return;
+            const v = remoteMod && remoteMod.variants && remoteMod.variants[fl];
+            const src = (v && Array.isArray(v.exam) && v.exam.length >= 10)
+              ? v.exam
+              : buildOfficialExam35(mod, levelId, fIdx);
+            for (const item of shuffleArray(src || [])) {
+              if (combined.length >= targetCount) break;
+              const k = String((item && item.q) || '').trim().toLowerCase();
+              if (!k || seenQ.has(k)) continue;
+              seenQ.add(k);
+              combined.push({ ...item, ref: `${item.ref || mod.code} · Mix ${fl}` });
+            }
+          });
+        }
+        return shuffleExamWithAntiStreak(combined.slice(0, targetCount));
       },
 
       isLevelCompleted(modCode, levelId) {
@@ -8112,20 +8787,22 @@
           </div>
 
           <div class="card">
-            <div style="font-weight:900; font-size:13.5px; margin-bottom:8px;">Elige tu Nivel para Entrar</div>
-            ${PREPA_LEVELS.map(lv => {
+            <div style="font-weight:900; font-size:13.5px; margin-bottom:3px;">Ruta Progresiva (5 Niveles)</div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Acredita el Nivel 1 Básico (≥ 80 %) para ir desbloqueando los niveles siguientes.</div>
+            ${PREPA_LEVELS.map((lv, lIdx) => {
               const done = this.isLevelCompleted(mod.code, lv.id);
+              const unlocked = this.isLevelUnlocked(mod.code, lv.id);
+              const prevLv = lIdx > 0 ? PREPA_LEVELS[lIdx - 1] : null;
               const tr = this.getExamTrack(mod.code, lv.id);
-              const cyc = (tr.attempts || []).filter(a => a.cycle === (tr.cycle || 1));
-              const nextF = EXAM_FORMS[Math.min(3, cyc.length)];
+              const nextF = this.getNextExamFormLetter(tr);
               return `
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--border);">
+                <div class="${unlocked ? '' : 'lvl-row-locked'}" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--border);">
                   <div style="min-width:0;">
-                    <div style="font-weight:800; font-size:13px; color:${lv.color};">${lv.num}. ${esc(lv.label)} · ${esc(lv.eq)} ${done ? '✓' : ''}</div>
-                    <div style="font-size:11px; color:var(--muted);">${esc(lv.desc)}</div>
+                    <div style="font-weight:800; font-size:13px; color:${unlocked ? lv.color : 'var(--muted)'};">${unlocked ? '' : '🔒 '}${lv.num}. ${esc(lv.label)} · ${esc(lv.eq)} ${done ? '✓' : ''}</div>
+                    <div style="font-size:11px; color:var(--muted);">${unlocked ? esc(lv.desc) : `Completa Nivel ${prevLv ? prevLv.num + ' (' + prevLv.label + ')' : 'anterior'} con ≥ 80 % para desbloquear.`}</div>
                   </div>
-                  <button class="btn ${done ? 'btn-ghost' : 'btn-primary'} btn-sm" style="flex-shrink:0;" onclick="app.openModule('${this.activeBranch}', '${mod.code}', '${lv.id}')">
-                    ${done ? 'Repasar' : `Entrar (${nextF})`}
+                  <button class="btn ${!unlocked ? 'btn-ghost' : (done ? 'btn-ghost' : 'btn-primary')} btn-sm" style="flex-shrink:0;" onclick="app.openModule('${this.activeBranch}', '${mod.code}', '${lv.id}')">
+                    ${!unlocked ? '🔒 Bloqueado' : (done ? 'Repasar' : (nextF === 'M' ? 'Integrador (5.º)' : `Entrar (${nextF})`))}
                   </button>
                 </div>
               `;
@@ -8505,38 +9182,56 @@
         const mods = this.getBranchModules(branchId);
         const mod = mods.find(m => m.code === modCode) || mods[0];
         if (!mod) return;
+        const targetLevel = PREPA_LEVELS.some(l => l.id === normLevel) ? normLevel : 'basico';
+
+        if (!this.isLevelUnlocked(mod.code, targetLevel)) {
+          const lIdx = PREPA_LEVELS.findIndex(l => l.id === targetLevel);
+          const prevLv = lIdx > 0 ? PREPA_LEVELS[lIdx - 1] : PREPA_LEVELS[0];
+          const curLv = PREPA_LEVELS[lIdx] || PREPA_LEVELS[0];
+          this.playTone('error');
+          return this.showToast(`🔒 Nivel ${curLv.label} bloqueado: acredita primero Nivel ${prevLv.num} (${prevLv.label}) con ≥ 80 %.`, '🔒');
+        }
+
         this.clearExamTimer();
         this.activeBranch = branchId;
-        this.activeLevel = PREPA_LEVELS.some(l => l.id === normLevel) ? normLevel : 'basico';
+        this.activeLevel = targetLevel;
 
         const track = this.getExamTrack(mod.code, this.activeLevel);
-        const cycleAttempts = track.attempts.filter(a => a.cycle === track.cycle);
-        const nextFormIdx = Math.min(3, cycleAttempts.length);
-        const formLetter = EXAM_FORMS[nextFormIdx];
+        const cycleAttempts = track.attempts.filter(a => a.cycle === (track.cycle || 1));
+        const formLetter = this.getNextExamFormLetter(track);
+        const isIntegrator5 = (formLetter === 'M');
+        const nextFormIdx = isIntegrator5 ? 4 : Math.max(0, EXAM_FORMS.indexOf(formLetter));
 
         let remoteMod = this.loadedRemoteModules[mod.code] || null;
         if (!remoteMod && (this.activeBranch === 'prepa' || this.activeBranch === 'idiomas' || this.activeBranch === 'social' || this.activeBranch === 'talleres')) {
-          this.showToast(`Cargando ${mod.code} (Forma ${formLetter})...`, '⚡');
+          this.showToast(`Cargando ${mod.code} (${isIntegrator5 ? '5.º Integrador' : 'Forma ' + formLetter})...`, '⚡');
           remoteMod = await this.fetchCourseModule(mod.code);
         }
-        const variantPack = (remoteMod && remoteMod.variants && (remoteMod.variants[formLetter] || remoteMod.variants.A)) || null;
+        const variantPack = (remoteMod && remoteMod.variants && (remoteMod.variants[isIntegrator5 ? 'A' : formLetter] || remoteMod.variants.A)) || null;
         const seenList = (this.state.learning.seenIds && this.state.learning.seenIds[mod.code]) || [];
 
         let studyCards = (variantPack && Array.isArray(variantPack.cards) && variantPack.cards.length)
           ? variantPack.cards
           : getStudyCardsForModule(mod);
         let practiceQuestions = (variantPack && Array.isArray(variantPack.practice) && variantPack.practice.length >= 10)
-          ? variantPack.practice.map(q => q.type && q.type !== 'mcq' ? JSON.parse(JSON.stringify(q)) : { ...shuffleQuestionItem(q), type: 'mcq' })
-          : buildPracticeDeck(mod, this.activeLevel, nextFormIdx);
-        let officialExam35 = (variantPack && Array.isArray(variantPack.exam) && variantPack.exam.length >= 20)
-          ? variantPack.exam.map(q => ({ ...shuffleQuestionItem(q), type: 'mcq' }))
-          : buildOfficialExam35(mod, this.activeLevel, nextFormIdx);
+          ? shuffleExamWithAntiStreak(variantPack.practice)
+          : shuffleExamWithAntiStreak(buildPracticeDeck(mod, this.activeLevel, isIntegrator5 ? (track.cycle || 1) % 4 : nextFormIdx));
 
-        // Priorizar preguntas NO vistas antes (seenIds) para que nunca repita las del principio al volver
-        if (seenList.length && officialExam35.length > 5) {
-          const unseen = officialExam35.filter(q => !seenList.includes(String(q.q || '').slice(0, 48)));
-          const seenPrev = officialExam35.filter(q => seenList.includes(String(q.q || '').slice(0, 48)));
-          officialExam35 = [...unseen, ...seenPrev].slice(0, 35);
+        let officialExam35;
+        if (isIntegrator5) {
+          const weakAll = Array.from(new Set(cycleAttempts.flatMap(a => a.weakTopics || [])));
+          officialExam35 = this.buildIntegratorExam5(mod, this.activeLevel, remoteMod, weakAll);
+        } else {
+          const rawExam = (variantPack && Array.isArray(variantPack.exam) && variantPack.exam.length >= 20)
+            ? variantPack.exam
+            : buildOfficialExam35(mod, this.activeLevel, nextFormIdx);
+          let mixedExam = shuffleExamWithAntiStreak(rawExam);
+          if (seenList.length && mixedExam.length > 5) {
+            const unseen = mixedExam.filter(q => !seenList.includes(String(q.q || '').slice(0, 48)));
+            const seenPrev = mixedExam.filter(q => seenList.includes(String(q.q || '').slice(0, 48)));
+            mixedExam = [...unseen, ...seenPrev].slice(0, rawExam.length);
+          }
+          officialExam35 = mixedExam;
         }
 
         this.activeModule = {
@@ -8564,6 +9259,7 @@
           formIdx: savedSnap ? (savedSnap.formIdx ?? nextFormIdx) : nextFormIdx,
           formLetter: savedSnap ? (savedSnap.formLetter || formLetter) : formLetter,
           cardIndex: savedSnap ? Math.min(studyCards.length - 1, savedSnap.cardIndex || 0) : 0,
+          maxCardIndex: savedSnap ? Math.min(studyCards.length - 1, Math.max(savedSnap.cardIndex || 0, savedSnap.maxCardIndex || 0)) : 0,
           practiceIndex: savedSnap ? Math.min(practiceQuestions.length - 1, savedSnap.practiceIndex || 0) : 0,
           practiceCorrect: savedSnap ? (savedSnap.practiceCorrect || 0) : 0,
           preAnswered: false,
@@ -8821,10 +9517,14 @@
             track.recoveryRequired = false;
             track.recoveryDone = true;
             track.cycle = (track.cycle || 1) + 1;
+            const prevFirst = (track.formOrder && track.formOrder[0]) || 'A';
+            let newOrder = shuffleArray(EXAM_FORMS);
+            if (newOrder[0] === prevFirst) newOrder = [...newOrder.slice(1), newOrder[0]];
+            track.formOrder = newOrder;
             this.state.economy.xp += 25;
             this.saveState();
             this.playTone('magic');
-            this.showToast('¡Recuperación completada! Nuevo ciclo de 4 Formas (A–D) desbloqueado ✓');
+            this.showToast('¡Recuperación completada! Nuevo ciclo rotado (4 Formas + 5.º Integrador) desbloqueado ✓');
           }
           this.render();
           return;
@@ -8843,7 +9543,7 @@
             ts: Date.now()
           });
           const cycleAttempts = track.attempts.filter(a => a.cycle === (track.cycle || 1));
-          if (!passed && cycleAttempts.length >= 4) {
+          if (!passed && cycleAttempts.length >= 5) {
             track.recoveryRequired = true;
           }
           if (passed) {
@@ -8917,12 +9617,13 @@
         const phaseLabels = ['1. Diag', '2. Tarjetas', '3. Práct 20', `4. Exam 35 ${ls.formLetter || 'A'}`, '5. Audit'];
         const activeIdx = ls.phase === 1 ? 0 : (ls.phase === 2 ? 1 : (ls.phase === 3 ? 2 : (ls.phase === 4 ? 3 : 4)));
 
+        const seqForms = [...((track.formOrder && track.formOrder.length === 4) ? track.formOrder : EXAM_FORMS), 'M'];
         const formDotsHtml = ls.isSpacedReview ? '' : `
-          <div class="form-dots" title="4 exámenes exclusivos de 35 reactivos (Formas A, B, C y D)">
-            ${EXAM_FORMS.map((fl, idx) => {
+          <div class="form-dots" title="4 Formas rotatorias (A–D) + 5.º Examen Integrador (M)">
+            ${seqForms.map((fl, idx) => {
               const att = cycleAttempts.find(a => a.form === fl);
-              const cls = att ? (att.passed ? 'used-pass' : 'used-fail') : (idx === ls.formIdx ? 'next-form' : '');
-              return `<span class="form-dot ${cls}">${fl}</span>`;
+              const cls = att ? (att.passed ? 'used-pass' : 'used-fail') : (fl === ls.formLetter ? 'next-form' : '');
+              return `<span class="form-dot ${cls}" title="${fl === 'M' ? '5.º Integrador' : 'Forma ' + fl}">${fl}</span>`;
             }).join('')}
           </div>
         `;
@@ -8940,10 +9641,11 @@
               </div>
             `;
           } else if (lastAttempt && !alreadyDone) {
-            const remNow = Math.max(0, 4 - cycleAttempts.length);
+            const remNow = Math.max(0, 5 - cycleAttempts.length);
+            const fTxt = ls.formLetter === 'M' ? '5.º Examen Integrador (A+B+C+D)' : `Forma ${esc(ls.formLetter)}`;
             historyBannerHtml = `
               <div class="sem-box sem-amber" style="padding:8px 11px; font-size:11.5px;">
-                <strong>Volver a presentar (Forma ${esc(ls.formLetter)}):</strong> en tu intento anterior (${esc(lastAttempt.form)}) sacaste <strong>${lastAttempt.score}%</strong>. No te preocupes, todavía te quedan <strong>${remNow} ${remNow === 1 ? 'oportunidad' : 'oportunidades'}</strong> con exámenes diferentes.
+                <strong>${fTxt}:</strong> en tu intento anterior (${esc(lastAttempt.form)}) sacaste <strong>${lastAttempt.score}%</strong>. Te quedan <strong>${remNow} ${remNow === 1 ? 'oportunidad' : 'oportunidades'}</strong> con preguntas y opciones rotadas.
               </div>
             `;
           } else if (alreadyDone) {
@@ -8964,8 +9666,8 @@
           bodyHtml = `
             <div class="card" style="border-color:var(--sem-violet);">
               <div class="sem-hdr" style="color:var(--sem-violet);">${PREPA_SVG_ICONS.alert} Modo Recuperación Obligatoria · Kōra</div>
-              <h3 style="margin:4px 0 6px;">Agotaste las 4 Formas (A–D) del Nivel ${esc(lvl.label)}</h3>
-              <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">No te preocupes: tu avance sigue guardado. Antes de abrir el Ciclo ${(track.cycle || 1) + 1} con 4 nuevos exámenes de 35 reactivos, repasemos tus puntos débiles:</p>
+              <h3 style="margin:4px 0 6px;">Completaste las 5 oportunidades (4 Formas + Integrador)</h3>
+              <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">No te preocupes: tu avance sigue guardado. Antes de abrir el Ciclo ${(track.cycle || 1) + 1} con un nuevo orden rotado de exámenes, repasemos tus puntos débiles:</p>
               <div style="display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;">
                 ${(weakList.length ? weakList : [m.area || m.code]).map(w => `<span class="chip" style="background:var(--sem-coral-bg); color:var(--sem-coral);">Reforzar: ${esc(w)}</span>`).join('')}
               </div>
@@ -9058,8 +9760,10 @@
         if (ls.phase === 2) {
           const cards = m.studyCards || [];
           const ci = Math.min(cards.length - 1, Math.max(0, ls.cardIndex || 0));
+          const maxCi = Math.min(cards.length - 1, Math.max(ci, ls.maxCardIndex || 0));
+          const minBackAllowed = Math.max(0, maxCi - 1);
           const card = cards[ci] || { block: m.area, title: m.title, body: m.official, example: m.critical, formula: '' };
-          const pctCard = Math.round(((ci + 1) / Math.max(1, cards.length)) * 100);
+          const pctCard = Math.round(((maxCi + 1) / Math.max(1, cards.length)) * 100);
           const comp = this.state.learning.comprehension || {};
           const cKey = `C${ci + 1}`;
           const compSt = comp[`${m.code}_${cKey}`] || '';
@@ -9070,7 +9774,7 @@
           bodyHtml = `
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-                <span class="study-card-num">Tarjeta ${ci + 1} de ${cards.length}</span>
+                <span class="study-card-num">Tarjeta ${ci + 1}/${cards.length} · Avance ${maxCi + 1}/${cards.length}</span>
                 <span style="font-size:11px; font-weight:800; color:var(--muted);">${esc(card.block)}</span>
                 <div style="display:flex; gap:5px; flex-wrap:wrap;">
                   ${isEnToEs ? `
@@ -9187,15 +9891,16 @@
               </div>
 
               <div style="display:flex; gap:8px; margin-top:8px;">
-                <button class="btn btn-ghost" style="flex:1;" ${ci === 0 ? 'disabled' : ''} onclick="app.prevStudyCard()">← Anterior</button>
+                <button class="btn btn-ghost" style="flex:1; ${ci <= minBackAllowed ? 'opacity:0.5;' : ''}" ${ci === 0 ? 'disabled' : ''} onclick="app.prevStudyCard()">← Anterior</button>
                 <button class="btn btn-primary" style="flex:1.6;" onclick="app.nextStudyCard()">
                   ${ci + 1 < cards.length ? `Siguiente tarjeta (${ci + 2}/${cards.length}) →` : 'Ir a Práctica Guiada (20 preguntas) →'}
                 </button>
               </div>
 
               <div style="display:flex; justify-content:space-between; gap:6px; margin-top:8px;">
-                <button class="btn btn-ghost btn-sm" style="flex:1; font-size:10.5px;" onclick="app.jumpToPhase(3)">Saltar a Práctica (20)</button>
-                <button class="btn btn-ghost btn-sm" style="flex:1; font-size:10.5px;" onclick="app.startOfficialExamNow()">Ir directo al Examen (35)</button>
+                <button class="btn btn-ghost btn-sm" style="flex:1; font-size:10.5px;" ${maxCi === 0 ? 'disabled' : ''} onclick="app.restartStudyCards()">↺ Reiniciar</button>
+                <button class="btn btn-ghost btn-sm" style="flex:1; font-size:10.5px;" onclick="app.jumpToPhase(3)">Práctica (20)</button>
+                <button class="btn btn-ghost btn-sm" style="flex:1; font-size:10.5px;" onclick="app.startOfficialExamNow()">Examen (${(m.quiz || []).length || 35})</button>
               </div>
 
               ${isTeacher && tPlan ? `
@@ -9399,7 +10104,7 @@
                   <div style="margin-bottom:${(showEnCtx && qObj && qObj.expEn) ? '6px' : '10px'};">${esc(this.formatKoraFeedback(isOkAns, qObj ? qObj.exp : ''))}</div>
                   ${(showEnCtx && qObj && qObj.expEn) ? `<div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; padding-top:5px; border-top:1px dashed var(--border);"><strong>EN:</strong> ${esc(qObj.expEn)}</div>` : ''}
                   <button class="btn btn-primary btn-block" onclick="app.nextQuizQuestion()">
-                    ${curIdx + 1 < totalQ ? 'Siguiente Pregunta →' : (isPractice ? 'Terminar Práctica → Ir al Examen Real (${(m.quiz || []).length}) →' : 'Finalizar y Ver Calificación →')}
+                    ${curIdx + 1 < totalQ ? 'Siguiente Pregunta →' : (isPractice ? `Terminar Práctica → Ir al Examen Real (${(m.quiz || []).length}) →` : 'Finalizar y Ver Calificación →')}
                   </button>
                 </div>
               ` : ''}
@@ -9421,10 +10126,10 @@
           const domainRank = pct >= 80 ? 'COMPETENTE' : (pct >= 60 ? 'EN DESARROLLO' : 'PRINCIPIANTE');
           const freshTrack = ls.isSpacedReview ? { attempts: [], cycle: 1, recoveryRequired: false } : this.getExamTrack(m.code, this.activeLevel);
           const freshCycle = (freshTrack.attempts || []).filter(a => a.cycle === (freshTrack.cycle || 1));
-          const remaining = Math.max(0, 4 - freshCycle.length);
+          const remaining = Math.max(0, 5 - freshCycle.length);
           const nextIdx = PREPA_LEVELS.findIndex(x => x.id === this.activeLevel) + 1;
           const nextLvl = PREPA_LEVELS[nextIdx] || null;
-          const nextFormL = EXAM_FORMS[Math.min(3, freshCycle.length)];
+          const nextFormL = this.getNextExamFormLetter(freshTrack);
 
           bodyHtml = `
             <div class="card" style="text-align:center;">
@@ -9442,11 +10147,13 @@
 
               ${!passed && !ls.isSpacedReview && !ls.isRecoverySession ? `
                 <div class="sem-box ${freshTrack.recoveryRequired ? 'sem-violet' : 'sem-amber'}" style="text-align:left;">
-                  <div class="sem-hdr">${freshTrack.recoveryRequired ? '4/4 Formas agotadas · Repaso con Kōra' : `No te preocupes · Te quedan ${remaining} ${remaining === 1 ? 'oportunidad' : 'oportunidades'}`}</div>
+                  <div class="sem-hdr">${freshTrack.recoveryRequired ? '5/5 Oportunidades usadas · Repaso con Kōra' : `No te preocupes · Te quedan ${remaining} ${remaining === 1 ? 'oportunidad' : 'oportunidades'}`}</div>
                   <div>
                     ${freshTrack.recoveryRequired
-                      ? 'Ya presentaste las 4 versiones distintas (A, B, C y D). Completa el repaso guiado con Kōra para liberar un nuevo ciclo de 4 exámenes.'
-                      : `La Forma ${esc(ls.formLetter)} quedó registrada como presentada. Cuando quieras volver a presentar, cargarás la <strong>Forma ${nextFormL}</strong> (35 reactivos diferentes).`}
+                      ? 'Ya presentaste las 4 Formas rotadas (A–D) y el 5.º Examen Integrador. Completa el repaso guiado con Kōra para liberar un nuevo ciclo con preguntas y opciones rotadas.'
+                      : (nextFormL === 'M'
+                        ? `Ya presentaste las 4 Formas distintas. Tu siguiente intento será el <strong>5.º Examen Integrador</strong> (mezcla equilibrada de las 4 Formas con orden y respuestas rotadas).`
+                        : `La Forma ${esc(ls.formLetter)} quedó registrada. En tu siguiente intento cargarás la <strong>Forma ${nextFormL}</strong> con orden de preguntas y opciones rotadas.`)}
                   </div>
                   ${(ls.weakTopics && ls.weakTopics.length) ? `<div style="margin-top:6px;"><strong>Subtemas donde conviene repasar:</strong> ${esc(ls.weakTopics.join(', '))}</div>` : ''}
                 </div>
@@ -9497,7 +10204,7 @@
                 ${passed && nextLvl ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${nextLvl.id}')">Subir a Nivel ${nextLvl.num} · ${nextLvl.label} →</button>` : ''}
                 ${passed ? `<button class="btn btn-ghost btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Volver a presentar otra Forma</button>` : ''}
                 ${passed ? `<button class="btn btn-ghost btn-block" onclick="app.shareAchievementPost('${esc(m.code)}', '${esc(m.title)} (${esc(lvl.label)})', ${pct})">Compartir Logro en @Red</button>` : ''}
-                ${!passed && !freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Volver a presentar · Forma ${nextFormL} (35 reactivos) →</button>` : ''}
+                ${!passed && !freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">${nextFormL === 'M' ? `Presentar 5.º Examen Integrador (${totalQ} reactivos) →` : `Volver a presentar · Forma ${nextFormL} (${totalQ} reactivos) →`}</button>` : ''}
                 ${!passed && freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Entrar a Recuperación con Kōra ✦</button>` : ''}
                 <button class="btn btn-ghost btn-block btn-sm" onclick="app.openBugReportModal('${esc(m.code)}')">Reportar error o mejora pedagógica</button>
                 <button class="btn btn-ghost btn-block btn-sm" onclick="app.exitLessonClean()">${this.activeBranch === 'talleres' ? 'Volver a Talleres Prácticos' : 'Volver al listado de módulos'}</button>
@@ -11091,7 +11798,7 @@
         let phase = 0, lastT = performance.now();
         const drawWave = (now) => {
           if (!document.getElementById('kora-wave-cvs')) return;
-          const dt = Math.min((now - lastT) / 1000, 0.05);
+          const dt = Math.max(0, Math.min((now - lastT) / 1000, 0.05));
           lastT = now;
           if (!document.hidden) {
             phase += dt * 3.2;
@@ -12654,35 +13361,51 @@
       },
 
       openNotifications() {
+        this.switchTab('notificaciones');
+      },
+
+      renderNotificationsView(vp) {
         const list = this.state.social.notifications || [];
         const uMap = this.getAllUsersMap();
-        this.openModal(`
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="margin:0;">Notificaciones</h3>
-            ${list.length ? `<button class="btn btn-ghost btn-sm" onclick="app.markAllNotifsRead()">Marcar leídas</button>` : `<button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>`}
+        const unread = list.filter(n => !n.read).length;
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0; font-size:17px; font-weight:900;">Notificaciones</h3>
+              <div style="font-size:11.5px; color:var(--muted);">${unread ? `${unread} sin leer` : 'Todo al día ✓'}</div>
+            </div>
+            ${list.length ? `<button class="btn btn-ghost btn-sm" onclick="app.markAllNotifsRead()">Marcar leídas ✓</button>` : ''}
           </div>
           ${list.length ? list.map(n => {
             const sender = uMap[n.fromUid] || { name: 'Comunidad', alias: '' };
             const isPendingReq = n.type === 'friend_req' && (this.state.social.incomingRequests || []).includes(n.fromUid);
             return `
-              <div class="card" style="padding:11px; margin-bottom:8px; border-color:${n.read ? 'var(--border)' : 'var(--accent)'}; background:${n.read ? 'var(--surface)' : 'var(--accent-soft)'};">
+              <div class="card" style="padding:12px; margin-bottom:9px; border-color:${n.read ? 'var(--border)' : 'var(--accent)'}; background:${n.read ? 'var(--surface)' : 'var(--accent-soft)'};">
                 <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="app.routeNotification('${esc(n.id)}')">
-                  ${this.renderAvatarCircle(sender, 36)}
+                  ${this.renderAvatarCircle(sender, 40)}
                   <div style="flex:1; min-width:0;">
-                    <div style="font-size:12.5px; font-weight:${n.read ? '600' : '800'};">${esc(n.text)}</div>
-                    <div style="font-size:10.5px; color:var(--muted); margin-top:2px;">${n.type === 'chat' ? 'Abrir conversación en Messenger →' : 'Abrir perfil / solicitud →'}</div>
+                    <div style="font-size:13px; font-weight:${n.read ? '600' : '800'};">${esc(n.text)}</div>
+                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">${n.type === 'chat' ? 'Abrir conversación en Messenger →' : 'Abrir perfil / solicitud →'}</div>
                   </div>
                 </div>
                 ${isPendingReq ? `
-                  <div style="display:flex; gap:6px; margin-top:8px; padding-left:46px;">
-                    <button class="btn btn-primary btn-sm" onclick="app.acceptFriendRequest('${esc(n.fromUid)}'); app.closeModal();">Confirmar</button>
-                    <button class="btn btn-ghost btn-sm" onclick="app.rejectFriendRequest('${esc(n.fromUid)}'); app.closeModal();">Eliminar</button>
+                  <div style="display:flex; gap:6px; margin-top:8px; padding-left:50px;">
+                    <button class="btn btn-primary btn-sm" onclick="app.acceptFriendRequest('${esc(n.fromUid)}'); app.render();">Confirmar</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.rejectFriendRequest('${esc(n.fromUid)}'); app.render();">Eliminar</button>
                   </div>
                 ` : ''}
               </div>
             `;
-          }).join('') : '<div style="text-align:center; padding:18px 8px; font-size:12.5px; color:var(--muted);">No tienes notificaciones nuevas. Aquí aparecerán solicitudes de amistad y mensajes reales.</div>'}
-        `);
+          }).join('') : `
+            <div class="card" style="text-align:center; padding:28px 16px;">
+              <div style="width:48px; height:48px; border-radius:16px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; margin:0 auto 10px;">
+                ${this.getIcon('notificaciones')}
+              </div>
+              <div style="font-weight:900; font-size:14.5px; margin-bottom:4px;">Sin notificaciones nuevas</div>
+              <div style="font-size:12px; color:var(--muted); line-height:1.45;">Aquí aparecerán en vivo tus solicitudes de amistad, menciones y mensajes nuevos de la comunidad.</div>
+            </div>
+          `}
+        `;
       },
 
       markAllNotifsRead() {
@@ -12690,6 +13413,7 @@
         this.saveState();
         this.updateBadges();
         this.closeModal();
+        if (this.tab === 'notificaciones') this.render();
       },
 
       routeNotification(id) {
@@ -12873,8 +13597,10 @@
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
                   ${isOwn ? `
-                    <button class="btn btn-primary btn-sm" onclick="app.openEditProfileModal()">Editar perfil</button>
+                    <button class="btn btn-primary btn-sm" onclick="app.openEditProfileModal()">Editar</button>
                     <button class="btn btn-ghost btn-sm" onclick="app.openStatusEditor()">Estado</button>
+                    <button class="btn btn-ghost btn-sm" style="padding:7px 10px;" onclick="app.openSettings()" title="Configuración">⚙</button>
+                    <button class="btn btn-ghost btn-sm" style="padding:7px 10px;" onclick="app.toggleMainDrawer()" title="Menú">☰</button>
                   ` : `
                     ${isFriend
                       ? `<button class="btn btn-ghost btn-sm" onclick="app.showToast('Ya son amigos en @Red ✓')">Amigos ✓</button>`
@@ -13114,7 +13840,8 @@
 
         const tick = (now) => {
           if (!document.getElementById('zodiac-const-cvs')) return;
-          const dt = Math.min((now - lastT) / 1000, 0.05);
+          if (!pts || pts.length < 2) return;
+          const dt = Math.max(0, Math.min((now - lastT) / 1000, 0.05));
           lastT = now;
           if (!document.hidden) {
             const isDark = document.body.classList.contains('dark');
@@ -13135,10 +13862,10 @@
               const lastPt = pts[pts.length - 1];
               spawnBurst(lastPt[0], lastPt[1], 14);
             }
-            const fSeg = progress * segs;
-            const sIdx = Math.min(segs - 1, Math.floor(fSeg));
-            const frac = fSeg - sIdx;
-            const pA = pts[sIdx], pB = pts[sIdx + 1];
+            const fSeg = Math.max(0, progress * segs);
+            const sIdx = Math.max(0, Math.min(segs - 1, Math.floor(fSeg)));
+            const frac = Math.max(0, Math.min(1, fSeg - sIdx));
+            const pA = pts[sIdx] || pts[0], pB = pts[sIdx + 1] || pts[pts.length - 1];
             const bx = pA[0] + (pB[0] - pA[0]) * frac;
             const by = pA[1] + (pB[1] - pA[1]) * frac;
 
@@ -13616,9 +14343,7 @@
                 </div>
                 <button type="button" class="pill-switch ${s.festiveEffects !== false ? 'on' : ''}" onclick="app.state.settings.festiveEffects = (app.state.settings.festiveEffects === false); app.saveState(); app.applyThemeAndStyle(); app.render();"></button>
               </div>
-              ${s.iconPack === 'navidad' ? `
-                <button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-top:8px; border-color:var(--accent-2); color:var(--accent-2);" onclick="app.triggerFestiveSleighFlyby(true)">✨ Probar paso del Trineo de Santa ahora</button>
-              ` : ''}
+              <button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-top:8px; border-color:var(--accent-2); color:var(--accent-2);" onclick="app.triggerFestiveSleighFlyby(true)">✨ Probar paso del Trineo y Regalo de Santa ahora</button>
             </div>
           `;
         }
@@ -14474,7 +15199,7 @@
 
         const loop = (now) => {
           if (!document.getElementById('losen-pulse-cvs') || !this._pulseGame) return;
-          const dt = Math.min((now - last) / 1000, 0.05);
+          const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
           last = now;
 
           if (g.alive) {
@@ -16561,7 +17286,9 @@
             this.remoteLangCatalog = dCat;
             this.remoteDiagEn = dDiag;
             const okEn1 = dEn1.variants && Object.keys(dEn1.variants).length === 4 && dEn1.song;
-            add('Políglota cursos/idiomas/', okEn1 ? 'ok' : 'warn', `4 Academias · Diag(${(dDiag.stage1||[]).length}+54 ítems) · EN01(${okEn1 ? '4 Formas+Canción ✓' : 'Parcial'})`, ms);
+            const langCnt = (dCat.languages && dCat.languages.length) || 5;
+            const s2Cnt = ((dDiag.stage2 && dDiag.stage2.low) || []).length + ((dDiag.stage2 && dDiag.stage2.mid) || []).length + ((dDiag.stage2 && dDiag.stage2.high) || []).length;
+            add('Políglota cursos/idiomas/', okEn1 ? 'ok' : 'warn', `${langCnt} Academias · Diag(${(dDiag.stage1||[]).length}+${s2Cnt} ítems) · EN01(${okEn1 ? '4 Formas+Canción ✓' : 'Parcial'})`, ms);
           } else {
             add('Políglota cursos/idiomas/', 'err', `HTTP cat=${rc.status}, diag=${rd.status}, EN01=${re1.status}`, ms);
           }
@@ -16671,9 +17398,9 @@
         // 8. Biblioteca Editorial Activa & Tema Navideño Solstice Deluxe (#12)
         const booksAll = EXPLORER_LIBRARY.filter(x => x.cat === 'Libros');
         const booksRich = booksAll.filter(b => Array.isArray(b.ideas) && b.ideas.length >= 3 && Array.isArray(b.quiz) && b.quiz.length >= 2);
-        const hIconsOk = !!(HOLIDAY_SVGS && HOLIDAY_SVGS.cursos && HOLIDAY_SVGS.explorador && HOLIDAY_SVGS.kora && HOLIDAY_SVGS.red && HOLIDAY_SVGS.perfil);
-        const sleighOk = !!document.getElementById('festive-sleigh-layer') && typeof this.triggerFestiveSleighFlyby === 'function';
-        add('Biblioteca Activa & Solstice Deluxe', (booksRich.length === booksAll.length && booksAll.length >= 8 && hIconsOk && sleighOk) ? 'ok' : 'warn', `${booksRich.length}/${booksAll.length} libros con ficha+quiz · 5 íconos navideños=${hIconsOk ? 'OK' : 'NO'} · Trineo=${sleighOk ? 'OK' : 'NO'}`);
+        const hIconsOk = !!(HOLIDAY_SVGS && HOLIDAY_SVGS.cursos && HOLIDAY_SVGS.explorador && HOLIDAY_SVGS.mensajes && HOLIDAY_SVGS.notificaciones && HOLIDAY_SVGS.perfil);
+        const sleighOk = !!document.getElementById('festive-sleigh-layer') && typeof this.triggerFestiveSleighFlyby === 'function' && typeof this.renderHolidayLivingRoom === 'function';
+        add('Biblioteca Activa & Cuartito Kōra', (booksRich.length === booksAll.length && booksAll.length >= 8 && hIconsOk && sleighOk) ? 'ok' : 'warn', `${booksRich.length}/${booksAll.length} libros con ficha+quiz · 5 íconos navideños=${hIconsOk ? 'OK' : 'NO'} · Cuartito/Trineo=${sleighOk ? 'OK' : 'NO'}`);
 
         this.mcAuditResults = res;
         this.mcAuditRunning = false;
@@ -16871,7 +17598,7 @@
           ${this.mcTab === 'diag' ? `
             <div class="mc-shell">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (11 Pruebas)</strong>
+                <strong style="font-size:13px;">Auditoría del Sistema en Vivo (${this.mcAuditResults.length || 12} Pruebas)</strong>
                 <button class="btn btn-primary btn-sm" onclick="app.runMasterFullAudit()">${this.mcAuditRunning ? 'Probando...' : 'Auditar ▶'}</button>
               </div>
               ${this.mcAuditResults.length ? this.mcAuditResults.map(r => `
@@ -17049,7 +17776,7 @@
         this._orbitActive = true;
         const step = (now) => {
           if (!this._orbitActive || !document.getElementById('orbit-cvs')) return;
-          const dt = Math.min((now - lastT) / 1000, 0.05);
+          const dt = Math.max(0, Math.min((now - lastT) / 1000, 0.05));
           lastT = now;
           if (!document.hidden) {
             spawnT += dt;

@@ -1,8 +1,8 @@
-# Academia Maroh Rēsen · LösenOS 3.1 · Solstice (`MR26.1210.R9.14-TWA`)
+# Academia Maroh Rēsen · LösenOS 3.1 · Solstice (`MR26.1211.R9.15-TWA`)
 
 Plataforma educativa, cognitiva y de inmersión lingüística (`+18`) en formato **PWA / Android TWA**, construida con arquitectura modular **Online-First** (HTML5, CSS3 y Vanilla JS puro) y sincronización en tiempo real mediante **Firebase Authentication** y **Cloud Firestore**.
 
-## Estado Actual · `v6.14.0` (`Rēsen Kernel 7.1-Architect`)
+## Estado Actual · `v6.15.0` (`Rēsen Kernel 7.1-Architect`)
 
 - **Arquitectura Online-First y Bóveda Offline Protegida:** Carga modular en JSON (`cursos/prepa/`, `cursos/idiomas/`, `cursos/redes/`, `cursos/talleres/`), gestión individual de descargas offline, sincronización bidireccional blindada contra sobrescritura y actualizaciones OTA sin pérdida de progreso.
 - **Ecosistema Académico Modular:**
@@ -12,10 +12,10 @@ Plataforma educativa, cognitiva y de inmersión lingüística (`+18`) en formato
   - **Curso de Redes Sociales:** Ruta Profesional desde cero con Diagnóstico de Punto de Partida, Simulador Wi-Fi/SIM/Datos para México, WhatsApp Business y Facebook Business con láminas comparativas *Evitar vs. Aplicar*.
   - **Explorar → Talleres Prácticos (`TL_EXP01`):** *Claridad Verbal y Expresión Consciente* con motor pedagógico internacional (*Reto Neriage*, *Escalera CPA*, *Tríos Bianshi*, *Pista Socrática*, *Rayos X de Micro-Brecha*, Libreta de Palabras Radar y Micro-Proyecto Oral `45 s → 20 s` en RAM).
 - **Interfaz 120 Hz y 5 Paquetes Visuales:** Arranque en Modo Claro + Oscuro Galaxia + AMOLED Negro Puro (`#000000`), con 5 estilos nativos (*Retícula Fluida*, *Lösen Cristal*, *Núcleo Orgánico*, *HUD Táctico* y *Tema Navideño edición Solstice Deluxe* con 5 íconos navideños exclusivos, nieve/estrellas fugaces a 120 Hz y Trineo interactivo con regalo diario).
-- **Ecosistema Kōra, `@Red` y Estudio Docente:** Hábitat Huevo Astral 3D, *Kōra Neural Bridge*, Boutique estelar, muro `@Red` en modo público con presencia real (`<3 min`), Messenger con notificaciones nativas, buzón de abonos en vivo (`users/{uid}/grants`), Estudio Docente 16:9 y Consola Master privada de 12 pruebas en vivo.
+- **Ecosistema Kōra, `@Red` y Estudio Docente:** Hábitat Huevo Astral 3D, *Kōra Neural Bridge*, Boutique estelar, muro `@Red` en modo público con presencia real (`<3 min`), Messenger con notificaciones nativas, buzón de abonos en vivo (`users/{uid}/grants`), Estudio Docente 16:9 y Consola Master privada de 12/12 pruebas en vivo, encabezado minimalista con menú ☰ animado, barra inferior Opción A (`Cursos · Explorar · Mensajes · Alertas · Perfil`), **Cuartito Navideño Vivo de Kōra** con ciclo mágico de regalos, candados progresivos de Nivel 1 → 5 y motor de 4 Formas rotatorias + 5.º Examen Integrador con doble barajado anti-racha.
 - **Almacenamiento, Privacidad y Cumplimiento (`+18`):** 4 subpaneles de inspección en *Almacenamiento y Respaldo*, bloqueo PIN local `SHA-256`, respaldo/restauración `.json`, cero GPS/biometría/INE, deslinde académico independiente y documentación legal (`privacidad.html` y `terminos.html`).
 
 ---
 
 ### Texto corto sugerido para la sección `About` de GitHub (lado derecho)
-> Plataforma educativa PWA/TWA (LösenOS 3.1 · v6.14.0): 22 módulos, 5 idiomas abiertos (incl. EN→ES/Maya Yucatán bilingüe), Modo Servicio Misional personalizable, Talleres Prácticos y bóveda offline.
+> Plataforma educativa PWA/TWA (LösenOS 3.1 · v6.15.0): 22 módulos, 5 idiomas abiertos (incl. EN→ES/Maya Yucatán bilingüe), Modo Servicio Misional personalizable, Talleres Prácticos y bóveda offline.
