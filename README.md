@@ -1,8 +1,8 @@
-# Academia Maroh Rēsen · LösenOS 3.1 · Solstice (`MR26.1211.R9.18-TWA`)
+# Academia Maroh Rēsen · LösenOS 3.1 · Solstice (`MR26.1211.R9.19-TWA`)
 
 Plataforma educativa, cognitiva y de inmersión lingüística (`+18`) en formato **PWA / Android TWA**, construida con arquitectura modular **Online-First** (HTML5, CSS3 y Vanilla JS puro) y sincronización en tiempo real mediante **Firebase Authentication** y **Cloud Firestore**.
 
-## Estado Actual · `v6.18.0` (`Rēsen Kernel 7.1-Architect`)
+## Estado Actual · `v6.19.0` (`Rēsen Kernel 7.1-Architect`)
 
 - **Arquitectura Online-First y Bóveda Offline Protegida:** Carga modular en JSON (`cursos/prepa/`, `cursos/idiomas/`, `cursos/redes/`, `cursos/talleres/`), gestión individual de descargas offline, sincronización bidireccional blindada contra sobrescritura y actualizaciones OTA sin pérdida de progreso.
 - **Ecosistema Académico Modular:**
@@ -18,4 +18,4 @@ Plataforma educativa, cognitiva y de inmersión lingüística (`+18`) en formato
 ---
 
 ### Texto corto sugerido para la sección `About` de GitHub (lado derecho)
-> Plataforma educativa PWA/TWA (LösenOS 3.1 · v6.18.0): 22 módulos, 5 idiomas abiertos (incl. EN→ES/Maya Yucatán bilingüe), Modo Servicio Misional personalizable, Talleres Prácticos y bóveda offline.
+> Plataforma educativa PWA/TWA (LösenOS 3.1 · v6.19.0): 22 módulos, 5 idiomas abiertos (incl. EN→ES/Maya Yucatán bilingüe), Modo Servicio Misional personalizable, Talleres Prácticos y bóveda offline.

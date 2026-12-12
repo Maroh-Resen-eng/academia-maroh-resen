@@ -2209,6 +2209,47 @@
       margin: 12px 2px 8px;
     }
 
+    /* PARCHE R9.19 (v6.19.0): LABORATORIO MINI-EXCEL INTERACTIVO */
+    .excel-grid-tbl {
+      width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0 10px;
+      background: var(--surface-solid); border-radius: 12px; overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+    }
+    .excel-grid-tbl th, .excel-grid-tbl td {
+      border: 1px solid var(--border); padding: 6px 5px; text-align: center;
+    }
+    .excel-grid-tbl th {
+      background: var(--surface-2); color: var(--muted); font-weight: 900; font-size: 10px;
+    }
+    .excel-cell-tap {
+      cursor: pointer; font-weight: 700; transition: background 0.14s ease;
+    }
+    .excel-cell-tap:active { background: var(--accent-soft); }
+    .excel-cell-target {
+      background: rgba(16, 185, 129, 0.16) !important;
+      border: 2px solid #10b981 !important;
+      color: #059669; font-weight: 900;
+    }
+    body.dark .excel-cell-target { color: #34d399; }
+    .excel-formula-bar {
+      display: flex; align-items: center; gap: 6px; padding: 8px 10px;
+      border-radius: 12px; background: #0f172a; color: #34d399;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; font-weight: 800; min-height: 38px;
+      border: 1.5px solid rgba(52, 211, 153, 0.45); margin-bottom: 9px;
+      overflow-x: auto; white-space: nowrap;
+    }
+    .excel-cap-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .excel-cap-btn {
+      border: 1.5px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .excel-cap-btn:active { transform: scale(0.94); background: var(--accent-soft); }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -3269,10 +3310,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.18 Portales & Círculo Dock (Inicio con 2 portales cuadrados estilizados [Cursos y Talleres], catálogo de Cursos por categorías [Activos y Próximamente incl. Excel y Datos], Explorar 100 % Cultura/Biblioteca/Podcasts/Bienestar, Dock inferior actualizado [Inicio · Explorar · Círculo · Alertas · Perfil] y menú ☰ deduplicado con íconos SVG uniformes) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.19 Excel Práctico & Datos (Activación pública del curso Excel y Análisis de Datos con 4 módulos [EX01–EX04] y Laboratorio Mini-Excel Interactivo en celular: aprende tocando celdas y armando fórmulas con cápsulas táctiles sin teoría aburrida) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1211.R9.18-TWA';
-    const APP_VERSION = '6.18.0';
+    const APP_BUILD = 'MR26.1211.R9.19-TWA';
+    const APP_VERSION = '6.19.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3925,6 +3966,56 @@
           ]
         }
       ],
+      excel: [
+        { code:'EX01', branch:'excel', level:'Nivel 1 · Base Práctica', title:'Celdas, Rangos, =SUMA y =PROMEDIO', area:'Excel Práctico · Fundamentos', color:'#059669', gold:true,
+          critical:'Toda fórmula empieza con =; un rango A2:A6 agrupa celdas contiguas; =SUMA() suma bloques sin teclear celda por celda; jerarquía de operadores: () → ^ → */ → +-.',
+          official:'Navegación de filas y columnas, selección de rangos, operaciones básicas, =SUMA, =PROMEDIO, =MAX, =MIN y formato de moneda/porcentaje.',
+          bridge2026:'Aplicable igual en Microsoft Excel, Google Sheets y LibreOffice Calc para controlar ventas diarias, gastos quincenales e inventarios.',
+          sabias:'Usar =SUMA(B2:B20) en lugar de sumar uno por uno evita errores humanos y actualiza tu total al instante cada vez que cambias un precio.',
+          preQ:{ q:'En una hoja de cálculo, ¿qué símbolo debes escribir SIEMPRE al inicio para que Excel calcule una fórmula?', opts:['El signo igual (=)','El signo de pesos ($)','El símbolo de porcentaje (%)','Comillas ("")'], ans:0, exp:'Sin el signo = al inicio, Excel interpreta lo que escribes como simple texto y no calcula nada.' },
+          quiz:[
+            { q:'¿Cuál fórmula suma correctamente todas las ventas desde la celda B2 hasta la B6?', opts:['=SUMA(B2:B6)','SUMA(B2-B6)','=B2:B6','=CONTAR(B2:B6)'], ans:0, exp:'=SUMA(B2:B6) usa el signo =, el nombre de la función y dos puntos (:) para abarcar todo el rango.' },
+            { q:'Si quieres saber el gasto promedio diario registrado en C2:C8, ¿qué función usas?', opts:['=PROMEDIO(C2:C8)','=SUMA(C2:C8)','=MAX(C2:C8)','=CONCATENAR(C2:C8)'], ans:0, exp:'=PROMEDIO() suma los valores del rango y los divide automáticamente entre la cantidad de celdas con número.' },
+            { q:'Respetando la jerarquía de operadores, ¿qué resultado devuelve =10+5*2?', opts:['20','30','25','15'], ans:0, exp:'Primero se multiplica (5*2 = 10) y después se suma (10+10 = 20).' }
+          ]
+        },
+        { code:'EX02', branch:'excel', level:'Nivel 2 · Automatización', title:'Candado $D$1, =SI() y =SUMAR.SI', area:'Excel Práctico · Lógica', color:'#10b981', gold:true,
+          critical:'El signo $ fija una celda al arrastrar (=B2*$D$1); =SI(condición, si_verdadero, si_falso) automatiza decisiones; =SUMAR.SI suma solo las filas que cumplen un criterio (ej. "Pagado").',
+          official:'Referencias relativas vs. absolutas ($), condicionales =SI(), =CONTAR.SI() y =SUMAR.SI() aplicados a comisiones, IVA y estatus de pedidos.',
+          bridge2026:'Son las 3 funciones que resuelven más del 70 % del trabajo diario en oficina, administración y negocios locales.',
+          sabias:'El error más común al arrastrar fórmulas es olvidar el candado $. Si tu resultado da 0 a partir de la segunda fila, revisa si faltó fijar la celda con $.',
+          preQ:{ q:'Tienes el IVA (16%) en la celda D1 y quieres multiplicar 20 precios (B2:B21) arrastrando la fórmula hacia abajo. ¿Cómo debes escribirla en C2?', opts:['=B2*$D$1','=B2*D1','=$B$2*D1','=SUMA(B2,D1)'], ans:0, exp:'B2 queda libre para bajar a B3, B4... mientras $D$1 queda fija con candado en todas las filas.' },
+          quiz:[
+            { q:'¿Qué hace la fórmula =SI(B2>=1000, "Meta", "Falta") cuando B2 vale 1250?', opts:['Muestra la palabra "Meta"','Muestra la palabra "Falta"','Devuelve error #¿NOMBRE?','Suma 1000 a B2'], ans:0, exp:'Como 1250 >= 1000 es verdadero, =SI() devuelve el primer resultado ("Meta").' },
+            { q:'¿Qué función suma únicamente las ventas donde la columna A diga "Efectivo"?', opts:['=SUMAR.SI(A2:A20, "Efectivo", B2:B20)','=SUMA(A2:B20)','=PROMEDIO(B2:B20)','=SI(A2="Efectivo")'], ans:0, exp:'=SUMAR.SI evalúa un rango de criterio y suma solo las celdas correspondientes del rango de valores.' },
+            { q:'Si arrastras =A2*$D$1 una fila hacia abajo (a la fila 3), ¿cómo queda escrita?', opts:['=A3*$D$1','=A3*$D$2','=A2*$D$1','=B3*$E$1'], ans:0, exp:'Solo avanza la referencia relativa (A2 → A3); la absoluta ($D$1) permanece inmóvil.' }
+          ]
+        },
+        { code:'EX03', branch:'excel', level:'Nivel 3 · Cruce de Datos', title:'BUSCARV / BUSCARX, Filtros y Alertas Visuales', area:'Excel Práctico · Búsqueda', color:'#0284c7', gold:true,
+          critical:'BUSCARV/BUSCARX conecta dos tablas usando un código en común (ej. clave de producto → precio); Formato Condicional colorea automáticamente alertas de stock bajo o atrasos.',
+          official:'Búsqueda exacta (FALSO / 0), manejo de errores con =SI.ERROR(), filtros rápidos, ordenamiento multinivel y formato condicional.',
+          bridge2026:'Evita copiar y pegar precios a mano entre listas: con BUSCARX actualizas el catálogo en un lugar y se refleja en todo tu libro.',
+          sabias:'En BUSCARV siempre escribe 0 o FALSO al final para búsqueda exacta; si lo omites, Excel puede devolverte el precio de otro producto parecido.',
+          preQ:{ q:'¿Para qué sirve envolver una búsqueda dentro de =SI.ERROR(fórmula, "No encontrado")?', opts:['Muestra un mensaje limpio en lugar del error #N/A cuando un código no existe','Borra toda la tabla automáticamente','Duplica el resultado numérico','Cambia el color de la hoja'], ans:0, exp:'SI.ERROR mantiene tus reportes limpios y evita que un #N/A rompa tus sumas totales.' },
+          quiz:[
+            { q:'En =BUSCARV(A2, Catálogo!A:C, 3, FALSO), ¿qué indica el número 3?', opts:['Que devolverá el dato ubicado en la 3.ª columna del rango seleccionado','Que buscará 3 veces','Que sumará 3 al resultado','Que solo revisará 3 filas'], ans:0, exp:'El tercer argumento de BUSCARV indica el número de columna de la tabla de donde se extrae el dato.' },
+            { q:'¿Qué herramienta pinta automáticamente en rojo las celdas donde el inventario sea menor a 5?', opts:['Formato condicional','Pegado especial','Inmovilizar paneles','Validación de impresión'], ans:0, exp:'El formato condicional resalta valores según reglas automáticas sin pintar celdas a mano.' },
+            { q:'¿Qué ventaja tiene BUSCARX sobre el clásico BUSCARV?', opts:['Puede buscar hacia la izquierda o derecha sin contar números de columna y trae manejo de error integrado','Solo funciona con números pequeños','No requiere signo ='], ans:0, exp:'BUSCARX es más flexible, más fácil de leer y no se rompe si insertas una columna en medio.' }
+          ]
+        },
+        { code:'EX04', branch:'excel', level:'Nivel 4 · Análisis de Datos', title:'Tablas Dinámicas, Limpieza y Gráficas Claras', area:'Análisis de Datos · Decisiones', color:'#0d9488', gold:true,
+          critical:'Antes de analizar, limpia datos (quitar duplicados, espacios con =ESPACIOS() y fechas rotas); una Tabla Dinámica resume miles de filas en segundos sin escribir fórmulas; cuida que tus gráficas inicien en 0.',
+          official:'Limpieza de bases de datos, Tablas Dinámicas (Filas, Columnas, Valores, Filtros), KPIs (ticket promedio, margen, merma) y visualización sin sesgo.',
+          bridge2026:'Base directa para avanzar a Power BI, SQL y certificaciones internacionales de Análisis de Datos (Microsoft / Google).',
+          sabias:'El 80 % del tiempo de un analista de datos real se dedica a limpiar y ordenar la tabla antes de hacer la primera gráfica.',
+          preQ:{ q:'Antes de crear una Tabla Dinámica que funcione sin fallos, ¿qué regla debe cumplir tu tabla de datos?', opts:['Cada columna debe tener un encabezado único en la fila 1 y sin filas vacías en medio','Debe tener celdas combinadas en todas las filas','No debe llevar títulos en las columnas','Debe estar pintada de muchos colores'], ans:0, exp:'Las celdas combinadas y filas en blanco rompen el rango automático de las Tablas Dinámicas.' },
+          quiz:[
+            { q:'¿Qué función elimina espacios sobrantes al inicio o final de nombres copiados de otros sistemas?', opts:['=ESPACIOS()','=SUMA()','=HOY()','=ALEATORIO()'], ans:0, exp:'Un espacio invisible al final hace que "Mérida " y "Mérida" se cuenten como ciudades distintas; =ESPACIOS() lo corrige.' },
+            { q:'En una Tabla Dinámica de ventas, si quieres ver el total vendido por cada vendedor, ¿dónde colocas "Vendedor" y "Monto"?', opts:['Vendedor en Filas y Monto en Valores (Suma)','Ambos en Filtros','Monto en Filas y Vendedor en Valores','En la barra de título'], ans:0, exp:'Las categorías van en Filas/Columnas y los números a resumir van en el cuadrante Valores.' },
+            { q:'Si una gráfica de barras empieza su eje vertical en 90 en lugar de 0, ¿qué problema genera?', opts:['Exagera visualmente diferencias pequeñas y puede engañar en la toma de decisiones','Ahorra memoria RAM','Hace más rápido el cálculo'], ans:0, exp:'En análisis de datos profesional, las gráficas de barras deben iniciar en 0 para reflejar proporciones reales.' }
+          ]
+        }
+      ],
       talleres: [
         { code:'TL_EXP01', branch:'talleres', langCode:'es-MX', level:'Taller Piloto · Vanguardia', title:'Claridad Verbal y Expresión Consciente', area:'Talleres Prácticos · Comunicación', color:'#0ea5e9', gold:true,
           critical:'Decodificar palabras nuevas por contexto/prefijos, ordenar la mente (Hecho / Idea / Emoción + P-R-E-P + Regla 10 → 4), cambiar de registro local a profesional sin fingir y hablar con serenidad en tribuna o presentaciones.',
@@ -3952,7 +4043,7 @@
       { id:'prepa', ready:true, name:'Preparatoria · 22 Módulos', desc:'Estudia paso a paso con tarjetas, práctica y exámenes para acreditar tu Prepa.', badge:'COMPLETO ★' },
       { id:'idiomas', ready:true, name:'Idiomas', desc:'Inglés, Español & Maya de Yucatán, Coreano, Chino y Francés con práctica de voz.', badge:'5 IDIOMAS ★' },
       { id:'social', ready:true, name:'Redes Sociales', desc:'Vende con WhatsApp y Facebook Business o aprende privacidad y seguridad digital.', badge:'COMPLETO ★' },
-      { id:'excel', ready:false, name:'Excel y Análisis de Datos', desc:'Aprende fórmulas, tablas dinámicas y análisis practicando celda por celda.', badge:'PRÓXIMAMENTE' },
+      { id:'excel', ready:true, name:'Excel y Análisis de Datos', desc:'Domina fórmulas, candado $, tablas y análisis practicando en el Mini-Excel.', badge:'PRÁCTICO ★' },
       { id:'mente', ready:false, name:'Psicología y Hábitos', desc:'Enfoque diario, calma emocional y hábitos que sí perduran.', badge:'PRÓXIMAMENTE' },
       { id:'codigo', ready:false, name:'Programación e IA', desc:'Crea páginas web, apps y usa herramientas digitales a tu favor.', badge:'PRÓXIMAMENTE' },
       { id:'gaming', ready:false, name:'Creación de Videojuegos', desc:'Diseña mecánicas, físicas 2D y mundos interactivos desde cero.', badge:'PRÓXIMAMENTE' },
@@ -5971,7 +6062,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.18.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.19.0] Escribe "help" o toca un comando rápido.'],
       _cloudHydrating: false,
       _claimedGrantIds: {},
       mcLiveFps: 0,
@@ -8814,6 +8905,181 @@
         `;
       },
 
+      openExcelLabModal(challengeIdx = 0) {
+        const challenges = [
+          {
+            id: 'ex_c1',
+            title: 'Reto 1 · Suma las ventas del día',
+            goal: 'Calcula el total de ventas de B2 a B5 dentro de la celda verde B6.',
+            headers: ['Producto', 'Venta ($)'],
+            rows: [
+              ['A2', 'Pizza Clásica', 'B2', '240'],
+              ['A3', 'Hamburguesa', 'B3', '180'],
+              ['A4', 'Papas Gajo', 'B4', '90'],
+              ['A5', 'Refrescos', 'B5', '120'],
+              ['A6', 'TOTAL', 'B6', '?']
+            ],
+            targetCell: 'B6',
+            capsules: ['=SUMA(', 'B2:B5', ')', '=PROMEDIO(', 'B2+B5'],
+            expected: '=SUMA(B2:B5)',
+            expectedResult: '$630',
+            hint: 'Usa =SUMA( + el rango B2:B5 + ) para sumar todo de una vez.'
+          },
+          {
+            id: 'ex_c2',
+            title: 'Reto 2 · Candado $ para IVA fijo',
+            goal: 'Multiplica el precio en B2 por el IVA fijo en D1 para poder arrastrar hacia abajo.',
+            headers: ['Artículo', 'Precio', 'IVA (16%)'],
+            rows: [
+              ['A2', 'Combo 1', 'B2', '200', 'C2', '?'],
+              ['A3', 'Combo 2', 'B3', '350', 'C3', '—'],
+              ['A4', 'Combo 3', 'B4', '150', 'C4', '—'],
+              ['D1', 'Tasa fija:', 'D1', '0.16', '', '']
+            ],
+            targetCell: 'C2',
+            capsules: ['=', 'B2', '*', '$D$1', 'D1', '+'],
+            expected: '=B2*$D$1',
+            expectedResult: '$32',
+            hint: 'Recuerda: B2 queda libre, pero D1 lleva candado ($D$1) para no moverse al arrastrar.'
+          },
+          {
+            id: 'ex_c3',
+            title: 'Reto 3 · Decisión automática con =SI()',
+            goal: 'Si la venta en B2 es >= 500 muestra "Meta", si no muestra "Falta".',
+            headers: ['Día', 'Venta ($)', 'Estatus'],
+            rows: [
+              ['A2', 'Viernes', 'B2', '650', 'C2', '?'],
+              ['A3', 'Sábado', 'B3', '820', 'C3', 'Meta'],
+              ['A4', 'Domingo', 'B4', '410', 'C4', 'Falta']
+            ],
+            targetCell: 'C2',
+            capsules: ['=SI(', 'B2>=500', ',"Meta"', ',"Falta"', ')', '=SUMA('],
+            expected: '=SI(B2>=500,"Meta","Falta")',
+            expectedResult: 'Meta ✓',
+            hint: 'Orden exacto: =SI( + condición B2>=500 + ,"Meta" + ,"Falta" + ).'
+          },
+          {
+            id: 'ex_c4',
+            title: 'Reto 4 · Promedio de gastos',
+            goal: 'Calcula el gasto promedio de los 4 días (B2:B5) en la celda B6.',
+            headers: ['Día', 'Gasto ($)'],
+            rows: [
+              ['A2', 'Lunes', 'B2', '120'],
+              ['A3', 'Martes', 'B3', '160'],
+              ['A4', 'Miércoles', 'B4', '140'],
+              ['A5', 'Jueves', 'B5', '180'],
+              ['A6', 'PROMEDIO', 'B6', '?']
+            ],
+            targetCell: 'B6',
+            capsules: ['=PROMEDIO(', 'B2:B5', ')', '=SUMA(', 'B2:B4'],
+            expected: '=PROMEDIO(B2:B5)',
+            expectedResult: '$150',
+            hint: 'Usa =PROMEDIO( + rango B2:B5 + ).'
+          }
+        ];
+        const idx = Math.max(0, Math.min(challenges.length - 1, Number(challengeIdx || 0)));
+        this._excelLabIdx = idx;
+        this._excelLabFormula = this._excelLabFormula || '';
+        const ch = challenges[idx];
+        const doneMap = (this.state.learning && this.state.learning.excelLabDone) || {};
+        const isSolved = !!doneMap[ch.id];
+
+        const colsCount = ch.headers.length;
+        const rowsHtml = ch.rows.map((r, rIdx) => {
+          const cells = [];
+          for (let c = 0; c < colsCount; c++) {
+            const ref = r[c * 2] || '';
+            const val = r[c * 2 + 1] || '';
+            const isTarget = (ref === ch.targetCell);
+            const displayVal = isTarget ? (isSolved ? ch.expectedResult : (this._excelLabResult || '?')) : val;
+            cells.push(`<td class="${isTarget ? 'excel-cell-target' : 'excel-cell-tap'}" onclick="app.appendExcelToken('${esc(ref)}')" title="Toca para insertar ${esc(ref)}">${esc(displayVal)}</td>`);
+          }
+          return `<tr><th>${rIdx + 2}</th>${cells.join('')}</tr>`;
+        }).join('');
+
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <div>
+              <span class="chip" style="font-size:9.5px; background:var(--sem-emerald-bg); color:var(--sem-emerald);">MINI-EXCEL INTERACTIVO · ${idx + 1}/${challenges.length}</span>
+              <h3 style="margin:4px 0 0; font-size:15.5px;">${esc(ch.title)}</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app._excelLabFormula=''; app._excelLabResult=''; app.closeModal()">Cerrar</button>
+          </div>
+
+          <div style="font-size:12px; color:var(--muted); line-height:1.4; margin-bottom:6px;">${esc(ch.goal)}</div>
+
+          <table class="excel-grid-tbl">
+            <thead>
+              <tr>
+                <th style="width:26px;">#</th>
+                ${ch.headers.map((h, i) => `<th>${String.fromCharCode(65 + i)} · ${esc(h)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div style="font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:4px;">Barra de fórmula (${esc(ch.targetCell)}) · Toca cápsulas o celdas:</div>
+          <div class="excel-formula-bar" id="excel-formula-display">${esc(this._excelLabFormula || 'Toca las cápsulas abajo para armar tu fórmula...')}</div>
+
+          <div class="excel-cap-row">
+            ${ch.capsules.map(cap => `<button type="button" class="excel-cap-btn" onclick="app.appendExcelToken('${esc(cap)}')">${esc(cap)}</button>`).join('')}
+          </div>
+
+          <div id="excel-lab-feedback" style="font-size:11.8px; margin-bottom:9px; min-height:16px;">${isSolved ? `<span style="color:var(--ok); font-weight:800;">✓ Reto dominado (${esc(ch.expected)} → ${esc(ch.expectedResult)})</span>` : ''}</div>
+
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="app._excelLabFormula=''; app._excelLabResult=''; app.openExcelLabModal(${idx})">Borrar</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="app.evalExcelLabChallenge()">✓ Evaluar Fórmula</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:6px;">
+            <button type="button" class="btn btn-ghost btn-sm" ${idx === 0 ? 'disabled' : ''} onclick="app._excelLabFormula=''; app._excelLabResult=''; app.openExcelLabModal(${idx - 1})">← Anterior</button>
+            <button type="button" class="btn btn-ghost btn-sm" ${idx === challenges.length - 1 ? 'disabled' : ''} onclick="app._excelLabFormula=''; app._excelLabResult=''; app.openExcelLabModal(${idx + 1})">Siguiente reto →</button>
+          </div>
+        `);
+      },
+
+      appendExcelToken(tok) {
+        if (!tok) return;
+        this._excelLabFormula = (this._excelLabFormula || '') + tok;
+        this.playTone('tap');
+        const bar = document.getElementById('excel-formula-display');
+        if (bar) bar.textContent = this._excelLabFormula;
+      },
+
+      evalExcelLabChallenge() {
+        const expectedList = [
+          { id:'ex_c1', exp:'=SUMA(B2:B5)', res:'$630', hint:'Usa =SUMA( + B2:B5 + )' },
+          { id:'ex_c2', exp:'=B2*$D$1', res:'$32', hint:'Usa = + B2 + * + $D$1 (con candado $)' },
+          { id:'ex_c3', exp:'=SI(B2>=500,"Meta","Falta")', res:'Meta ✓', hint:'Usa =SI( + B2>=500 + ,"Meta" + ,"Falta" + )' },
+          { id:'ex_c4', exp:'=PROMEDIO(B2:B5)', res:'$150', hint:'Usa =PROMEDIO( + B2:B5 + )' }
+        ];
+        const idx = this._excelLabIdx || 0;
+        const ch = expectedList[idx];
+        const clean = String(this._excelLabFormula || '').replace(/\s+/g, '').toUpperCase();
+        const target = ch.exp.replace(/\s+/g, '').toUpperCase();
+        const fb = document.getElementById('excel-lab-feedback');
+        if (clean === target) {
+          this._excelLabResult = ch.res;
+          if (!this.state.learning.excelLabDone) this.state.learning.excelLabDone = {};
+          const firstTime = !this.state.learning.excelLabDone[ch.id];
+          this.state.learning.excelLabDone[ch.id] = true;
+          if (firstTime) {
+            this.state.economy.xp += 15;
+            this.state.economy.coins += 10;
+          }
+          this.saveState();
+          this.playTone('success');
+          this.haptic(16);
+          this.showToast(firstTime ? `¡Excelente! Resultado ${ch.res} (+15 XP · +10 ◈)` : `¡Correcto! Resultado ${ch.res} ✓`, '📊');
+          this.openExcelLabModal(idx);
+        } else {
+          this._excelLabResult = '#ERROR';
+          this.playTone('error');
+          this.haptic([20, 30, 20]);
+          if (fb) fb.innerHTML = `<span style="color:var(--danger); font-weight:800;">✕ Revisa tu fórmula · Pista: ${esc(ch.hint)}</span>`;
+        }
+      },
+
       openCoursesCatalog() {
         this.playTone('tap');
         this.subview = 'courses_catalog';
@@ -8895,12 +9161,17 @@
 
           ${this.renderTalleresSectionHtml()}
 
-          <div class="card" style="border-style:dashed; border-color:var(--border-strong); background:var(--surface-2);">
+          <div class="card" style="border-color:var(--sem-emerald); background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(2,132,199,0.10));">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-              <span class="beta-lock-badge">🔒 Próximo Taller Interactivo</span>
+              <span class="ready-live-badge">★ ACTIVO · APRENDE TOCANDO</span>
+              <span style="font-size:10.5px; font-weight:800; color:var(--sem-emerald);">${Object.keys((this.state.learning && this.state.learning.excelLabDone) || {}).length}/4 retos</span>
             </div>
-            <div style="font-size:14.5px; font-weight:900; margin-bottom:3px;">Excel Práctico (Aprende Tocando Celdas)</div>
-            <div style="font-size:11.8px; color:var(--muted); line-height:1.45;">Mini-hoja de cálculo interactiva en tu celular para dominar SUMA, SI, candado $ y tablas reales sin teoría aburrida.</div>
+            <div style="font-size:14.5px; font-weight:900; margin-bottom:3px;">Laboratorio Mini-Excel Interactivo</div>
+            <div style="font-size:11.8px; color:var(--muted); line-height:1.45; margin-bottom:9px;">Arma fórmulas tocando celdas y cápsulas (=SUMA, candado $D$1, =SI y =PROMEDIO) sin teoría aburrida.</div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app._excelLabFormula=''; app._excelLabResult=''; app.openExcelLabModal(0)">📊 Abrir Mini-Excel →</button>
+              <button class="btn btn-ghost btn-sm" onclick="app.openBranch('excel')">Ver 4 Módulos</button>
+            </div>
           </div>
         `;
       },
@@ -9983,6 +10254,7 @@
                 <div style="font-size:11.5px; color:var(--muted);">${esc(meta.desc)}</div>
               </div>
               ${this.activeBranch === 'prepa' ? `<button class="btn btn-primary btn-sm" style="font-size:10.5px; padding:6px 10px;" onclick="app.downloadAllPrepaOffline()">⬇ Descargar 22 Offline</button>` : ''}
+              ${this.activeBranch === 'excel' ? `<button class="btn btn-primary btn-sm" style="font-size:11px; padding:6px 11px;" onclick="app._excelLabFormula=''; app._excelLabResult=''; app.openExcelLabModal(0)">📊 Abrir Mini-Excel Interactivo</button>` : ''}
             </div>
             <div style="font-size:10.5px; color:var(--accent); font-weight:700; margin-top:6px;">
               Online-First (4 Variantes A–D) · Descargados offline: <strong>${Object.keys(dlMap).length}</strong>${this.activeBranch === 'prepa' ? ` · Acreditados previos: <strong>${sepList.length}</strong>` : ''}
