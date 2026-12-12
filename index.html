@@ -2274,11 +2274,55 @@
       font-weight: 900; font-size: 11.5px; text-align: center;
     }
 
+    /* PARCHE R9.21 (v6.21.0): BUZÓN RĒSEN, DESTELLOS FLOTANTES, CORTOMETRAJE Y JUEGO NAVIDEÑO */
+    #chat-wink-stage {
+      position: fixed; inset: 0; z-index: 9250; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    #chat-wink-stage.hidden { display: none !important; }
+    @keyframes winkHeroPop {
+      0%   { transform: scale(0.35) translateY(40px) rotate(-10deg); opacity: 0; }
+      18%  { transform: scale(1.12) translateY(-6px) rotate(4deg); opacity: 1; }
+      32%  { transform: scale(1) translateY(0px) rotate(-2deg); opacity: 1; }
+      78%  { transform: scale(1.04) translateY(-10px) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.75) translateY(-48px) rotate(8deg); opacity: 0; }
+    }
+    .wink-stage-card {
+      pointer-events: none;
+      padding: 18px 24px; border-radius: 26px; text-align: center; color: #fff;
+      background: radial-gradient(circle at 30% 25%, rgba(15,23,42,0.92), rgba(6,78,59,0.92));
+      border: 2px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+      animation: winkHeroPop 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .solstice-cinema-layer {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      background: radial-gradient(circle at 50% 35%, rgba(6,78,59,0.92) 0%, rgba(9,21,38,0.95) 62%, rgba(2,6,23,0.97) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    .solstice-cinema-layer.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes cinemaSleighSweep {
+      0%   { transform: translate(-170px, 18px) rotate(-6deg) scale(0.85); opacity: 0; }
+      15%  { opacity: 1; }
+      55%  { transform: translate(12px, -8px) rotate(-2deg) scale(1); opacity: 1; }
+      100% { transform: translate(220px, -24px) rotate(5deg) scale(0.95); opacity: 0; }
+    }
+    .cinema-sleigh-run { animation: cinemaSleighSweep 2.15s cubic-bezier(0.22, 0.1, 0.25, 1) forwards; }
+    .xmas-game-canvas {
+      width: 100%; height: min(54dvh, 440px); border-radius: 20px; display: block;
+      background: linear-gradient(180deg, #071426 0%, #0d2744 55%, #06382b 100%);
+      border: 2px solid rgba(251, 191, 36, 0.55); touch-action: none;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+    }
+
   </style>
 </head>
 <body class="style-reticula">
   <canvas id="cyber-bg-canvas"></canvas>
   <div id="festive-sleigh-layer" class="hidden" aria-hidden="true"></div>
+  <div id="chat-wink-stage" class="hidden" aria-hidden="true"></div>
   <div id="screen-dimmer"></div>
 
   <!-- TOAST NO BLOQUEANTE -->
@@ -3334,10 +3378,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.20 Taller de Santa & Excel Vivo (Inicio con Santa dando cursos y Taller de Santa animado; tarjetas de Excel EX01–EX04 con escenas visuales propias por módulo; y panel de práctica Mini-Excel en vivo integrado dentro de los módulos de Excel para ingresar datos y fórmulas en el momento) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.21 Buzón Rēsen & Solsticio Pro (Buzón Rēsen con 5 Destellos navideños animados y candado de amigos, motor de sonidos por tema, portada HD 960px, Configuración con sello propio y Temas afuera, Marco Legal México ilustrado, cortometraje Solsticio, minijuego Trineo de Lumi e IA Lumi con filtro de autoridad) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1212.R9.20-TWA';
-    const APP_VERSION = '6.20.0';
+    const APP_BUILD = 'MR26.1212.R9.21-TWA';
+    const APP_VERSION = '6.21.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -6249,7 +6293,8 @@
             lastSleighGiftDate: '',
             holidayRoomUnlocked: false,
             reactionsGiven: 0,
-            arcadeBest: 0
+            arcadeBest: 0,
+            xmasGameBest: 0
           },
           social: {
             friends: [],
@@ -6272,6 +6317,7 @@
             hz: 120,
             auraIntensity: 'vivas', // 'vivas' | 'sutil' | 'off'
             sound: true,
+            soundPack: 'auto',
             haptics: true,
             showContinuity: true,
             showStreak: true,
@@ -6373,6 +6419,7 @@
             name: this.state.user.name,
             alias: this.state.user.alias,
             zodiac: this.state.user.zodiac,
+            zodiacChosen: !!this.state.user.zodiacChosen,
             bio: this.state.user.bio,
             avatar: this.state.user.avatar || '',
             coverImage: this.state.user.coverImage || '',
@@ -6400,7 +6447,7 @@
               level: this.state.user.teacherProfile.level || 'Preparatoria',
               school: this.state.user.teacherProfile.school || ''
             } : null,
-            online: true
+            online: this.state.settings.privacyLastSeen !== false
           });
           // Sincronización en nube de Configuración + Progreso detallado (debounced para proteger cuota Spark)
           clearTimeout(this._privSyncTimer);
@@ -6453,57 +6500,106 @@
       /* =========================================================================
          AUDIO WEB REUTILIZABLE, TTS Y HÁPTICA
       ========================================================================= */
-      playTone(kind = 'tap') {
+      getActiveSoundPack() {
+        const s = (this.state && this.state.settings) || {};
+        const sel = s.soundPack || 'auto';
+        if (sel !== 'auto') return sel;
+        const theme = s.iconPack || 'reticula';
+        if (theme === 'navidad') return 'navidad';
+        if (theme === 'cristal') return 'innovador';
+        if (theme === 'organico') return 'organico';
+        if (theme === 'hud') return 'tactico';
+        return 'normal';
+      },
+
+      playTone(kind = 'tap', packOverride = null) {
         if (!this.state || !this.state.settings.sound) return;
+        if (this.state.settings.focusMode && kind === 'tap') return;
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return;
           if (!this.audioCtx) this.audioCtx = new Ctx();
           if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
-          const now = this.audioCtx.currentTime;
-          const osc = this.audioCtx.createOscillator();
-          const gain = this.audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(this.audioCtx.destination);
+          const ctx = this.audioCtx;
+          const now = ctx.currentTime;
+          const pack = packOverride || this.getActiveSoundPack();
 
-          if (kind === 'portal') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(330, now);
-            osc.frequency.exponentialRampToValueAtTime(660, now + 0.55);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-            osc.start(now); osc.stop(now + 0.66);
-          } else if (kind === 'magic' || kind === 'success') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(523.25, now);
-            osc.frequency.setValueAtTime(659.25, now + 0.08);
-            osc.frequency.setValueAtTime(783.99, now + 0.16);
-            gain.gain.setValueAtTime(0.09, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-            osc.start(now); osc.stop(now + 0.38);
-          } else if (kind === 'nudge') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(195, now);
-            osc.frequency.setValueAtTime(290, now + 0.06);
-            osc.frequency.setValueAtTime(195, now + 0.12);
-            osc.frequency.setValueAtTime(320, now + 0.18);
-            gain.gain.setValueAtTime(0.11, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-            osc.start(now); osc.stop(now + 0.35);
-          } else if (kind === 'error') {
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(210, now);
-            osc.frequency.linearRampToValueAtTime(150, now + 0.2);
-            gain.gain.setValueAtTime(0.06, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-            osc.start(now); osc.stop(now + 0.24);
-          } else {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(540, now);
-            gain.gain.setValueAtTime(0.04, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-            osc.start(now); osc.stop(now + 0.08);
+          const playNotes = (notes, wave = 'sine', vol = 0.075) => {
+            notes.forEach(([freq, offset, dur, vMul = 1, wOv = null]) => {
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = wOv || wave;
+              o.frequency.setValueAtTime(freq, now + offset);
+              g.gain.setValueAtTime(0.0001, now + offset);
+              g.gain.linearRampToValueAtTime(vol * vMul, now + offset + 0.012);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + offset + dur);
+              o.connect(g);
+              g.connect(ctx.destination);
+              o.start(now + offset);
+              o.stop(now + offset + dur + 0.02);
+            });
+          };
+
+          const profiles = {
+            navidad: {
+              wave: 'sine',
+              tap:     [[1046.5, 0, 0.08, 0.55], [1567.98, 0.02, 0.11, 0.35]],
+              msg:     [[783.99, 0, 0.14, 0.8], [1046.5, 0.08, 0.16, 0.85], [1318.5, 0.16, 0.24, 0.75]],
+              wink:    [[659.25, 0, 0.11, 0.85], [783.99, 0.08, 0.11, 0.85], [1046.5, 0.16, 0.15, 0.9], [1318.5, 0.25, 0.32, 0.95], [1567.98, 0.32, 0.34, 0.55]],
+              nudge:   [[240, 0, 0.07, 1.0, 'triangle'], [392, 0.06, 0.07, 1.0, 'triangle'], [240, 0.12, 0.07, 1.0, 'triangle'], [523.25, 0.18, 0.18, 0.95, 'sine']],
+              magic:   [[659.25, 0, 0.12, 0.8], [783.99, 0.08, 0.12, 0.85], [1046.5, 0.16, 0.22, 0.9], [1567.98, 0.24, 0.3, 0.7]],
+              theme:   [[523.25, 0, 0.14, 0.8], [659.25, 0.08, 0.14, 0.8], [783.99, 0.16, 0.16, 0.85], [1046.5, 0.24, 0.32, 0.9]],
+              portal:  [[523.25, 0, 0.18, 0.75], [659.25, 0.1, 0.2, 0.8], [783.99, 0.2, 0.25, 0.85], [1046.5, 0.32, 0.42, 0.9]]
+            },
+            innovador: {
+              wave: 'sine',
+              tap:     [[698.46, 0, 0.09, 0.55], [1396.9, 0.01, 0.09, 0.22]],
+              msg:     [[587.33, 0, 0.14, 0.8], [880, 0.09, 0.22, 0.85]],
+              wink:    [[440, 0, 0.12, 0.8], [659.25, 0.08, 0.14, 0.85], [987.77, 0.16, 0.18, 0.9], [1318.5, 0.25, 0.32, 0.8]],
+              nudge:   [[210, 0, 0.06, 1.0, 'triangle'], [330, 0.06, 0.06, 1.0, 'triangle'], [210, 0.12, 0.06, 1.0, 'triangle'], [440, 0.18, 0.16, 0.95, 'sine']],
+              magic:   [[523.25, 0, 0.14, 0.8], [783.99, 0.08, 0.18, 0.85], [1174.66, 0.16, 0.28, 0.8]],
+              theme:   [[440, 0, 0.16, 0.75], [659.25, 0.08, 0.2, 0.8], [880, 0.16, 0.3, 0.85]],
+              portal:  [[349.23, 0, 0.22, 0.75], [523.25, 0.12, 0.26, 0.8], [783.99, 0.26, 0.42, 0.85]]
+            },
+            organico: {
+              wave: 'triangle',
+              tap:     [[392, 0, 0.08, 0.55], [523.25, 0.03, 0.08, 0.4]],
+              msg:     [[392, 0, 0.14, 0.8], [493.88, 0.09, 0.16, 0.85], [587.33, 0.18, 0.22, 0.75]],
+              wink:    [[392, 0, 0.12, 0.8], [523.25, 0.08, 0.14, 0.85], [659.25, 0.16, 0.24, 0.9]],
+              nudge:   [[180, 0, 0.07, 1.0], [260, 0.07, 0.07, 1.0], [180, 0.14, 0.07, 1.0], [295, 0.21, 0.15, 0.95]],
+              magic:   [[440, 0, 0.12, 0.8], [554.37, 0.09, 0.14, 0.85], [659.25, 0.18, 0.24, 0.85]],
+              theme:   [[329.63, 0, 0.14, 0.75], [440, 0.09, 0.18, 0.8], [523.25, 0.18, 0.28, 0.85]],
+              portal:  [[293.66, 0, 0.2, 0.75], [440, 0.12, 0.26, 0.8], [587.33, 0.26, 0.38, 0.85]]
+            },
+            tactico: {
+              wave: 'square',
+              tap:     [[880, 0, 0.045, 0.35]],
+              msg:     [[660, 0, 0.06, 0.4], [990, 0.07, 0.09, 0.45]],
+              wink:    [[520, 0, 0.06, 0.42], [780, 0.07, 0.06, 0.42], [1040, 0.14, 0.1, 0.48], [1320, 0.22, 0.16, 0.42]],
+              nudge:   [[185, 0, 0.05, 0.65, 'sawtooth'], [310, 0.06, 0.05, 0.65, 'sawtooth'], [185, 0.12, 0.05, 0.65, 'sawtooth'], [360, 0.18, 0.12, 0.6, 'triangle']],
+              magic:   [[587.33, 0, 0.07, 0.42], [880, 0.08, 0.08, 0.45], [1174.66, 0.16, 0.16, 0.45]],
+              theme:   [[440, 0, 0.07, 0.4], [660, 0.08, 0.08, 0.42], [880, 0.16, 0.16, 0.45]],
+              portal:  [[330, 0, 0.1, 0.4], [660, 0.12, 0.14, 0.45], [990, 0.26, 0.24, 0.45]]
+            },
+            normal: {
+              wave: 'triangle',
+              tap:     [[540, 0, 0.065, 0.55, 'sine']],
+              msg:     [[523.25, 0, 0.1, 0.75, 'sine'], [659.25, 0.08, 0.16, 0.8, 'sine']],
+              wink:    [[523.25, 0, 0.1, 0.8], [659.25, 0.08, 0.12, 0.85], [783.99, 0.16, 0.22, 0.9]],
+              nudge:   [[195, 0, 0.06, 1.0], [290, 0.06, 0.06, 1.0], [195, 0.12, 0.06, 1.0], [320, 0.18, 0.16, 0.95]],
+              magic:   [[523.25, 0, 0.09, 0.85], [659.25, 0.08, 0.1, 0.85], [783.99, 0.16, 0.2, 0.9]],
+              theme:   [[440, 0, 0.1, 0.75, 'sine'], [587.33, 0.09, 0.18, 0.8, 'sine']],
+              portal:  [[330, 0, 0.2, 0.75, 'sine'], [660, 0.16, 0.36, 0.8, 'sine']]
+            }
+          };
+
+          if (kind === 'error') {
+            playNotes([[220, 0, 0.1, 0.7, 'sawtooth'], [155, 0.09, 0.16, 0.65, 'sawtooth']], 'sawtooth', 0.06);
+            return;
           }
+          const prof = profiles[pack] || profiles.normal;
+          const seqKey = (kind === 'success') ? 'magic' : (prof[kind] ? kind : 'tap');
+          playNotes(prof[seqKey], prof.wave, 0.085);
         } catch (_) {}
       },
 
@@ -7281,6 +7377,7 @@
                 if (pr.alias) this.state.user.alias = pr.alias;
                 if (pr.bio) this.state.user.bio = pr.bio;
                 if (pr.zodiac) this.state.user.zodiac = pr.zodiac;
+                if (pr.zodiacChosen === true) this.state.user.zodiacChosen = true;
                 if (pr.avatar) this.state.user.avatar = pr.avatar;
                 if (pr.coverImage) this.state.user.coverImage = pr.coverImage;
                 if (pr.coverPreset) this.state.user.coverPreset = pr.coverPreset;
@@ -7349,12 +7446,13 @@
               this.applyThemeAndStyle();
               this.render();
             }
-            if (!this.state.user.zodiac) {
+            if ((!this.state.user.zodiac || !this.state.user.zodiacChosen) && !this._zodiacPromptedSession) {
+              this._zodiacPromptedSession = true;
               setTimeout(() => {
-                if (this.state && this.state.user && !this.state.user.zodiac) {
+                if (this.state && this.state.user && (!this.state.user.zodiac || !this.state.user.zodiacChosen)) {
                   this.openZodiacPickerModal('profile', true);
                 }
-              }, 650);
+              }, 750);
             }
           }).catch(() => {}).finally(() => {
             this._cloudHydrating = false;
@@ -7856,7 +7954,7 @@
             ${!isMis ? `
               <button type="button" class="drawer-quick-card" onclick="app.closeMainDrawer(); app.openMessengerInbox();">
                 ${BASE_SVGS.mensajes}
-                <span>Mensajes</span>
+                <span>Buzón Rēsen</span>
               </button>
             ` : `
               <button type="button" class="drawer-quick-card" onclick="app.closeMainDrawer(); app.openMissionarySetupModal();">
@@ -7873,7 +7971,7 @@
           <div class="drawer-section-lbl">Estudio y Apoyo</div>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.openResenDrawer();">
             <span class="drawer-item-ico">${ico('<polygon points="12 3 14.3 9.7 21 12 14.3 14.3 12 21 9.7 14.3 3 12 9.7 9.7"/>')}</span>
-            <span style="flex:1;">Asistente de Estudio IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Resuelve dudas de tus módulos</div></span>
+            <span style="flex:1;">${esc(this.getCompanionName())} · Tutor IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Resuelve dudas de tus módulos</div></span>
           </button>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLevel0Modal();">
             <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/>')}</span>
@@ -9073,7 +9171,7 @@
           }
         };
 
-        const curF = this._inlineExFormula || cfg.caps.slice(0, 3).join('');
+        const curF = (this._inlineExFormula !== null && this._inlineExFormula !== undefined) ? this._inlineExFormula : cfg.caps.slice(0, 3).join('');
         const vals = cfg.rows.map(r => Number(r.val) || 0);
         const evalRes = cfg.calcFn(vals, curF);
 
@@ -13439,11 +13537,30 @@
         requestAnimationFrame(drawWave);
       },
 
-      async resolveKoraAiReply(q, persona = 'Kōra') {
+      buildLumiAuthorityPrompt(compName, uName) {
+        return `Eres ${compName}, tutor académico y cognitivo oficial de Academia Maroh Rēsen para adultos (+18). Respondes a ${uName} en español claro, sobrio, directo y basado en evidencia científica. REGLAS ESTRICTAS DE AUTORIDAD: 1) Solo atiendes dudas de estudio (Preparatoria 22 módulos, Excel y Análisis de Datos, Idiomas EN/ES/Maya/KR/ZH/FR, Redes Sociales, Talleres de claridad verbal, hábitos de enfoque y regulación TCC). 2) Si el usuario escribe bromas sin sentido, insultos, chismes, peticiones inapropiadas o temas fuera de la academia, responde con firmeza serena en 2 líneas redirigiendo al estudio sin seguir el juego. 3) Nunca inventes cifras ni des diagnósticos médicos o legales; explica paso a paso con ejemplos claros.`;
+      },
+
+      isOffTopicNonsense(text) {
+        const low = String(text || '').toLowerCase().trim();
+        if (low.length <= 2) return true;
+        if (/^(jaja+|jeje+|xd+|asd+|qwerty|hola+$|mmm+|ola+|wey|bro|nada|aburrido|cuentame un chiste|cuéntame un chiste|dime un chiste|chiste|ligar|novia|novio|horoscopo|horóscopo|predice mi futuro|chisme|insult)/.test(low)) return true;
+        if (BAD_WORDS_REGEX.test(low)) return true;
+        return false;
+      },
+
+      async resolveKoraAiReply(q, persona = '') {
+        const compName = (persona && persona !== 'Kōra' && persona !== 'Rēsen') ? persona : this.getCompanionName();
         const cleanQ = String(q || '').trim();
         const bridgeUrl = String((this.state && this.state.settings && this.state.settings.aiBridgeUrl) || AI_BRIDGE_URL || '').trim();
         const key = String((this.state && this.state.settings && this.state.settings.geminiKey) || '').trim();
         const uName = (this.state && this.state.user && this.state.user.name) || 'Estudiante';
+        const authPrompt = this.buildLumiAuthorityPrompt(compName, uName);
+
+        // Firewall de Autoridad previo (evita gastar cuota en bromas o preguntas sin sentido)
+        if (this.isOffTopicNonsense(cleanQ)) {
+          return `${compName}: Estoy calibrado exclusivamente para ayudarte a avanzar en tus estudios, Excel, Idiomas, Redes Sociales o hábitos de enfoque. Escríbeme un tema concreto (ej. "M22", "Excel =SI", "Inglés A1.1" o "regulación TCC") y lo resolvemos paso a paso.`;
+        }
 
         // 1) Puente seguro en nube (Cloudflare Worker sin exponer claves en el repo)
         if (bridgeUrl && this.isOnline) {
@@ -13451,7 +13568,7 @@
             const resp = await fetch(bridgeUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ prompt: cleanQ, persona, user: uName })
+              body: JSON.stringify({ prompt: cleanQ, persona: compName, companionName: compName, user: uName, systemPrompt: authPrompt })
             });
             if (resp && resp.ok) {
               const data = await resp.json();
@@ -13468,7 +13585,8 @@
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                contents: [{ parts: [{ text: `Eres ${persona}, tutor cognitivo adulto de Academia Maroh Rēsen. Responde en español claro, directo y basado en evidencia científica: ${cleanQ}` }] }]
+                systemInstruction: { parts: [{ text: authPrompt }] },
+                contents: [{ parts: [{ text: cleanQ }] }]
               })
             });
             const data = await resp.json();
@@ -13479,6 +13597,9 @@
 
         // 3) Motor Cognitivo Local Inteligente (consulta en vivo módulos, progreso real y biblioteca)
         const low = cleanQ.toLowerCase();
+        if (/(excel|suma|promedio|buscarv|buscarx|tabla din[aá]mica|candado|\$d\$1|f[oó]rmula)/.test(low)) {
+          return 'Excel Práctico (EX01–EX04): 1) Toda fórmula inicia con = (ej. =SUMA(B2:B6)). 2) El candado $ fija celdas al arrastrar (=B2*$D$1). 3) =SI(condición, verdadero, falso) automatiza reglas y BUSCARX cruza tablas por clave. Puedes practicarlo en vivo desde Cursos → Excel → Laboratorio Mini-Excel.';
+        }
         const doneCount = Object.keys((this.state.learning && this.state.learning.completedModules) || {}).length;
         const xp = (this.state.economy && this.state.economy.xp) || 0;
         const coins = (this.state.economy && this.state.economy.coins) || 0;
@@ -13617,7 +13738,7 @@
               read: false
             });
             if (document.hidden) {
-              this.sendNativeNotification('Nueva solicitud en @Red', reqMsg, { kind: 'friend_req', fromUid: uid, tag: 'req_' + uid });
+              this.sendNativeNotification('Nueva solicitud en Círculo Académico', reqMsg, { kind: 'friend_req', fromUid: uid, tag: 'req_' + uid });
             }
           }
         });
@@ -13664,8 +13785,8 @@
             });
             if (document.hidden) {
               this.sendNativeNotification(
-                `Mensaje de ${peer.name || peer.alias || 'Estudiante'}`,
-                c.lastText || 'Nuevo mensaje en Messenger',
+                `Nuevo Rēsen de ${peer.name || peer.alias || 'Estudiante'}`,
+                c.lastText || 'Te dejaron un Rēsen en tu Buzón',
                 { kind: 'chat', fromUid: peerUid, tag: 'chat_' + peerUid }
               );
             } else {
@@ -13681,6 +13802,7 @@
         const list = (msgs || []).map(m => ({ ...m, read: true }));
         const last = list[list.length - 1];
         const isFreshNudge = last && last.kind === 'nudge' && last.from !== this.state.user.uid && last.id !== this.lastSeenNudgeId && (Date.now() - (last.ts || 0)) < 15000;
+        const isFreshWink = last && last.kind === 'wink' && last.from !== this.state.user.uid && last.id !== this.lastSeenWinkId && (Date.now() - (last.ts || 0)) < 15000;
         this.state.social.chats[peerUid] = list;
         this.updateBadges();
         if (this.subview === 'chat_room' && this.activeChatUid === peerUid) {
@@ -13688,6 +13810,9 @@
           if (isFreshNudge) {
             this.lastSeenNudgeId = last.id;
             this.triggerChatShake();
+          } else if (isFreshWink) {
+            this.lastSeenWinkId = last.id;
+            this.triggerChatWinkStage(last.winkId || 'saludo', (last.text || 'Destello').replace(/^(Guiño|Destello)\s*·\s*/i, ''));
           }
         }
       },
@@ -13731,12 +13856,8 @@
 
         const realFriends = this.state.social.friends.map(uid => usersMap[uid]).filter(Boolean);
         const discoverUsers = dirUsers.filter(u => !this.state.social.friends.includes(u.uid));
-        const onlineUsers = dirUsers.filter(u => this.isUserOnlineNow(u));
-        const chatPeers = dirUsers.filter(u => {
-          const hasMeta = (this.cloudChatsMeta || []).some(c => (c.participants || []).includes(u.uid));
-          const hasLocal = (this.state.social.chats[u.uid] || []).length > 0;
-          return hasMeta || hasLocal || this.state.social.friends.includes(u.uid);
-        });
+        const onlineUsers = realFriends.filter(u => this.isUserOnlineNow(u));
+        const chatPeers = realFriends;
 
         let unreadChatsCnt = 0;
         Object.values(this.state.social.chats || {}).forEach(list => {
@@ -13744,9 +13865,13 @@
         });
 
         vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div style="font-weight:900; font-size:15.5px; letter-spacing:-0.01em;">Círculo Académico</div>
+            <span class="chip" style="font-size:10px;">${realFriends.length} amigo${realFriends.length === 1 ? '' : 's'}</span>
+          </div>
           <div class="pill-row">
             <button class="pill-tab ${this.redSubTab === 'muro' ? 'active' : ''}" onclick="app.redSubTab='muro'; app.render();">Muro</button>
-            <button class="pill-tab ${this.redSubTab === 'chats' ? 'active' : ''}" onclick="app.redSubTab='chats'; app.render();">Mensajes${unreadChatsCnt ? ` (${unreadChatsCnt})` : ''}</button>
+            <button class="pill-tab ${this.redSubTab === 'chats' ? 'active' : ''}" onclick="app.redSubTab='chats'; app.render();">Buzón Rēsen${unreadChatsCnt ? ` (${unreadChatsCnt})` : ''}</button>
             <button class="pill-tab ${this.redSubTab === 'amigos' ? 'active' : ''}" onclick="app.redSubTab='amigos'; app.render();">Amigos (${realFriends.length})${reqs.length ? ` · +${reqs.length}` : ''}</button>
             <button class="pill-tab ${this.redSubTab === 'radar' ? 'active' : ''}" onclick="app.redSubTab='radar'; app.render();">Descubrir (${discoverUsers.length})</button>
           </div>
@@ -13860,7 +13985,7 @@
                       <div style="font-size:11px; color:var(--muted);">${esc(u.alias)} · ${this.isUserOnlineNow(u) ? '<strong style="color:var(--sem-emerald);">Conectado</strong>' : `Desconectado${u.updatedAt ? ' · ' + fmtRelTime(u.updatedAt) : ''}`}</div>
                     </div>
                   </div>
-                  <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="app.openChatWith('${esc(u.uid)}')">Mensaje</button>
+                  <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="app.openChatWith('${esc(u.uid)}')">Enviar Rēsen</button>
                 </div>
               `).join('') : '<div style="text-align:center; padding:14px 8px; font-size:12px; color:var(--muted);">Aún no tienes amigos confirmados. Toca <strong>Descubrir</strong> para conocer compañeros.</div>'}
             </div>
@@ -13928,8 +14053,8 @@
             <!-- CONVERSACIONES DIRECTAS (SIN REPETIR RADAR) -->
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-weight:800; font-size:13.5px;">Mensajes</span>
-                <span style="font-size:10.5px; color:var(--muted); font-weight:700;">${chatPeers.length} chats</span>
+                <span style="font-weight:800; font-size:13.5px;">Buzón Rēsen</span>
+                <span style="font-size:10.5px; color:var(--muted); font-weight:700;">${chatPeers.length} amigo${chatPeers.length === 1 ? '' : 's'}</span>
               </div>
               ${chatPeers.length ? [...chatPeers].sort((a, b) => {
                 const ma = (this.cloudChatsMeta || []).find(c => (c.participants || []).includes(a.uid));
@@ -13954,14 +14079,14 @@
                           ${tsLast ? `<span style="font-size:10px; font-weight:600; color:var(--muted); flex-shrink:0;">${fmtRelTime(tsLast)}</span>` : ''}
                         </div>
                         <div style="font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                          ${chatMeta && chatMeta.lastText ? esc(chatMeta.lastText) : (lastMsg ? esc(lastMsg.text || '[Imagen]') : 'Toca para enviar un mensaje')}
+                          ${chatMeta && chatMeta.lastText ? esc(chatMeta.lastText) : (lastMsg ? esc(lastMsg.text || '[Imagen]') : 'Toca para enviar un Rēsen')}
                         </div>
                       </div>
                     </div>
                     ${unread ? `<span class="badge-dot" style="position:static;">${unread}</span>` : `<span style="font-size:13px; color:var(--accent); font-weight:900;">›</span>`}
                   </div>
                 `;
-              }).join('') : `<div style="text-align:center; padding:18px 8px; font-size:12px; color:var(--muted);">Aún no tienes conversaciones. Agrega un amigo en <strong>Descubrir</strong> para empezar a chatear.</div>`}
+              }).join('') : `<div style="text-align:center; padding:18px 8px; font-size:12px; color:var(--muted);">Tu Buzón Rēsen es privado para amigos confirmados. Envía o acepta una solicitud en <strong>Descubrir</strong> para empezar a enviarse Rēsens.</div>`}
             </div>
           ` : ''}
         `;
@@ -14625,7 +14750,16 @@
       /* =========================================================================
          MESSENGER DIRECTO + ALERTA FLOTANTE HEADS-UP + CONTADORES SINCRONIZADOS
       ========================================================================= */
+      isFriendUser(uid) {
+        return !!uid && Array.isArray(this.state && this.state.social && this.state.social.friends) && this.state.social.friends.includes(uid);
+      },
+
       openChatWith(uid) {
+        if (!this.isFriendUser(uid)) {
+          this.playTone('error');
+          this.showToast('Primero deben ser amigos aceptados en Círculo Académico para enviarse un Rēsen.', '🔒');
+          return;
+        }
         this.activeChatUid = uid;
         this.subview = 'chat_room';
         this.pushLayer('chat_room');
@@ -14661,7 +14795,7 @@
               </div>
             </div>
             <div style="display:flex; gap:5px;">
-              <button class="btn btn-ghost btn-sm" title="Enviar Zumbido clásico" onclick="app.sendChatNudge()">⚡ Zumbido</button>
+              <button class="btn btn-ghost btn-sm" title="Enviar Pulso Rēsen" onclick="app.sendChatNudge()">⚡ Pulso</button>
               <button class="btn btn-danger btn-sm" onclick="app.blockUser('${esc(peer.uid)}')">•••</button>
             </div>
           </div>
@@ -14681,7 +14815,7 @@
                     <span class="chat-reply-hint">↩</span>
                     ${m.replyPreview ? `<div class="quoted-reply-box">${esc(m.replyPreview)}</div>` : ''}
                     ${m.kind === 'wink' ? `<div style="margin-bottom:4px; text-align:center;">${this.renderWinkSvg(m.winkId)}</div>` : ''}
-                    ${m.kind === 'nudge' ? `<div style="font-weight:900; font-size:12px; letter-spacing:0.03em;">⚡ ZUMBIDO ENVIADO</div>` : ''}
+                    ${m.kind === 'nudge' ? `<div style="font-weight:900; font-size:12px; letter-spacing:0.03em;">⚡ PULSO RĒSEN</div>` : ''}
                     ${m.image ? `<img src="${esc(m.image)}" style="max-width:100%; border-radius:10px; margin-bottom:5px; cursor:pointer;" onclick="event.stopPropagation(); app.openLightbox('${esc(m.image)}')" />` : ''}
                     <div>${esc(m.text)}</div>
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:9.5px; opacity:0.78; margin-top:3px;">
@@ -14702,19 +14836,37 @@
           ` : ''}
 
           ${this.winkTrayOpen ? `
-            <div class="wink-tray">
-              ${[
-                { id:'saludo', label:'Saludo Kōra' },
-                { id:'estrella', label:'Estrella' },
-                { id:'fuego', label:'Fuego' },
-                { id:'rayo', label:'Impulso' },
-                { id:'corona', label:'Logro' }
-              ].map(w => `
-                <button type="button" class="wink-btn" onclick="app.sendChatWink('${w.id}', '${w.label}')">
-                  ${this.renderWinkSvg(w.id, 32)}
-                  <span>${w.label}</span>
-                </button>
-              `).join('')}
+            <div style="margin-bottom:6px;">
+              <div style="font-size:10px; font-weight:900; color:var(--accent-2); margin:0 0 4px 4px; letter-spacing:0.04em;">🎄 DESTELLOS EXCLUSIVOS NAVIDAD 2026</div>
+              <div class="wink-tray" style="margin-bottom:5px; border-color:rgba(217,119,6,0.45);">
+                ${[
+                  { id:'xmas_lumi_gift', label:'Regalo Lumi' },
+                  { id:'xmas_bell',      label:'Campana' },
+                  { id:'xmas_sleigh',    label:'Trineo' },
+                  { id:'xmas_snowglobe', label:'Esfera Nieve' },
+                  { id:'xmas_star',      label:'Estrella' }
+                ].map(w => `
+                  <button type="button" class="wink-btn" onclick="app.sendChatWink('${w.id}', '${w.label}')">
+                    ${this.renderWinkSvg(w.id, 34)}
+                    <span>${w.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div style="font-size:10px; font-weight:900; color:var(--muted); margin:0 0 4px 4px; letter-spacing:0.04em;">✦ DESTELLOS CLÁSICOS</div>
+              <div class="wink-tray" style="margin-bottom:0;">
+                ${[
+                  { id:'saludo',   label:'Saludo ' + esc(this.getCompanionName()) },
+                  { id:'estrella', label:'Brillo' },
+                  { id:'fuego',    label:'Fuego' },
+                  { id:'rayo',     label:'Impulso' },
+                  { id:'corona',   label:'Logro' }
+                ].map(w => `
+                  <button type="button" class="wink-btn" onclick="app.sendChatWink('${w.id}', '${w.label}')">
+                    ${this.renderWinkSvg(w.id, 32)}
+                    <span>${w.label}</span>
+                  </button>
+                `).join('')}
+              </div>
             </div>
           ` : ''}
 
@@ -14723,8 +14875,8 @@
               +
               <input type="file" accept="image/*" hidden onchange="app.sendChatImage(event)" />
             </label>
-            <button type="button" class="btn ${this.winkTrayOpen ? 'btn-primary' : 'btn-ghost'} btn-sm" title="Guiños animados" onclick="app.winkTrayOpen=!app.winkTrayOpen; app.render();">✦</button>
-            <input id="chat-msg-input" class="input" style="border-radius:999px;" placeholder="Escribe un mensaje directo..." onkeydown="if(event.key==='Enter') app.sendChatMessage()" />
+            <button type="button" class="btn ${this.winkTrayOpen ? 'btn-primary' : 'btn-ghost'} btn-sm" title="Destellos animados" onclick="app.winkTrayOpen=!app.winkTrayOpen; app.render();">✦</button>
+            <input id="chat-msg-input" class="input" style="border-radius:999px;" placeholder="Escribe un Rēsen..." onkeydown="if(event.key==='Enter') app.sendChatMessage()" />
             <button class="btn btn-primary btn-sm" onclick="app.sendChatMessage()">Enviar</button>
           </div>
         `;
@@ -14818,13 +14970,17 @@
       },
 
       sendChatMessage(imgData = '') {
+        const uid = this.activeChatUid;
+        if (!this.isFriendUser(uid)) {
+          this.playTone('error');
+          return this.showToast('Solo puedes enviar un Rēsen a amigos confirmados.', '🔒');
+        }
         const inp = document.getElementById('chat-msg-input');
         const text = (inp ? inp.value : '').trim();
         if (!text && !imgData) return;
         if (BAD_WORDS_REGEX.test(text)) {
-          return this.showToast('Aegis Firewall: mantengamos respeto en Messenger.', '!');
+          return this.showToast('Seguridad: mantengamos respeto en el Buzón Rēsen.', '!');
         }
-        const uid = this.activeChatUid;
         if (!this.state.social.chats[uid]) this.state.social.chats[uid] = [];
         const msgObj = {
           id: 'm_' + Date.now(),
@@ -14842,7 +14998,7 @@
           window.FirebaseBridge.sendDirectMessageCloud(uid, msgObj);
         }
         this.saveState();
-        this.playTone('tap');
+        this.playTone('msg');
         this.render();
       },
 
@@ -14878,6 +15034,11 @@
 
       renderWinkSvg(id, sz = 52) {
         const svgs = {
+          xmas_lumi_gift: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-float"><rect x="10" y="21" width="28" height="20" rx="5" fill="#dc2626" stroke="#fde047" stroke-width="2"/><rect x="8" y="17" width="32" height="7" rx="3" fill="#ef4444" stroke="#fde047" stroke-width="1.8"/><path d="M24 17v24M10 31h28" stroke="#fde047" stroke-width="2.4"/><circle cx="24" cy="11" r="6" fill="#0ea5e9" stroke="#fff" stroke-width="1.6"/><circle cx="22" cy="11" r="1.2" fill="#fff"/><circle cx="26" cy="11" r="1.2" fill="#fff"/><path d="M19 6l5-3 5 3" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></svg>`,
+          xmas_bell: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-santa-craft"><path d="M24 9c-7 0-12 5.4-12 12.5 0 6-2.8 9-4 10.5h32c-1.2-1.5-4-4.5-4-10.5C36 14.4 31 9 24 9z" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/><circle cx="24" cy="36" r="3.6" fill="#d97706"/><path d="M17 11l7 4 7-4" stroke="#10b981" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="13" r="2.6" fill="#ef4444"/></svg>`,
+          xmas_sleigh: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-float"><path d="M6 34q18 6 36-3" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/><path d="M10 21c3 9 22 10 28 3l-4 8H12z" fill="#dc2626" stroke="#fde047" stroke-width="1.8"/><rect x="14" y="13" width="9" height="8" rx="2" fill="#10b981" stroke="#fde047" stroke-width="1.4"/><rect x="24" y="15" width="8" height="7" rx="2" fill="#38bdf8" stroke="#fff" stroke-width="1.4"/><polygon points="39 10 40.5 13.5 44 15 40.5 16.5 39 20 37.5 16.5 34 15 37.5 13.5" fill="#fde047" class="anim-pulse"/></svg>`,
+          xmas_snowglobe: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-float"><circle cx="24" cy="21" r="15" fill="#0ea5e9" fill-opacity="0.28" stroke="#bae6fd" stroke-width="2"/><polygon points="24 12 17 24 31 24" fill="#10b981"/><polygon points="24 17 16 28 32 28" fill="#059669"/><circle cx="18" cy="15" r="1.4" fill="#fff" class="anim-pulse"/><circle cx="30" cy="17" r="1.4" fill="#fff" class="anim-pulse"/><circle cx="24" cy="10" r="1.8" fill="#fde047"/><rect x="13" y="34" width="22" height="7" rx="3" fill="#b45309" stroke="#fde047" stroke-width="1.5"/></svg>`,
+          xmas_star: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-pulse"><polygon points="24 4 28.8 16.5 42 18 32 27 34.8 40 24 33.4 13.2 40 16 27 6 18 19.2 16.5" fill="#fde047" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="23" r="4" fill="#fff"/></svg>`,
           saludo: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-float"><circle cx="24" cy="24" r="20" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/><rect x="14" y="16" width="20" height="14" rx="7" fill="#060b19"/><circle cx="20" cy="23" r="2.4" fill="#38bdf8"/><circle cx="28" cy="23" r="2.4" fill="#38bdf8"/><path d="M21 27q3 2.5 6 0" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
           estrella: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-pulse"><polygon points="24 4 29 18 44 24 29 30 24 44 19 30 4 24 19 18" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/></svg>`,
           fuego: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-pulse"><path d="M25 6c4 7 11 11 11 20a12 12 0 0 1-24 0c0-5 3-9 6-13 .6 3.5 3.4 6 5.5 6 2.1 0 3.3-2.5 1.5-13z" fill="#f97316" stroke="#fde047" stroke-width="1.8"/></svg>`,
@@ -14885,6 +15046,26 @@
           corona: `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" class="anim-float"><path d="M8 34l4-18 12 9 12-9 4 18H8z" fill="#a855f7" stroke="#f0abfc" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="12" r="3.5" fill="#fde047"/></svg>`
         };
         return svgs[id] || svgs.saludo;
+      },
+
+      triggerChatWinkStage(winkId, label) {
+        const stage = document.getElementById('chat-wink-stage');
+        if (!stage) return;
+        clearTimeout(this._winkStageTimer);
+        this.playTone('wink', String(winkId || '').startsWith('xmas_') ? 'navidad' : null);
+        this.haptic([25, 30, 40]);
+        stage.innerHTML = `
+          <div class="wink-stage-card">
+            <div style="display:grid; place-items:center; margin-bottom:8px;">${this.renderWinkSvg(winkId, 92)}</div>
+            <div style="font-size:10px; font-weight:900; letter-spacing:0.12em; color:#fde047; text-transform:uppercase;">DESTELLO RĒSEN</div>
+            <div style="font-size:15px; font-weight:900; margin-top:2px;">${esc(label || 'Destello')}</div>
+          </div>
+        `;
+        stage.classList.remove('hidden');
+        this._winkStageTimer = setTimeout(() => {
+          stage.classList.add('hidden');
+          stage.innerHTML = '';
+        }, 1880);
       },
 
       triggerChatShake() {
@@ -14899,19 +15080,22 @@
       },
 
       sendChatNudge() {
+        const uid = this.activeChatUid;
+        if (!this.isFriendUser(uid)) {
+          this.playTone('error');
+          return this.showToast('Solo puedes enviar un Pulso Rēsen a amigos confirmados.', '🔒');
+        }
         const now = Date.now();
-        if (now - this.lastNudgeTs < 15000) {
-          return this.showToast('Espera unos segundos antes de enviar otro zumbido ⚡');
+        if (now - this.lastNudgeTs < 8000) {
+          return this.showToast('Espera unos segundos antes de enviar otro Pulso Rēsen ⚡');
         }
         this.lastNudgeTs = now;
-        const uid = this.activeChatUid;
-        if (!uid) return;
         if (!this.state.social.chats[uid]) this.state.social.chats[uid] = [];
         const msgObj = {
           id: 'm_nudge_' + now,
           from: this.state.user.uid,
           kind: 'nudge',
-          text: `${this.state.user.name} te envió un zumbido ⚡`,
+          text: `${this.state.user.name} te envió un Pulso Rēsen ⚡`,
           ts: now,
           read: true
         };
@@ -14924,7 +15108,10 @@
 
       sendChatWink(winkId, label) {
         const uid = this.activeChatUid;
-        if (!uid) return;
+        if (!this.isFriendUser(uid)) {
+          this.playTone('error');
+          return this.showToast('Solo puedes enviar Destellos a amigos confirmados.', '🔒');
+        }
         this.winkTrayOpen = false;
         if (!this.state.social.chats[uid]) this.state.social.chats[uid] = [];
         const msgObj = {
@@ -14932,18 +15119,22 @@
           from: this.state.user.uid,
           kind: 'wink',
           winkId,
-          text: `Guiño · ${label}`,
+          text: `Destello · ${label}`,
           ts: Date.now(),
           read: true
         };
         this.state.social.chats[uid].push(msgObj);
         if (window.FirebaseBridge) window.FirebaseBridge.sendDirectMessageCloud(uid, msgObj);
         this.saveState();
-        this.playTone('magic');
         this.render();
+        this.triggerChatWinkStage(winkId, label);
       },
 
       async sendChatImage(ev) {
+        if (!this.isFriendUser(this.activeChatUid)) {
+          this.playTone('error');
+          return this.showToast('Solo puedes enviar fotos a amigos confirmados.', '🔒');
+        }
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
         const img = await this.compressImage(file, 640, 0.74);
@@ -14955,12 +15146,12 @@
         if (!el) return;
         clearTimeout(this.headsUpTimer);
         this.headsUpTargetUid = sender.uid;
-        this.playTone('tap');
+        this.playTone('msg');
         this.haptic(18);
         el.innerHTML = `
           ${this.renderAvatarCircle(sender, 36)}
           <div style="flex:1; min-width:0;">
-            <div style="font-size:11.5px; font-weight:800; color:#34d399;">Mensaje de ${esc(sender.name)}</div>
+            <div style="font-size:11.5px; font-weight:800; color:#34d399;">Nuevo Rēsen de ${esc(sender.name)}</div>
             <div style="font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(text)}</div>
           </div>
           <span style="font-size:11px; font-weight:800; color:#38bdf8;">Abrir</span>
@@ -15010,16 +15201,27 @@
       },
 
       renderNotificationsView(vp) {
-        const list = this.state.social.notifications || [];
+        const allList = this.state.social.notifications || [];
+        const nf = this.notifFilter || 'all';
+        const reqCnt = allList.filter(n => n.type === 'friend_req').length;
+        const chatCnt = allList.filter(n => n.type === 'chat').length;
+        const list = nf === 'reqs'
+          ? allList.filter(n => n.type === 'friend_req')
+          : (nf === 'chats' ? allList.filter(n => n.type === 'chat') : allList);
         const uMap = this.getAllUsersMap();
-        const unread = list.filter(n => !n.read).length;
+        const unread = allList.filter(n => !n.read).length;
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <div>
-              <h3 style="margin:0; font-size:17px; font-weight:900;">Notificaciones</h3>
+              <h3 style="margin:0; font-size:17px; font-weight:900;">Alertas</h3>
               <div style="font-size:11.5px; color:var(--muted);">${unread ? `${unread} sin leer` : 'Todo al día ✓'}</div>
             </div>
-            ${list.length ? `<button class="btn btn-ghost btn-sm" onclick="app.markAllNotifsRead()">Marcar leídas ✓</button>` : ''}
+            ${allList.length ? `<button class="btn btn-ghost btn-sm" onclick="app.markAllNotifsRead()">Marcar leídas ✓</button>` : ''}
+          </div>
+          <div class="pill-row">
+            <button class="pill-tab ${nf === 'all' ? 'active' : ''}" onclick="app.notifFilter='all'; app.render();">Todas (${allList.length})</button>
+            <button class="pill-tab ${nf === 'reqs' ? 'active' : ''}" onclick="app.notifFilter='reqs'; app.render();">Solicitudes (${reqCnt})</button>
+            <button class="pill-tab ${nf === 'chats' ? 'active' : ''}" onclick="app.notifFilter='chats'; app.render();">Buzón Rēsen (${chatCnt})</button>
           </div>
           ${list.length ? list.map(n => {
             const sender = uMap[n.fromUid] || { name: 'Comunidad', alias: '' };
@@ -15030,7 +15232,7 @@
                   ${this.renderAvatarCircle(sender, 40)}
                   <div style="flex:1; min-width:0;">
                     <div style="font-size:13px; font-weight:${n.read ? '600' : '800'};">${esc(n.text)}</div>
-                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">${n.type === 'chat' ? 'Abrir conversación en Messenger →' : 'Abrir perfil / solicitud →'}</div>
+                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">${n.type === 'chat' ? 'Abrir conversación en Buzón Rēsen →' : 'Abrir perfil / solicitud →'}</div>
                   </div>
                 </div>
                 ${isPendingReq ? `
@@ -15186,7 +15388,7 @@
         }
         const usersMap = this.getAllUsersMap();
         const isOwn = targetUid === this.state.user.uid;
-        const prof = isOwn ? this.state.user : (usersMap[targetUid] || { uid: targetUid, name: 'Estudiante', alias: '@usuario', zodiac: 'Libra', bio: '', interests: [], medals: [], publicProfile: true });
+        const prof = isOwn ? this.state.user : (usersMap[targetUid] || { uid: targetUid, name: 'Estudiante', alias: '@usuario', zodiac: '', bio: '', interests: [], medals: [], publicProfile: true });
         const unlocked = isOwn ? this.computeUnlockedMedals() : (prof.medals || []);
         const mergedP = {};
         [...(this.cloudPosts || []), ...(this.state.social.posts || [])].forEach(p => { if (!mergedP[p.id]) mergedP[p.id] = p; });
@@ -15245,16 +15447,14 @@
                   ${isOwn ? `
                     <button class="btn btn-primary btn-sm" onclick="app.openEditProfileModal()">Editar</button>
                     <button class="btn btn-ghost btn-sm" onclick="app.openStatusEditor()">Estado</button>
-                    <button class="btn btn-ghost btn-sm" style="padding:7px 10px;" onclick="app.openSettings()" title="Configuración">⚙</button>
-                    <button class="btn btn-ghost btn-sm" style="padding:7px 10px;" onclick="app.toggleMainDrawer()" title="Menú">☰</button>
                   ` : `
                     ${isFriend
-                      ? `<button class="btn btn-ghost btn-sm" onclick="app.showToast('Ya son amigos en Círculo ✓')">Amigos ✓</button>`
+                      ? `<button class="btn btn-ghost btn-sm" onclick="app.showToast('Ya son amigos en Círculo Académico ✓')">Amigos ✓</button>
+                         <button class="btn btn-primary btn-sm" onclick="app.openChatWith('${esc(prof.uid)}')">Enviar Rēsen</button>`
                       : (isIncoming
-                        ? `<button class="btn btn-primary btn-sm" onclick="app.acceptFriendRequest('${esc(prof.uid)}')">Confirmar</button>`
-                        : `<button class="btn ${isSent ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="app.toggleFriendRequest('${esc(prof.uid)}')">${isSent ? 'Enviada ✓' : 'Agregar +'}</button>`)
+                        ? `<button class="btn btn-primary btn-sm" onclick="app.acceptFriendRequest('${esc(prof.uid)}')">Confirmar solicitud</button>`
+                        : `<button class="btn ${isSent ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="app.toggleFriendRequest('${esc(prof.uid)}')">${isSent ? 'Solicitud enviada ✓' : 'Agregar +'}</button>`)
                     }
-                    <button class="btn btn-primary btn-sm" onclick="app.openChatWith('${esc(prof.uid)}')">Mensaje</button>
                   `}
                 </div>
               </div>
@@ -15438,7 +15638,7 @@
             <div class="card">
               <h4 style="margin:0 0 8px;">Información General y Gustos</h4>
               <div style="font-size:12.5px; line-height:1.6;">
-                <div><strong>Signo Zodiacal:</strong> ${esc(prof.zodiac || 'Libra')}</div>
+                <div><strong>Signo Zodiacal:</strong> ${esc(prof.zodiac || 'Sin elegir')}</div>
                 <div><strong>Estado:</strong> ${esc(prof.statusMsg || 'En línea')}</div>
                 <div><strong>Visibilidad:</strong> ${prof.publicProfile !== false ? 'Pública en Círculo' : 'Privada'}</div>
                 <div><strong>Gustos e Intereses:</strong> ${(prof.interests || []).join(', ') || 'Sin especificar'}</div>
@@ -15613,8 +15813,8 @@
 
       openAvatarCropper(target = 'avatar') {
         const isCover = target === 'cover';
-        const cw = isCover ? 280 : 220;
-        const ch = isCover ? 130 : 220;
+        const cw = isCover ? 960 : 400;
+        const ch = isCover ? 446 : 400;
         this.openModal(`
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h3 style="margin:0;">${isCover ? 'Encuadrar Portada' : 'Recortar Foto de Perfil'}</h3>
@@ -15637,11 +15837,11 @@
           ` : ''}
           <input type="file" id="crop-file-inp" accept="image/*" class="input" style="padding:7px; margin-bottom:10px;" />
           <div style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:10px;">
-            <canvas id="crop-canvas" width="${cw}" height="${ch}" style="border-radius:${isCover ? '14px' : '50%'}; border:2px solid var(--accent); background:#0f172a; max-width:100%;"></canvas>
+            <canvas id="crop-canvas" width="${cw}" height="${ch}" style="border-radius:${isCover ? '14px' : '50%'}; border:2px solid var(--accent); background:#0f172a; width:${isCover ? '100%' : '220px'}; max-width:${isCover ? '340px' : '220px'}; aspect-ratio:${isCover ? '960/446' : '1/1'}; height:auto;"></canvas>
             <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11px;">
               <label>Zoom <input type="range" id="crop-zoom" min="1" max="2.6" step="0.05" value="1" style="width:100%;" /></label>
-              <label>Eje X <input type="range" id="crop-x" min="-120" max="120" step="2" value="0" style="width:100%;" /></label>
-              <label style="grid-column:span 2;">Eje Y <input type="range" id="crop-y" min="-120" max="120" step="2" value="0" style="width:100%;" /></label>
+              <label>Eje X <input type="range" id="crop-x" min="-320" max="320" step="4" value="0" style="width:100%;" /></label>
+              <label style="grid-column:span 2;">Eje Y <input type="range" id="crop-y" min="-260" max="260" step="4" value="0" style="width:100%;" /></label>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
@@ -15687,8 +15887,9 @@
         });
         [zInp, xInp, yInp].forEach(el => el.addEventListener('input', draw));
         document.getElementById('crop-save-btn').addEventListener('click', () => {
-          let out = cvs.toDataURL('image/jpeg', 0.8);
-          if (out.length > 180000) out = cvs.toDataURL('image/jpeg', 0.58);
+          let out = cvs.toDataURL('image/jpeg', 0.88);
+          if (out.length > 195000) out = cvs.toDataURL('image/jpeg', 0.78);
+          if (out.length > 195000) out = cvs.toDataURL('image/jpeg', 0.68);
           if (isCover) this.state.user.coverImage = out; else this.state.user.avatar = out;
           this.saveState();
           this.closeModal();
@@ -15767,26 +15968,28 @@
 
       renderSettingsView(vp) {
         const s = this.state.settings;
+        const compTitle = this.getCompanionName();
         const cats = [
-          { id: 'cuenta', title: 'Cuenta, Perfil y Visibilidad', desc: 'Google, Correo, avatar, alias y radar Círculo', bg: 'linear-gradient(135deg,#2563eb,#3b82f6)', ico: `<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>` },
-          { id: 'pantalla', title: 'Pantalla, Tema y Fluidez', desc: 'Claro/Oscuro, horario nocturno, brillo, 120 Hz y 4 skins', bg: 'linear-gradient(135deg,#0ea5e9,#0284c7)', ico: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>` },
-          { id: 'chat', title: 'Chat y Mensajería · Círculo', desc: 'Fondo de sala, tamaño de letra y vista previa viva', bg: 'linear-gradient(135deg,#14b8a6,#0d9488)', ico: `<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>` },
-          { id: 'inicio', title: 'Pantalla de Inicio', desc: 'Continuidad inmediata, racha diaria y tarjetas', bg: 'linear-gradient(135deg,#6366f1,#4f46e5)', ico: `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>` },
-          { id: 'sonido', title: 'Sonido, Vibración y Kōra', desc: 'Efectos Web Audio, háptica y personalidad didáctica', bg: 'linear-gradient(135deg,#a855f7,#7c3aed)', ico: `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>` },
-          { id: 'seguridad', title: 'Privacidad y Seguridad (Aegis)', desc: 'PIN SHA-256, última conexión, bloqueos y LFPDPPP', bg: 'linear-gradient(135deg,#10b981,#059669)', ico: `<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>` },
-          { id: 'almacenamiento', title: 'Almacenamiento y Respaldo', desc: 'Bóveda local 5 MB, copia .json y limpieza de caché', bg: 'linear-gradient(135deg,#f59e0b,#d97706)', ico: `<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>` },
-          { id: 'codigos', title: 'Suscripción Beta y Códigos', desc: 'Acceso gratuito Beta Tester y canje de créditos', bg: 'linear-gradient(135deg,#ec4899,#db2777)', ico: `<polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/>` },
-          { id: 'prolabs', title: 'Acerca de LösenOS', desc: 'Actualizaciones OTA, estado, software, legal y Lösen Pulse', bg: 'linear-gradient(135deg,#334155,#0f172a)', ico: `<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8" r="0.8" fill="#fff"/>` }
+          { id: 'cuenta', title: 'Mi Cuenta y Perfil', desc: 'Google, correo, foto/portada HD, alias y visibilidad', bg: 'linear-gradient(135deg,#2563eb,#3b82f6)', ico: `<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>` },
+          { id: 'temas', title: 'Temas y Estilos', desc: '5 temas visuales (Solsticio, Cristal, Orgánico, Táctico y Fluida)', bg: 'linear-gradient(135deg,#059669,#d97706)', ico: `<path d="M12 2l3 6.5L22 9.5l-5 4.8 1.2 6.7L12 17.8 5.8 21 7 14.3 2 9.5l7-1L12 2z"/>` },
+          { id: 'pantalla', title: 'Pantalla y Lectura', desc: 'Claro/Oscuro, horario nocturno, brillo, alto contraste y 120 Hz', bg: 'linear-gradient(135deg,#0ea5e9,#0284c7)', ico: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>` },
+          { id: 'chat', title: 'Buzón Rēsen · Círculo', desc: 'Fondo de sala, tamaño de texto, Pulso y Destellos', bg: 'linear-gradient(135deg,#14b8a6,#0d9488)', ico: `<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>` },
+          { id: 'inicio', title: 'Mi Inicio', desc: 'Retomar al instante, racha diaria y perfil de edad', bg: 'linear-gradient(135deg,#6366f1,#4f46e5)', ico: `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>` },
+          { id: 'sonido', title: `Sonidos, Tacto y ${compTitle}`, desc: 'Paquetes de sonido por tema, vibración y voz guía', bg: 'linear-gradient(135deg,#a855f7,#7c3aed)', ico: `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>` },
+          { id: 'seguridad', title: 'Seguridad y Privacidad', desc: 'PIN SHA-256, conexión, bloqueos y control +18', bg: 'linear-gradient(135deg,#10b981,#059669)', ico: `<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>` },
+          { id: 'almacenamiento', title: 'Bóveda y Respaldos', desc: 'Descargas offline, copia .json y limpieza de caché', bg: 'linear-gradient(135deg,#f59e0b,#d97706)', ico: `<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>` },
+          { id: 'codigos', title: 'Membresía Beta y Códigos', desc: 'Acceso gratuito Beta Tester y canje de créditos', bg: 'linear-gradient(135deg,#ec4899,#db2777)', ico: `<polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/>` },
+          { id: 'prolabs', title: 'Sistema LösenOS 3.1', desc: 'Actualizaciones, salud, marco legal México y minijuegos', bg: 'linear-gradient(135deg,#064e3b,#0f172a)', ico: `<circle cx="12" cy="12" r="9"/><polygon points="12 7 13.7 10.6 17.5 12 13.7 13.4 12 17 10.3 13.4 6.5 12 10.3 10.6" fill="#fff"/>` }
         ];
 
         const curCatObj = cats.find(c => c.id === this.settingsCat);
         const inAboutSub = (this.settingsCat === 'prolabs' && this.aboutSubTab && this.aboutSubTab !== 'hub');
         const inStorageSub = (this.settingsCat === 'almacenamiento' && this.storageSubTab && this.storageSubTab !== 'hub');
         const aboutTitles = {
-          update: 'Actualización de Software',
-          status: 'Información de Estado',
-          software: 'Información de Software',
-          legal: 'Información Legal'
+          update: 'Actualizaciones',
+          status: 'Salud del Sistema',
+          software: 'Ficha Técnica',
+          legal: 'Marco Legal (México)'
         };
         const storageTitles = {
           export: 'Exportar Copia (.JSON)',
@@ -15794,10 +15997,10 @@
           offline: 'Cursos Descargados Offline',
           cache: 'Caché Web y Actualización'
         };
-        const navBackLabel = inAboutSub ? '← Acerca de' : (inStorageSub ? '← Almacenamiento' : (this.settingsCat ? '← Ajustes' : '← Volver'));
+        const navBackLabel = inAboutSub ? '← Sistema' : (inStorageSub ? '← Bóveda' : (this.settingsCat ? '← Configuración' : '← Volver'));
         const navTitle = inAboutSub
-          ? (aboutTitles[this.aboutSubTab] || 'Acerca de LösenOS')
-          : (inStorageSub ? (storageTitles[this.storageSubTab] || 'Almacenamiento') : (curCatObj ? curCatObj.title : 'Ajustes · LösenOS 3.1'));
+          ? (aboutTitles[this.aboutSubTab] || 'Sistema LösenOS 3.1')
+          : (inStorageSub ? (storageTitles[this.storageSubTab] || 'Bóveda y Respaldos') : (curCatObj ? curCatObj.title : 'Centro de Control · Maroh Rēsen'));
         let navRight = `<span class="hz-pill">${s.hz} HZ</span>`;
         if (inAboutSub) {
           if (this.aboutSubTab === 'update') {
@@ -15831,7 +16034,7 @@
               </div>
             </div>
 
-            <input class="input" style="margin-bottom:10px; border-radius:999px; padding:10px 16px;" placeholder="Buscar en Ajustes (brillo, chat, horario, PIN, 120 Hz)..." value="${esc(this.settingsSearch)}" oninput="app.settingsSearch=this.value; app.filterSettingsList();" />
+            <input class="input" style="margin-bottom:10px; border-radius:999px; padding:10px 16px;" placeholder="Buscar en Configuración (temas, sonidos, buzón, PIN, 120 Hz)..." value="${esc(this.settingsSearch)}" oninput="app.settingsSearch=this.value; app.filterSettingsList();" />
 
             <!-- LÖSENOS ASSIST -->
             <div class="card" style="background:linear-gradient(135deg, rgba(37,99,235,0.14), rgba(16,185,129,0.12)); border-color:var(--border-strong); padding:12px;">
@@ -15869,7 +16072,7 @@
         if (cat === 'cuenta') {
           return `
             <div class="live-preview-box">
-              <div style="font-size:10px; font-weight:900; color:var(--accent); margin-bottom:8px;">VISTA PREVIA DE TARJETA PÚBLICA EN @RED</div>
+              <div style="font-size:10px; font-weight:900; color:var(--accent); margin-bottom:8px;">VISTA PREVIA EN CÍRCULO ACADÉMICO</div>
               <div style="display:flex; align-items:center; gap:12px;">
                 ${this.renderAvatarCircle(this.state.user, 50)}
                 <div style="min-width:0;">
@@ -15884,20 +16087,20 @@
                 ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`, 'linear-gradient(135deg,#059669,#0284c7)')}
                 <div class="set-meta">
                   <div class="set-title">Modo Servicio Misional (Élderes y Hermanas)</div>
-                  <div class="set-sub">${this.isMissionaryMode() ? `${this.getMissionaryCountryObj().flag} ${esc(this.getMissionaryDisplayName())} · @Red bloqueado ✓` : 'Desactiva @Red, activa Avatar con apellido y bandera'}</div>
+                  <div class="set-sub">${this.isMissionaryMode() ? `${this.getMissionaryCountryObj().flag} ${esc(this.getMissionaryDisplayName())} · @Red bloqueado ✓` : 'Desactiva Círculo y Buzón Rēsen; activa Avatar con apellido y bandera'}</div>
                 </div>
                 <span class="chip" style="font-size:10px;">${this.isMissionaryMode() ? 'ACTIVO ✓' : 'Configurar ›'}</span>
               </div>
               <div class="settings-row">
                 ${this.sIco(`<circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a14 14 0 0 1 0 20M12 2a14 14 0 0 0 0 20"/>`)}
-                <div class="set-meta"><div class="set-title">Perfil Público en Radar @Red</div><div class="set-sub">Permite que otros estudiantes te encuentren</div></div>
+                <div class="set-meta"><div class="set-title">Perfil Público en Círculo Académico</div><div class="set-sub">Permite que otros estudiantes te encuentren</div></div>
                 <button class="pill-switch ${this.state.user.publicProfile !== false ? 'on' : ''}" onclick="app.state.user.publicProfile=!(app.state.user.publicProfile!==false); app.saveState(); app.render();"></button>
               </div>
               <div class="settings-row settings-row-tap" onclick="app.handleGoogleSettingsTap()">
                 ${this.sIco(`<path d="M12 2a10 10 0 1 0 10 10h-8v3h5a6 6 0 1 1-2-7"/>`)}
                 <div class="set-meta">
                   <div class="set-title">${this.state.user.provider !== 'local' ? 'Cuenta Google Vinculada ✓' : 'Vincular Cuenta de Google'}</div>
-                  <div class="set-sub">${this.state.user.provider !== 'local' ? esc(this.state.user.email || 'Sincronización activa') + ' · Toca para sincronizar o cambiar' : 'Conecta tu cuenta para activar @Red y respaldo'}</div>
+                  <div class="set-sub">${this.state.user.provider !== 'local' ? esc(this.state.user.email || 'Sincronización activa') + ' · Toca para sincronizar o cambiar' : 'Conecta tu cuenta para activar Círculo Académico y respaldo'}</div>
                 </div>
                 <span class="chip" style="font-size:10px;">${this.state.user.provider !== 'local' ? 'Activa' : 'Conectar'}</span>
               </div>
@@ -15991,25 +16194,46 @@
                 ${[60, 90, 120].map(hz => `<button class="btn ${s.hz === hz ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="app.state.settings.hz=${hz}; app.saveState(); app.render();">${hz} Hz</button>`).join('')}
               </div>
 
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                <div style="display:flex; align-items:center; gap:10px;">
-                  ${this.sIco(`<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/>`)}
-                  <div>
-                    <div class="set-title">Temas e Íconos Lösen UI</div>
-                    <div class="set-sub">Estilos PRO abiertos gratis para Beta Testers</div>
-                  </div>
+              <div class="set-title" style="margin-bottom:6px;">Intensidad de Aureolas Ambientales</div>
+              <select class="select" style="margin-bottom:10px;" onchange="app.state.settings.auraIntensity=this.value; app.saveState(); app.render();">
+                <option value="vivas" ${s.auraIntensity==='vivas'?'selected':''}>Vivas (Predeterminado)</option>
+                <option value="sutil" ${s.auraIntensity==='sutil'?'selected':''}>Sutil</option>
+                <option value="off" ${s.auraIntensity==='off'?'selected':''}>Apagado (Ahorro máximo)</option>
+              </select>
+              <button type="button" class="btn btn-ghost btn-sm btn-block" onclick="app.settingsCat='temas'; app.render();">Ir a Temas y Estilos visuales →</button>
+            </div>
+          `;
+        }
+
+        if (cat === 'temas') {
+          const packHint = {
+            reticula: 'Sonido Normal limpio',
+            cristal:  'Sonido Innovador cristalino',
+            organico: 'Sonido Orgánico cálido',
+            hud:      'Sonido Táctico digital',
+            navidad:  'Sonido Navideño Solsticio'
+          };
+          return `
+            <div class="live-preview-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-size:10px; font-weight:900; color:var(--accent);">TEMA ACTIVO · LÖSENOS 3.1</div>
+                  <div style="font-size:13.5px; font-weight:900; margin-top:2px;">${esc({ reticula:'Retícula Fluida', cristal:'Lösen Cristal', organico:'Núcleo Orgánico', hud:'HUD Táctico', navidad:'Tema Navideño Solsticio' }[s.iconPack] || 'Retícula Fluida')}</div>
+                  <div style="font-size:11px; color:var(--muted);">${esc(packHint[s.iconPack] || 'Sonido adaptativo')} · Cambia el tono automáticamente si Audio está en Automático.</div>
                 </div>
                 <span class="pro-beta-pill">PRO BETA</span>
               </div>
+            </div>
+            <div class="settings-group" style="padding:14px;">
               <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px;">
                 ${[
-                  { id:'reticula', name:'Retícula Fluida', tag:'ESTÁNDAR', desc:'Minimalista limpio', bg:'linear-gradient(135deg,#2563eb,#0ea5e9)' },
-                  { id:'cristal',  name:'Lösen Cristal',   tag:'PRO · BETA', desc:'Vidrio translúcido', bg:'linear-gradient(135deg,#38bdf8,#6366f1)' },
-                  { id:'organico', name:'Núcleo Orgánico', tag:'PRO · BETA', desc:'Íconos circulares', bg:'linear-gradient(135deg,#0284c7,#10b981)' },
-                  { id:'hud',      name:'HUD Táctico',     tag:'PRO · BETA', desc:'Estilo Gaming neón', bg:'linear-gradient(135deg,#06b6d4,#a855f7)' },
-                  { id:'navidad',  name:'Tema Navideño',   tag:'EXCLUSIVO ✦', desc:'Solsticio Pino y Oro', bg:'linear-gradient(135deg,#059669,#d97706)' }
+                  { id:'navidad',  name:'Tema Navideño',   tag:'EXCLUSIVO ✦', desc:'Solsticio Pino y Oro · Celesta', bg:'linear-gradient(135deg,#059669,#d97706)' },
+                  { id:'reticula', name:'Retícula Fluida', tag:'ESTÁNDAR',    desc:'Minimalista limpio · Discreto',  bg:'linear-gradient(135deg,#2563eb,#0ea5e9)' },
+                  { id:'cristal',  name:'Lösen Cristal',   tag:'PRO · BETA',  desc:'Vidrio translúcido · Armónicos', bg:'linear-gradient(135deg,#38bdf8,#6366f1)' },
+                  { id:'organico', name:'Núcleo Orgánico', tag:'PRO · BETA',  desc:'Íconos circulares · Suave',      bg:'linear-gradient(135deg,#0284c7,#10b981)' },
+                  { id:'hud',      name:'HUD Táctico',     tag:'PRO · BETA',  desc:'Estilo Gaming neón · Sonar',     bg:'linear-gradient(135deg,#06b6d4,#a855f7)' }
                 ].map(p => `
-                  <div onclick="app.state.settings.iconPack='${p.id}'; app.saveState(); app.playTone('tap'); app.render();" style="cursor:pointer; border:2px solid ${s.iconPack===p.id?'var(--accent)':'var(--border)'}; border-radius:16px; padding:10px; background:var(--surface-solid);">
+                  <div onclick="app.state.settings.iconPack='${p.id}'; app.saveState(); app.applyThemeAndStyle(); app.playTone('theme'); app.showToast('Tema ${p.name} aplicado ✦'); app.render();" style="cursor:pointer; border:2px solid ${s.iconPack===p.id?'var(--accent)':'var(--border)'}; border-radius:16px; padding:10px; background:var(--surface-solid);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                       <span style="width:26px; height:26px; border-radius:${p.id==='organico'?'50%':(p.id==='hud'?'6px':'9px')}; background:${p.bg}; display:grid; place-items:center; color:#fff; font-size:12px; font-weight:900;">✦</span>
                       <span class="${p.tag==='ESTÁNDAR'?'chip':'pro-beta-pill'}" style="font-size:8.5px; padding:2px 6px;">${p.tag}</span>
@@ -16019,13 +16243,6 @@
                   </div>
                 `).join('')}
               </div>
-
-              <div class="set-title" style="margin-bottom:6px;">Intensidad de Aureolas Ambientales</div>
-              <select class="select" style="margin-bottom:12px;" onchange="app.state.settings.auraIntensity=this.value; app.saveState(); app.render();">
-                <option value="vivas" ${s.auraIntensity==='vivas'?'selected':''}>Vivas (Predeterminado)</option>
-                <option value="sutil" ${s.auraIntensity==='sutil'?'selected':''}>Sutil</option>
-                <option value="off" ${s.auraIntensity==='off'?'selected':''}>Apagado (Ahorro máximo)</option>
-              </select>
 
               <div class="settings-row" style="padding:10px 0 4px; border-top:1px solid var(--border); border-bottom:none;">
                 <div class="set-meta">
@@ -16043,7 +16260,7 @@
           const fSize = s.chatFontSize === 'grande' ? '14.5px' : (s.chatFontSize === 'pequena' ? '11.5px' : '12.5px');
           return `
             <div class="card chat-bg-${esc(s.chatBg || 'transparente')}" style="padding:14px; border:1.5px solid var(--border-strong);">
-              <div style="font-size:10px; font-weight:900; opacity:0.8; margin-bottom:8px;">VISTA PREVIA EN VIVO · BURBUJA DE MESSENGER</div>
+              <div style="font-size:10px; font-weight:900; opacity:0.8; margin-bottom:8px;">VISTA PREVIA EN VIVO · BUZÓN RĒSEN</div>
               <div style="display:flex; flex-direction:column; gap:7px; font-size:${fSize};">
                 <div style="align-self:flex-start; background:var(--surface-2); color:var(--text); padding:8px 12px; border-radius:14px; max-width:82%;">¿Nos conectamos para repasar Módulo 22?</div>
                 <div style="align-self:flex-end; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; padding:8px 12px; border-radius:14px; max-width:82%;">¡Claro! Ya tengo el esquema listo ✓✓</div>
@@ -16118,43 +16335,77 @@
         }
 
         if (cat === 'sonido') {
+          const compName = this.getCompanionName();
+          const curPack = s.soundPack || 'auto';
           const sampleKora = this.state.kora.personality === 'directo'
             ? 'Correcto. Fundamento verificado. Siguiente bloque listo.'
             : (this.state.kora.personality === 'sereno'
               ? 'Excelente trabajo. Consolidaste este concepto con calma.'
               : '¡Precisión quirúrgica! No caíste en la trampa del reactivo.');
+          const packs = [
+            { id:'auto',      name:'Automático por tema', desc:'Cambia según tu tema visual activo' },
+            { id:'navidad',   name:'🎄 Navideño Solsticio', desc:'Celesta invernal y campanitas' },
+            { id:'normal',    name:'Normal Clásico', desc:'Tonos limpios y discretos' },
+            { id:'innovador', name:'Innovador Cristal', desc:'Armónicos de vidrio y brillo suave' },
+            { id:'organico',  name:'Orgánico Cálido', desc:'Marimba suave y gotas relajantes' },
+            { id:'tactico',   name:'Táctico Digital', desc:'Pulsos sonar de precisión' }
+          ];
           return `
             <div class="live-preview-box">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <span style="font-size:10px; font-weight:900; color:var(--accent);">MUESTRA EN VIVO · VOZ Y TONO DE KŌRA</span>
-                <button class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:10.5px;" onclick="app.testKoraVoice();">Probar audio</button>
+                <span style="font-size:10px; font-weight:900; color:var(--accent);">MUESTRA EN VIVO · VOZ DE ${esc(compName.toUpperCase())}</span>
+                <button class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:10.5px;" onclick="app.testKoraVoice();">Probar voz</button>
               </div>
               <div style="font-size:12.5px;">"${esc(sampleKora)}"</div>
             </div>
             <div class="settings-group">
-              <div class="settings-row settings-row-tap" onclick="app.enableAndTestNativeNotif()">
-                ${this.sIco(`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
-                <div class="set-meta">
-                  <div class="set-title">Notificaciones Nativas de Android</div>
-                  <div class="set-sub">${('Notification' in window && Notification.permission === 'granted') ? 'Activas ✓ · Toca para enviar prueba a tu barra' : 'Toca aquí para activar avisos en tu teléfono'}</div>
-                </div>
-                <span class="chip" style="font-size:10px;">${('Notification' in window && Notification.permission === 'granted') ? 'Probar' : 'Activar'}</span>
-              </div>
               <div class="settings-row">
                 ${this.sIco(`<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>`)}
-                <div class="set-meta"><div class="set-title">Efectos de Audio Web</div><div class="set-sub">Tonos limpios de confirmación y logros</div></div>
-                <button class="pill-switch ${s.sound ? 'on' : ''}" onclick="app.state.settings.sound=!app.state.settings.sound; app.saveState(); app.render();"></button>
+                <div class="set-meta"><div class="set-title">Sonidos de la Aplicación</div><div class="set-sub">Apaga o enciende todos los efectos de audio</div></div>
+                <button class="pill-switch ${s.sound ? 'on' : ''}" onclick="app.state.settings.sound=!app.state.settings.sound; app.saveState(); if(app.state.settings.sound) app.playTone('theme'); app.render();"></button>
               </div>
               <div class="settings-row">
                 ${this.sIco(`<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M2 8v8M22 8v8"/>`)}
-                <div class="set-meta"><div class="set-title">Vibración Háptica Táctil</div><div class="set-sub">Pulso suave en reacciones y Tienda Kōra</div></div>
+                <div class="set-meta"><div class="set-title">Vibración Háptica Táctil</div><div class="set-sub">Pulso físico en reacciones, Pulso Rēsen y Tienda</div></div>
                 <button class="pill-switch ${s.haptics ? 'on' : ''}" onclick="app.state.settings.haptics=!app.state.settings.haptics; app.saveState(); app.render();"></button>
               </div>
+              <div class="settings-row settings-row-tap" onclick="app.enableAndTestNativeNotif()">
+                ${this.sIco(`<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
+                <div class="set-meta">
+                  <div class="set-title">Alertas en Barra del Teléfono</div>
+                  <div class="set-sub">${('Notification' in window && Notification.permission === 'granted') ? 'Activas ✓ · Toca para enviar prueba' : 'Toca aquí para activar avisos de Buzón Rēsen'}</div>
+                </div>
+                <span class="chip" style="font-size:10px;">${('Notification' in window && Notification.permission === 'granted') ? 'Probar' : 'Activar'}</span>
+              </div>
             </div>
+
+            <div class="settings-group" style="padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div class="set-title">Paquete de Sonidos por Tema</div>
+                <span class="chip" style="font-size:9.5px;">ACTIVO: ${esc(this.getActiveSoundPack().toUpperCase())}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-bottom:10px;">
+                ${packs.map(pk => `
+                  <button type="button" onclick="app.state.settings.soundPack='${pk.id}'; app.state.settings.sound=true; app.saveState(); app.playTone('theme'); app.render();" style="text-align:left; cursor:pointer; border:2px solid ${curPack===pk.id?'var(--accent)':'var(--border)'}; border-radius:14px; padding:9px; background:${curPack===pk.id?'var(--accent-soft)':'var(--surface-solid)'}; color:var(--text);">
+                    <div style="font-weight:800; font-size:11.5px;">${pk.name}</div>
+                    <div style="font-size:10px; color:var(--muted); margin-top:2px;">${pk.desc}</div>
+                  </button>
+                `).join('')}
+              </div>
+              <div style="font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:6px;">Probar efectos del paquete activo:</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('tap')">Toque</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('msg')">Buzón Rēsen</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('nudge')">Pulso ⚡</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('wink')">Destello ✦</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('magic')">Logro ★</button>
+              </div>
+            </div>
+
             <div class="settings-group" style="padding:14px;">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
                 ${this.sIco(`<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>`)}
-                <div class="set-title">Personalidad Didáctica de Kōra</div>
+                <div class="set-title">Estilo de Acompañamiento de ${esc(compName)}</div>
               </div>
               <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
                 ${[{ id:'reto', name:'Reto' },{ id:'directo', name:'Directo' },{ id:'sereno', name:'Sereno' }].map(t => `<button class="btn ${this.state.kora.personality===t.id ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="app.state.kora.personality='${t.id}'; app.saveState(); app.render();">${t.name}</button>`).join('')}
@@ -16179,12 +16430,12 @@
             <div class="settings-group">
               <div class="settings-row">
                 ${this.sIco(`<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>`)}
-                <div class="set-meta"><div class="set-title">Mostrar última conexión</div><div class="set-sub">Indicador verde en línea en @Red</div></div>
+                <div class="set-meta"><div class="set-title">Mostrar última conexión</div><div class="set-sub">Indicador verde en línea en Círculo Académico</div></div>
                 <button class="pill-switch ${s.privacyLastSeen !== false ? 'on' : ''}" onclick="app.state.settings.privacyLastSeen=!(app.state.settings.privacyLastSeen!==false); app.saveState(); app.render();"></button>
               </div>
               <div class="settings-row">
                 ${this.sIco(`<polyline points="20 6 9 17 4 12"/>`)}
-                <div class="set-meta"><div class="set-title">Confirmación de lectura</div><div class="set-sub">Mostrar doble palomita en Messenger</div></div>
+                <div class="set-meta"><div class="set-title">Confirmación de lectura</div><div class="set-sub">Mostrar doble palomita en Buzón Rēsen</div></div>
                 <button class="pill-switch ${s.privacyReadReceipts !== false ? 'on' : ''}" onclick="app.state.settings.privacyReadReceipts=!(app.state.settings.privacyReadReceipts!==false); app.saveState(); app.render();"></button>
               </div>
             </div>
@@ -16433,6 +16684,7 @@
         const upSec = Math.max(1, Math.floor((Date.now() - (this.sessionStartTs || Date.now())) / 1000));
         const upStr = `${String(Math.floor(upSec / 3600)).padStart(2,'0')}:${String(Math.floor((upSec % 3600) / 60)).padStart(2,'0')}:${String(upSec % 60).padStart(2,'0')}`;
         const bestScore = (this.state.metrics && this.state.metrics.arcadeBest) || 0;
+        const xmasBest = (this.state.metrics && this.state.metrics.xmasGameBest) || 0;
 
         setTimeout(() => this.initAboutOrbCanvas(), 40);
 
@@ -16463,8 +16715,8 @@
                 <button class="btn btn-primary btn-block" onclick="app.runLiveUpdateScan()">
                   ${this.aboutScanState === 'scanning' ? 'Escaneando servidor...' : 'Buscar actualizaciones ↻'}
                 </button>
-                <button class="btn btn-ghost btn-block" onclick="app.openLosenPulseGame()">
-                  Jugar Lösen Pulse · Defensor del Núcleo (Récord: ${bestScore}) ✦
+                <button class="btn btn-ghost btn-block" onclick="app.openHolidaySleighGame()">
+                  🎄 Jugar Trineo de Lumi · Lluvia de Regalos (Récord: ${xmasBest})
                 </button>
               </div>
             </div>
@@ -16477,7 +16729,7 @@
               <div class="settings-row"><div class="set-meta"><div class="set-title">Modo de Red</div><div class="set-sub">${this.isOnline ? 'Online-First conectado a nube' : 'Modo Offline (solo cursos descargados)'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Servicios Firebase (Auth / Firestore)</div><div class="set-sub">${window.FirebaseBridge && window.FirebaseBridge.ready ? 'Conectado y sincronizando ✓' : 'En espera de conexión'}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Bóveda Offline Modular</div><div class="set-sub">${dlCount} de ${totalModularCount} módulos descargados (22 Academia + Idiomas EN/ESY + Redes Pro + Taller TL_EXP01)</div></div></div>
-              <div class="settings-row"><div class="set-meta"><div class="set-title">Modalidad Operativa</div><div class="set-sub">${this.isMissionaryMode() ? `Modo Servicio Misional (${esc(this.getMissionaryDisplayName())} · @Red bloqueado ✓)` : 'Acceso Público General (@Red + Kōra activos)'}</div></div></div>
+              <div class="settings-row"><div class="set-meta"><div class="set-title">Modalidad Operativa</div><div class="set-sub">${this.isMissionaryMode() ? `Modo Servicio Misional (${esc(this.getMissionaryDisplayName())} · Círculo bloqueado ✓)` : `Acceso Público General (Círculo Académico + ${esc(this.getCompanionName())} activos)`}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Ecosistema de Idiomas</div><div class="set-sub">${langLiveLabel}</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Tiempo de Conexión de Sesión</div><div class="set-sub">${upStr} · Motor ${s.hz || 120} Hz deltaTime</div></div></div>
               <div class="settings-row"><div class="set-meta"><div class="set-title">Estado de Seguridad</div><div class="set-sub">Aegis Enforcing · Control Adulto (+18) · Oficial</div></div></div>
@@ -16533,37 +16785,85 @@
         if (sub === 'legal') {
           const leg = this.state.user.legalAccepted;
           return `
-            <div class="settings-group" style="padding:8px 14px;">
+            <div class="card" style="padding:0; overflow:hidden; cursor:pointer; border-color:rgba(16,185,129,0.45);" onclick="app.openMexicoLegalModal()">
+              <div style="display:flex; height:6px;">
+                <div style="flex:1; background:#059669;"></div>
+                <div style="flex:1; background:#f8fafc;"></div>
+                <div style="flex:1; background:#dc2626;"></div>
+              </div>
+              <div style="padding:13px 14px; display:flex; align-items:center; gap:12px; background:linear-gradient(135deg, rgba(5,150,105,0.12), rgba(37,99,235,0.08));">
+                ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/><path d="M9 12l2 2 4-4"/>`, 'linear-gradient(135deg,#059669,#0284c7)')}
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:10px; font-weight:900; color:var(--ok); letter-spacing:0.06em;">MARCO OPERATIVO · MÉXICO</div>
+                  <div style="font-weight:900; font-size:14px;">Transparencia y Reglamentación Visual</div>
+                  <div style="font-size:11.5px; color:var(--muted);">Toca para ver la ficha ilustrada de operación en México y nuestra interfaz LösenOS 3.1</div>
+                </div>
+                <span class="chip" style="font-size:10px;">Abrir ›</span>
+              </div>
+            </div>
+
+            <div class="settings-group" style="padding:6px 14px;">
               <div class="settings-row settings-row-tap" onclick="app.openPrivacyModal()">
+                ${this.sIco(`<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
                 <div class="set-meta"><div class="set-title">Política de Privacidad Integral (LFPDPPP)</div><div class="set-sub">Cero biometría · Cero INE · Derechos ARCO</div></div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
               <div class="settings-row settings-row-tap" onclick="app.openTermsModal()">
-                <div class="set-meta"><div class="set-title">Términos, Deslinde Académico y Acuerdo Beta (NDA)</div><div class="set-sub">Plataforma privada e independiente · Sin RVOE</div></div>
+                ${this.sIco(`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>`, 'linear-gradient(135deg,#7c3aed,#ec4899)')}
+                <div class="set-meta"><div class="set-title">Términos, Deslinde Académico y Acuerdo Beta</div><div class="set-sub">Plataforma privada e independiente · Sin RVOE</div></div>
+                <span style="color:var(--accent); font-weight:800;">›</span>
+              </div>
+              <div class="settings-row settings-row-tap" onclick="app.openMexicoLegalModal()">
+                ${this.sIco(`<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>`, 'linear-gradient(135deg,#059669,#10b981)')}
+                <div class="set-meta">
+                  <div class="set-title">Declaración Reglamentaria (México)</div>
+                  <div class="set-sub">Academia Maroh Rēsen · Entorno Educativo Independiente (+18)</div>
+                </div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
               <div class="settings-row">
+                ${this.sIco(`<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>`, 'linear-gradient(135deg,#f59e0b,#d97706)')}
                 <div class="set-meta">
-                  <div class="set-title">Versiones de Documentos Legales</div>
-                  <div class="set-sub">Versión vigente: ${LEGAL_VERSION} · ${leg ? 'Aceptada ✓' : 'Activa en sesión'}</div>
-                </div>
-              </div>
-              <div class="settings-row">
-                <div class="set-meta">
-                  <div class="set-title">Declaración Reglamentaria</div>
-                  <div class="set-sub">Academia Maroh Rēsen · Entorno Educativo Independiente (México)</div>
+                  <div class="set-title">Versión de Documentos Vigentes</div>
+                  <div class="set-sub">Revisión ${LEGAL_VERSION} · ${leg ? 'Aceptada ✓' : 'Activa en sesión'}</div>
                 </div>
               </div>
             </div>
           `;
         }
 
-        // HUB PRINCIPAL: ACERCA DE LÖSENOS (CON ORBE VIVO INTERACTIVO + ACCESO A SUB-VISTAS)
+        // HUB PRINCIPAL: SISTEMA LÖSENOS 3.1 (CORTOMETRAJE SOLSTICIO + ORBE VIVO + MINIJUEGOS)
+        const playCinemaNow = !this._solsticeCinemaPlayed || this._forceSolsticeCinema;
+        if (playCinemaNow) {
+          this._solsticeCinemaPlayed = true;
+          this._forceSolsticeCinema = false;
+          setTimeout(() => {
+            const ov = document.getElementById('solstice-cinema-overlay');
+            if (ov) ov.classList.add('done');
+          }, 2350);
+        }
         return `
-          <div class="about-orb-stage" onclick="app.handleAboutOrbTap(event)">
+          <div class="about-orb-stage" style="height:242px;" onclick="app.handleAboutOrbTap(event)">
             <canvas id="about-orb-canvas" class="about-orb-canvas"></canvas>
+            <div id="solstice-cinema-overlay" class="solstice-cinema-layer ${playCinemaNow ? '' : 'done'}">
+              <svg width="260" height="110" viewBox="0 0 260 110" fill="none" class="cinema-sleigh-run" style="overflow:visible;">
+                <path d="M18 74q54 14 108-6" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+                <path d="M24 44c9 22 64 24 82 6l-10 18H30z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+                <circle cx="52" cy="44" r="11" fill="#991b1b" stroke="#fde047" stroke-width="1.5"/>
+                <circle cx="80" cy="40" r="8" fill="#fed7aa"/>
+                <path d="M73 36c3-10 12-10 16 0z" fill="#dc2626"/>
+                <path d="M106 52q36-10 74-6" stroke="#fde047" stroke-width="1.6" stroke-dasharray="3 2"/>
+                <ellipse cx="192" cy="48" rx="14" ry="8" fill="#b45309" stroke="#fde047" stroke-width="1.5"/>
+                <circle cx="206" cy="40" r="7" fill="#d97706" stroke="#fde047" stroke-width="1.4"/>
+                <circle cx="213" cy="40" r="3" fill="#ef4444"/>
+                <polygon points="150 20 153 26 159 29 153 32 150 38 147 32 141 29 147 26" fill="#fde047"/>
+              </svg>
+              <div style="font-size:10.5px; font-weight:900; letter-spacing:0.16em; color:#fde047; margin-top:4px;">SOLSTICIO DE INVIERNO · CARGANDO NÚCLEO</div>
+              <div style="font-size:16px; font-weight:900; color:#fff; margin-top:2px;">LösenOS 3.1 · Edición Navideña</div>
+            </div>
             <span class="about-float-chip" style="top:12px; left:12px;">${APP_VERSION} · ${this.isOnline ? 'ONLINE' : 'OFFLINE'}</span>
-            <span class="about-float-chip" style="bottom:12px; right:12px; animation-delay:0.9s;">Toca el orbe ✦</span>
+            <button type="button" class="about-float-chip" style="top:12px; right:12px; pointer-events:auto; cursor:pointer; animation:none;" onclick="event.stopPropagation(); app._forceSolsticeCinema=true; app.playTone('portal','navidad'); app.render();">▶ Escena Navidad</button>
+            <span class="about-float-chip" style="bottom:12px; right:12px; animation-delay:0.9s;">Toca 3× → Jugar ✦</span>
             <div class="about-orb-overlay">
               <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:22px; font-weight:900; letter-spacing:-0.02em;">LösenOS 3.1</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#059669,#d97706);">SOLSTICE ✦</span></div>
               <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:2px;">${APP_BUILD}</div>
@@ -16574,33 +16874,38 @@
           <div class="settings-group" style="padding:6px 14px;">
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='update'; app.render();">
               ${this.sIco(`<polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
-              <div class="set-meta"><div class="set-title">Actualización de software</div><div class="set-sub">Buscar paquetes OTA y abrir orbe interactivo</div></div>
+              <div class="set-meta"><div class="set-title">Actualizaciones</div><div class="set-sub">Buscar paquetes nuevos y abrir orbe interactivo</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='status'; app.render();">
               ${this.sIco(`<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>`, 'linear-gradient(135deg,#10b981,#059669)')}
-              <div class="set-meta"><div class="set-title">Información de estado</div><div class="set-sub">Red en vivo, Firebase, bóveda offline (${dlCount}/${totalModularCount})</div></div>
+              <div class="set-meta"><div class="set-title">Salud del Sistema</div><div class="set-sub">Red en vivo, nube y bóveda offline (${dlCount}/${totalModularCount})</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='software'; app.render();">
               ${this.sIco(`<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>`, 'linear-gradient(135deg,#6366f1,#4f46e5)')}
-              <div class="set-meta"><div class="set-title">Información de software</div><div class="set-sub">Kernel 7.1 · ${APP_BUILD} (v${APP_VERSION}) · Catálogos y puente IA</div></div>
+              <div class="set-meta"><div class="set-title">Ficha Técnica</div><div class="set-sub">Kernel 7.1 · ${APP_BUILD} (v${APP_VERSION}) · Catálogos y puente IA</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='legal'; app.render();">
               ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`, 'linear-gradient(135deg,#f59e0b,#d97706)')}
-              <div class="set-meta"><div class="set-title">Información legal y reglamentaria</div><div class="set-sub">Privacidad LFPDPPP, Deslinde Académico y Acuerdo Beta</div></div>
+              <div class="set-meta"><div class="set-title">Marco Legal (México)</div><div class="set-sub">Privacidad LFPDPPP, ficha ilustrada México y Deslinde</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openReleaseNotesModal()">
               ${this.sIco(`<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/>`, 'linear-gradient(135deg,#0ea5e9,#6366f1)')}
-              <div class="set-meta"><div class="set-title">Novedades de LösenOS 3.1 (v${APP_VERSION})</div><div class="set-sub">Historial vivo de parches · Modo Servicio, 5 Idiomas y Talleres</div></div>
+              <div class="set-meta"><div class="set-title">Novedades de LösenOS 3.1 (v${APP_VERSION})</div><div class="set-sub">Buzón Rēsen, Sonidos por Tema, Excel Vivo y Solsticio</div></div>
               <span class="chip">v${APP_VERSION} ✦</span>
+            </div>
+            <div class="settings-row settings-row-tap" onclick="app.openHolidaySleighGame()">
+              ${this.sIco(`<path d="M12 2l4 7h-3l4 6H7l4-6H8l4-7z"/><line x1="12" y1="15" x2="12" y2="21"/>`, 'linear-gradient(135deg,#059669,#d97706)')}
+              <div class="set-meta"><div class="set-title">🎄 Trineo de ${esc(this.getCompanionName())} · Lluvia de Regalos</div><div class="set-sub">Minijuego navideño en pantalla grande · Récord: <strong>${xmasBest}</strong></div></div>
+              <span class="chip" style="background:rgba(217,119,6,0.18); color:var(--accent-2);">Jugar 🎄</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.openLosenPulseGame()">
               ${this.sIco(`<circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/>`, 'linear-gradient(135deg,#ec4899,#8b5cf6)')}
-              <div class="set-meta"><div class="set-title">Lösen Pulse · Defensor del Núcleo</div><div class="set-sub">Minijuego interactivo 120 Hz · Récord: <strong>${bestScore}</strong></div></div>
-              <span class="chip">Jugar ✦</span>
+              <div class="set-meta"><div class="set-title">Lösen Pulse · Modo Clásico</div><div class="set-sub">Defensor del Núcleo 120 Hz · Récord: <strong>${bestScore}</strong></div></div>
+              <span class="chip">Clásico ✦</span>
             </div>
           </div>
         `;
@@ -16722,14 +17027,14 @@
         this.aboutOrbTaps = (this.aboutOrbTaps || 0) + 1;
         const msgs = [
           'Pulso sináptico sincronizado ✦',
-          'Núcleo Kōra respondiendo · 1 toque más para jugar...',
-          '¡Abriendo Lösen Pulse · Defensor del Núcleo!'
+          `Núcleo de ${this.getCompanionName()} respondiendo · 1 toque más para jugar...`,
+          `¡Abriendo Trineo de ${this.getCompanionName()} · Lluvia de Regalos!`
         ];
         const msgEl = document.getElementById('about-orb-pulse-msg');
         if (msgEl) msgEl.textContent = msgs[Math.min(2, this.aboutOrbTaps - 1)];
         if (this.aboutOrbTaps >= 3) {
           this.aboutOrbTaps = 0;
-          setTimeout(() => this.openLosenPulseGame(), 180);
+          setTimeout(() => this.openHolidaySleighGame(), 180);
         }
       },
 
@@ -16809,6 +17114,357 @@
             <button class="btn btn-primary btn-block btn-sm" onclick="app.closeModal()">Entendido ✦</button>
           </div>
         `);
+      },
+
+      openMexicoLegalModal() {
+        this.playTone('tap');
+        const leg = this.state.user.legalAccepted;
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <span class="chip" style="font-size:9.5px; background:var(--sem-emerald-bg); color:var(--sem-emerald);">MARCO OPERATIVO · MÉXICO</span>
+              <h3 style="margin:3px 0 0; font-size:16.5px;">Academia Maroh Rēsen · México</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+
+          <div style="border-radius:18px; overflow:hidden; border:1.5px solid var(--border-strong); margin-bottom:11px; background:linear-gradient(145deg,#0f172a,#1e293b); color:#f8fafc;">
+            <div style="display:flex; height:8px;">
+              <div style="flex:1; background:#059669;"></div>
+              <div style="flex:1; background:#ffffff;"></div>
+              <div style="flex:1; background:#dc2626;"></div>
+            </div>
+            <div style="padding:14px; display:flex; align-items:center; gap:12px;">
+              <svg width="86" height="72" viewBox="0 0 96 80" fill="none" style="flex-shrink:0;">
+                <rect x="2" y="4" width="92" height="72" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                <path d="M16 56 L30 34 L42 46 L56 24 L78 56 Z" fill="#059669" fill-opacity="0.45" stroke="#34d399" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="72" cy="22" r="7" fill="#fbbf24"/>
+                <rect x="26" y="44" width="44" height="24" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+                <circle cx="38" cy="56" r="4" fill="#38bdf8"/>
+                <line x1="46" y1="53" x2="62" y2="53" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+                <line x1="46" y1="59" x2="58" y2="59" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div style="min-width:0;">
+                <div style="font-size:10px; font-weight:900; color:#34d399; letter-spacing:0.08em;">HECHO EN YUCATÁN, MÉXICO</div>
+                <div style="font-size:14px; font-weight:900; margin:2px 0;">Interfaz LösenOS 3.1 · Solstice</div>
+                <div style="font-size:11px; color:#cbd5e1; line-height:1.4;">Plataforma digital privada e independiente diseñada para estudio autónomo de personas mayores de 18 años.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group" style="padding:6px 12px; margin-bottom:10px;">
+            <div class="settings-row">
+              ${this.sIco(`<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>`, 'linear-gradient(135deg,#059669,#10b981)')}
+              <div class="set-meta"><div class="set-title">Privacidad LFPDPPP y Derechos ARCO</div><div class="set-sub">Minimización estricta: cero GPS, cero biometría y sin recolección de INE.</div></div>
+            </div>
+            <div class="settings-row">
+              ${this.sIco(`<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
+              <div class="set-meta"><div class="set-title">Deslinde Académico Transparente</div><div class="set-sub">Recurso de apoyo independiente sin validez oficial RVOE ni afiliación gubernamental.</div></div>
+            </div>
+            <div class="settings-row">
+              ${this.sIco(`<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>`, 'linear-gradient(135deg,#d97706,#f59e0b)')}
+              <div class="set-meta"><div class="set-title">Uso Responsable +18 y Propiedad Propia</div><div class="set-sub">Diseño, íconos, audios sintetizados y marca propios · Revisión ${LEGAL_VERSION} ${leg ? '✓' : ''}</div></div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.openPrivacyModal()">Ver Privacidad</button>
+            <button class="btn btn-primary btn-sm" onclick="app.openTermsModal()">Ver Términos</button>
+          </div>
+        `);
+      },
+
+      openHolidaySleighGame() {
+        if (this._xmasGameRaf) { cancelAnimationFrame(this._xmasGameRaf); this._xmasGameRaf = null; }
+        const compName = this.getCompanionName();
+        const rec = (this.state.metrics && this.state.metrics.xmasGameBest) || 0;
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div>
+              <div style="font-size:10px; font-weight:900; color:var(--accent-2);">MINIJUEGO NAVIDEÑO · 120 HZ</div>
+              <h3 style="margin:0; font-size:16px;">🎄 Trineo de ${esc(compName)} · Lluvia de Regalos</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeHolidaySleighGame()">Salir</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800; margin-bottom:6px; padding:6px 10px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+            <span>Puntos: <strong id="xg-score" style="color:var(--accent);">0</strong></span>
+            <span>Récord: <strong id="xg-best" style="color:var(--warn);">${rec}</strong></span>
+            <span>Combo: <strong id="xg-combo" style="color:var(--ok);">x1</strong></span>
+            <span>Vidas: <strong id="xg-hp" style="color:var(--danger);">♥♥♥</strong></span>
+          </div>
+          <canvas id="xmas-sleigh-cvs" class="xmas-game-canvas"></canvas>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+            <div style="font-size:11px; color:var(--muted); line-height:1.35;">
+              Desliza el dedo para mover el trineo: atrapa <strong>regalos, bastones y estrellas ★</strong> (escudo) y esquiva <strong>carámbanos ❄</strong>.
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="app.openHolidaySleighGame()">Reiniciar ↻</button>
+          </div>
+        `);
+        setTimeout(() => this.startHolidaySleighLoop(), 50);
+      },
+
+      closeHolidaySleighGame() {
+        if (this._xmasGameRaf) { cancelAnimationFrame(this._xmasGameRaf); this._xmasGameRaf = null; }
+        this._xmasGame = null;
+        this.closeModal();
+      },
+
+      startHolidaySleighLoop() {
+        const cvs = document.getElementById('xmas-sleigh-cvs');
+        if (!cvs) return;
+        const ctx = cvs.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = cvs.getBoundingClientRect();
+        const W = Math.max(280, rect.width || 340);
+        const H = Math.max(320, rect.height || 410);
+        cvs.width = W * dpr;
+        cvs.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const g = {
+          alive: true, score: 0, combo: 1, hp: 3, shield: 0,
+          px: W / 2, targetX: W / 2, py: H - 56,
+          items: [], parts: [],
+          snow: Array.from({ length: 42 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, vy: 22 + Math.random() * 40, dx: (Math.random() - 0.5) * 18 })),
+          spawnT: 0, elapsed: 0, lastTs: performance.now(), flash: 0
+        };
+        this._xmasGame = g;
+
+        const moveTo = (clientX) => {
+          const r = cvs.getBoundingClientRect();
+          g.targetX = Math.max(36, Math.min(W - 36, clientX - r.left));
+        };
+        cvs.onpointerdown = (e) => { moveTo(e.clientX); };
+        cvs.onpointermove = (e) => { if (e.buttons || e.pointerType === 'touch') moveTo(e.clientX); };
+
+        const spawnBurst = (x, y, col) => {
+          for (let i = 0; i < 10; i++) {
+            const a = (Math.PI * 2 * i) / 10 + Math.random() * 0.3;
+            const sp = 50 + Math.random() * 90;
+            g.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, col });
+          }
+        };
+
+        const syncHud = () => {
+          const sEl = document.getElementById('xg-score');
+          const cEl = document.getElementById('xg-combo');
+          const hEl = document.getElementById('xg-hp');
+          if (sEl) sEl.textContent = String(g.score);
+          if (cEl) cEl.textContent = 'x' + g.combo + (g.shield > 0 ? ' 🛡' : '');
+          if (hEl) hEl.textContent = '♥'.repeat(Math.max(0, g.hp)) || '✕';
+        };
+
+        const finishGame = () => {
+          g.alive = false;
+          this.playTone('magic', 'navidad');
+          if (!this.state.metrics) this.state.metrics = {};
+          const prev = this.state.metrics.xmasGameBest || 0;
+          if (g.score > prev) this.state.metrics.xmasGameBest = g.score;
+          const xpWin = Math.min(35, Math.max(5, Math.floor(g.score / 25)));
+          const coinsWin = Math.min(25, Math.max(4, Math.floor(g.score / 35)));
+          this.state.economy.xp += xpWin;
+          this.state.economy.coins += coinsWin;
+          this.saveState();
+          const bEl = document.getElementById('xg-best');
+          if (bEl) bEl.textContent = String(this.state.metrics.xmasGameBest || g.score);
+          this.showToast(`🎄 Fin del viaje: ${g.score} pts · +${xpWin} XP · +${coinsWin} ◈`);
+        };
+
+        const draw = (now) => {
+          if (!document.getElementById('xmas-sleigh-cvs') || this._xmasGame !== g) { this._xmasGameRaf = null; return; }
+          this._xmasGameRaf = requestAnimationFrame(draw);
+          const dt = Math.min(0.05, (now - g.lastTs) / 1000);
+          g.lastTs = now;
+
+          // Sky + Aurora
+          const bg = ctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, '#061124');
+          bg.addColorStop(0.6, '#0d2647');
+          bg.addColorStop(1, '#08332c');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          const aur = ctx.createRadialGradient(W * 0.5 + Math.sin(now * 0.0008) * 60, H * 0.22, 10, W * 0.5, H * 0.22, W * 0.65);
+          aur.addColorStop(0, 'rgba(16, 185, 129, 0.24)');
+          aur.addColorStop(0.55, 'rgba(251, 191, 36, 0.12)');
+          aur.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = aur;
+          ctx.fillRect(0, 0, W, H * 0.6);
+
+          // Snow hill & festive pines silhouettes
+          ctx.fillStyle = '#e2f2ff';
+          ctx.beginPath();
+          ctx.ellipse(W * 0.5, H + 12, W * 0.72, 46, 0, 0, Math.PI * 2);
+          ctx.fill();
+          [W * 0.14, W * 0.86].forEach(tx => {
+            ctx.fillStyle = '#065f46';
+            ctx.beginPath();
+            ctx.moveTo(tx, H - 72); ctx.lineTo(tx - 18, H - 22); ctx.lineTo(tx + 18, H - 22); ctx.closePath();
+            ctx.fill();
+          });
+
+          // Snowflakes
+          ctx.fillStyle = 'rgba(255,255,255,0.78)';
+          for (const sn of g.snow) {
+            sn.y += sn.vy * dt;
+            sn.x += sn.dx * dt;
+            if (sn.y > H) { sn.y = -4; sn.x = Math.random() * W; }
+            if (sn.x < 0) sn.x = W;
+            if (sn.x > W) sn.x = 0;
+            ctx.beginPath(); ctx.arc(sn.x, sn.y, sn.r, 0, Math.PI * 2); ctx.fill();
+          }
+
+          if (g.alive) {
+            g.elapsed += dt;
+            g.px += (g.targetX - g.px) * Math.min(1, dt * 14);
+            if (g.shield > 0) g.shield = Math.max(0, g.shield - dt);
+            if (g.flash > 0) g.flash = Math.max(0, g.flash - dt);
+
+            const spawnRate = Math.max(0.36, 0.92 - g.elapsed * 0.012);
+            g.spawnT += dt;
+            if (g.spawnT >= spawnRate) {
+              g.spawnT = 0;
+              const roll = Math.random();
+              const kind = roll < 0.24 ? 'icicle' : (roll < 0.36 ? 'star' : (roll < 0.58 ? 'candy' : 'gift'));
+              const spd = (115 + Math.min(155, g.elapsed * 3.4)) * (kind === 'icicle' ? 1.15 : 1);
+              g.items.push({
+                x: 26 + Math.random() * (W - 52),
+                y: -22,
+                vy: spd,
+                kind,
+                col: ['#ef4444', '#10b981', '#38bdf8', '#a855f7'][Math.floor(Math.random() * 4)],
+                rot: Math.random() * 6
+              });
+            }
+
+            for (let i = g.items.length - 1; i >= 0; i--) {
+              const it = g.items[i];
+              it.y += it.vy * dt;
+              it.rot += dt * 2.1;
+              const hit = Math.abs(it.x - g.px) < 36 && Math.abs(it.y - g.py) < 28;
+              if (hit) {
+                if (it.kind === 'icicle') {
+                  if (g.shield > 0) {
+                    spawnBurst(it.x, it.y, '#38bdf8');
+                    this.playTone('tap', 'navidad');
+                  } else {
+                    g.hp--;
+                    g.combo = 1;
+                    g.flash = 0.28;
+                    spawnBurst(it.x, it.y, '#f87171');
+                    this.playTone('error');
+                    this.haptic(60);
+                    if (g.hp <= 0) finishGame();
+                  }
+                } else {
+                  const pts = it.kind === 'star' ? 25 : (it.kind === 'candy' ? 15 : 10);
+                  g.score += pts * g.combo;
+                  g.combo = Math.min(5, g.combo + (it.kind === 'star' ? 1 : 0));
+                  if (it.kind === 'star') g.shield = 4.5;
+                  spawnBurst(it.x, it.y, it.kind === 'star' ? '#fde047' : '#34d399');
+                  this.playTone(it.kind === 'star' ? 'magic' : 'tap', 'navidad');
+                  this.haptic(12);
+                }
+                g.items.splice(i, 1);
+                syncHud();
+                continue;
+              }
+              if (it.y > H + 30) g.items.splice(i, 1);
+            }
+          }
+
+          // Draw falling items
+          for (const it of g.items) {
+            ctx.save();
+            ctx.translate(it.x, it.y);
+            if (it.kind === 'gift') {
+              ctx.fillStyle = it.col;
+              ctx.fillRect(-12, -11, 24, 22);
+              ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5;
+              ctx.strokeRect(-12, -11, 24, 22);
+              ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(0, 11); ctx.moveTo(-12, 0); ctx.lineTo(12, 0); ctx.stroke();
+            } else if (it.kind === 'star') {
+              ctx.rotate(it.rot);
+              ctx.fillStyle = '#fde047';
+              ctx.beginPath();
+              for (let k = 0; k < 5; k++) {
+                const a1 = (k * 2 * Math.PI) / 5 - Math.PI / 2;
+                const a2 = a1 + Math.PI / 5;
+                ctx.lineTo(Math.cos(a1) * 14, Math.sin(a1) * 14);
+                ctx.lineTo(Math.cos(a2) * 6, Math.sin(a2) * 6);
+              }
+              ctx.closePath(); ctx.fill();
+            } else if (it.kind === 'candy') {
+              ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -4); ctx.arc(5, -4, 5, Math.PI, 0); ctx.stroke();
+              ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+              ctx.stroke(); ctx.setLineDash([]);
+            } else {
+              // Icicle obstacle
+              ctx.fillStyle = '#93c5fd';
+              ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(0, 16); ctx.lineTo(-10, -10); ctx.lineTo(0, -16); ctx.lineTo(10, -10); ctx.closePath();
+              ctx.fill(); ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Draw Lumi Sleigh
+          ctx.save();
+          ctx.translate(g.px, g.py);
+          if (g.shield > 0) {
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(0, -2, 42, 0, Math.PI * 2); ctx.stroke();
+          }
+          // Gold runner
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-32, 16); ctx.quadraticCurveTo(0, 22, 34, 12); ctx.stroke();
+          // Red sleigh body
+          ctx.fillStyle = g.flash > 0 ? '#fca5a5' : '#dc2626';
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-28, -4); ctx.lineTo(26, -4); ctx.quadraticCurveTo(32, 12, 20, 14); ctx.lineTo(-22, 14); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          // Lumi inside sleigh
+          ctx.fillStyle = '#0ea5e9';
+          ctx.beginPath(); ctx.arc(0, -13, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#060b19';
+          ctx.fillRect(-8, -17, 16, 8);
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath(); ctx.arc(-4, -13, 2, 0, Math.PI * 2); ctx.arc(4, -13, 2, 0, Math.PI * 2); ctx.fill();
+          // Santa hat on Lumi
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath(); ctx.moveTo(-10, -22); ctx.lineTo(2, -33); ctx.lineTo(10, -22); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(2, -34, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          // Particles
+          for (let i = g.parts.length - 1; i >= 0; i--) {
+            const p = g.parts[i];
+            p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+            if (p.life <= 0) { g.parts.splice(i, 1); continue; }
+            ctx.globalAlpha = Math.max(0, p.life * 2);
+            ctx.fillStyle = p.col;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+
+          if (!g.alive) {
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('🎄 ¡Viaje Completado!', W / 2, H / 2 - 14);
+            ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px sans-serif';
+            ctx.fillText(`Puntaje: ${g.score} pts`, W / 2, H / 2 + 16);
+            ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif';
+            ctx.fillText('Toca "Reiniciar ↻" para jugar otra vez', W / 2, H / 2 + 40);
+          }
+        };
+
+        this._xmasGameRaf = requestAnimationFrame(draw);
       },
 
       openLosenPulseGame() {
@@ -19626,24 +20282,26 @@
       ========================================================================= */
       openResenDrawer() {
         this.playTone('tap');
+        const compName = this.getCompanionName();
+        const isLiveCloud = !!((this.state && this.state.settings && (this.state.settings.aiBridgeUrl || this.state.settings.geminiKey)) || AI_BRIDGE_URL);
         this.openModal(`
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <div>
-              <span class="chip" style="font-size:10px;">COPROCESADOR TÁCTICO · CONTROL ADULTO</span>
-              <h3 style="margin:4px 0 0;">Rēsen IA</h3>
+              <span class="chip" style="font-size:10px;">TUTOR ACADÉMICO IA · ${isLiveCloud ? 'CONECTADO EN NUBE ✓' : 'MODO GUIADO'}</span>
+              <h3 style="margin:4px 0 0;">${esc(compName)} · Asistente IA</h3>
             </div>
             <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
           </div>
           <div id="resen-chat-box" class="card" style="background:var(--surface-2); max-height:42dvh; overflow-y:auto; font-size:12.5px; line-height:1.5;">
-            <div style="margin-bottom:8px;"><strong>Rēsen:</strong> En línea. ¿Qué bloque de estudio o decisión técnica vamos a estructurar hoy?</div>
+            <div style="margin-bottom:8px;"><strong>${esc(compName)}:</strong> En línea. Estoy aquí para ayudarte con tus cursos, Excel, idiomas, hábitos y claridad mental. ¿Qué tema concreto trabajamos hoy?</div>
           </div>
           <div style="display:flex; gap:6px; overflow-x:auto; margin-bottom:8px;">
             <button class="pill-tab" onclick="app.askResenQuick('Explícame los 5 puntos críticos del Módulo 22 Informática')">Puntos Críticos M22</button>
-            <button class="pill-tab" onclick="app.askResenQuick('Dame el protocolo de regulación TCC en 4 pasos')">Reset TCC 4 Pasos</button>
-            <button class="pill-tab" onclick="app.askResenQuick('Organiza mi bloque de estudio de 20 minutos')">Bloque 20 min</button>
+            <button class="pill-tab" onclick="app.askResenQuick('Explícame las fórmulas clave de Excel y el candado $D$1')">Excel Práctico</button>
+            <button class="pill-tab" onclick="app.askResenQuick('Dame el protocolo de regulación TCC en 4 pasos')">Calma TCC</button>
           </div>
           <div style="display:flex; gap:6px;">
-            <input id="resen-prompt-inp" class="input" placeholder="Escribe tu consulta táctica..." onkeydown="if(event.key==='Enter') app.sendResenPrompt()" />
+            <input id="resen-prompt-inp" class="input" placeholder="Pregunta sobre un módulo o tema de estudio..." onkeydown="if(event.key==='Enter') app.sendResenPrompt()" />
             <button class="btn btn-primary btn-sm" onclick="app.sendResenPrompt()">Enviar</button>
           </div>
         `);
@@ -19660,11 +20318,12 @@
         const box = document.getElementById('resen-chat-box');
         const q = (inp ? inp.value : '').trim();
         if (!q || !box) return;
+        const compName = this.getCompanionName();
         inp.value = '';
         box.innerHTML += `<div style="margin-bottom:8px; text-align:right;"><span style="display:inline-block; padding:7px 11px; border-radius:12px; background:var(--accent); color:#fff;">${esc(q)}</span></div>`;
         box.scrollTop = box.scrollHeight;
-        const reply = await this.resolveKoraAiReply(q, 'Rēsen');
-        box.innerHTML += `<div style="margin-bottom:8px;"><strong>Rēsen:</strong> ${esc(reply)}</div>`;
+        const reply = await this.resolveKoraAiReply(q, compName);
+        box.innerHTML += `<div style="margin-bottom:8px;"><strong>${esc(compName)}:</strong> ${esc(reply)}</div>`;
         box.scrollTop = box.scrollHeight;
       },
 
@@ -20132,6 +20791,11 @@
           this._pulseGameRaf = null;
         }
         this._pulseGame = null;
+        if (this._xmasGameRaf) {
+          cancelAnimationFrame(this._xmasGameRaf);
+          this._xmasGameRaf = null;
+        }
+        this._xmasGame = null;
         this.cleanupVoiceMirror();
         this.cleanupDualVoiceMirror();
         this.stopSpeech();
