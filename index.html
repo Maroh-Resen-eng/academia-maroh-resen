@@ -2250,6 +2250,30 @@
     }
     .excel-cap-btn:active { transform: scale(0.94); background: var(--accent-soft); }
 
+    /* PARCHE R9.20 (v6.20.0): SANTA EN CURSOS + TALLER DE SANTA + PRÁCTICA EXCEL EN VIVO */
+    @keyframes santaBoardWave {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-2.5px) rotate(-2deg); }
+    }
+    @keyframes santaHammerTap {
+      0%, 100% { transform: rotate(0deg); }
+      45%      { transform: rotate(-22deg); }
+      75%      { transform: rotate(6deg); }
+    }
+    .anim-santa-teach { transform-box: fill-box; transform-origin: bottom center; animation: santaBoardWave 2.4s ease-in-out infinite; }
+    .anim-santa-craft { transform-box: fill-box; transform-origin: center; animation: santaHammerTap 1.6s ease-in-out infinite; }
+
+    .excel-inline-sandbox {
+      margin-top: 12px; padding: 12px; border-radius: 16px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.11), rgba(2, 132, 199, 0.09));
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+    }
+    .excel-edit-inp {
+      width: 66px; padding: 3px 5px; border-radius: 6px;
+      border: 1.5px solid #059669; background: var(--surface-solid); color: var(--text);
+      font-weight: 900; font-size: 11.5px; text-align: center;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -3310,10 +3334,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.19 Excel Práctico & Datos (Activación pública del curso Excel y Análisis de Datos con 4 módulos [EX01–EX04] y Laboratorio Mini-Excel Interactivo en celular: aprende tocando celdas y armando fórmulas con cápsulas táctiles sin teoría aburrida) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.20 Taller de Santa & Excel Vivo (Inicio con Santa dando cursos y Taller de Santa animado; tarjetas de Excel EX01–EX04 con escenas visuales propias por módulo; y panel de práctica Mini-Excel en vivo integrado dentro de los módulos de Excel para ingresar datos y fórmulas en el momento) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1211.R9.19-TWA';
-    const APP_VERSION = '6.19.0';
+    const APP_BUILD = 'MR26.1212.R9.20-TWA';
+    const APP_VERSION = '6.20.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -5829,6 +5853,45 @@
           <line x1="86" y1="40" x2="100" y2="40" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
         </svg>`;
       }
+      if (code === 'EX01') {
+        return `<svg width="124" height="64" viewBox="0 0 132 66" fill="none">
+          <rect x="16" y="10" width="100" height="46" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+          <line x1="16" y1="22" x2="116" y2="22" stroke="#6ee7b7" stroke-width="1.3"/>
+          <line x1="48" y1="10" x2="48" y2="56" stroke="#6ee7b7" stroke-opacity="0.5" stroke-width="1.2"/>
+          <line x1="80" y1="10" x2="80" y2="56" stroke="#6ee7b7" stroke-opacity="0.5" stroke-width="1.2"/>
+          <rect x="82" y="38" width="32" height="15" rx="3" fill="#10b981" class="anim-pulse"/>
+          <text x="98" y="48.5" fill="#fff" font-size="7.5" font-weight="900" text-anchor="middle">=SUMA</text>
+        </svg>`;
+      }
+      if (code === 'EX02') {
+        return `<svg width="124" height="64" viewBox="0 0 132 66" fill="none">
+          <rect x="16" y="12" width="76" height="42" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="54" y="31" fill="#34d399" font-family="monospace" font-size="11" font-weight="900" text-anchor="middle">=B2*$D$1</text>
+          <text x="54" y="45" fill="#fde047" font-size="8" font-weight="800" text-anchor="middle">=SI() · SUMAR.SI</text>
+          <g class="anim-float" transform="translate(96, 14)">
+            <rect x="3" y="12" width="20" height="16" rx="4" fill="#f59e0b" stroke="#fef08a" stroke-width="1.4"/>
+            <path d="M7 12V8a6 6 0 0 1 12 0v4" stroke="#fde047" stroke-width="2" fill="none"/>
+          </g>
+        </svg>`;
+      }
+      if (code === 'EX03') {
+        return `<svg width="124" height="64" viewBox="0 0 132 66" fill="none">
+          <rect x="14" y="12" width="44" height="42" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="74" y="12" width="44" height="42" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+          <path d="M58 33h16" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" class="anim-pulse"/>
+          <polygon points="71,28 77,33 71,38" fill="#fde047"/>
+          <circle cx="36" cy="33" r="8" stroke="#7dd3fc" stroke-width="1.8"/>
+        </svg>`;
+      }
+      if (code === 'EX04') {
+        return `<svg width="124" height="64" viewBox="0 0 132 66" fill="none">
+          <rect x="16" y="12" width="100" height="42" rx="7" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.6"/>
+          <rect x="28" y="34" width="12" height="14" rx="2" fill="#38bdf8"/>
+          <rect x="46" y="24" width="12" height="24" rx="2" fill="#34d399" class="anim-float"/>
+          <rect x="64" y="19" width="12" height="29" rx="2" fill="#fbbf24"/>
+          <polyline points="84,42 94,30 106,22" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`;
+      }
       if (code === 'M22' || area.includes('Tecnolog')) {
         return `<svg width="116" height="62" viewBox="0 0 120 64" fill="none">
           <rect x="14" y="12" width="52" height="38" rx="7" fill="#0f172a" stroke="${c}" stroke-width="2"/>
@@ -6062,7 +6125,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.19.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.20.0] Escribe "help" o toca un comando rápido.'],
       _cloudHydrating: false,
       _claimedGrantIds: {},
       mcLiveFps: 0,
@@ -8875,32 +8938,180 @@
 
           <div class="home-portal-grid">
             <div class="home-portal-card home-portal-cursos" onclick="app.openCoursesCatalog()">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-                <div class="home-portal-ico">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M2 8.5L12 3.5l10 5-10 5-10-5z" fill="#fff" fill-opacity="0.22"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>
-                </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
                 <span class="home-portal-badge">${BRANCHES_META.filter(x => x.ready).length} activos</span>
+                <span class="home-portal-badge" style="background:rgba(220,38,38,0.45); color:#fef08a;">🎄 Edición</span>
               </div>
+              <svg width="100%" height="68" viewBox="0 0 156 68" fill="none" style="margin:2px 0;">
+                <rect x="6" y="8" width="84" height="48" rx="7" fill="#064e3b" stroke="#fde047" stroke-width="1.6"/>
+                <path d="M48 16L28 24l20 8 20-8-20-8z" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+                <path d="M35 28v8c0 3 6 5 13 5s13-2 13-5v-8" stroke="#fde047" stroke-width="1.4"/>
+                <line x1="16" y1="47" x2="54" y2="47" stroke="#a7f3d0" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="74" cy="47" r="3" fill="#fde047" class="anim-twinkle"/>
+                <g class="anim-santa-teach" transform="translate(94, 8)">
+                  <ellipse cx="26" cy="56" rx="16" ry="4" fill="rgba(0,0,0,0.28)"/>
+                  <circle cx="26" cy="41" r="13.5" fill="#dc2626" stroke="#fde047" stroke-width="1.2"/>
+                  <line x1="26" y1="28" x2="26" y2="54" stroke="#ffffff" stroke-width="2.5"/>
+                  <rect x="11" y="42" width="30" height="4" rx="1.5" fill="#0f172a"/>
+                  <path d="M14 35 L2 25" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="1" cy="24" r="3.5" fill="#fed7aa"/>
+                  <circle cx="26" cy="22" r="8.5" fill="#fed7aa"/>
+                  <path d="M18 24 Q26 34 34 24 Z" fill="#ffffff"/>
+                  <circle cx="23.5" cy="21" r="1.1" fill="#0f172a"/>
+                  <circle cx="28.5" cy="21" r="1.1" fill="#0f172a"/>
+                  <path d="M17 19 C19 7, 33 7, 36 19 Z" fill="#dc2626"/>
+                  <rect x="16" y="18" width="20" height="3.5" rx="1.7" fill="#ffffff"/>
+                  <circle cx="37" cy="18" r="3" fill="#fde047"/>
+                </g>
+              </svg>
               <div>
-                <div style="font-size:18px; font-weight:900; line-height:1.15; margin-bottom:4px;">Cursos</div>
-                <div style="font-size:11.2px; opacity:0.92; line-height:1.35;">Prepa, Idiomas, Redes y nuevas rutas.</div>
-                <div style="margin-top:8px; font-size:11.5px; font-weight:900; display:inline-flex; align-items:center; gap:4px;">Explorar cursos →</div>
+                <div style="font-size:17.5px; font-weight:900; line-height:1.12; margin-bottom:2px;">Cursos</div>
+                <div style="font-size:10.8px; opacity:0.94; line-height:1.3;">Prepa, Idiomas, Redes y Excel.</div>
+                <div style="margin-top:6px; font-size:11px; font-weight:900;">Explorar cursos →</div>
               </div>
             </div>
 
             <div class="home-portal-card home-portal-talleres" onclick="app.openTalleresHub()">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-                <div class="home-portal-ico">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#fff" fill-opacity="0.24"/></svg>
-                </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
                 <span class="home-portal-badge">${this.getBranchModules('talleres').length} prácticos</span>
+                <span class="home-portal-badge" style="background:rgba(217,119,6,0.45); color:#fef08a;">🎄 Taller</span>
               </div>
+              <svg width="100%" height="68" viewBox="0 0 156 68" fill="none" style="margin:2px 0;">
+                <rect x="8" y="42" width="82" height="14" rx="4" fill="#78350f" stroke="#fde047" stroke-width="1.3"/>
+                <rect x="16" y="56" width="6" height="8" fill="#451a03"/>
+                <rect x="76" y="56" width="6" height="8" fill="#451a03"/>
+                <rect x="24" y="24" width="20" height="18" rx="3" fill="#ef4444" stroke="#fde047" stroke-width="1.3"/>
+                <line x1="34" y1="24" x2="34" y2="42" stroke="#fde047" stroke-width="2.2"/>
+                <line x1="24" y1="33" x2="44" y2="33" stroke="#fde047" stroke-width="2"/>
+                <polygon points="56,16 58,21 63,23 58,25 56,30 54,25 49,23 54,21" fill="#fde047" class="anim-twinkle"/>
+                <g transform="translate(96, 8)">
+                  <ellipse cx="26" cy="56" rx="16" ry="4" fill="rgba(0,0,0,0.28)"/>
+                  <circle cx="26" cy="41" r="13.5" fill="#dc2626" stroke="#fde047" stroke-width="1.2"/>
+                  <path d="M18 31 h16 v20 h-16 z" fill="#059669" fill-opacity="0.72"/>
+                  <circle cx="26" cy="22" r="8.5" fill="#fed7aa"/>
+                  <path d="M18 24 Q26 34 34 24 Z" fill="#ffffff"/>
+                  <path d="M17 19 C19 7, 33 7, 36 19 Z" fill="#dc2626"/>
+                  <circle cx="37" cy="18" r="3" fill="#fde047"/>
+                  <g class="anim-santa-craft" transform="translate(10, 32)">
+                    <line x1="4" y1="6" x2="-8" y2="-4" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="-13" y="-9" width="8" height="6" rx="1.5" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+                  </g>
+                </g>
+              </svg>
               <div>
-                <div style="font-size:18px; font-weight:900; line-height:1.15; margin-bottom:4px;">Talleres</div>
-                <div style="font-size:11.2px; opacity:0.92; line-height:1.35;">Claridad verbal, enfoque y práctica diaria.</div>
-                <div style="margin-top:8px; font-size:11.5px; font-weight:900; display:inline-flex; align-items:center; gap:4px;">Entrar a talleres →</div>
+                <div style="font-size:17.5px; font-weight:900; line-height:1.12; margin-bottom:2px;">Taller de Santa</div>
+                <div style="font-size:10.8px; opacity:0.94; line-height:1.3;">Práctica diaria, voz y Mini-Excel.</div>
+                <div style="margin-top:6px; font-size:11px; font-weight:900;">Entrar al taller →</div>
               </div>
             </div>
+          </div>
+        `;
+      },
+
+      renderInlineExcelSandbox(m) {
+        if (!m || m.branch !== 'excel') return '';
+        const presets = {
+          EX01: {
+            title: 'Practica aquí mismo · Ventas de la semana',
+            prompt: 'Ingresa ventas o toca las cápsulas para calcular el total de B2:B4 en la celda verde.',
+            cols: ['Concepto', 'Monto ($)'],
+            rows: [
+              { id:'r1', lbl:'Venta 1', val: this._inlineExVal1 ?? 150, key:'_inlineExVal1' },
+              { id:'r2', lbl:'Venta 2', val: this._inlineExVal2 ?? 220, key:'_inlineExVal2' },
+              { id:'r3', lbl:'Venta 3', val: this._inlineExVal3 ?? 130, key:'_inlineExVal3' }
+            ],
+            caps: ['=SUMA(', 'B2:B4', ')', '=PROMEDIO('],
+            calcFn: (vals, fStr) => {
+              const sum = vals.reduce((a, b) => a + b, 0);
+              const avg = Math.round(sum / Math.max(1, vals.length));
+              const norm = String(fStr || '').replace(/\s+/g, '').toUpperCase();
+              if (norm.includes('PROMEDIO')) return { out: `$${avg}`, ok: true, note: `Promedio de ${vals.join(' + ')} = $${avg}` };
+              if (norm.includes('SUMA') || norm.includes('B2+B3+B4')) return { out: `$${sum}`, ok: true, note: `Suma de ${vals.join(' + ')} = $${sum}` };
+              return { out: `$${sum}`, ok: false, note: `Tip: usa =SUMA(B2:B4) y pulsa Calcular.` };
+            }
+          },
+          EX02: {
+            title: 'Practica aquí mismo · Candado $ de IVA (16%)',
+            prompt: 'Cambia el monto base o arma =B2*$D$1 (donde D1 = 0.16) para ver el impuesto al instante.',
+            cols: ['Base ($)', 'IVA (16%)'],
+            rows: [
+              { id:'r1', lbl:'Pedido A', val: this._inlineExVal1 ?? 300, key:'_inlineExVal1' },
+              { id:'r2', lbl:'Pedido B', val: this._inlineExVal2 ?? 500, key:'_inlineExVal2' }
+            ],
+            caps: ['=', 'B2', '*', '$D$1', 'D1'],
+            calcFn: (vals, fStr) => {
+              const norm = String(fStr || '').replace(/\s+/g, '').toUpperCase();
+              const hasLock = norm.includes('$D$1');
+              const res = Math.round(vals[0] * 0.16);
+              return {
+                out: `$${res}`,
+                ok: hasLock,
+                note: hasLock
+                  ? `¡Candado $D$1 listo! En Pedido A ($${vals[0]}) el 16% es $${res}; al arrastrar, $D$1 no se mueve.`
+                  : `Cálculo rápido: $${vals[0]} × 0.16 = $${res}. Usa $D$1 para fijar la celda del IVA al arrastrar.`
+              };
+            }
+          }
+        };
+        const cfg = presets[m.code] || {
+          title: 'Practica aquí mismo · Mini-Tabla en Vivo',
+          prompt: 'Cambia los valores o toca una cápsula y pulsa Calcular para ver el resultado al momento.',
+          cols: ['Dato', 'Valor'],
+          rows: [
+            { id:'r1', lbl:'Fila 1', val: this._inlineExVal1 ?? 120, key:'_inlineExVal1' },
+            { id:'r2', lbl:'Fila 2', val: this._inlineExVal2 ?? 280, key:'_inlineExVal2' }
+          ],
+          caps: ['=SUMA(', 'B2:B3', ')', '=PROMEDIO('],
+          calcFn: (vals, fStr) => {
+            const sum = vals.reduce((a, b) => a + b, 0);
+            const norm = String(fStr || '').replace(/\s+/g, '').toUpperCase();
+            if (norm.includes('PROMEDIO')) {
+              const avg = Math.round(sum / Math.max(1, vals.length));
+              return { out: `$${avg}`, ok: true, note: `Promedio calculado: $${avg}` };
+            }
+            return { out: `$${sum}`, ok: true, note: `Total calculado: $${sum}` };
+          }
+        };
+
+        const curF = this._inlineExFormula || cfg.caps.slice(0, 3).join('');
+        const vals = cfg.rows.map(r => Number(r.val) || 0);
+        const evalRes = cfg.calcFn(vals, curF);
+
+        return `
+          <div class="excel-inline-sandbox">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <span class="chip" style="font-size:9.5px; background:var(--sem-emerald-bg); color:var(--sem-emerald);">📊 PRÁCTICA EN VIVO</span>
+              <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 8px; font-size:10px;" onclick="app._inlineExFormula=''; app.render();">Limpiar</button>
+            </div>
+            <div style="font-weight:900; font-size:13px; margin-bottom:2px;">${esc(cfg.title)}</div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:7px;">${esc(cfg.prompt)}</div>
+
+            <table class="excel-grid-tbl" style="margin:6px 0 8px;">
+              <thead>
+                <tr><th>#</th><th>A · ${esc(cfg.cols[0])}</th><th>B · ${esc(cfg.cols[1])}</th></tr>
+              </thead>
+              <tbody>
+                ${cfg.rows.map((r, idx) => `
+                  <tr>
+                    <th>${idx + 2}</th>
+                    <td style="text-align:left; font-weight:700;">${esc(r.lbl)}</td>
+                    <td><input type="number" class="excel-edit-inp" value="${vals[idx]}" onchange="app['${r.key}']=Number(this.value||0); app.render();" /></td>
+                  </tr>
+                `).join('')}
+                <tr>
+                  <th>★</th>
+                  <td style="font-weight:900;">Resultado</td>
+                  <td class="excel-cell-target">${esc(evalRes.out)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="excel-formula-bar" style="margin-bottom:7px;">${esc(curF || '=')}</div>
+            <div class="excel-cap-row" style="margin-bottom:7px;">
+              ${cfg.caps.map(cp => `<button type="button" class="excel-cap-btn" style="padding:5px 9px; font-size:11px;" onclick="app._inlineExFormula=(app._inlineExFormula||'')+'${esc(cp)}'; app.render();">${esc(cp)}</button>`).join('')}
+              <button type="button" class="btn btn-primary btn-sm" style="padding:5px 11px; font-size:11px;" onclick="app.playTone('success'); app.render();">▶ Calcular</button>
+            </div>
+            <div style="font-size:11px; font-weight:700; color:${evalRes.ok ? 'var(--ok)' : 'var(--accent)'};">${esc(evalRes.note)}</div>
           </div>
         `;
       },
@@ -9155,7 +9366,7 @@
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Inicio</button>
-            <h3 style="margin:0; font-size:16px; font-weight:900;">Talleres Prácticos</h3>
+            <h3 style="margin:0; font-size:16px; font-weight:900;">🎄 Taller de Santa</h3>
             <span class="chip" style="font-size:10px;">100 % Práctico</span>
           </div>
 
@@ -10857,6 +11068,7 @@
               <p style="font-size:14px; font-weight:900; line-height:1.55; margin-top:4px; margin-bottom:4px;">${isEnToEs ? this.renderInteractiveTargetText(pq.q, 'es-MX') : esc(pq.q)}</p>
               ${isEnToEs ? this.renderGlossTipBar() : ''}
               ${(showEnCtx && pq.qEn) ? `<div style="font-size:11.8px; color:var(--muted); background:var(--surface-2); border-left:3px solid var(--sem-emerald); padding:6px 9px; border-radius:8px; margin:6px 0 2px; line-height:1.42;"><strong style="color:var(--sem-emerald);">EN:</strong> ${esc(pq.qEn)}</div>` : ''}
+              ${m.branch === 'excel' ? this.renderInlineExcelSandbox(m) : ''}
               ${(!ls.preAnswered && pq && pq.socraticHint) ? `
                 <div style="margin:6px 0 2px;">
                   <button type="button" class="btn btn-ghost btn-sm" style="font-size:11px; padding:4px 10px; border-color:var(--sem-amber); color:var(--sem-amber);" onclick="app.toggleSocraticHint()">💡 ${this.socraticHintVisible ? 'Ocultar Pista Socrática' : 'Pista Socrática (Kōra)'}</button>
@@ -10987,6 +11199,7 @@
                     </div>
                   ` : ''}
                   ${card.formula ? `<div class="study-formula-pill">${esc(card.formula)}</div>` : ''}
+                  ${m.branch === 'excel' ? this.renderInlineExcelSandbox(m) : ''}
                   ${(!card.registers && !card.targetText && card.voicePrompt) ? `
                     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
                       <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:11px;" onclick="app.openCurrentCardVoiceMirror()">🎙 Practicar en Espejo de Voz</button>
