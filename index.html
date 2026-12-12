@@ -224,9 +224,9 @@
       70%      { transform: translateY(-2px) rotate(2deg); }
     }
     @keyframes carrotGlide {
-      0%   { transform: translate(18px, -10px) rotate(18deg) scale(0.85); opacity: 0.7; }
-      50%  { transform: translate(0px, 0px) rotate(0deg) scale(1.08); opacity: 1; }
-      100% { transform: translate(-3px, 2px) rotate(-8deg) scale(0.95); opacity: 1; }
+      0%   { transform: translate(11px, 2px) rotate(10deg) scale(0.92); opacity: 0.9; }
+      55%  { transform: translate(1px, 0px) rotate(-4deg) scale(1.04); opacity: 1; }
+      100% { transform: translate(-2px, 1px) rotate(-10deg) scale(0.96); opacity: 1; }
     }
     .anim-sleigh { transform-box: fill-box; transform-origin: center; animation: sleighFlightTour 6.2s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
     .anim-sleigh-turbo { animation-duration: 2.6s !important; }
@@ -1996,6 +1996,79 @@
       opacity: 0.62;
     }
 
+    /* PARCHE R9.16 (v6.16.0): CÍRCULO, LUMI 4 ESCENARIOS, ZODIACAL DIARIO Y FOTOS */
+    .file-inp-sr {
+      position: absolute !important; width: 1px !important; height: 1px !important;
+      opacity: 0 !important; overflow: hidden !important; pointer-events: none !important;
+    }
+    .zodiac-grid-12 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 10px 0 12px;
+    }
+    .zodiac-tile {
+      border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 14px; padding: 9px 6px; cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .zodiac-tile:active { transform: scale(0.95); }
+    .zodiac-tile.active {
+      border-color: var(--accent); background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .zodiac-daily-card {
+      margin-top: 8px; padding: 12px 13px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.10), rgba(168,85,247,0.10));
+      border: 1px solid var(--border-strong); text-align: left;
+    }
+    .habitat-scene-stage {
+      position: relative; overflow: hidden; border-radius: 24px;
+      padding: 14px 12px 16px; margin-bottom: 12px; color: #f8fafc;
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.36);
+      text-align: center;
+    }
+    .habitat-bg-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+    .habitat-scene-pills {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+      margin: 8px 0 10px;
+    }
+    .habitat-scene-pill {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15,23,42,0.52); color: #e2e8f0;
+      border-radius: 12px; padding: 6px 3px; font-size: 10px; font-weight: 800;
+      cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .habitat-scene-pill:active { transform: scale(0.94); }
+    .habitat-scene-pill.active {
+      background: linear-gradient(135deg, #059669, #d97706);
+      border-color: #fde047; color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+    .home-quick-grid-4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px;
+    }
+    .home-quick-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 14px; padding: 7px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 10.5px; font-weight: 800; position: relative;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .home-quick-btn:active { transform: scale(0.95); }
+    .home-quick-btn svg { width: 19px; height: 19px; color: var(--accent); }
+    .custom-picker-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .custom-picker-btn:active { transform: scale(0.96); }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2248,20 +2321,11 @@
             <input id="reg-pass" type="password" class="input" placeholder="Contraseña (mín. 8 caracteres)" style="padding-right:44px;" />
             <button type="button" onclick="app.togglePassVis('reg-pass')" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); border:none; background:transparent; color:var(--muted); font-size:11px; font-weight:800; cursor:pointer;">VER</button>
           </div>
-          <select id="reg-zodiac" class="select" style="margin-bottom:10px;">
-            <option value="Libra">Signo Zodiacal: Libra</option>
-            <option value="Aries">Signo Zodiacal: Aries</option>
-            <option value="Tauro">Signo Zodiacal: Tauro</option>
-            <option value="Géminis">Signo Zodiacal: Géminis</option>
-            <option value="Cáncer">Signo Zodiacal: Cáncer</option>
-            <option value="Leo">Signo Zodiacal: Leo</option>
-            <option value="Virgo">Signo Zodiacal: Virgo</option>
-            <option value="Escorpio">Signo Zodiacal: Escorpio</option>
-            <option value="Sagitario">Signo Zodiacal: Sagitario</option>
-            <option value="Capricornio">Signo Zodiacal: Capricornio</option>
-            <option value="Acuario">Signo Zodiacal: Acuario</option>
-            <option value="Piscis">Signo Zodiacal: Piscis</option>
-          </select>
+          <input type="hidden" id="reg-zodiac" value="" />
+          <button type="button" id="reg-zodiac-btn" class="input" style="margin-bottom:10px; text-align:left; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-weight:700;" onclick="app.openZodiacPickerModal('reg')">
+            <span id="reg-zodiac-lbl" style="color:var(--muted);">✦ Selecciona tu signo zodiacal...</span>
+            <span style="color:var(--accent); font-weight:900;">Elegir ▾</span>
+          </button>
 
           <label style="display:flex; align-items:flex-start; gap:8px; font-size:11.5px; color:var(--text); margin-bottom:12px; cursor:pointer;">
             <input id="reg-adult-check" type="checkbox" style="margin-top:2px;" />
@@ -2299,7 +2363,7 @@
           <div class="card" style="padding:10px; margin-bottom:8px; background:var(--surface-2);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div>
-                <div style="font-weight:800; font-size:12px;">Notificaciones de @Red y Racha</div>
+                <div style="font-weight:800; font-size:12px;">Notificaciones de Círculo y Racha</div>
                 <div style="font-size:11px; color:var(--muted);">Avisos de mensajes, solicitudes y estudio.</div>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="perm-notif-btn" onclick="app.requestNotifPermission()">Permitir</button>
@@ -2318,7 +2382,7 @@
 
           <div class="card" style="padding:10px; margin-bottom:12px; background:var(--surface-2);">
             <div style="font-weight:800; font-size:12px;">Fotos y Galería</div>
-            <div style="font-size:11px; color:var(--muted);">Se solicita únicamente cuando eliges subir avatar, portada o captura en @Red.</div>
+            <div style="font-size:11px; color:var(--muted);">Se solicita únicamente cuando eliges subir avatar, portada o fotos en Círculo.</div>
           </div>
 
           <div style="display:flex; gap:8px;">
@@ -2424,7 +2488,7 @@
       <span class="chip" style="background:rgba(245,158,11,0.2); color:#fbbf24; margin-bottom:8px;">SIN CONEXIÓN A INTERNET</span>
       <h2 style="margin:4px 0 8px; font-size:21px; font-weight:900;">Lo sentimos, no tienes internet</h2>
       <p style="margin:0 0 16px; font-size:13px; color:#cbd5e1; line-height:1.55;">
-        El ecosistema en vivo (<strong>@Red, Messenger, Kōra, Tienda y Estudio Docente</strong>) funciona 100 % en línea.
+        El ecosistema en vivo (<strong>Círculo, Mensajes, tu compañero, Tienda y Estudio Docente</strong>) funciona 100 % en línea.
         <br />Si ya descargaste cursos antes, puedes abrir tu estantería offline ahora mismo.
       </p>
       <div style="display:flex; flex-direction:column; gap:9px;">
@@ -2608,7 +2672,7 @@
           avatar: d.avatar || d.photoURL || '',
           coverImage: d.coverImage || '',
           coverPreset: d.coverPreset || '',
-          zodiac: d.zodiac || 'Libra',
+          zodiac: d.zodiac || '',
           bio: d.bio || '',
           statusState: d.statusState || 'online',
           statusMsg: String(d.statusMsg || '').replace(/LösenOS\s*[23]\.0/gi, 'LösenOS 3.1'),
@@ -3071,10 +3135,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.15 Solstice Living Room (Encabezado minimalista + Menú ☰ animado, Dock Opción A [Cursos/Explorar/Mensajes/Alertas/Perfil], Cuartito Navideño Vivo de Kōra con ciclo mágico de regalos Santa→Chimenea→Árbol, candados progresivos Nivel 1→5, confirmación al retroceder tarjetas y 5.º Examen Integrador con doble barajado) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.16 Círculo & Lumi Solstice (Red social Círculo con ícono neuronal global y fotos en Muro/Perfil/Estados 24h, compañero renombrable Lumi con 4 escenarios navideños estilizados y zanahoria corregida, selector zodiacal sin Libra forzado con mensaje diario, y menús propios sin select nativos) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1211.R9.15-TWA';
-    const APP_VERSION = '6.15.0';
+    const APP_BUILD = 'MR26.1211.R9.16-TWA';
+    const APP_VERSION = '6.16.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3151,7 +3215,8 @@
       cursos: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 8.5L12 3.5l10 5-10 5-10-5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 9.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       explorador: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3" fill="currentColor"/></svg>`,
       kora: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/><polygon points="12 5.5 13.9 10.1 18.5 12 13.9 13.9 12 18.5 10.1 13.9 5.5 12 10.1 10.1" fill="currentColor"/></svg>`,
-      red: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5.5" r="2.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.9" stroke="currentColor" stroke-width="1.8"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.1" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      red: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="8.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65"/><path d="M4.2 9.5h15.6M4.2 14.5h15.6" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55"/><path d="M8.5 8.5L15.5 11.5L10 15.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="8.5" r="2" fill="currentColor"/><circle cx="15.5" cy="11.5" r="2" fill="currentColor"/><circle cx="10" cy="15.8" r="1.8" fill="currentColor"/></svg>`,
+      aldia: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="3.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 9.2l1.4 1.4 2.6-2.6M13.5 9.5h3.5M7.5 14.5l1.4 1.4 2.6-2.6M13.5 14.8h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       mensajes: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       notificaciones: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       perfil: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -3162,7 +3227,7 @@
       ventas: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polyline points="3 17 9 11 13 15 21 7" stroke="#10b981" stroke-width="2" stroke-linecap="round"/><polyline points="15 7 21 7 21 13" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>`,
       social: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#f59e0b"/><circle cx="12" cy="12" r="8" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3"/></svg>`,
       idiomas: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#3b82f6" fill-opacity="0.22" stroke="#2563eb" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="#2563eb" stroke-width="1.6"/><line x1="3" y1="12" x2="21" y2="12" stroke="#2563eb" stroke-width="1.6"/></svg>`,
-      shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 7h12l1 13H5L6 7z" fill="#f59e0b" fill-opacity="0.25" stroke="#d97706" stroke-width="1.8"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="#d97706" stroke-width="1.8"/></svg>`
+      shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.2 8.2h11.6c.8 0 1.4.6 1.5 1.4l.9 9.2c.1 1.1-.7 2-1.8 2H5.6c-1.1 0-1.9-.9-1.8-2l.9-9.2c.1-.8.7-1.4 1.5-1.4z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 12.2a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`
     };
 
     const HOLIDAY_SVGS = {
@@ -3180,7 +3245,8 @@
       notificaciones: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M18 9A6 6 0 0 0 6 9c0 6-2.5 8-2.5 8h17S18 15 18 9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 20.5a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="currentColor"/></svg>`,
       // Esfera Navideña Dorada (Perfil)
       perfil: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M9.5 6.5h5v-2a2.5 2.5 0 0 0-5 0v2z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14" r="7" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M5.6 12.2c2.2 1.4 4.3 1.4 6.4 0s4.2-1.4 6.4 0" stroke="currentColor" stroke-width="1.4"/><polygon points="12 14.2 12.9 16 14.8 16.5 12.9 17 12 18.8 11.1 17 9.2 16.5 11.1 16" fill="currentColor"/></svg>`,
-      shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l2-5h14l2 5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.8"/><path d="M5 11.5V20h14v-8.5" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="14.5" width="4" height="5.5" rx="1" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/></svg>`
+      aldia: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="3.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 9.2l1.4 1.4 2.6-2.6M13.5 9.5h3.5M7.5 14.5l1.4 1.4 2.6-2.6M13.5 14.8h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.2 8.2h11.6c.8 0 1.4.6 1.5 1.4l.9 9.2c.1 1.1-.7 2-1.8 2H5.6c-1.1 0-1.9-.9-1.8-2l.9-9.2c.1-.8.7-1.4 1.5-1.4z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 12.2a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`
     };
 
     const ZODIAC_SVGS = {
@@ -3197,6 +3263,73 @@
       'Acuario': `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 10 8 7 12 10 16 7 20 10"/><polyline points="4 16 8 13 12 16 16 13 20 16"/></svg>`,
       'Piscis': `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4c4 5 4 11 0 16M18 4c-4 5-4 11 0 16M4 12h16"/></svg>`
     };
+
+    const ZODIAC_CATALOG = [
+      { id:'Aries',       dates:'21 mar – 19 abr', element:'Fuego',  color:'#ef4444', traits:'Iniciativa, empuje y arranque decidido.' },
+      { id:'Tauro',       dates:'20 abr – 20 may', element:'Tierra', color:'#10b981', traits:'Constancia, paciencia y construcción sólida.' },
+      { id:'Géminis',     dates:'21 may – 20 jun', element:'Aire',   color:'#0ea5e9', traits:'Curiosidad ágil, comunicación y versatilidad.' },
+      { id:'Cáncer',      dates:'21 jun – 22 jul', element:'Agua',   color:'#6366f1', traits:'Cuidado cercano, memoria y sentido de hogar.' },
+      { id:'Leo',         dates:'23 jul – 22 ago', element:'Fuego',  color:'#f59e0b', traits:'Calidez creativa, liderazgo y entusiasmo.' },
+      { id:'Virgo',       dates:'23 ago – 22 sep', element:'Tierra', color:'#059669', traits:'Detalle fino, orden práctico y precisión.' },
+      { id:'Libra',       dates:'23 sep – 22 oct', element:'Aire',   color:'#3b82f6', traits:'Equilibrio, criterio estético y diálogo justo.' },
+      { id:'Escorpio',    dates:'23 oct – 21 nov', element:'Agua',   color:'#9333ea', traits:'Profundidad, enfoque intenso y transformación.' },
+      { id:'Sagitario',   dates:'22 nov – 21 dic', element:'Fuego',  color:'#ea580c', traits:'Visión amplia, aventura y aprendizaje libre.' },
+      { id:'Capricornio', dates:'22 dic – 19 ene', element:'Tierra', color:'#475569', traits:'Disciplina, estrategia y metas a largo plazo.' },
+      { id:'Acuario',     dates:'20 ene – 18 feb', element:'Aire',   color:'#06b6d4', traits:'Originalidad, mente futurista y comunidad.' },
+      { id:'Piscis',      dates:'19 feb – 20 mar', element:'Agua',   color:'#ec4899', traits:'Sensibilidad artística, intuición y empatía.' }
+    ];
+
+    const ZODIAC_DAILY_POOL = {
+      Fuego: [
+        'Hoy tu mejor impulso nace de elegir una sola meta concreta y terminarla antes de abrir otra.',
+        'Tu energía enciende conversaciones: escucha primero dos segundos y tu propuesta tendrá el doble de fuerza.',
+        'Buen día para dar el primer paso en ese pendiente que llevabas postergando toda la semana.',
+        'Recuerda dosificar el ritmo: avanzar con calma firme te lleva más lejos que correr agotado.',
+        'Una idea espontánea de hoy merece anotarse antes de que se diluya en la rutina.',
+        'Celebra un avance pequeño hoy; mantener la chispa viva cuenta más que esperar la perfección.',
+        'Comparte tu entusiasmo con alguien de tu Círculo: motivar a otros recarga tu propia batería.'
+      ],
+      Tierra: [
+        'Tu constancia silenciosa de hoy construye resultados que se notarán durante todo el mes.',
+        'Ordena primero tu espacio o tus apuntes 5 minutos: la claridad física ordena tu mente.',
+        'Confía en tu ritmo paso a paso; no necesitas prisa cuando tu base está bien cimentada.',
+        'Hoy te conviene revisar números, tiempos o detalles antes de dar el sí definitivo.',
+        'Un pequeño hábito repetido hoy vale más que un maratón agotador de fin de semana.',
+        'Date permiso de disfrutar algo sencillo y real al cerrar tu jornada: descansar también construye.',
+        'Tu paciencia hoy resuelve con serenidad algo que otros complicarían por impulsividad.'
+      ],
+      Aire: [
+        'Tu mente conecta ideas rápido hoy: elige las dos más útiles y llévalas a algo tangible.',
+        'Una charla breve y honesta puede destrabar una duda que llevabas días dándole vueltas.',
+        'Escribir tus ideas en 3 líneas claras hoy te dará una perspectiva fresca y ligera.',
+        'Cuidado con dispersarte en diez pestañas a la vez; enfoca un bloque de 15 minutos y brillarás.',
+        'Hoy tu curiosidad encuentra una conexión valiosa entre dos temas que parecían separados.',
+        'Cambiar de escenario o dar una caminata corta despejará tu creatividad al instante.',
+        'Tu criterio equilibrado ayuda hoy a bajar tensiones y encontrar un punto medio inteligente.'
+      ],
+      Agua: [
+        'Tu intuición percibe detalles que otros pasan por alto; acompáñala con hechos claros hoy.',
+        'Protege tu calma hoy eligiendo bien a qué conversaciones les das tu energía.',
+        'Expresar lo que sientes con sencillez y sin rodeos fortalecerá un vínculo importante.',
+        'Un momento de pausa tranquila antes de estudiar hará que absorbas mucho mejor el contenido.',
+        'Tu creatividad fluye con fuerza hoy: prueba plasmarla en una foto, nota o proyecto propio.',
+        'Recuerda que cuidar de los demás empieza por respetar tu propio descanso nocturno.',
+        'Hoy es buen día para cerrar un pendiente emocional con ligereza y mirar hacia adelante.'
+      ]
+    };
+
+    function getZodiacDailyInsight(signName) {
+      const info = ZODIAC_CATALOG.find(z => z.id === signName) || null;
+      if (!info) return null;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+      const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const signIdx = ZODIAC_CATALOG.findIndex(z => z.id === info.id);
+      const pool = ZODIAC_DAILY_POOL[info.element] || ZODIAC_DAILY_POOL.Aire;
+      const msg = pool[(dayNum + signIdx * 3) % pool.length];
+      return { ...info, dateStr, message: msg };
+    }
+
 
     /* =========================================================================
        LOS 22 MÓDULOS OFICIALES PREPA PRO (Bachillerato) + PUNTOS CRÍTICOS + PUENTE 2026
@@ -5475,7 +5608,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.15.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.16.0] Escribe "help" o toca un comando rápido.'],
       _cloudHydrating: false,
       _claimedGrantIds: {},
       mcLiveFps: 0,
@@ -5519,7 +5652,8 @@
             alias: '@nuevo.resen',
             email: '',
             provider: 'local',
-            zodiac: 'Libra',
+            zodiac: '',
+            zodiacChosen: false,
             bio: 'Aprendizaje continuo, neurociencia aplicada y proyectos digitales.',
             interests: ['Neurociencia', 'Psicología', 'Programación', 'Bachillerato Integral'],
             avatar: '',
@@ -5566,6 +5700,8 @@
             teacherGrade: 'preparatoria'
           },
           kora: {
+            customName: 'Lumi',
+            habitatBg: 'renos',
             owned: ['sh_visor_cyber'],
             equipped: { head: null, visor: 'sh_visor_cyber', outfit: null, relic: null, aura: null, util: null },
             personality: 'reto',
@@ -5725,6 +5861,8 @@
             statusState: this.state.user.statusState || 'online',
             statusMsg: this.state.user.statusMsg || '',
             kora: {
+              customName: this.getCompanionName(),
+              habitatBg: this.state.kora.habitatBg || 'renos',
               equipped: this.state.kora.equipped,
               eggFinish: this.state.kora.eggFinish || 'cielo',
               eggHatched: !!this.state.kora.eggHatched,
@@ -6438,10 +6576,15 @@
           const name = (document.getElementById('reg-name').value || '').trim();
           const email = (document.getElementById('reg-email').value || '').trim();
           const pass = (document.getElementById('reg-pass').value || '').trim();
+          const zodiacVal = (document.getElementById('reg-zodiac').value || '').trim();
           const adult = document.getElementById('reg-adult-check').checked;
           if (!name) return this.showToast('Escribe tu nombre visible.', '!');
           if (!email || !email.includes('@')) return this.showToast('Ingresa un correo válido.', '!');
           if (pass.length < 8 || !/[a-zA-Z]/.test(pass) || !/\d/.test(pass)) return this.showToast('La contraseña requiere mínimo 8 caracteres combinando letras y al menos un número.', '!');
+          if (!zodiacVal) {
+            this.openZodiacPickerModal('reg');
+            return this.showToast('Elige primero tu signo zodiacal.', '✦');
+          }
           if (!adult) return this.showToast('Debes confirmar mayoría de edad (+18) para continuar.', '!');
         }
         [1, 2, 3].forEach(s => {
@@ -6538,6 +6681,7 @@
           this.state.user.email = email;
           this.state.user.provider = 'email';
           this.state.user.zodiac = zodiac;
+          this.state.user.zodiacChosen = true;
           this.state.user.interests = [...this.regData.interests];
           if (this.regData.avatar) this.state.user.avatar = this.regData.avatar;
           this.state.learning.pace = pace;
@@ -6680,6 +6824,13 @@
               try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); } catch (_) {}
               this.applyThemeAndStyle();
               this.render();
+            }
+            if (!this.state.user.zodiac) {
+              setTimeout(() => {
+                if (this.state && this.state.user && !this.state.user.zodiac) {
+                  this.openZodiacPickerModal('profile', true);
+                }
+              }, 650);
             }
           }).catch(() => {}).finally(() => {
             this._cloudHydrating = false;
@@ -6964,6 +7115,146 @@
         this.render();
       },
 
+      getCompanionName(srcKora = null) {
+        const k = srcKora || (this.state && this.state.kora) || {};
+        const n = String(k.customName || '').trim();
+        return n || 'Lumi';
+      },
+
+      openRenameCompanionModal() {
+        const cur = this.getCompanionName();
+        this.openModal(`
+          <h3 style="margin:0 0 6px;">Personalizar nombre</h3>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">Ponle el nombre que tú quieras a tu compañero de estudio (máx. 16 caracteres).</p>
+          <input id="comp-name-inp" class="input" maxlength="16" value="${esc(cur)}" placeholder="Ej. Lumi, Milo, Nova..." style="margin-bottom:12px;" />
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-ghost" onclick="app.closeModal()">Cancelar</button>
+            <button class="btn btn-primary" style="flex:1;" onclick="app.saveCompanionName()">Guardar nombre ✓</button>
+          </div>
+        `);
+      },
+
+      saveCompanionName() {
+        const raw = (document.getElementById('comp-name-inp')?.value || '').trim().slice(0, 16);
+        if (!raw) return this.showToast('Escribe un nombre para tu compañero.');
+        if (BAD_WORDS_REGEX.test(raw)) return this.showToast('Elige un nombre respetuoso.', '!');
+        this.state.kora.customName = raw;
+        this.saveState();
+        this.closeModal();
+        this.playTone('magic');
+        this.showToast(`¡Listo! Ahora tu compañero se llama ${raw} ✦`);
+        this.render();
+      },
+
+      setHabitatBg(sceneId) {
+        if (!this.state.kora) this.state.kora = this.getDefaultState().kora;
+        this.state.kora.habitatBg = sceneId;
+        this.saveState();
+        this.playTone('magic');
+        this.render();
+      },
+
+      openZodiacPickerModal(mode = 'profile', isOnboarding = false) {
+        const cur = mode === 'reg'
+          ? (document.getElementById('reg-zodiac')?.value || '')
+          : (mode === 'edit' ? (document.getElementById('ed-zodiac')?.value || this.state.user.zodiac || '') : (this.state.user.zodiac || ''));
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <h3 style="margin:0; font-size:16px;">${isOnboarding ? '✦ Elige tu signo zodiacal' : 'Signo Zodiacal'}</h3>
+            ${!isOnboarding ? `<button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>` : ''}
+          </div>
+          <div style="font-size:11.5px; color:var(--muted); line-height:1.4;">Selecciona tu signo para activar tu constelación y tu mensaje diario en el Perfil.</div>
+          <div class="zodiac-grid-12">
+            ${ZODIAC_CATALOG.map(z => `
+              <button type="button" class="zodiac-tile ${cur === z.id ? 'active' : ''}" onclick="app.selectZodiacSign('${esc(z.id)}', '${esc(mode)}')">
+                <span style="color:${z.color}; display:grid; place-items:center;">${ZODIAC_SVGS[z.id] || '✦'}</span>
+                <span style="font-size:12px; font-weight:900;">${esc(z.id)}</span>
+                <span style="font-size:9px; color:var(--muted); font-weight:700;">${esc(z.dates)}</span>
+              </button>
+            `).join('')}
+          </div>
+        `);
+      },
+
+      selectZodiacSign(signId, mode = 'profile') {
+        this.playTone('magic');
+        if (mode === 'reg') {
+          const hid = document.getElementById('reg-zodiac');
+          const lbl = document.getElementById('reg-zodiac-lbl');
+          if (hid) hid.value = signId;
+          if (lbl) { lbl.textContent = `✦ Signo Zodiacal: ${signId}`; lbl.style.color = 'var(--text)'; }
+          this.closeModal();
+          return;
+        }
+        if (mode === 'edit') {
+          const hid = document.getElementById('ed-zodiac');
+          const lbl = document.getElementById('ed-zodiac-lbl');
+          if (hid) hid.value = signId;
+          if (lbl) lbl.textContent = `✦ ${signId}`;
+          this.closeModal();
+          return;
+        }
+        this.state.user.zodiac = signId;
+        this.state.user.zodiacChosen = true;
+        this.saveState();
+        this.closeModal();
+        this.showToast(`Signo actualizado a ${signId} ✦`);
+        this.render();
+      },
+
+      openPacePickerModal() {
+        const cur = this.state.learning.pace || 'estandar';
+        const opts = [
+          { id:'guiada',    title:'Ruta Guiada',   desc:'Paso a paso con más ejemplos cotidianos y ritmo sereno.' },
+          { id:'estandar',  title:'Estándar',      desc:'Equilibrio ideal entre tarjetas, práctica guiada y evaluación.' },
+          { id:'intensiva', title:'Intensiva',     desc:'Síntesis directa al grano y retos de velocidad.' }
+        ];
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Ritmo de Estudio</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${opts.map(o => `
+              <button type="button" class="opt-3d ${cur === o.id ? 'picked' : ''}" onclick="app.changePace('${o.id}'); app.closeModal();">
+                <span class="opt-3d-key">${cur === o.id ? '✓' : '•'}</span>
+                <span style="flex:1;">
+                  <span style="display:block; font-size:13.5px; font-weight:900;">${o.title}</span>
+                  <span style="display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:2px;">${o.desc}</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        `);
+      },
+
+      openPostTagPicker() {
+        const cur = localStorage.getItem('draft_red_tag') || 'Aporte';
+        const tags = [
+          { id:'Aporte',     ico:'💡', desc:'Comparte una idea, resumen o recurso útil.' },
+          { id:'Logro',      ico:'🏆', desc:'Celebra un módulo acreditado o avance personal.' },
+          { id:'Navidad',    ico:'🎄', desc:'Comparte fotos y momentos navideños en Círculo.' },
+          { id:'Duda / Bug', ico:'🛠', desc:'Pregunta sobre un tema o reporta un ajuste.' }
+        ];
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">Tipo de publicación</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${tags.map(t => `
+              <button type="button" class="opt-3d ${cur === t.id ? 'picked' : ''}" onclick="localStorage.setItem('draft_red_tag','${t.id}'); app.closeModal(); app.render();">
+                <span class="opt-3d-key">${t.ico}</span>
+                <span style="flex:1;">
+                  <span style="display:block; font-size:13.5px; font-weight:900;">${t.id}</span>
+                  <span style="display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:2px;">${t.desc}</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        `);
+      },
+
       renderDockIcons() {
         ['cursos', 'explorador', 'mensajes', 'notificaciones', 'perfil'].forEach(k => {
           const el = document.getElementById('dock-ico-' + k);
@@ -7030,11 +7321,11 @@
           </button>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('kora');">
             <span class="drawer-item-ico">${this.getIcon('kora')}</span>
-            <span>${isMis ? 'Avatar de Servicio 🛡' : 'Kōra · Hábitat y Tienda ✦'}</span>
+            <span>${isMis ? 'Avatar de Servicio 🛡' : `${esc(this.getCompanionName())} · Hábitat y Tienda ✦`}</span>
           </button>
           <button class="drawer-item drawer-social-item" onclick="app.closeMainDrawer(); app.redSubTab='muro'; app.switchTab('red');">
-            <span class="drawer-item-ico">${this.getIcon('red')}</span>
-            <span>@Red · Muro y Comunidad</span>
+            <span class="drawer-item-ico">${BASE_SVGS.red}</span>
+            <span>Círculo · Muro y Comunidad</span>
           </button>
           <button class="drawer-item drawer-social-item" onclick="app.closeMainDrawer(); app.switchTab('mensajes');">
             <span class="drawer-item-ico">${this.getIcon('mensajes')}</span>
@@ -7372,17 +7663,18 @@
         }
         if (kind === 'cookies') {
           this.playTone('success');
-          return this.showToast('🍪 Galletitas calientes y leche listas para Santa y Kōra.', '🥛');
+          return this.showToast(`🍪 Galletitas calientes y leche listas para Santa y ${this.getCompanionName()}.`, '🥛');
         }
         if (kind === 'kora') {
           this.playTone('magic');
-          return this.showToast('✦ Kōra y su reno descansan junto a la chimenea esperando tu siguiente bloque.', '🦌');
+          return this.showToast(`✦ ${this.getCompanionName()} y su reno descansan junto a la chimenea esperando tu siguiente bloque.`, '🦌');
         }
       },
 
       renderHolidayLivingRoom() {
         const pal = this.getKoraFinishPalette();
         const giftCount = this._roomTreeGifts || 0;
+        const compName = this.getCompanionName();
         const userPhoto = this.renderAvatarCircle(this.state.user, 40);
         return `
           <div id="kora-living-room" class="kora-living-room">
@@ -7391,7 +7683,7 @@
             </div>
             <div class="room-top-pills">
               <span id="room-gift-counter" class="room-mini-btn" onclick="app.triggerRoomChimneyDrop(true)" title="Regalos acumulados bajo el árbol">🎁 ${giftCount}/5</span>
-              <button type="button" class="room-mini-btn" onclick="app.switchTab('kora')" title="Abrir Hábitat Kōra">✦ Kōra</button>
+              <button type="button" class="room-mini-btn" onclick="app.switchTab('kora')" title="Abrir Hábitat">✦ ${esc(compName)}</button>
             </div>
             <div id="room-fx-layer" class="room-fx-layer"></div>
 
@@ -7699,7 +7991,7 @@
       switchTab(t) {
         if (this.isMissionaryMode() && (t === 'red' || t === 'mensajes')) {
           this.playTone('tap');
-          return this.showToast('Mensajes y @Red están desactivados en Modo Servicio Misional.', '🛡');
+          return this.showToast('Mensajes y Círculo están desactivados en Modo Servicio Misional.', '🛡');
         }
         if ((!this.isOnline || this.offlineCoursesOnlyMode) && t !== 'cursos') {
           this.playTone('error');
@@ -7952,6 +8244,9 @@
         const spacedCount = this.state.learning.spacedQueue.length;
         const isMis = this.isMissionaryMode();
         const roomUnlocked = !!(this.state.metrics && this.state.metrics.holidayRoomUnlocked);
+        const compName = this.getCompanionName();
+        const paceLabels = { guiada: 'Guiada', estandar: 'Estándar', intensiva: 'Intensiva' };
+        const curPaceLbl = paceLabels[this.state.learning.pace || 'estandar'] || 'Estándar';
 
         vp.innerHTML = `
           ${roomUnlocked ? this.renderHolidayLivingRoom() : `
@@ -7961,22 +8256,38 @@
                 ${this.state.settings.showStreak ? `<span class="chip" style="font-size:11px; color:var(--warn); background:var(--sem-amber-bg);">🔥 ${this.state.economy.streak}d</span>` : ''}
               </div>
               <div class="home-quick-icons">
-                <button type="button" class="home-ico-pill" onclick="app.switchTab('kora')" title="Kōra">${this.getIcon('kora')}<span>${isMis ? 'Servicio' : 'Kōra'}</span></button>
-                ${!isMis ? `<button type="button" class="home-ico-pill" onclick="app.redSubTab='muro'; app.switchTab('red')" title="Publicar en @Red">${this.getIcon('red')}<span>@Red</span></button>` : ''}
+                <button type="button" class="home-ico-pill" onclick="app.switchTab('kora')" title="${esc(compName)}">${this.getIcon('kora')}<span>${isMis ? 'Servicio' : esc(compName)}</span></button>
+                ${!isMis ? `<button type="button" class="home-ico-pill" onclick="app.redSubTab='muro'; app.switchTab('red')" title="Abrir Círculo">${BASE_SVGS.red}<span>Círculo</span></button>` : ''}
                 <button type="button" class="home-ico-pill" style="padding:0 10px;" onclick="app.triggerFestiveSleighFlyby(true)" title="Sorpresa de Santa">🎁</button>
               </div>
             </div>
           `}
 
           ${roomUnlocked ? `
-            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
-              <button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.switchTab('kora')">✦ ${isMis ? 'Servicio' : 'Kōra'}</button>
-              ${!isMis
-                ? `<button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.redSubTab='muro'; app.switchTab('red')">✎ @Red</button>`
-                : `<button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.openMissionarySetupModal()">🛡 Modo</button>`
-              }
-              <button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px; ${spacedCount ? 'border-color:var(--warn); color:var(--warn);' : ''}" onclick="app.startSpacedReview()">⚡ ${spacedCount || 'Al día'}</button>
-              <button type="button" class="home-ico-pill" style="justify-content:center; padding:0 6px; font-size:11px;" onclick="app.openShop()">🛍 Tienda</button>
+            <div class="home-quick-grid-4">
+              <button type="button" class="home-quick-btn" onclick="app.switchTab('kora')">
+                ${this.getIcon('kora')}
+                <span style="max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${isMis ? 'Servicio' : esc(compName)}</span>
+              </button>
+              ${!isMis ? `
+                <button type="button" class="home-quick-btn" onclick="app.redSubTab='muro'; app.switchTab('red')">
+                  ${BASE_SVGS.red}
+                  <span>Círculo</span>
+                </button>
+              ` : `
+                <button type="button" class="home-quick-btn" onclick="app.openMissionarySetupModal()">
+                  <span style="font-size:17px; line-height:1;">🛡</span>
+                  <span>Servicio</span>
+                </button>
+              `}
+              <button type="button" class="home-quick-btn" style="${spacedCount ? 'border-color:var(--warn); color:var(--warn);' : ''}" onclick="app.startSpacedReview()">
+                ${BASE_SVGS.aldia}
+                <span>${spacedCount ? `${spacedCount} pend.` : 'Al día'}</span>
+              </button>
+              <button type="button" class="home-quick-btn" onclick="app.openShop()">
+                ${BASE_SVGS.shop}
+                <span>Tienda</span>
+              </button>
             </div>
           ` : ''}
 
@@ -7995,11 +8306,10 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <h4 style="margin:0; font-size:14px;">7 Ramas del Ecosistema</h4>
-            <select class="select" style="width:auto; padding:5px 10px; font-size:11.5px;" onchange="app.changePace(this.value)">
-              <option value="guiada" ${this.state.learning.pace==='guiada'?'selected':''}>Ritmo: Ruta Guiada</option>
-              <option value="estandar" ${this.state.learning.pace==='estandar'?'selected':''}>Ritmo: Estándar</option>
-              <option value="intensiva" ${this.state.learning.pace==='intensiva'?'selected':''}>Ritmo: Intensiva</option>
-            </select>
+            <button type="button" class="custom-picker-btn" onclick="app.openPacePickerModal()">
+              <span>Ritmo: ${esc(curPaceLbl)}</span>
+              <span style="color:var(--accent);">▾</span>
+            </button>
           </div>
 
           <div class="branch-grid-2">
@@ -10185,7 +10495,7 @@
                     <textarea id="lesson-tutor-note" class="textarea" rows="2" maxlength="320" placeholder="Ej. Lo más importante que entendí es...">${esc(savedTut ? savedTut.text : '')}</textarea>
                     <div style="display:flex; gap:6px; margin-top:7px;">
                       <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.saveTutorNote('${esc(m.code)}')">${savedTut ? 'Actualizar explicación ✓' : 'Guardar explicación (+10 XP)'}</button>
-                      ${!isMis5 ? `<button class="btn btn-ghost btn-sm" onclick="app.saveTutorNote('${esc(m.code)}', true)">Compartir en @Red</button>` : ''}
+                      ${!isMis5 ? `<button class="btn btn-ghost btn-sm" onclick="app.saveTutorNote('${esc(m.code)}', true)">Compartir en Círculo</button>` : ''}
                     </div>
                   </div>
                 `;
@@ -10203,7 +10513,7 @@
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
                 ${passed && nextLvl ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${nextLvl.id}')">Subir a Nivel ${nextLvl.num} · ${nextLvl.label} →</button>` : ''}
                 ${passed ? `<button class="btn btn-ghost btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Volver a presentar otra Forma</button>` : ''}
-                ${passed ? `<button class="btn btn-ghost btn-block" onclick="app.shareAchievementPost('${esc(m.code)}', '${esc(m.title)} (${esc(lvl.label)})', ${pct})">Compartir Logro en @Red</button>` : ''}
+                ${passed ? `<button class="btn btn-ghost btn-block" onclick="app.shareAchievementPost('${esc(m.code)}', '${esc(m.title)} (${esc(lvl.label)})', ${pct})">Compartir Logro en Círculo</button>` : ''}
                 ${!passed && !freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">${nextFormL === 'M' ? `Presentar 5.º Examen Integrador (${totalQ} reactivos) →` : `Volver a presentar · Forma ${nextFormL} (${totalQ} reactivos) →`}</button>` : ''}
                 ${!passed && freshTrack.recoveryRequired ? `<button class="btn btn-primary btn-block" onclick="app.openModule('${this.activeBranch}', '${esc(m.code)}', '${this.activeLevel}', true)">Entrar a Recuperación con Kōra ✦</button>` : ''}
                 <button class="btn btn-ghost btn-block btn-sm" onclick="app.openBugReportModal('${esc(m.code)}')">Reportar error o mejora pedagógica</button>
@@ -10502,7 +10812,7 @@
             <textarea id="book-tutor-note" class="textarea" rows="3" maxlength="320" placeholder="Escribe en 2 o 3 líneas cómo lo aplicarías o explicarías a alguien más...">${esc(savedNote)}</textarea>
             <div style="display:flex; gap:6px; margin-top:8px;">
               <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.saveBookTutorNote('${esc(book.id)}')">Guardar síntesis ✓</button>
-              ${!isMis ? `<button class="btn btn-ghost btn-sm" onclick="app.saveBookTutorNote('${esc(book.id)}', true)">Compartir en @Red</button>` : ''}
+              ${!isMis ? `<button class="btn btn-ghost btn-sm" onclick="app.saveBookTutorNote('${esc(book.id)}', true)">Compartir en Círculo</button>` : ''}
             </div>
           </div>
         `);
@@ -10667,19 +10977,19 @@
                       <button class="btn btn-ghost exp-ico-btn" title="Escuchar resumen" onclick="app.speakExplorerItem('${esc(item.id)}')">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
                       </button>
-                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en @Red" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
+                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en Círculo" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
                     ` : (isWell ? `
                       <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.triggerTccPauseModal()">Ejecutar →</button>
                       <button class="btn btn-ghost exp-ico-btn" title="Escuchar guía" onclick="app.speakExplorerItem('${esc(item.id)}')">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
                       </button>
-                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en @Red" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
+                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en Círculo" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
                     ` : `
                       <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.speakExplorerItem('${esc(item.id)}')">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
                         Escuchar Audio-Guía
                       </button>
-                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en @Red" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
+                      ${!isMis ? `<button class="btn btn-ghost exp-ico-btn" title="Compartir en Círculo" onclick="app.shareExplorerToRed('${esc(item.id)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.3" y1="10.8" x2="15.7" y2="6.2"/><line x1="8.3" y1="13.2" x2="15.7" y2="17.8"/></svg></button>` : ''}
                     `)}
                   </div>
                 </div>
@@ -11142,7 +11452,202 @@
         if (this.koraSubTab === 'bridge') setTimeout(() => this.startKoraWaveAnim(), 20);
       },
 
-            renderKoraFigure(previewItem = null, customKora = null, sizePx = 168) {
+      renderHabitatHolidaySceneSvg(sceneId = 'renos', showSceneCarrot = false) {
+        const sc = sceneId || 'renos';
+        if (sc === 'esquiando') {
+          return `
+            <svg class="habitat-bg-svg" viewBox="0 0 360 280" preserveAspectRatio="xMidYMid slice" fill="none">
+              <defs>
+                <linearGradient id="hsSkiSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0b1b3a"/>
+                  <stop offset="52%" stop-color="#1e3a8a"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+                <linearGradient id="hsSnow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f0f9ff"/>
+                  <stop offset="100%" stop-color="#bae6fd"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="280" fill="url(#hsSkiSky)"/>
+              <path d="M0 58 Q90 22 185 52 T360 36 L360 88 Q260 66 175 90 T0 84 Z" fill="#34d399" fill-opacity="0.18"/>
+              <circle cx="48" cy="34" r="1.8" fill="#fde047" class="anim-twinkle"/>
+              <circle cx="132" cy="24" r="1.5" fill="#ffffff" class="anim-twinkle-2"/>
+              <circle cx="292" cy="36" r="2" fill="#fde047" class="anim-twinkle-3"/>
+              <circle cx="316" cy="54" r="14" fill="#fef3c7" fill-opacity="0.92"/>
+              <polygon points="-10,190 78,86 168,190" fill="#1e293b"/>
+              <polygon points="78,86 54,116 74,112 88,120 104,116" fill="#e0f2fe"/>
+              <polygon points="118,196 236,72 356,196" fill="#0f172a"/>
+              <polygon points="236,72 204,108 228,104 246,114 268,106" fill="#f0f9ff"/>
+              <path d="M0 174 Q110 152 215 178 T360 164 L360 280 L0 280 Z" fill="url(#hsSnow)"/>
+              <path d="M40 245 Q150 210 280 226" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10 6" opacity="0.8"/>
+              <path d="M52 254 Q162 219 292 235" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10 6" opacity="0.8"/>
+              <g transform="translate(26, 134)">
+                <polygon points="20,0 4,34 36,34" fill="#047857"/>
+                <polygon points="20,18 0,56 40,56" fill="#065f46"/>
+                <path d="M12 18 Q20 12 28 18" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(294, 128)">
+                <polygon points="22,0 4,38 40,38" fill="#047857"/>
+                <polygon points="22,20 0,62 44,62" fill="#065f46"/>
+                <path d="M12 20 Q22 13 32 20" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(132, 212)">
+                <rect x="0" y="10" width="96" height="5" rx="2.5" fill="#dc2626" stroke="#fde047" stroke-width="1"/>
+                <rect x="6" y="18" width="96" height="5" rx="2.5" fill="#2563eb" stroke="#bae6fd" stroke-width="1"/>
+              </g>
+            </svg>
+          `;
+        }
+        if (sc === 'cena') {
+          return `
+            <svg class="habitat-bg-svg" viewBox="0 0 360 280" preserveAspectRatio="xMidYMid slice" fill="none">
+              <defs>
+                <linearGradient id="hsCenaWall" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b1219"/>
+                  <stop offset="65%" stop-color="#581c24"/>
+                  <stop offset="100%" stop-color="#2c1414"/>
+                </linearGradient>
+                <radialGradient id="hsCandleGlow" cx="50%" cy="55%" r="55%">
+                  <stop offset="0%" stop-color="#fde047" stop-opacity="0.42"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="360" height="280" fill="url(#hsCenaWall)"/>
+              <ellipse cx="180" cy="185" rx="150" ry="85" fill="url(#hsCandleGlow)"/>
+              <path d="M0 24 Q90 54 180 26 Q270 54 360 24" stroke="#065f46" stroke-width="5"/>
+              <circle cx="54" cy="37" r="4" fill="#fde047" class="anim-twinkle"/>
+              <circle cx="116" cy="40" r="4" fill="#ef4444" class="anim-twinkle-2"/>
+              <circle cx="180" cy="27" r="4.5" fill="#fde047" class="anim-twinkle-3"/>
+              <circle cx="244" cy="40" r="4" fill="#34d399" class="anim-twinkle"/>
+              <circle cx="306" cy="37" r="4" fill="#fde047" class="anim-twinkle-2"/>
+              <g transform="translate(18, 86)">
+                <polygon points="34,0 10,44 58,44" fill="#065f46"/>
+                <polygon points="34,26 4,76 64,76" fill="#064e3b"/>
+                <polygon points="34,54 0,112 68,112" fill="#022c22"/>
+                <polygon points="34,-12 37,-3 46,-2 39,4 41,13 34,8 27,13 29,4 22,-2 31,-3" fill="#fde047" class="anim-pulse"/>
+                <circle cx="26" cy="48" r="3" fill="#ef4444" class="anim-twinkle"/>
+                <circle cx="44" cy="64" r="3" fill="#fde047" class="anim-twinkle-2"/>
+                <circle cx="24" cy="86" r="3" fill="#38bdf8" class="anim-twinkle-3"/>
+              </g>
+              <rect x="278" y="64" width="62" height="74" rx="8" fill="#0b1730" stroke="#92400e" stroke-width="3.5"/>
+              <line x1="309" y1="64" x2="309" y2="138" stroke="#92400e" stroke-width="2.5"/>
+              <line x1="278" y1="101" x2="340" y2="101" stroke="#92400e" stroke-width="2.5"/>
+              <circle cx="294" cy="82" r="1.6" fill="#ffffff" class="anim-twinkle"/>
+              <circle cx="324" cy="88" r="1.8" fill="#fde047" class="anim-twinkle-2"/>
+              <rect x="24" y="198" width="312" height="82" rx="14" fill="#991b1b" stroke="#fbbf24" stroke-width="2.2"/>
+              <rect x="24" y="198" width="312" height="16" rx="8" fill="#fef3c7" fill-opacity="0.92"/>
+              <rect x="64" y="176" width="9" height="22" rx="2" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+              <path d="M68.5 166 C65 171, 66 175, 68.5 176 C71 175, 72 171, 68.5 166 Z" fill="#f97316" class="anim-flame"/>
+              <rect x="286" y="176" width="9" height="22" rx="2" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
+              <path d="M290.5 166 C287 171, 288 175, 290.5 176 C293 175, 294 171, 290.5 166 Z" fill="#f97316" class="anim-flame-2"/>
+              <ellipse cx="180" cy="204" rx="34" ry="7" fill="#e2e8f0" stroke="#fbbf24" stroke-width="1.3"/>
+              <ellipse cx="180" cy="201" rx="22" ry="9" fill="#b45309"/>
+              <rect x="108" y="186" width="16" height="14" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
+              <rect x="236" y="186" width="16" height="14" rx="4" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+            </svg>
+          `;
+        }
+        if (sc === 'regalos') {
+          return `
+            <svg class="habitat-bg-svg" viewBox="0 0 360 280" preserveAspectRatio="xMidYMid slice" fill="none">
+              <defs>
+                <linearGradient id="hsRegSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#050b1f"/>
+                  <stop offset="65%" stop-color="#1e1b4b"/>
+                  <stop offset="100%" stop-color="#312e81"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="280" fill="url(#hsRegSky)"/>
+              <circle cx="294" cy="54" r="28" fill="#fef08a" fill-opacity="0.92"/>
+              <circle cx="294" cy="54" r="42" fill="#fef08a" fill-opacity="0.16"/>
+              <polygon points="44,34 46,40 52,42 46,44 44,50 42,44 36,42 42,40" fill="#fde047" class="anim-twinkle"/>
+              <polygon points="154,24 156,29 161,31 156,33 154,38 152,33 147,31 152,29" fill="#38bdf8" class="anim-twinkle-2"/>
+              <circle cx="96" cy="58" r="2" fill="#ffffff" class="anim-twinkle-3"/>
+              <circle cx="222" cy="44" r="2.2" fill="#fde047" class="anim-twinkle"/>
+              <path d="M12 108 Q110 72 204 114 T356 84" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.72"/>
+              <polygon points="0,214 58,176 116,214 116,280 0,280" fill="#1e293b" stroke="#94a3b8" stroke-opacity="0.35"/>
+              <path d="M0 214 L58 176 L116 214" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="44" y="224" width="26" height="24" rx="4" fill="#fde047" fill-opacity="0.85"/>
+              <polygon points="116,222 184,182 252,222 252,280 116,280" fill="#0f172a" stroke="#94a3b8" stroke-opacity="0.35"/>
+              <path d="M116 222 L184 182 L252 222" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="170" y="230" width="26" height="22" rx="4" fill="#fb923c" fill-opacity="0.88"/>
+              <polygon points="246,210 306,172 364,210 364,280 246,280" fill="#1e293b" stroke="#94a3b8" stroke-opacity="0.35"/>
+              <path d="M246 210 L306 172 L364 210" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="292" y="222" width="24" height="24" rx="4" fill="#fde047" fill-opacity="0.85"/>
+              <g class="anim-float" transform="translate(34, 118)">
+                <rect x="0" y="0" width="22" height="19" rx="3.5" fill="#dc2626" stroke="#fde047" stroke-width="1.4"/>
+                <line x1="11" y1="0" x2="11" y2="19" stroke="#fde047" stroke-width="2.6"/>
+                <line x1="0" y1="9.5" x2="22" y2="9.5" stroke="#fde047" stroke-width="2.4"/>
+              </g>
+              <g class="anim-float" transform="translate(302, 114)">
+                <rect x="0" y="0" width="22" height="19" rx="3.5" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+                <line x1="11" y1="0" x2="11" y2="19" stroke="#ffffff" stroke-width="2.6"/>
+                <line x1="0" y1="9.5" x2="22" y2="9.5" stroke="#ffffff" stroke-width="2.4"/>
+              </g>
+            </svg>
+          `;
+        }
+        return `
+          <svg class="habitat-bg-svg" viewBox="0 0 360 280" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="hsRenoSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b1930"/>
+                <stop offset="58%" stop-color="#16354d"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+              <radialGradient id="hsLanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="280" fill="url(#hsRenoSky)"/>
+            <circle cx="52" cy="30" r="1.8" fill="#fde047" class="anim-twinkle"/>
+            <circle cx="144" cy="22" r="1.5" fill="#ffffff" class="anim-twinkle-2"/>
+            <circle cx="240" cy="28" r="1.8" fill="#38bdf8" class="anim-twinkle-3"/>
+            <circle cx="318" cy="40" r="2" fill="#fde047" class="anim-twinkle"/>
+            <path d="M0 44 L180 12 L360 44 L360 56 L180 26 L0 56 Z" fill="#78350f"/>
+            <path d="M0 44 L180 12 L360 44" stroke="#f0f9ff" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="300" y1="36" x2="300" y2="66" stroke="#fbbf24" stroke-width="2"/>
+            <circle cx="300" cy="76" r="34" fill="url(#hsLanternGlow)"/>
+            <rect x="292" y="66" width="16" height="20" rx="4" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+            <path d="M0 194 Q180 182 360 194 L360 280 L0 280 Z" fill="#e0f2fe" fill-opacity="0.9"/>
+            <rect x="0" y="162" width="360" height="8" fill="#92400e"/>
+            <rect x="0" y="180" width="360" height="8" fill="#78350f"/>
+            <rect x="22" y="148" width="10" height="54" rx="2" fill="#78350f"/>
+            <rect x="112" y="148" width="10" height="54" rx="2" fill="#78350f"/>
+            <rect x="238" y="148" width="10" height="54" rx="2" fill="#78350f"/>
+            <rect x="328" y="148" width="10" height="54" rx="2" fill="#78350f"/>
+            <rect x="24" y="200" width="54" height="30" rx="7" fill="#d97706" stroke="#fde047" stroke-width="1.5"/>
+            <line x1="38" y1="200" x2="38" y2="230" stroke="#92400e" stroke-width="1.6"/>
+            <line x1="64" y1="200" x2="64" y2="230" stroke="#92400e" stroke-width="1.6"/>
+            <g transform="translate(248, 128)">
+              <ellipse cx="34" cy="84" rx="30" ry="6" fill="#0f172a" fill-opacity="0.24"/>
+              <ellipse cx="36" cy="52" rx="23" ry="13" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
+              <line x1="22" y1="62" x2="18" y2="82" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+              <line x1="31" y1="63" x2="30" y2="82" stroke="#92400e" stroke-width="3.8" stroke-linecap="round"/>
+              <line x1="45" y1="63" x2="46" y2="82" stroke="#92400e" stroke-width="3.8" stroke-linecap="round"/>
+              <line x1="53" y1="62" x2="57" y2="82" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22 44 L14 26 L26 26 L32 46 Z" fill="#b45309"/>
+              <path d="M16 36 Q24 41 31 36" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+              <ellipse cx="16" cy="22" rx="12.5" ry="9.5" fill="#b45309" stroke="#fbbf24" stroke-width="1.5"/>
+              <path d="M12 13 L6 -1 M9 6 L3 5 M20 13 L26 -1 M23 6 L29 5" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="14" cy="20" r="2.1" fill="#0f172a"/><circle cx="13.4" cy="19.3" r="0.8" fill="#ffffff"/>
+              <circle cx="4" cy="23" r="3.4" fill="#ef4444" class="anim-pulse"/>
+              ${showSceneCarrot ? `
+                <g transform="translate(-22, 20)">
+                  <g class="anim-carrot">
+                    <polygon points="24,5 5,1.5 5,8.5" fill="#f97316" stroke="#fed7aa" stroke-width="1.3"/>
+                    <path d="M5 3.5 L-2 0.5 M5 5 L-3 5 M5 6.8 L-2 9.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="20" cy="-5" r="2.2" fill="#fde047"/>
+                  </g>
+                </g>
+              ` : ''}
+            </g>
+          </svg>
+        `;
+      },
+
+      renderKoraFigure(previewItem = null, customKora = null, sizePx = 168) {
         const srcKora = customKora || this.state.kora;
         const eq = { ...((srcKora && srcKora.equipped) || {}) };
         if (previewItem) eq[previewItem.slot] = previewItem.id;
@@ -11195,16 +11700,22 @@
           <path d="M56 48 L49 34 L67 43 Z" fill="${pal.eye}" fill-opacity="0.7"/>
           <path d="M124 48 L131 34 L113 43 Z" fill="${pal.eye}" fill-opacity="0.7"/>
 
-          <!-- Cabeza esculpida -->
+          <!-- Cabeza esculpida estilizada con brillo vítreo -->
           <rect x="52" y="38" width="76" height="58" rx="28" fill="url(#koraShell_${uidSuffix})" stroke="${pal.stroke}" stroke-width="2.4"/>
-          <rect x="61" y="51" width="58" height="32" rx="15" fill="#060b19" stroke="${pal.stroke}" stroke-opacity="0.5" stroke-width="1.4"/>
+          <path d="M64 43 Q90 38 116 43" stroke="#ffffff" stroke-opacity="0.48" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <rect x="60" y="50" width="60" height="34" rx="16" fill="#060b19" stroke="${pal.stroke}" stroke-opacity="0.55" stroke-width="1.5"/>
+          <path d="M68 54 Q90 50 112 54" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round" fill="none"/>
           <g class="kora-eye">
-            <ellipse cx="77" cy="66" rx="5.5" ry="6.5" fill="${pal.eye}"/>
-            <circle cx="79" cy="63.5" r="2" fill="#ffffff"/>
-            <ellipse cx="103" cy="66" rx="5.5" ry="6.5" fill="${pal.eye}"/>
-            <circle cx="105" cy="63.5" r="2" fill="#ffffff"/>
+            <ellipse cx="77" cy="66" rx="5.8" ry="6.8" fill="${pal.eye}"/>
+            <circle cx="79.2" cy="63.2" r="2.2" fill="#ffffff"/>
+            <circle cx="75.2" cy="69" r="1.1" fill="#ffffff" opacity="0.7"/>
+            <ellipse cx="103" cy="66" rx="5.8" ry="6.8" fill="${pal.eye}"/>
+            <circle cx="105.2" cy="63.2" r="2.2" fill="#ffffff"/>
+            <circle cx="101.2" cy="69" r="1.1" fill="#ffffff" opacity="0.7"/>
           </g>
-          <path d="M84 75 q6 4 12 0" stroke="${pal.eye}" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="67.5" cy="73.5" rx="3.8" ry="2" fill="#f472b6" opacity="0.45"/>
+          <ellipse cx="112.5" cy="73.5" rx="3.8" ry="2" fill="#f472b6" opacity="0.45"/>
+          <path d="M84 74.5 q6 4.8 12 0" stroke="${pal.eye}" stroke-width="2.3" stroke-linecap="round" fill="none"/>
 
           <!-- Visores equipables -->
           ${hasCyberVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#06b6d4" fill-opacity="0.42" stroke="#22d3ee" stroke-width="2.2"/><line x1="64" y1="64" x2="116" y2="64" stroke="#cffafe" stroke-opacity="0.6" stroke-width="1.2"/>` : ''}
@@ -11336,9 +11847,13 @@
                       <!-- Riendas doradas hacia Kōra -->
                       <path d="M36 22 Q52 16 66 20" stroke="#fbbf24" stroke-width="1.8" fill="none"/>
                       ${showCarrot ? `
-                        <g class="anim-carrot" transform="translate(76, 15)">
-                          <polygon points="0,6 20,2 20,10" fill="#f97316" stroke="#fed7aa" stroke-width="1.3"/>
-                          <path d="M20 4 L27 1 M20 6 L28 6 M20 8 L27 11" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                        <g transform="translate(74, 17)">
+                          <g class="anim-carrot">
+                            <polygon points="0,5 19,1.5 19,8.5" fill="#f97316" stroke="#fed7aa" stroke-width="1.3"/>
+                            <path d="M6 3.8v2.6M11 3v4M15 2.5v5" stroke="#c2410c" stroke-width="1" opacity="0.65"/>
+                            <path d="M19 3.5 L26 0.5 M19 5 L27 5 M19 6.8 L26 9.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="2" cy="-5" r="2.2" fill="#fde047"/>
+                          </g>
                         </g>
                       ` : ''}
                     </g>
@@ -11374,10 +11889,13 @@
                     <circle cx="64" cy="16" r="2.3" fill="#0f172a"/><circle cx="65" cy="15.3" r="0.9" fill="#ffffff"/>
                     <circle cx="76" cy="19" r="3.8" fill="#ef4444" class="anim-pulse"/>
                     ${showCarrot ? `
-                      <g class="anim-carrot" transform="translate(76, 15)">
-                        <polygon points="0,6 20,2 20,10" fill="#f97316" stroke="#fed7aa" stroke-width="1.3"/>
-                        <path d="M20 4 L27 1 M20 6 L28 6 M20 8 L27 11" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
-                        <circle cx="6" cy="-7" r="2.4" fill="#f43f5e"/>
+                      <g transform="translate(74, 17)">
+                        <g class="anim-carrot">
+                          <polygon points="0,5 19,1.5 19,8.5" fill="#f97316" stroke="#fed7aa" stroke-width="1.3"/>
+                          <path d="M6 3.8v2.6M11 3v4M15 2.5v5" stroke="#c2410c" stroke-width="1" opacity="0.65"/>
+                          <path d="M19 3.5 L26 0.5 M19 5 L27 5 M19 6.8 L26 9.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                          <path d="M4 -6 C4 -9, 8 -9, 8 -6 C8 -9, 12 -9, 12 -6 C12 -2, 8 0, 8 0 C8 0, 4 -2, 4 -6 Z" fill="#f43f5e"/>
+                        </g>
                       </g>
                     ` : ''}
                   </g>
@@ -11589,12 +12107,25 @@
         );
         const clicks = Math.min(5, this.state.kora.eggClicks || 0);
         const eggPct = Math.round((clicks / 5) * 100);
-        const sign = this.state.user.zodiac || 'Libra';
+        const sign = this.state.user.zodiac || 'Tu signo';
+        const compName = this.getCompanionName();
+        const curBg = (this.state.kora && this.state.kora.habitatBg) || 'renos';
+        const hasReindeerEq = this.state.kora.equipped.relic === 'sh_relic_reindeer';
+        const showSceneCarrot = curBg === 'renos' && !hasReindeerEq && this.koraCarrotAnim;
+        const scenesList = [
+          { id:'renos',     lbl:'🦌 Renos' },
+          { id:'esquiando', lbl:'⛷ Esquí' },
+          { id:'cena',      lbl:'🍽 Cena' },
+          { id:'regalos',   lbl:'🎁 Regalos' }
+        ];
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <button class="btn btn-ghost btn-sm" onclick="if(app.subview==='shop'){app.subview=null;}else{app.tab='cursos';} app.render();">← Cursos</button>
-            <span style="font-weight:900; font-size:14px;">Ecosistema Kōra</span>
+            <button type="button" style="border:none; background:transparent; color:var(--text); font-weight:900; font-size:14.5px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;" onclick="app.openRenameCompanionModal()" title="Cambiar nombre">
+              <span>${esc(compName)}</span>
+              <span style="font-size:11px; color:var(--accent); background:var(--accent-soft); padding:2px 6px; border-radius:999px;">✎</span>
+            </button>
             <span class="chip" style="color:var(--warn);">${this.state.economy.coins} ◈</span>
           </div>
 
@@ -11603,43 +12134,30 @@
               ${this.getIcon('kora')} <span>Hábitat</span>
             </button>
             <button class="pill-tab ${this.koraSubTab==='bridge'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='bridge'; app.render();">
-              ${this.getIcon('explorador')} <span>Neural IA</span>
+              ${this.getIcon('explorador')} <span>Guía IA</span>
             </button>
             <button class="pill-tab ${this.koraSubTab==='tienda'?'active':''}" style="justify-content:center; padding:7px 4px; font-size:11px;" onclick="app.koraSubTab='tienda'; app.render();">
-              ${this.getIcon('shop')} <span>Tienda (${SHOP_CATALOG.length})</span>
+              ${BASE_SVGS.shop} <span>Tienda (${SHOP_CATALOG.length})</span>
             </button>
           </div>
 
           ${this.koraSubTab === 'habitat' ? `
-            <div class="card" style="padding:11px 13px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:linear-gradient(135deg, rgba(5,150,105,0.14), rgba(217,119,6,0.14)); border-color:rgba(217,119,6,0.42); cursor:pointer;" onclick="app.koraSubTab='tienda'; app.shopCat='Exclusivo Invierno'; app.render();">
-              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <div class="ico-wrap" style="background:linear-gradient(135deg,#059669,#d97706); color:#fff; border:none;">
-                  ${HOLIDAY_SVGS.shop}
-                </div>
-                <div style="min-width:0;">
-                  <span class="pro-beta-pill" style="background:linear-gradient(135deg,#059669,#d97706);">BOUTIQUE KŌRA · NAVIDAD 2026</span>
-                  <div style="font-weight:900; font-size:13px; margin-top:2px;">Entrar a la Tienda Estelar</div>
-                  <div style="font-size:11px; color:var(--muted);">Trineo Astral de Santa, Reno Juguetón y Gala Solsticio</div>
-                </div>
-              </div>
-              <span style="font-weight:900; color:var(--accent); font-size:16px;">›</span>
-            </div>
-          ` : ''}
-
-          ${this.koraSubTab === 'habitat' ? `
-            <div class="egg-hero-stage" style="background:${this.getKoraFinishPalette().bg};">
-              <div class="egg-aurora-bg"></div>
+            <div class="habitat-scene-stage">
+              ${this.renderHabitatHolidaySceneSvg(curBg, showSceneCarrot)}
               <div id="kora-magic-layer" class="magic-burst-layer"></div>
               <div style="position:relative; z-index:2;">
-                <div style="display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span class="chip" style="background:rgba(255,255,255,0.14); color:#7dd3fc; font-size:10px;">
-                    ${this.state.kora.eggHatched && !this.koraShowEggOverride ? `KŌRA ${esc((this.state.kora.eggFinish || 'cielo').toUpperCase())} · ${esc(sign.toUpperCase())}` : 'FASE 1 · HUEVO ASTRAL ZODIACAL'}
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span class="chip" style="background:rgba(15,23,42,0.68); color:#fde047; border:1px solid rgba(251,191,36,0.45); font-size:10px; backdrop-filter:blur(6px);">
+                    ${this.state.kora.eggHatched && !this.koraShowEggOverride ? `${esc(compName.toUpperCase())} · ${esc((this.state.kora.eggFinish || 'cielo').toUpperCase())}` : 'FASE 1 · HUEVO ESTELAR'}
                   </span>
-                  ${this.state.kora.eggHatched ? `<button class="btn btn-sm" style="padding:3px 9px; font-size:10px; background:rgba(255,255,255,0.14); color:#fff;" onclick="app.koraShowEggOverride=!app.koraShowEggOverride; app.render();">${this.koraShowEggOverride ? 'Ver a Kōra ✦' : 'Ver Huevo'}</button>` : ''}
+                  <div style="display:flex; gap:5px;">
+                    <button class="btn btn-sm" style="padding:3px 9px; font-size:10px; background:rgba(15,23,42,0.68); color:#fff; border:1px solid rgba(255,255,255,0.22);" onclick="app.openRenameCompanionModal()">✎ Nombre</button>
+                    ${this.state.kora.eggHatched ? `<button class="btn btn-sm" style="padding:3px 9px; font-size:10px; background:rgba(15,23,42,0.68); color:#fff; border:1px solid rgba(255,255,255,0.22);" onclick="app.koraShowEggOverride=!app.koraShowEggOverride; app.render();">${this.koraShowEggOverride ? `Ver a ${esc(compName)}` : 'Huevo'}</button>` : ''}
+                  </div>
                 </div>
 
                 ${(this.state.kora.eggHatched && !this.koraShowEggOverride) ? `
-                  <div style="margin:6px auto;" onclick="app.pulseKoraEgg()">${this.renderKoraFigure()}</div>
+                  <div style="margin:2px auto 4px;" onclick="app.pulseKoraEgg()">${this.renderKoraFigure()}</div>
                 ` : `
                   <div class="egg-3d-shell egg-3d-${esc(this.state.kora.eggFinish || 'cielo')}" onclick="app.pulseKoraEgg()" role="button" aria-label="Tocar Huevo IA">
                     <svg width="88" height="110" viewBox="0 0 88 110" fill="none">
@@ -11652,42 +12170,41 @@
                   </div>
                 `}
 
-                <div class="progress-track" style="max-width:260px; margin:8px auto 10px; background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.2);">
-                  <div class="progress-fill" style="width:${Math.max(eggPct, 8)}%;"></div>
-                </div>
-                <div style="font-size:13px; color:#e2e8f0; margin-bottom:12px;">
-                  ${this.state.kora.eggHatched
-                    ? `Vínculo activo con tu compañero de <strong>${esc(sign)}</strong> · Pulso diario (+5 XP).`
-                    : `Toca el Huevo IA (<strong>${clicks}/5</strong>) para despertar tu diseño único de <strong>${esc(sign)}</strong>.`}
-                </div>
-
-                <div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
-                  ${['perla','cielo','lavanda','oro','obsidiana'].map(fn => `
-                    <button class="btn btn-sm" style="padding:5px 11px; font-size:11px; background:${this.state.kora.eggFinish===fn?'linear-gradient(135deg,#0ea5e9,#6366f1)':'rgba(255,255,255,0.12)'}; color:#fff; border:1px solid rgba(255,255,255,0.2);" onclick="app.setEggFinish('${fn}')">${fn.charAt(0).toUpperCase()+fn.slice(1)}</button>
+                <div class="habitat-scene-pills">
+                  ${scenesList.map(sc => `
+                    <button type="button" class="habitat-scene-pill ${curBg === sc.id ? 'active' : ''}" onclick="app.setHabitatBg('${sc.id}')">${sc.lbl}</button>
                   `).join('')}
                 </div>
 
-                <div style="display:flex; gap:7px; justify-content:center; flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" onclick="app.pulseKoraEgg()">Acariciar / Pulso (+5 XP)</button>
-                  ${(this.state.kora.eggHatched && !this.koraShowEggOverride && this.state.kora.equipped.relic === 'sh_relic_reindeer') ? `
+                <div style="display:flex; justify-content:center; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
+                  ${['perla','cielo','lavanda','oro','obsidiana'].map(fn => `
+                    <button class="btn btn-sm" style="padding:4px 10px; font-size:10.5px; background:${this.state.kora.eggFinish===fn?'linear-gradient(135deg,#0ea5e9,#6366f1)':'rgba(15,23,42,0.62)'}; color:#fff; border:1px solid rgba(255,255,255,0.25);" onclick="app.setEggFinish('${fn}')">${fn.charAt(0).toUpperCase()+fn.slice(1)}</button>
+                  `).join('')}
+                </div>
+
+                <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="app.pulseKoraEgg()">Acariciar (+5 XP)</button>
+                  ${(this.state.kora.eggHatched && !this.koraShowEggOverride && (hasReindeerEq || curBg === 'renos')) ? `
                     <button class="btn btn-sm" style="background:linear-gradient(135deg,#f97316,#ea580c); color:#fff;" onclick="app.feedKoraReindeer()">🥕 Dar zanahoria</button>
-                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#059669,#d97706); color:#fff;" onclick="app.toggleRideReindeer()">${this.koraRidingReindeer ? '⬇ Bajar del reno' : '🦌 Montar reno'}</button>
+                  ` : ''}
+                  ${(this.state.kora.eggHatched && !this.koraShowEggOverride && hasReindeerEq) ? `
+                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#059669,#d97706); color:#fff;" onclick="app.toggleRideReindeer()">${this.koraRidingReindeer ? '⬇ Bajar' : '🦌 Montar'}</button>
                   ` : ''}
                   ${(this.state.kora.eggHatched && !this.koraShowEggOverride && this.state.kora.equipped.aura === 'sh_aura_sleigh') ? `
-                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#d97706); color:#fff;" onclick="app.triggerSleighTour()">🛷 Pasear en trineo</button>
+                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#d97706); color:#fff;" onclick="app.triggerSleighTour()">🛷 Trineo</button>
                   ` : ''}
-                  <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.24);" onclick="app.koraSubTab='tienda'; app.render();">Probar Accesorios</button>
+                  <button class="btn btn-ghost btn-sm" style="background:rgba(15,23,42,0.66); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="app.koraSubTab='tienda'; app.render();">Accesorios</button>
                 </div>
               </div>
             </div>
 
             <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div>
-                  <div style="font-weight:800; font-size:13.5px;">Estado de Equipamiento</div>
-                  <div style="font-size:11.5px; color:var(--muted);">Artículos en mochila: <strong>${this.state.kora.owned.length}</strong> · Equipados: <strong>${Object.values(this.state.kora.equipped).filter(Boolean).length}</strong></div>
+                  <div style="font-weight:800; font-size:13.5px;">Boutique de ${esc(compName)}</div>
+                  <div style="font-size:11.5px; color:var(--muted);">Mochila: <strong>${this.state.kora.owned.length}</strong> · Equipados: <strong>${Object.values(this.state.kora.equipped).filter(Boolean).length}</strong> · Signo: <strong>${esc(sign)}</strong></div>
                 </div>
-                <button class="btn btn-primary btn-sm" onclick="app.koraSubTab='bridge'; app.render();">Hablar con Kōra →</button>
+                <button class="btn btn-primary btn-sm" onclick="app.koraSubTab='bridge'; app.render();">Hablar →</button>
               </div>
             </div>
           ` : ''}
@@ -12136,32 +12653,38 @@
                 <div style="font-size:11px; font-weight:800; line-height:1.2;">Crear Estado 24h</div>
               </div>
               ${(this.state.social.stories || []).filter(st => (Date.now() - st.ts) < 86400000).map(st => `
-                <div class="story-card" style="background:${esc(st.bg || 'linear-gradient(145deg,#7c3aed,#ec4899)')};" onclick="app.openStoryViewer('${esc(st.id)}')">
-                  <div style="font-size:10px; font-weight:800; opacity:0.9;">${esc(st.name.split(' ')[0])}</div>
-                  <div style="font-size:10.5px; font-weight:700; line-height:1.25; overflow:hidden; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;">${esc(st.text)}</div>
+                <div class="story-card" style="background:${st.image ? `linear-gradient(180deg,rgba(2,6,23,0.18),rgba(2,6,23,0.72)), url('${esc(st.image)}') center/cover no-repeat` : esc(st.bg || 'linear-gradient(145deg,#7c3aed,#ec4899)')};" onclick="app.openStoryViewer('${esc(st.id)}')">
+                  <div style="font-size:10px; font-weight:800; text-shadow:0 1px 4px rgba(0,0,0,0.6);">${esc(st.name.split(' ')[0])}</div>
+                  <div style="font-size:10.5px; font-weight:700; line-height:1.25; text-shadow:0 1px 4px rgba(0,0,0,0.7); overflow:hidden; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;">${esc(st.text || '📷 Foto 24h')}</div>
                 </div>
               `).join('')}
             </div>
 
-            <!-- COMPOSITOR RICO ESTILO FACEBOOK (ESTADO + FOTO + ETIQUETA + BORRADOR) -->
+            <!-- COMPOSITOR RICO DE CÍRCULO (ETIQUETA PROPIA + ESTADO + FOTO + BORRADOR) -->
             <div class="card">
               <div style="display:flex; gap:10px; align-items:flex-start;">
                 ${this.renderAvatarCircle(this.state.user, 40)}
                 <div style="flex:1; min-width:0;">
-                  <textarea id="red-post-input" class="textarea" rows="2" placeholder="¿Qué estás construyendo o estudiando hoy, ${esc(this.state.user.name.split(' ')[0])}?" oninput="localStorage.setItem('draft_red_post', this.value)">${esc(draftPost)}</textarea>
+                  <textarea id="red-post-input" class="textarea" rows="2" placeholder="Comparte una foto, avance o momento en Círculo, ${esc(this.state.user.name.split(' ')[0])}..." oninput="localStorage.setItem('draft_red_post', this.value)">${esc(draftPost)}</textarea>
                   ${this.postMood ? `<div style="margin-top:5px;"><span class="chip" style="font-size:10px;">Estado: ${esc(this.postMood)} <button type="button" style="border:none; background:none; color:inherit; font-weight:900; cursor:pointer;" onclick="app.postMood=''; app.render();">×</button></span></div>` : ''}
-                  <div id="red-post-img-preview" style="margin-top:6px;"></div>
+                  <div id="red-post-img-preview" style="margin-top:6px;">
+                    ${this.pendingPostImg ? `
+                      <div style="position:relative; display:inline-block;">
+                        <img src="${this.pendingPostImg}" style="max-height:110px; border-radius:12px; border:1px solid var(--border);" />
+                        <button type="button" onclick="app.pendingPostImg=''; app.render();" style="position:absolute; top:4px; right:4px; border:none; background:rgba(0,0,0,0.75); color:#fff; border-radius:50%; width:22px; height:22px; font-weight:900; cursor:pointer;">×</button>
+                      </div>
+                    ` : ''}
+                  </div>
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
                     <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-                      <select id="red-post-tag" class="select" style="width:auto; padding:6px 9px; font-size:11px;" onchange="localStorage.setItem('draft_red_tag', this.value)">
-                        <option value="Aporte" ${draftTag==='Aporte'?'selected':''}>Aporte</option>
-                        <option value="Logro" ${draftTag==='Logro'?'selected':''}>Logro</option>
-                        <option value="Duda / Bug" ${draftTag==='Duda / Bug'?'selected':''}>Duda / Bug</option>
-                      </select>
+                      <input type="hidden" id="red-post-tag" value="${esc(draftTag)}" />
+                      <button type="button" class="custom-picker-btn" onclick="app.openPostTagPicker()">
+                        <span>${esc(draftTag)}</span><span style="color:var(--accent);">▾</span>
+                      </button>
                       <button type="button" class="btn btn-ghost btn-sm" onclick="app.openMoodPicker()">Estado</button>
-                      <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-                        Foto
-                        <input type="file" accept="image/*" hidden onchange="app.attachPostImage(event)" />
+                      <label class="btn btn-ghost btn-sm" style="cursor:pointer; position:relative;">
+                        📷 Foto
+                        <input type="file" accept="image/*" class="file-inp-sr" onchange="app.attachPostImage(event)" />
                       </label>
                     </div>
                     <button class="btn btn-primary btn-sm" onclick="app.publishPost()">Publicar</button>
@@ -12170,11 +12693,11 @@
               </div>
             </div>
 
-            <input class="input" style="padding:8px 14px; font-size:12px; border-radius:999px; margin-bottom:8px;" placeholder="Buscar publicaciones en el Muro..." value="${esc(this.redSearch)}" oninput="app.redSearch=this.value; app.filterFeedPosts();" />
+            <input class="input" style="padding:8px 14px; font-size:12px; border-radius:999px; margin-bottom:8px;" placeholder="Buscar publicaciones en Círculo..." value="${esc(this.redSearch)}" oninput="app.redSearch=this.value; app.filterFeedPosts();" />
 
             <div class="pill-row">
-              ${['Todos', 'Logro', 'Aporte', 'Duda / Bug', 'Guardados'].map(f => `
-                <button class="pill-tab ${this.redFilter === f ? 'active' : ''}" onclick="app.redFilter='${f}'; app.render();">${f}</button>
+              ${['Todos', 'Navidad', 'Logro', 'Aporte', 'Duda / Bug', 'Guardados'].map(f => `
+                <button class="pill-tab ${this.redFilter === f ? 'active' : ''}" onclick="app.redFilter='${f}'; app.render();">${f === 'Navidad' ? '🎄 Navidad' : f}</button>
               `).join('')}
             </div>
 
@@ -12182,7 +12705,7 @@
             ${visiblePosts.length
               ? visiblePosts.map(p => this.renderPostCard(p, usersMap)).join('')
               : `<div class="card" style="text-align:center; padding:24px 16px;">
-                   <div style="font-weight:800; font-size:14px; margin-bottom:4px;">${this.redFilter === 'Guardados' ? 'Aún no guardas publicaciones' : 'Muro @Red listo y limpio'}</div>
+                   <div style="font-weight:800; font-size:14px; margin-bottom:4px;">${this.redFilter === 'Guardados' ? 'Aún no guardas publicaciones' : 'Muro de Círculo listo y limpio'}</div>
                    <div style="font-size:12px; color:var(--muted);">${this.redFilter === 'Guardados' ? 'Toca Guardar en cualquier publicación para consultarla después.' : 'Comparte tu primer avance, foto o estado de 24h arriba para estrenar la comunidad real.'}</div>
                  </div>`
             }
@@ -12416,19 +12939,27 @@
       },
 
       openCreateStoryModal() {
+        this.pendingStoryImg = '';
         this.openModal(`
           <h3 style="margin:0 0 8px;">Nuevo Estado 24h</h3>
-          <textarea id="story-txt-inp" class="textarea" rows="3" maxlength="140" placeholder="Comparte tu meta o avance rápido del día..."></textarea>
-          <div style="display:flex; gap:6px; margin:10px 0;">
-            ${[
-              'linear-gradient(145deg,#2563eb,#06b6d4)',
-              'linear-gradient(145deg,#7c3aed,#ec4899)',
-              'linear-gradient(145deg,#059669,#0ea5e9)',
-              'linear-gradient(145deg,#f59e0b,#ef4444)'
-            ].map((bg, i) => `<button type="button" onclick="app._storyBg='${bg}'; app.showToast('Fondo ${i+1} elegido');" style="width:32px; height:32px; border-radius:50%; border:2px solid #fff; background:${bg}; cursor:pointer;"></button>`).join('')}
+          <textarea id="story-txt-inp" class="textarea" rows="3" maxlength="140" placeholder="Comparte una foto navideña, meta o momento del día..."></textarea>
+          <div id="story-img-preview"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:10px 0; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px;">
+              ${[
+                'linear-gradient(145deg,#2563eb,#06b6d4)',
+                'linear-gradient(145deg,#059669,#d97706)',
+                'linear-gradient(145deg,#7c3aed,#ec4899)',
+                'linear-gradient(145deg,#dc2626,#f59e0b)'
+              ].map((bg, i) => `<button type="button" onclick="app._storyBg='${bg}'; app.showToast('Fondo ${i+1} elegido');" style="width:30px; height:30px; border-radius:50%; border:2px solid #fff; background:${bg}; cursor:pointer;"></button>`).join('')}
+            </div>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer; position:relative;">
+              📷 Subir foto
+              <input type="file" accept="image/*" class="file-inp-sr" onchange="app.attachStoryImage(event)" />
+            </label>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-ghost" onclick="app.closeModal()">Cancelar</button>
+            <button class="btn btn-ghost" onclick="app.pendingStoryImg=''; app.closeModal()">Cancelar</button>
             <button class="btn btn-primary" style="flex:1;" onclick="app.publishStory()">Publicar Estado</button>
           </div>
         `);
@@ -12436,7 +12967,7 @@
 
       publishStory() {
         const txt = (document.getElementById('story-txt-inp')?.value || '').trim();
-        if (!txt) return this.showToast('Escribe tu estado.');
+        if (!txt && !this.pendingStoryImg) return this.showToast('Escribe un texto o sube una foto para tu estado.');
         if (BAD_WORDS_REGEX.test(txt)) return this.showToast('Aegis Firewall: mantengamos respeto (+18).', '!');
         if (!this.state.social.stories) this.state.social.stories = [];
         this.state.social.stories.unshift({
@@ -12445,9 +12976,11 @@
           name: this.state.user.name,
           alias: this.state.user.alias,
           text: txt,
-          bg: this._storyBg || 'linear-gradient(145deg,#2563eb,#06b6d4)',
+          image: this.pendingStoryImg || '',
+          bg: this._storyBg || 'linear-gradient(145deg,#059669,#d97706)',
           ts: Date.now()
         });
+        this.pendingStoryImg = '';
         this.saveState();
         this.closeModal();
         this.playTone('success');
@@ -12459,9 +12992,10 @@
         const st = (this.state.social.stories || []).find(x => x.id === storyId);
         if (!st) return;
         this.openModal(`
-          <div style="border-radius:18px; padding:26px 18px; color:#fff; background:${esc(st.bg)}; text-align:center;">
+          <div style="border-radius:18px; padding:22px 16px; color:#fff; background:${esc(st.bg)}; text-align:center;">
             <div style="font-size:12px; font-weight:800; opacity:0.9; margin-bottom:10px;">${esc(st.name)} · ${esc(st.alias)} · ${fmtRelTime(st.ts)}</div>
-            <div style="font-size:17px; font-weight:800; line-height:1.45; margin-bottom:18px;">${esc(st.text)}</div>
+            ${st.image ? `<img src="${esc(st.image)}" alt="" style="width:100%; max-height:52dvh; object-fit:contain; border-radius:14px; margin-bottom:12px; background:rgba(0,0,0,0.28);" />` : ''}
+            ${st.text ? `<div style="font-size:16px; font-weight:800; line-height:1.45; margin-bottom:16px;">${esc(st.text)}</div>` : ''}
             <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.2); color:#fff; border:none;" onclick="app.closeModal()">Cerrar</button>
           </div>
         `);
@@ -12738,14 +13272,44 @@
       },
 
       pendingPostImg: '',
+      pendingWallImg: '',
+      pendingStoryImg: '',
       async attachPostImage(ev) {
         const file = ev.target.files && ev.target.files[0];
+        if (ev.target) ev.target.value = '';
         if (!file) return;
-        this.pendingPostImg = await this.compressImage(file, 720, 0.74);
-        const prev = document.getElementById('red-post-img-preview');
+        this.showToast('Optimizando foto...', '📷');
+        const imgData = await this.compressImage(file, 720, 0.74);
+        if (!imgData) return this.showToast('No se pudo leer esta imagen. Prueba con JPG o PNG.', '!');
+        this.pendingPostImg = imgData;
+        this.showToast('Foto lista para publicar ✓', '✓');
+        this.render();
+      },
+
+      async attachWallImage(ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (ev.target) ev.target.value = '';
+        if (!file) return;
+        this.showToast('Optimizando foto para tu muro...', '📷');
+        const imgData = await this.compressImage(file, 720, 0.74);
+        if (!imgData) return this.showToast('No se pudo leer esta imagen. Prueba con JPG o PNG.', '!');
+        this.pendingWallImg = imgData;
+        this.showToast('Foto lista en tu muro ✓', '✓');
+        this.render();
+      },
+
+      async attachStoryImage(ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (ev.target) ev.target.value = '';
+        if (!file) return;
+        const imgData = await this.compressImage(file, 640, 0.70);
+        if (!imgData) return this.showToast('No se pudo cargar la foto.', '!');
+        this.pendingStoryImg = imgData;
+        const prev = document.getElementById('story-img-preview');
         if (prev) {
-          prev.innerHTML = `<div style="position:relative; display:inline-block;"><img src="${this.pendingPostImg}" style="max-height:90px; border-radius:10px;" /><button type="button" onclick="app.pendingPostImg=''; app.render();" style="position:absolute; top:4px; right:4px; border:none; background:rgba(0,0,0,0.7); color:#fff; border-radius:50%; width:20px; height:20px;">×</button></div>`;
+          prev.innerHTML = `<div style="position:relative; display:inline-block; margin-top:6px;"><img src="${imgData}" style="max-height:110px; border-radius:12px;" /><button type="button" onclick="app.pendingStoryImg=''; const p=document.getElementById('story-img-preview'); if(p) p.innerHTML='';" style="position:absolute; top:4px; right:4px; border:none; background:rgba(0,0,0,0.75); color:#fff; border-radius:50%; width:22px; height:22px; font-weight:900;">×</button></div>`;
         }
+        this.showToast('Foto agregada al Estado 24h ✓', '📷');
       },
 
       publishPost() {
@@ -12777,7 +13341,7 @@
         this.saveState();
         if (window.FirebaseBridge) window.FirebaseBridge.publishPost(post);
         this.playTone('success');
-        this.showToast('Publicado en @Red ✓');
+        this.showToast('Publicado en Círculo ✓');
         this.render();
       },
 
@@ -12803,7 +13367,7 @@
         this.tab = 'red';
         this.redSubTab = 'muro';
         this.playTone('success');
-        this.showToast('¡Tarjeta de logro compartida en @Red!');
+        this.showToast('¡Tarjeta de logro compartida en Círculo!');
         this.render();
       },
 
@@ -13499,7 +14063,7 @@
       publishWallPost(targetUid, targetName) {
         const inp = document.getElementById('wall-post-inp');
         const text = (inp ? inp.value : '').trim();
-        if (!text) return this.showToast('Escribe un mensaje para publicar en el muro.');
+        if (!text && !this.pendingWallImg) return this.showToast('Escribe un mensaje o adjunta una foto para el muro.');
         if (BAD_WORDS_REGEX.test(text)) {
           this.playTone('error');
           return this.showToast('Aegis Firewall: mantengamos lenguaje respetuoso (+18).', '!');
@@ -13512,15 +14076,16 @@
           alias: this.state.user.alias,
           targetUid: isOwnWall ? '' : targetUid,
           targetName: isOwnWall ? '' : targetName,
-          tag: 'Aporte',
+          tag: this.pendingWallImg ? 'Navidad' : 'Aporte',
           text,
-          image: '',
+          image: this.pendingWallImg || '',
           ts: Date.now(),
           reactions: { pulso: 1, dopamina: 0, neurona: 0, fuego: 0, escudo: 0 },
           userReaction: 'pulso',
           comments: []
         };
         this.state.social.posts.unshift(post);
+        this.pendingWallImg = '';
         this.saveState();
         if (window.FirebaseBridge) window.FirebaseBridge.publishPost(post);
         this.playTone('success');
@@ -13603,7 +14168,7 @@
                     <button class="btn btn-ghost btn-sm" style="padding:7px 10px;" onclick="app.toggleMainDrawer()" title="Menú">☰</button>
                   ` : `
                     ${isFriend
-                      ? `<button class="btn btn-ghost btn-sm" onclick="app.showToast('Ya son amigos en @Red ✓')">Amigos ✓</button>`
+                      ? `<button class="btn btn-ghost btn-sm" onclick="app.showToast('Ya son amigos en Círculo ✓')">Amigos ✓</button>`
                       : (isIncoming
                         ? `<button class="btn btn-primary btn-sm" onclick="app.acceptFriendRequest('${esc(prof.uid)}')">Confirmar</button>`
                         : `<button class="btn ${isSent ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="app.toggleFriendRequest('${esc(prof.uid)}')">${isSent ? 'Enviada ✓' : 'Agregar +'}</button>`)
@@ -13616,7 +14181,7 @@
               <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                 <h3 style="margin:0; font-size:18px; font-weight:900;">${esc(prof.name)}</h3>
                 <span class="chip" style="font-size:10px;">+18 VERIFICADO</span>
-                <span class="chip" style="font-size:10px;">${ZODIAC_SVGS[prof.zodiac] || ''} ${esc(prof.zodiac || 'Libra')}</span>
+                ${prof.zodiac ? `<span class="chip" style="font-size:10px;">${ZODIAC_SVGS[prof.zodiac] || ''} ${esc(prof.zodiac)}</span>` : (isOwn ? `<button type="button" class="chip" style="border:none; cursor:pointer; font-size:10px;" onclick="app.openZodiacPickerModal('profile')">+ Elegir signo</button>` : '')}
               </div>
               <div style="font-size:12px; color:var(--muted); margin:2px 0 4px;">${esc(prof.alias)} · ${prof.publicProfile !== false ? 'Perfil Público' : 'Perfil Privado'} · ${this.isUserOnlineNow(prof) ? '<strong style="color:var(--sem-emerald);">● Conectado</strong>' : `○ Desconectado${prof.updatedAt ? ' · ' + fmtRelTime(prof.updatedAt) : ''}`}</div>
               ${prof.statusMsg ? `<div style="font-size:12px; color:var(--accent); font-weight:700; margin-bottom:5px;">♫ ${esc(String(prof.statusMsg).replace(/LösenOS\s*2\.0/gi, 'LösenOS 3.1'))}</div>` : ''}
@@ -13654,7 +14219,7 @@
             </div>
           </div>
 
-          <!-- ESCAPARATE VIVO DE LA IA KŌRA DEL USUARIO (PROPIO Y DE AMIGOS) -->
+          <!-- ESCAPARATE VIVO DEL COMPAÑERO DEL USUARIO -->
           <div class="profile-kora-showcase" style="background:${koraPal.bg};">
             <div class="egg-aurora-bg" style="opacity:0.55;"></div>
             <div style="position:relative; z-index:2; display:flex; align-items:center; gap:12px;">
@@ -13663,36 +14228,58 @@
               </div>
               <div style="flex:1; min-width:0;">
                 <span class="chip" style="background:rgba(255,255,255,0.16); color:#7dd3fc; font-size:9.5px;">
-                  IA KŌRA DE ${esc(prof.name.split(' ')[0].toUpperCase())} · ${esc((profKora.eggFinish || 'cielo').toUpperCase())}
+                  ${esc(this.getCompanionName(profKora).toUpperCase())} DE ${esc(prof.name.split(' ')[0].toUpperCase())} · ${esc((profKora.eggFinish || 'cielo').toUpperCase())}
                 </span>
                 <div style="font-size:12px; color:#e2e8f0; margin:5px 0 6px; line-height:1.35;">
                   ${equippedNames.length
-                    ? `Equipada con: <strong>${esc(equippedNames.join(', '))}</strong>`
+                    ? `Equipado con: <strong>${esc(equippedNames.join(', '))}</strong>`
                     : 'Estilo base galáctico · Sin accesorios extra equipados todavía.'}
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   ${isOwn
-                    ? `<button class="btn btn-primary btn-sm" onclick="app.koraSubTab='tienda'; app.switchTab('kora');">Vestir a Kōra ✦</button>`
-                    : `<button class="btn btn-primary btn-sm" onclick="app.greetFriendKora('${esc(prof.name)}')">Saludar a Kōra ✦</button>`
+                    ? `<button class="btn btn-primary btn-sm" onclick="app.koraSubTab='habitat'; app.switchTab('kora');">Visitar a ${esc(this.getCompanionName())} ✦</button>`
+                    : `<button class="btn btn-primary btn-sm" onclick="app.greetFriendKora('${esc(prof.name)}')">Saludar a ${esc(this.getCompanionName(profKora))} ✦</button>`
                   }
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CONSTELACIÓN ZODIACAL INTERACTIVA Y 100% TRANSPARENTE -->
-          <div class="constellation-transparent-wrap">
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px;">
-              <span style="font-size:11px; font-weight:900; color:var(--accent); letter-spacing:0.06em;">CONSTELACIÓN ${esc((prof.zodiac || 'Libra').toUpperCase())}</span>
-              <span style="font-size:10.5px; color:var(--muted); font-weight:700;">Toca para destellos ✦</span>
-            </div>
-            <canvas id="zodiac-const-cvs" class="constellation-cvs" width="440" height="160" data-sign="${esc(prof.zodiac || 'Libra')}"></canvas>
-            <div style="text-align:center; font-size:11px; color:var(--muted);">
-              Sincronía estelar de avance: <strong style="color:var(--accent);">${syncPct}%</strong> · <span style="font-size:10px;">Decorativo</span>
-            </div>
-          </div>
+          <!-- IDENTIDAD ZODIACAL + CONSTELACIÓN INTERACTIVA + MENSAJE DIARIO -->
+          ${(() => {
+            const zInfo = getZodiacDailyInsight(prof.zodiac);
+            if (!zInfo) {
+              return `
+                <div class="card" style="text-align:center; padding:14px;">
+                  <div style="font-weight:900; font-size:13.5px; margin-bottom:4px;">✦ Aún no eliges tu signo zodiacal</div>
+                  <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Elige tu signo para activar tu constelación interactiva y tu reflexión diaria.</div>
+                  ${isOwn ? `<button class="btn btn-primary btn-sm" onclick="app.openZodiacPickerModal('profile')">Elegir mi signo ✦</button>` : ''}
+                </div>
+              `;
+            }
+            return `
+              <div class="constellation-transparent-wrap">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:0 4px;">
+                  <span style="font-size:11px; font-weight:900; color:var(--accent); letter-spacing:0.06em;">CONSTELACIÓN ${esc(zInfo.id.toUpperCase())} · ${esc(zInfo.element.toUpperCase())}</span>
+                  ${isOwn
+                    ? `<button type="button" class="btn btn-ghost btn-sm" style="padding:3px 9px; font-size:10px;" onclick="app.openZodiacPickerModal('profile')">Cambiar signo</button>`
+                    : `<span style="font-size:10.5px; color:var(--muted); font-weight:700;">Toca para destellos ✦</span>`
+                  }
+                </div>
+                <canvas id="zodiac-const-cvs" class="constellation-cvs" width="440" height="160" data-sign="${esc(zInfo.id)}"></canvas>
+                <div class="zodiac-daily-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+                    <span style="font-size:11px; font-weight:900; color:${zInfo.color};">${ZODIAC_SVGS[zInfo.id] || '✦'} ${esc(zInfo.id)} · ${esc(zInfo.dates)}</span>
+                    <span class="chip" style="font-size:9.5px;">Hoy · ${esc(zInfo.dateStr)}</span>
+                  </div>
+                  <div style="font-size:12.2px; line-height:1.48; font-weight:700; color:var(--text); margin-bottom:5px;">"${esc(zInfo.message)}"</div>
+                  <div style="font-size:10.5px; color:var(--muted);">Rasgos: ${esc(zInfo.traits)} · <em>Identidad recreativa (cambia cada día)</em></div>
+                </div>
+              </div>
+            `;
+          })()}
 
-          <!-- 4 PESTAÑAS INTERNAS DEL PERFIL (FACEBOOK + INSTAGRAM) -->
+          <!-- 4 PESTAÑAS INTERNAS DEL PERFIL -->
           <div class="pill-row">
             <button class="pill-tab ${this.profileSubTab === 'muro' ? 'active' : ''}" onclick="app.profileSubTab='muro'; app.render();">Muro (${userPosts.length})</button>
             <button class="pill-tab ${this.profileSubTab === 'fotos' ? 'active' : ''}" onclick="app.profileSubTab='fotos'; app.render();">Fotos (${userPhotos.length})</button>
@@ -13701,24 +14288,44 @@
           </div>
 
           ${this.profileSubTab === 'muro' ? `
-            <!-- COMPOSITOR DIRECTO EN EL MURO DEL PERFIL (PROPIO O DEL AMIGO) -->
+            <!-- COMPOSITOR DIRECTO CON FOTO EN EL MURO DEL PERFIL -->
             <div class="card" style="padding:11px;">
               <div style="display:flex; gap:8px; align-items:center;">
                 ${this.renderAvatarCircle(this.state.user, 34)}
-                <input id="wall-post-inp" class="input" style="border-radius:999px; padding:8px 13px; font-size:12px;" placeholder="${isOwn ? 'Escribe algo en tu muro...' : `Escribe algo en el muro de ${esc(prof.name.split(' ')[0])}...`}" onkeydown="if(event.key==='Enter') app.publishWallPost('${esc(prof.uid)}', '${esc(prof.name)}')" />
+                <input id="wall-post-inp" class="input" style="border-radius:999px; padding:8px 13px; font-size:12px;" placeholder="${isOwn ? 'Escribe o sube una foto en tu muro...' : `Escribe en el muro de ${esc(prof.name.split(' ')[0])}...`}" onkeydown="if(event.key==='Enter') app.publishWallPost('${esc(prof.uid)}', '${esc(prof.name)}')" />
+              </div>
+              ${this.pendingWallImg ? `
+                <div style="margin-top:8px; position:relative; display:inline-block;">
+                  <img src="${this.pendingWallImg}" style="max-height:110px; border-radius:12px; border:1px solid var(--border);" />
+                  <button type="button" onclick="app.pendingWallImg=''; app.render();" style="position:absolute; top:4px; right:4px; border:none; background:rgba(0,0,0,0.75); color:#fff; border-radius:50%; width:22px; height:22px; font-weight:900; cursor:pointer;">×</button>
+                </div>
+              ` : ''}
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+                <label class="btn btn-ghost btn-sm" style="cursor:pointer; position:relative;">
+                  📷 Foto
+                  <input type="file" accept="image/*" class="file-inp-sr" onchange="app.attachWallImage(event)" />
+                </label>
                 <button class="btn btn-primary btn-sm" onclick="app.publishWallPost('${esc(prof.uid)}', '${esc(prof.name)}')">Publicar</button>
               </div>
             </div>
 
             ${userPosts.length
               ? userPosts.map(p => this.renderPostCard(p, usersMap)).join('')
-              : `<div class="card" style="text-align:center; color:var(--muted); font-size:12.5px;">Aún no hay publicaciones en este muro. ¡Sé el primero en escribir arriba!</div>`
+              : `<div class="card" style="text-align:center; color:var(--muted); font-size:12.5px;">Aún no hay publicaciones en este muro. ¡Sé el primero en compartir una foto o mensaje!</div>`
             }
           ` : ''}
 
           ${this.profileSubTab === 'fotos' ? `
             <div class="card">
-              <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Galería de Fotos (${userPhotos.length})</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <div style="font-weight:800; font-size:13px;">Galería de Fotos (${userPhotos.length})</div>
+                ${isOwn ? `
+                  <label class="btn btn-primary btn-sm" style="cursor:pointer; position:relative;">
+                    📷 Subir foto
+                    <input type="file" accept="image/*" class="file-inp-sr" onchange="app.profileSubTab='muro'; app.attachWallImage(event)" />
+                  </label>
+                ` : ''}
+              </div>
               ${userPhotos.length ? `
                 <div class="ig-photo-grid">
                   ${userPhotos.map(p => `
@@ -13727,7 +14334,7 @@
                     </div>
                   `).join('')}
                 </div>
-              ` : '<div style="text-align:center; padding:18px 8px; font-size:12px; color:var(--muted);">Aún no hay fotos publicadas en este perfil.</div>'}
+              ` : '<div style="text-align:center; padding:18px 8px; font-size:12px; color:var(--muted);">Aún no hay fotos publicadas en este perfil. Sube tus fotos navideñas o de estudio con el botón de arriba.</div>'}
             </div>
           ` : ''}
 
@@ -13752,7 +14359,7 @@
               <div style="font-size:12.5px; line-height:1.6;">
                 <div><strong>Signo Zodiacal:</strong> ${esc(prof.zodiac || 'Libra')}</div>
                 <div><strong>Estado:</strong> ${esc(prof.statusMsg || 'En línea')}</div>
-                <div><strong>Visibilidad:</strong> ${prof.publicProfile !== false ? 'Pública en @Red' : 'Privada'}</div>
+                <div><strong>Visibilidad:</strong> ${prof.publicProfile !== false ? 'Pública en Círculo' : 'Privada'}</div>
                 <div><strong>Gustos e Intereses:</strong> ${(prof.interests || []).join(', ') || 'Sin especificar'}</div>
               </div>
             </div>
@@ -14025,14 +14632,16 @@
           <label style="font-size:11.5px; font-weight:700;">@Alias</label>
           <input id="ed-alias" class="input" value="${esc(u.alias)}" style="margin:4px 0 8px;" />
           <label style="font-size:11.5px; font-weight:700;">Signo Zodiacal</label>
-          <select id="ed-zodiac" class="select" style="margin:4px 0 8px;">
-            ${Object.keys(ZODIAC_SVGS).map(z => `<option value="${z}" ${u.zodiac===z?'selected':''}>${z}</option>`).join('')}
-          </select>
+          <input type="hidden" id="ed-zodiac" value="${esc(u.zodiac || '')}" />
+          <button type="button" class="input" style="margin:4px 0 8px; text-align:left; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:700;" onclick="app.openZodiacPickerModal('edit')">
+            <span id="ed-zodiac-lbl">${u.zodiac ? `✦ ${esc(u.zodiac)}` : 'Seleccionar signo...'}</span>
+            <span style="color:var(--accent); font-weight:900;">Cambiar ▾</span>
+          </button>
           <label style="font-size:11.5px; font-weight:700;">Biografía</label>
           <textarea id="ed-bio" class="textarea" rows="2" style="margin:4px 0 8px;">${esc(u.bio)}</textarea>
           <label style="display:flex; align-items:center; gap:8px; font-size:12px; margin-bottom:12px;">
             <input id="ed-public" type="checkbox" ${u.publicProfile !== false ? 'checked' : ''} />
-            <span>Mostrar mi perfil público en @Red</span>
+            <span>Mostrar mi perfil público en Círculo</span>
           </label>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-ghost" onclick="app.closeModal()">Cancelar</button>
@@ -14046,7 +14655,8 @@
         let al = (document.getElementById('ed-alias').value || '').trim();
         if (al && !al.startsWith('@')) al = '@' + al;
         if (al) this.state.user.alias = al;
-        this.state.user.zodiac = document.getElementById('ed-zodiac').value;
+        const edZ = (document.getElementById('ed-zodiac').value || '').trim();
+        if (edZ) { this.state.user.zodiac = edZ; this.state.user.zodiacChosen = true; }
         this.state.user.bio = document.getElementById('ed-bio').value;
         this.state.user.publicProfile = document.getElementById('ed-public').checked;
         this.saveState();
@@ -14077,9 +14687,9 @@
       renderSettingsView(vp) {
         const s = this.state.settings;
         const cats = [
-          { id: 'cuenta', title: 'Cuenta, Perfil y Visibilidad', desc: 'Google, Correo, avatar, alias y radar @Red', bg: 'linear-gradient(135deg,#2563eb,#3b82f6)', ico: `<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>` },
+          { id: 'cuenta', title: 'Cuenta, Perfil y Visibilidad', desc: 'Google, Correo, avatar, alias y radar Círculo', bg: 'linear-gradient(135deg,#2563eb,#3b82f6)', ico: `<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>` },
           { id: 'pantalla', title: 'Pantalla, Tema y Fluidez', desc: 'Claro/Oscuro, horario nocturno, brillo, 120 Hz y 4 skins', bg: 'linear-gradient(135deg,#0ea5e9,#0284c7)', ico: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>` },
-          { id: 'chat', title: 'Chat y Mensajería @Red', desc: 'Fondo de sala, tamaño de letra y vista previa viva', bg: 'linear-gradient(135deg,#14b8a6,#0d9488)', ico: `<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>` },
+          { id: 'chat', title: 'Chat y Mensajería · Círculo', desc: 'Fondo de sala, tamaño de letra y vista previa viva', bg: 'linear-gradient(135deg,#14b8a6,#0d9488)', ico: `<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>` },
           { id: 'inicio', title: 'Pantalla de Inicio', desc: 'Continuidad inmediata, racha diaria y tarjetas', bg: 'linear-gradient(135deg,#6366f1,#4f46e5)', ico: `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>` },
           { id: 'sonido', title: 'Sonido, Vibración y Kōra', desc: 'Efectos Web Audio, háptica y personalidad didáctica', bg: 'linear-gradient(135deg,#a855f7,#7c3aed)', ico: `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>` },
           { id: 'seguridad', title: 'Privacidad y Seguridad (Aegis)', desc: 'PIN SHA-256, última conexión, bloqueos y LFPDPPP', bg: 'linear-gradient(135deg,#10b981,#059669)', ico: `<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>` },
@@ -18473,22 +19083,24 @@
         }
       },
 
-      compressImage(file, maxDim = 640, quality = 0.75) {
+      compressImage(file, maxDim = 680, quality = 0.76) {
         return new Promise((resolve) => {
+          if (!file) return resolve('');
           const reader = new FileReader();
+          reader.onerror = () => resolve('');
           reader.onload = () => {
             const img = new Image();
+            img.onerror = () => resolve('');
             img.onload = () => {
-              const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
               const c = document.createElement('canvas');
-              c.width = Math.round(img.width * scale);
-              c.height = Math.round(img.height * scale);
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
               const ctx = c.getContext('2d');
               ctx.drawImage(img, 0, 0, c.width, c.height);
               let out = c.toDataURL('image/jpeg', quality);
-              if (out.length > 185000) {
-                out = c.toDataURL('image/jpeg', 0.55);
-              }
+              if (out.length > 170000) out = c.toDataURL('image/jpeg', 0.56);
+              if (out.length > 170000) out = c.toDataURL('image/jpeg', 0.42);
               resolve(out);
             };
             img.src = reader.result;
