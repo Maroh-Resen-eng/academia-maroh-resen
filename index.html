@@ -2163,6 +2163,52 @@
     .drawer-quick-card:active { transform: scale(0.96); }
     .drawer-quick-card svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
 
+    /* PARCHE R9.18 (v6.18.0): 2 PORTALES CUADRADOS EN INICIO + EXCEL STAGE + DOCK CÍRCULO */
+    .home-portal-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
+      margin-bottom: 12px;
+    }
+    .home-portal-card {
+      position: relative; overflow: hidden; border-radius: 22px;
+      aspect-ratio: 1 / 1.04;
+      padding: 14px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+    .home-portal-card:active { transform: scale(0.96); }
+    .home-portal-cursos {
+      background: linear-gradient(145deg, #1d4ed8 0%, #0284c7 55%, #059669 100%);
+    }
+    .home-portal-talleres {
+      background: linear-gradient(145deg, #0f766e 0%, #0ea5e9 55%, #6366f1 100%);
+    }
+    .home-portal-ico {
+      width: 46px; height: 46px; border-radius: 15px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      display: grid; place-items: center;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .home-portal-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.34); color: #fef3c7;
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.03em;
+    }
+    .stage-bg-excel {
+      background: linear-gradient(135deg, #065f46 0%, #10b981 55%, #0284c7 100%) !important;
+    }
+    body.missionary-mode #dock-circulo {
+      display: none !important;
+    }
+    .cat-section-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 12px 2px 8px;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2525,15 +2571,15 @@
     <nav class="bottom-dock" aria-label="Navegación principal">
       <button class="dock-btn active" id="dock-cursos" onclick="app.switchTab('cursos')">
         <span class="ico-wrap" id="dock-ico-cursos"></span>
-        <span>Cursos</span>
+        <span>Inicio</span>
       </button>
       <button class="dock-btn" id="dock-explorador" onclick="app.switchTab('explorador')">
         <span class="ico-wrap" id="dock-ico-explorador"></span>
         <span>Explorar</span>
       </button>
-      <button class="dock-btn" id="dock-mensajes" onclick="app.switchTab('mensajes')">
-        <span class="ico-wrap" id="dock-ico-mensajes"></span>
-        <span>Mensajes</span>
+      <button class="dock-btn" id="dock-circulo" onclick="app.switchTab('red')">
+        <span class="ico-wrap" id="dock-ico-circulo"></span>
+        <span>Círculo</span>
         <span id="msg-badge" class="badge-dot hidden" style="top:2px; right:10px;">0</span>
       </button>
       <button class="dock-btn" id="dock-notificaciones" onclick="app.switchTab('notificaciones')">
@@ -3223,10 +3269,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.17 Clarity & Explore Pro (Encabezado integrado sin corte, Inicio limpio sin 4 botones, Orbe IA arrastrable con imán a bordes, reacciones long-press solo íconos expresivos, Explorar rediseñado con 20 libros en 5 categorías + Podcasts y Sitios oficiales verificados, y Mensajes/Amigos/Descubrir sin duplicados) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.18 Portales & Círculo Dock (Inicio con 2 portales cuadrados estilizados [Cursos y Talleres], catálogo de Cursos por categorías [Activos y Próximamente incl. Excel y Datos], Explorar 100 % Cultura/Biblioteca/Podcasts/Bienestar, Dock inferior actualizado [Inicio · Explorar · Círculo · Alertas · Perfil] y menú ☰ deduplicado con íconos SVG uniformes) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1211.R9.17-TWA';
-    const APP_VERSION = '6.17.0';
+    const APP_BUILD = 'MR26.1211.R9.18-TWA';
+    const APP_VERSION = '6.18.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3315,6 +3361,8 @@
       ventas: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polyline points="3 17 9 11 13 15 21 7" stroke="#10b981" stroke-width="2" stroke-linecap="round"/><polyline points="15 7 21 7 21 13" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>`,
       social: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#f59e0b"/><circle cx="12" cy="12" r="8" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3"/></svg>`,
       idiomas: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#3b82f6" fill-opacity="0.22" stroke="#2563eb" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="9" stroke="#2563eb" stroke-width="1.6"/><line x1="3" y1="12" x2="21" y2="12" stroke="#2563eb" stroke-width="1.6"/></svg>`,
+      excel: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="#10b981" fill-opacity="0.22" stroke="#059669" stroke-width="1.8"/><line x1="3" y1="10" x2="21" y2="10" stroke="#059669" stroke-width="1.6"/><line x1="9" y1="10" x2="9" y2="20" stroke="#059669" stroke-width="1.6"/><line x1="15" y1="10" x2="15" y2="20" stroke="#059669" stroke-width="1.6"/></svg>`,
+      circulo: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="8.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65"/><path d="M4.2 9.5h15.6M4.2 14.5h15.6" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55"/><path d="M8.5 8.5L15.5 11.5L10 15.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="8.5" r="2" fill="currentColor"/><circle cx="15.5" cy="11.5" r="2" fill="currentColor"/><circle cx="10" cy="15.8" r="1.8" fill="currentColor"/></svg>`,
       shop: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.2 8.2h11.6c.8 0 1.4.6 1.5 1.4l.9 9.2c.1 1.1-.7 2-1.8 2H5.6c-1.1 0-1.9-.9-1.8-2l.9-9.2c.1-.8.7-1.4 1.5-1.4z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 12.2a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`
     };
 
@@ -3329,6 +3377,8 @@
       red: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M5.5 10.5C6.2 5.2 11 3.5 16.2 5.4c1.3.5 2.2 1.8 2.4 3.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="19.2" cy="9.4" r="1.5" fill="currentColor"/><rect x="5" y="9.8" width="12.8" height="2.6" rx="1.3" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 12.6v2.2c0 3.3 2.3 5.8 5 5.8s5-2.5 5-5.8v-2.2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 15.2c1.2 1.6 2.7 2.2 4 2.2s2.8-.6 4-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.6" cy="14" r="0.9" fill="currentColor"/><circle cx="13.4" cy="14" r="0.9" fill="currentColor"/></svg>`,
       // Globo de Mensaje Navideño (Mensajes)
       mensajes: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M20.5 11.5a8 8 0 0 1-.8 3.6 8.2 8.2 0 0 1-7.4 4.5 8 8 0 0 1-3.6-.8L3.5 20.5l1.8-5.4a8 8 0 0 1-.8-3.6 8.2 8.2 0 0 1 4.5-7.4 8 8 0 0 1 3.6-.8h.4a8.2 8.2 0 0 1 7.5 7.5v.7z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="12 7.5 12.9 10.1 15.5 11 12.9 11.9 12 14.5 11.1 11.9 8.5 11 11.1 10.1" fill="currentColor"/><circle cx="18.2" cy="5.6" r="1.8" fill="#ef4444"/></svg>`,
+      // Mundo Neuronal Navideño (Círculo)
+      circulo: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="8.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65"/><path d="M8.5 9L15.5 12L10 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8.5" cy="9" r="2" fill="currentColor"/><circle cx="15.5" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="16" r="1.8" fill="currentColor"/><circle cx="18.2" cy="5.6" r="1.8" fill="#ef4444"/></svg>`,
       // Campana Navideña (Notificaciones)
       notificaciones: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M18 9A6 6 0 0 0 6 9c0 6-2.5 8-2.5 8h17S18 15 18 9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 20.5a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3" r="1.4" fill="currentColor"/></svg>`,
       // Esfera Navideña Dorada (Perfil)
@@ -3902,6 +3952,7 @@
       { id:'prepa', ready:true, name:'Preparatoria · 22 Módulos', desc:'Estudia paso a paso con tarjetas, práctica y exámenes para acreditar tu Prepa.', badge:'COMPLETO ★' },
       { id:'idiomas', ready:true, name:'Idiomas', desc:'Inglés, Español & Maya de Yucatán, Coreano, Chino y Francés con práctica de voz.', badge:'5 IDIOMAS ★' },
       { id:'social', ready:true, name:'Redes Sociales', desc:'Vende con WhatsApp y Facebook Business o aprende privacidad y seguridad digital.', badge:'COMPLETO ★' },
+      { id:'excel', ready:false, name:'Excel y Análisis de Datos', desc:'Aprende fórmulas, tablas dinámicas y análisis practicando celda por celda.', badge:'PRÓXIMAMENTE' },
       { id:'mente', ready:false, name:'Psicología y Hábitos', desc:'Enfoque diario, calma emocional y hábitos que sí perduran.', badge:'PRÓXIMAMENTE' },
       { id:'codigo', ready:false, name:'Programación e IA', desc:'Crea páginas web, apps y usa herramientas digitales a tu favor.', badge:'PRÓXIMAMENTE' },
       { id:'gaming', ready:false, name:'Creación de Videojuegos', desc:'Diseña mecánicas, físicas 2D y mundos interactivos desde cero.', badge:'PRÓXIMAMENTE' },
@@ -5920,7 +5971,7 @@
       mcCacheSummary: [],
       mcCloudReports: null,
       mcCloudTickets: null,
-      mcTermLines: ['[LösenOS 3.1 Master Shell v6.17.0] Escribe "help" o toca un comando rápido.'],
+      mcTermLines: ['[LösenOS 3.1 Master Shell v6.18.0] Escribe "help" o toca un comando rápido.'],
       _cloudHydrating: false,
       _claimedGrantIds: {},
       mcLiveFps: 0,
@@ -6617,6 +6668,10 @@
               this.subview = this.lessonState && this.lessonState.isSpacedReview ? null : (this.offlineCoursesOnlyMode ? null : 'course_welcome');
             } else if (this.subview === 'course_welcome') {
               this.subview = this.offlineCoursesOnlyMode ? null : 'branch';
+            } else if (this.subview === 'branch') {
+              this.subview = 'courses_catalog';
+            } else if (this.subview === 'courses_catalog' || this.subview === 'talleres_hub') {
+              this.subview = null;
             } else if (this.subview === 'master_console') {
               this.closeMasterConsole();
               history.pushState({ layer: 'guard' }, '');
@@ -6638,7 +6693,7 @@
             } else if (this.subview === 'chat_room') {
               if (window.FirebaseBridge) window.FirebaseBridge.stopRoomListener();
               this.subview = null;
-              this.tab = 'mensajes';
+              this.tab = 'red';
               this.redSubTab = 'chats';
             } else {
               this.subview = null;
@@ -7576,7 +7631,7 @@
       },
 
       renderDockIcons() {
-        ['cursos', 'explorador', 'mensajes', 'notificaciones', 'perfil'].forEach(k => {
+        ['cursos', 'explorador', 'circulo', 'notificaciones', 'perfil'].forEach(k => {
           const el = document.getElementById('dock-ico-' + k);
           if (el) el.innerHTML = this.getIcon(k);
         });
@@ -7610,10 +7665,11 @@
         const spacedCount = (this.state.learning && this.state.learning.spacedQueue || []).length;
         const ageObj = AGE_PROFILES[(this.state.learning && this.state.learning.ageProfile) || '26-40'] || AGE_PROFILES['26-40'];
         const roomOpen = !!(this.state.metrics && this.state.metrics.holidayRoomUnlocked);
+        const ico = (d) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 
         dr.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span style="font-size:12px; font-weight:900; letter-spacing:0.06em; color:var(--accent);">MENÚ · LÖSENOS 3.1</span>
+            <span style="font-size:12px; font-weight:900; letter-spacing:0.06em; color:var(--accent);">MENÚ · MAROH RĒSEN</span>
             <button type="button" class="icon-btn" style="width:32px; height:32px;" onclick="app.closeMainDrawer()" aria-label="Cerrar menú">✕</button>
           </div>
 
@@ -7622,14 +7678,14 @@
               ${this.renderAvatarCircle(this.state.user, 44)}
               <div style="min-width:0; flex:1;">
                 <div style="font-size:14px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(this.state.user.name)}</div>
-                <div style="font-size:11px; color:var(--muted);">${esc(this.state.user.alias)}</div>
+                <div style="font-size:11px; color:var(--muted);">${esc(this.state.user.alias)} · Ver perfil</div>
               </div>
               <span style="font-weight:900; color:var(--accent);">›</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
               <span class="chip" style="font-size:10px;">${this.state.economy.xp} XP</span>
               <span class="chip" style="font-size:10px; color:var(--warn); background:var(--sem-amber-bg);">${this.state.economy.coins} ◈</span>
-              <span class="chip" style="font-size:10px;">🔥 ${this.state.economy.streak}d</span>
+              <span class="chip" style="font-size:10px;">Racha ${this.state.economy.streak}d</span>
               <span class="hz-pill">${this.state.settings.hz || 120} HZ</span>
             </div>
           </div>
@@ -7639,14 +7695,18 @@
               ${this.getIcon('kora')}
               <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${isMis ? 'Servicio' : esc(this.getCompanionName())}</span>
             </button>
+            <button type="button" class="drawer-quick-card" onclick="app.closeMainDrawer(); app.openShop();">
+              ${BASE_SVGS.shop}
+              <span>Tienda</span>
+            </button>
             ${!isMis ? `
-              <button type="button" class="drawer-quick-card" onclick="app.closeMainDrawer(); app.redSubTab='muro'; app.switchTab('red');">
-                ${BASE_SVGS.red}
-                <span>Círculo</span>
+              <button type="button" class="drawer-quick-card" onclick="app.closeMainDrawer(); app.openMessengerInbox();">
+                ${BASE_SVGS.mensajes}
+                <span>Mensajes</span>
               </button>
             ` : `
               <button type="button" class="drawer-quick-card" onclick="app.closeMainDrawer(); app.openMissionarySetupModal();">
-                <span>🛡</span>
+                ${ico('<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>')}
                 <span>Modo</span>
               </button>
             `}
@@ -7654,70 +7714,48 @@
               ${BASE_SVGS.aldia}
               <span>${spacedCount ? `Repaso (${spacedCount})` : 'Al día'}</span>
             </button>
-            <button type="button" class="drawer-quick-card" onclick="app.closeMainDrawer(); app.openShop();">
-              ${BASE_SVGS.shop}
-              <span>Tienda</span>
-            </button>
           </div>
 
-          <div class="drawer-section-lbl">Accesos</div>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('perfil');">
-            <span class="drawer-item-ico">${this.getIcon('perfil')}</span>
-            <span>Mi Perfil</span>
-          </button>
+          <div class="drawer-section-lbl">Estudio y Apoyo</div>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.openResenDrawer();">
-            <span class="drawer-item-ico">✦</span>
-            <span>Asistente de Estudio IA</span>
-          </button>
-          <button class="drawer-item" onclick="app.toggleOrbVisibility();">
-            <span class="drawer-item-ico">${this.state.settings.orbHidden ? '○' : '●'}</span>
-            <span style="flex:1;">Burbuja flotante IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.settings.orbHidden ? 'Oculta · Toca para mostrar' : 'Visible · Arrástrala donde quieras'}</div></span>
-          </button>
-          <button class="drawer-item drawer-social-item" onclick="app.closeMainDrawer(); app.switchTab('mensajes');">
-            <span class="drawer-item-ico">${this.getIcon('mensajes')}</span>
-            <span>Mensajes · Messenger</span>
-          </button>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('notificaciones');">
-            <span class="drawer-item-ico">${this.getIcon('notificaciones')}</span>
-            <span>Notificaciones</span>
-          </button>
-
-          <div class="drawer-section-lbl">Herramientas de Estudio</div>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openMissionarySetupModal();">
-            <span class="drawer-item-ico">🛡</span>
-            <span style="flex:1;">Modo Servicio Misional<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${isMis ? 'Activo · @Red bloqueado ✓' : 'Élderes y Hermanas · Yucatán'}</div></span>
+            <span class="drawer-item-ico">${ico('<polygon points="12 3 14.3 9.7 21 12 14.3 14.3 12 21 9.7 14.3 3 12 9.7 9.7"/>')}</span>
+            <span style="flex:1;">Asistente de Estudio IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Resuelve dudas de tus módulos</div></span>
           </button>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLevel0Modal();">
-            <span class="drawer-item-ico">🧭</span>
-            <span style="flex:1;">Módulo 0 · Inducción DUA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.learning.level0Done ? 'Completado ✓' : 'Calibrar método y ritmo'}</div></span>
-          </button>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.startSpacedReview();">
-            <span class="drawer-item-ico">⚡</span>
-            <span style="flex:1;">Repaso Espaciado<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${spacedCount ? `${spacedCount} reactivos pendientes` : 'Cola al día ✓'}</div></span>
+            <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/>')}</span>
+            <span style="flex:1;">Módulo 0 · Guía Inicial<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.learning.level0Done ? 'Completado ✓' : 'Aprende a usar la academia'}</div></span>
           </button>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLearningProfileModal();">
-            <span class="drawer-item-ico">🧠</span>
+            <span class="drawer-item-ico">${ico('<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>')}</span>
             <span style="flex:1;">Perfil de Edad (+18–80)<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${esc(ageObj.label)}</div></span>
           </button>
+          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openMissionarySetupModal();">
+            <span class="drawer-item-ico">${ico('<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>')}</span>
+            <span style="flex:1;">Modo Servicio Misional<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${isMis ? 'Activo · Círculo bloqueado ✓' : 'Élderes y Hermanas · Yucatán'}</div></span>
+          </button>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.openTeacherStudio();">
-            <span class="drawer-item-ico">🎓</span>
-            <span>Estudio Docente 16:9</span>
+            <span class="drawer-item-ico">${ico('<path d="M2 8.5L12 3.5l10 5-10 5-10-5z"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/>')}</span>
+            <span style="flex:1;">Estudio Docente<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Guiones y diapositivas 16:9</div></span>
           </button>
 
-          <div class="drawer-section-lbl">Sistema y Escena</div>
+          <div class="drawer-section-lbl">Sistema</div>
+          <button class="drawer-item" onclick="app.toggleOrbVisibility();">
+            <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>')}</span>
+            <span style="flex:1;">Burbuja flotante IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.settings.orbHidden ? 'Oculta · Toca para mostrar' : 'Visible · Arrástrala donde quieras'}</div></span>
+          </button>
           <button class="drawer-item" onclick="app.closeMainDrawer(); app.openSettings();">
-            <span class="drawer-item-ico">⚙</span>
-            <span>Configuración</span>
+            <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>')}</span>
+            <span style="flex:1;">Configuración<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Tema, brillo, audio y respaldo</div></span>
           </button>
           ${roomOpen ? `
             <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('cursos'); setTimeout(()=>app.triggerRoomChimneyDrop(true), 250);">
-              <span class="drawer-item-ico">🎄</span>
-              <span>Lanzar regalo mágico en Cuartito</span>
+              <span class="drawer-item-ico">${ico('<path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z"/><line x1="12" y1="17" x2="12" y2="21"/>')}</span>
+              <span>Lanzar regalo mágico</span>
             </button>
           ` : `
             <button class="drawer-item" onclick="app.closeMainDrawer(); app.triggerFestiveSleighFlyby(true);">
-              <span class="drawer-item-ico">🛷</span>
-              <span>Ver paso del Trineo de Santa</span>
+              <span class="drawer-item-ico">${ico('<polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5"/>')}</span>
+              <span>Ver escena navideña</span>
             </button>
           `}
         `;
@@ -8447,6 +8485,8 @@
         this.playTone('tap');
         if (t === 'mensajes') {
           this.redSubTab = 'chats';
+        } else if (t === 'red' && this.tab !== 'red' && this.tab !== 'mensajes') {
+          this.redSubTab = 'muro';
         }
         if (window.FirebaseBridge) {
           window.FirebaseBridge.stopRoomListener();
@@ -8477,9 +8517,9 @@
         this.applyThemeAndStyle();
         this.updateBadges();
 
-        ['cursos', 'explorador', 'mensajes', 'notificaciones', 'perfil'].forEach(k => {
+        ['cursos', 'explorador', 'circulo', 'notificaciones', 'perfil'].forEach(k => {
           const btn = document.getElementById('dock-' + k);
-          const isMatch = !this.subview && (this.tab === k || (k === 'mensajes' && this.tab === 'red'));
+          const isMatch = !this.subview && (this.tab === k || (k === 'circulo' && (this.tab === 'red' || this.tab === 'mensajes')));
           if (btn) btn.classList.toggle('active', isMatch);
         });
 
@@ -8497,6 +8537,8 @@
         if (this.offlineCoursesOnlyMode && this.subview !== 'lesson' && this.subview !== 'course_welcome') {
           return this.renderOfflineCoursesView(vp);
         }
+        if (this.subview === 'courses_catalog') return this.renderCoursesCatalogView(vp);
+        if (this.subview === 'talleres_hub') return this.renderTalleresHubView(vp);
         if (this.subview === 'branch') return this.renderBranchModules(vp);
         if (this.subview === 'course_welcome') return this.renderCourseWelcome(vp);
         if (this.subview === 'teacher_studio') return this.renderTeacherStudio(vp);
@@ -8660,6 +8702,18 @@
             <polygon points="142,20 144,26 150,28 144,30 142,36 140,30 134,28 140,26" fill="#ffffff" class="anim-spark-2"/>
           </svg>`;
         }
+        if (branchId === 'excel') {
+          return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
+            <rect x="30" y="14" width="120" height="56" rx="9" fill="#0f172a" fill-opacity="0.72" stroke="#a7f3d0" stroke-width="1.8"/>
+            <line x1="30" y1="30" x2="150" y2="30" stroke="#34d399" stroke-width="1.4"/>
+            <line x1="70" y1="14" x2="70" y2="70" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.3"/>
+            <line x1="110" y1="14" x2="110" y2="70" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.3"/>
+            <line x1="30" y1="50" x2="150" y2="50" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
+            <rect x="74" y="34" width="32" height="12" rx="3" fill="#10b981" fill-opacity="0.75" class="anim-pulse"/>
+            <text x="90" y="43" fill="#ffffff" font-size="8.5" font-weight="900" text-anchor="middle">=SUMA</text>
+            <circle cx="144" cy="22" r="4" fill="#fde047" class="anim-spark-1"/>
+          </svg>`;
+        }
         if (branchId === 'ventas') {
           return `<svg width="100%" height="84" viewBox="0 0 180 84" fill="none">
             <rect x="40" y="50" width="16" height="20" rx="4" fill="#a7f3d0" fill-opacity="0.8"/>
@@ -8720,41 +8774,133 @@
             </div>
           ` : ''}
 
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h4 style="margin:0; font-size:14.5px; font-weight:900;">Cursos y Áreas</h4>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+            <h4 style="margin:0; font-size:14.5px; font-weight:900;">¿Qué quieres aprender hoy?</h4>
             <button type="button" class="custom-picker-btn" onclick="app.openPacePickerModal()">
               <span>Ritmo: ${esc(curPaceLbl)}</span>
               <span style="color:var(--accent);">▾</span>
             </button>
           </div>
 
-          <div class="branch-grid-2">
-            ${BRANCHES_META.map(b => {
-              const mods = this.getBranchModules(b.id);
-              const doneCount = mods.filter(m => ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(l => this.state.learning.completedModules[`${m.code}_${l}`])).length;
-              const isOpen = !!b.ready || !!this.masterUnlocked || !!this.teacherMasterUnlocked;
-              return `
-                <div class="branch-tile ${b.ready ? 'is-ready' : 'is-locked'}" onclick="app.openBranch('${b.id}')">
-                  <div>
-                    <div class="branch-tile-stage stage-bg-${b.id}">
-                      ${this.renderHeroScene(b.id)}
-                    </div>
-                    <div style="margin-bottom:4px;">
-                      ${b.ready
-                        ? `<span class="ready-live-badge">✓ ${esc(b.badge)}</span>`
-                        : `<span class="beta-lock-badge">🔒 Beta incompleta · Próximamente</span>`}
-                    </div>
-                    <div style="font-weight:900; font-size:13px; line-height:1.25;">${esc(b.name)}</div>
-                    <div style="font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:3px;">${esc(b.desc)}</div>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:6px; border-top:1px solid var(--border); font-size:10.5px; font-weight:800;">
-                    ${b.ready
-                      ? `<span style="color:var(--ok);">${doneCount}/${mods.length} dom.</span><span style="color:var(--accent);">Entrar →</span>`
-                      : `<span style="color:var(--muted);">${isOpen ? (this.masterUnlocked ? 'Vista Master ⌘' : 'Vista Docente ★') : 'Próximamente'}</span><span style="color:var(--muted);">${isOpen ? '→' : '🔒'}</span>`}
-                  </div>
+          <div class="home-portal-grid">
+            <div class="home-portal-card home-portal-cursos" onclick="app.openCoursesCatalog()">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                <div class="home-portal-ico">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M2 8.5L12 3.5l10 5-10 5-10-5z" fill="#fff" fill-opacity="0.22"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>
                 </div>
-              `;
-            }).join('')}
+                <span class="home-portal-badge">${BRANCHES_META.filter(x => x.ready).length} activos</span>
+              </div>
+              <div>
+                <div style="font-size:18px; font-weight:900; line-height:1.15; margin-bottom:4px;">Cursos</div>
+                <div style="font-size:11.2px; opacity:0.92; line-height:1.35;">Prepa, Idiomas, Redes y nuevas rutas.</div>
+                <div style="margin-top:8px; font-size:11.5px; font-weight:900; display:inline-flex; align-items:center; gap:4px;">Explorar cursos →</div>
+              </div>
+            </div>
+
+            <div class="home-portal-card home-portal-talleres" onclick="app.openTalleresHub()">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                <div class="home-portal-ico">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#fff" fill-opacity="0.24"/></svg>
+                </div>
+                <span class="home-portal-badge">${this.getBranchModules('talleres').length} prácticos</span>
+              </div>
+              <div>
+                <div style="font-size:18px; font-weight:900; line-height:1.15; margin-bottom:4px;">Talleres</div>
+                <div style="font-size:11.2px; opacity:0.92; line-height:1.35;">Claridad verbal, enfoque y práctica diaria.</div>
+                <div style="margin-top:8px; font-size:11.5px; font-weight:900; display:inline-flex; align-items:center; gap:4px;">Entrar a talleres →</div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      openCoursesCatalog() {
+        this.playTone('tap');
+        this.subview = 'courses_catalog';
+        this.pushLayer('courses_catalog');
+        this.render();
+      },
+
+      openTalleresHub() {
+        this.playTone('tap');
+        this.subview = 'talleres_hub';
+        this.pushLayer('talleres_hub');
+        this.render();
+      },
+
+      renderCoursesCatalogView(vp) {
+        const paceLabels = { guiada: 'Guiada', estandar: 'Estándar', intensiva: 'Intensiva' };
+        const curPaceLbl = paceLabels[this.state.learning.pace || 'estandar'] || 'Estándar';
+        const activeBranches = BRANCHES_META.filter(b => b.ready);
+        const upcomingBranches = BRANCHES_META.filter(b => !b.ready);
+
+        const renderTile = (b) => {
+          const mods = this.getBranchModules(b.id);
+          const doneCount = mods.filter(m => ['basico', 'medio', 'intermedio', 'alto', 'pro', 'maestro'].some(l => this.state.learning.completedModules[`${m.code}_${l}`])).length;
+          const isOpen = !!b.ready || !!this.masterUnlocked || !!this.teacherMasterUnlocked;
+          return `
+            <div class="branch-tile ${b.ready ? 'is-ready' : 'is-locked'}" onclick="app.openBranch('${b.id}')">
+              <div>
+                <div class="branch-tile-stage stage-bg-${b.id}">
+                  ${this.renderHeroScene(b.id)}
+                </div>
+                <div style="margin-bottom:4px;">
+                  ${b.ready
+                    ? `<span class="ready-live-badge">✓ ${esc(b.badge)}</span>`
+                    : `<span class="beta-lock-badge">🔒 Próximamente</span>`}
+                </div>
+                <div style="font-weight:900; font-size:13px; line-height:1.25;">${esc(b.name)}</div>
+                <div style="font-size:10.5px; color:var(--muted); line-height:1.3; margin-top:3px;">${esc(b.desc)}</div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:6px; border-top:1px solid var(--border); font-size:10.5px; font-weight:800;">
+                ${b.ready
+                  ? `<span style="color:var(--ok);">${doneCount}/${mods.length} dom.</span><span style="color:var(--accent);">Entrar →</span>`
+                  : `<span style="color:var(--muted);">${isOpen ? (this.masterUnlocked ? 'Vista Master ⌘' : 'Vista Docente ★') : 'En preparación'}</span><span style="color:var(--muted);">${isOpen ? '→' : '🔒'}</span>`}
+              </div>
+            </div>
+          `;
+        };
+
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Inicio</button>
+            <h3 style="margin:0; font-size:16px; font-weight:900;">Catálogo de Cursos</h3>
+            <button type="button" class="custom-picker-btn" style="padding:5px 9px; font-size:11px;" onclick="app.openPacePickerModal()">${esc(curPaceLbl)} ▾</button>
+          </div>
+
+          <div class="cat-section-hdr">
+            <span style="font-size:12.5px; font-weight:900; color:var(--ok);">● Disponibles ahora (${activeBranches.length})</span>
+            <span style="font-size:10.5px; color:var(--muted); font-weight:700;">Listos para estudiar</span>
+          </div>
+          <div class="branch-grid-2" style="margin-bottom:14px;">
+            ${activeBranches.map(renderTile).join('')}
+          </div>
+
+          <div class="cat-section-hdr">
+            <span style="font-size:12.5px; font-weight:900; color:var(--muted);">Próximas especialidades (${upcomingBranches.length})</span>
+          </div>
+          <div class="branch-grid-2">
+            ${upcomingBranches.map(renderTile).join('')}
+          </div>
+        `;
+      },
+
+      renderTalleresHubView(vp) {
+        vp.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Inicio</button>
+            <h3 style="margin:0; font-size:16px; font-weight:900;">Talleres Prácticos</h3>
+            <span class="chip" style="font-size:10px;">100 % Práctico</span>
+          </div>
+
+          ${this.renderTalleresSectionHtml()}
+
+          <div class="card" style="border-style:dashed; border-color:var(--border-strong); background:var(--surface-2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <span class="beta-lock-badge">🔒 Próximo Taller Interactivo</span>
+            </div>
+            <div style="font-size:14.5px; font-weight:900; margin-bottom:3px;">Excel Práctico (Aprende Tocando Celdas)</div>
+            <div style="font-size:11.8px; color:var(--muted); line-height:1.45;">Mini-hoja de cálculo interactiva en tu celular para dominar SUMA, SI, candado $ y tablas reales sin teoría aburrida.</div>
           </div>
         `;
       },
@@ -9823,7 +9969,7 @@
 
         vp.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-            <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Ramas</button>
+            <button class="btn btn-ghost btn-sm" onclick="app.subview='courses_catalog'; app.render();">← Cursos</button>
             <div style="display:flex; gap:5px; align-items:center;">
               <button class="btn btn-ghost btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.openLearningProfileModal()">${esc(ageProf.label)}</button>
               <button class="btn ${isTeacher ? 'btn-primary' : 'btn-ghost'} btn-sm" style="padding:5px 9px; font-size:10.5px;" onclick="app.openTeacherStudio()">${this.state.user.teacherProfile ? 'Estudio Docente ✦' : 'Docente'}</button>
@@ -11319,12 +11465,11 @@
       renderExploradorView(vp) {
         const tabs = [
           { id:'Todo',      lbl:'Todo' },
-          { id:'Talleres',  lbl:'Talleres' },
           { id:'Libros',    lbl:'Biblioteca' },
           { id:'Podcasts',  lbl:'Podcasts y Sitios' },
           { id:'Bienestar (+18)', lbl:'Bienestar' }
         ];
-        const curTab = this.explorerFilter || 'Todo';
+        const curTab = (this.explorerFilter && this.explorerFilter !== 'Talleres') ? this.explorerFilter : 'Todo';
         const bookSubcats = ['Todas', 'Psicología', 'Neuropsicología', 'Autoaprendizaje', 'Autoayuda', 'Finanzas y Negocios'];
         const curBookCat = this.bookSubcatFilter || 'Todas';
         const isMis = this.isMissionaryMode();
@@ -11349,7 +11494,7 @@
             <div class="pill-scroll-fade" aria-hidden="true">›</div>
           </div>
 
-          ${(curTab === 'Todo' || curTab === 'Talleres') ? this.renderTalleresSectionHtml() : ''}
+
 
           ${(curTab === 'Todo' || curTab === 'Libros') ? `
             <div style="margin-bottom:12px;">
@@ -13108,10 +13253,15 @@
           return hasMeta || hasLocal || this.state.social.friends.includes(u.uid);
         });
 
+        let unreadChatsCnt = 0;
+        Object.values(this.state.social.chats || {}).forEach(list => {
+          unreadChatsCnt += list.filter(m => m.from !== this.state.user.uid && !m.read).length;
+        });
+
         vp.innerHTML = `
           <div class="pill-row">
-            <button class="pill-tab ${this.redSubTab === 'chats' ? 'active' : ''}" onclick="app.redSubTab='chats'; app.render();">Mensajes</button>
-            <button class="pill-tab ${this.redSubTab === 'muro' ? 'active' : ''}" onclick="app.redSubTab='muro'; app.render();">Círculo</button>
+            <button class="pill-tab ${this.redSubTab === 'muro' ? 'active' : ''}" onclick="app.redSubTab='muro'; app.render();">Muro</button>
+            <button class="pill-tab ${this.redSubTab === 'chats' ? 'active' : ''}" onclick="app.redSubTab='chats'; app.render();">Mensajes${unreadChatsCnt ? ` (${unreadChatsCnt})` : ''}</button>
             <button class="pill-tab ${this.redSubTab === 'amigos' ? 'active' : ''}" onclick="app.redSubTab='amigos'; app.render();">Amigos (${realFriends.length})${reqs.length ? ` · +${reqs.length}` : ''}</button>
             <button class="pill-tab ${this.redSubTab === 'radar' ? 'active' : ''}" onclick="app.redSubTab='radar'; app.render();">Descubrir (${discoverUsers.length})</button>
           </div>
@@ -18454,7 +18604,7 @@
         // 8. Biblioteca Editorial Activa & Tema Navideño Solstice Deluxe (#12)
         const booksAll = EXPLORER_LIBRARY.filter(x => x.cat === 'Libros');
         const booksRich = booksAll.filter(b => Array.isArray(b.ideas) && b.ideas.length >= 3 && Array.isArray(b.quiz) && b.quiz.length >= 2);
-        const hIconsOk = !!(HOLIDAY_SVGS && HOLIDAY_SVGS.cursos && HOLIDAY_SVGS.explorador && HOLIDAY_SVGS.mensajes && HOLIDAY_SVGS.notificaciones && HOLIDAY_SVGS.perfil);
+        const hIconsOk = !!(HOLIDAY_SVGS && HOLIDAY_SVGS.cursos && HOLIDAY_SVGS.explorador && HOLIDAY_SVGS.circulo && HOLIDAY_SVGS.notificaciones && HOLIDAY_SVGS.perfil);
         const sleighOk = !!document.getElementById('festive-sleigh-layer') && typeof this.triggerFestiveSleighFlyby === 'function' && typeof this.renderHolidayLivingRoom === 'function';
         add('Biblioteca Activa & Cuartito Kōra', (booksRich.length === booksAll.length && booksAll.length >= 8 && hIconsOk && sleighOk) ? 'ok' : 'warn', `${booksRich.length}/${booksAll.length} libros con ficha+quiz · 5 íconos navideños=${hIconsOk ? 'OK' : 'NO'} · Cuartito/Trineo=${sleighOk ? 'OK' : 'NO'}`);
 
