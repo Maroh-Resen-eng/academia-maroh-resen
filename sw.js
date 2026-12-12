@@ -1,4 +1,4 @@
-const CACHE_NAME = 'losenos-r9-21-twa-v6.21.0';
+const CACHE_NAME = 'losenos-r9-22-twa-v6.22.0';
 const COURSES_CACHE = 'losenos-cursos-offline-v1';
 const CORE_ASSETS = [
   './',
@@ -14,10 +14,10 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  // Parche R9.22: sin skipWaiting() automático; el paquete espera decisión explícita del usuario
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
-      .then(() => self.skipWaiting())
   );
 });
 

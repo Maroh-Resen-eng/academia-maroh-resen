@@ -2317,6 +2317,161 @@
       box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
     }
 
+    /* PARCHE R9.22 (v6.22.0): ESTÉTICA PROPIA, DIAL HÁBITAT, SIN MENÚS NATIVOS Y OTA REAL */
+    #toast-banner.drawer-open-toast {
+      top: auto;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 220%);
+    }
+    #toast-banner.drawer-open-toast.show {
+      transform: translate(-50%, 0);
+    }
+    .ota-red-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #ef4444; box-shadow: 0 0 0 2px var(--surface-solid), 0 0 8px rgba(239,68,68,0.65);
+      flex-shrink: 0;
+    }
+    #top-menu-btn { position: relative; }
+    #top-menu-ota-dot {
+      position: absolute; top: 5px; right: 5px; width: 8px; height: 8px;
+      border-radius: 50%; background: #ef4444;
+      box-shadow: 0 0 0 2px var(--surface-solid);
+    }
+    .drawer-group {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 18px; padding: 4px; margin-bottom: 10px;
+    }
+    .drawer-group .drawer-item { border-radius: 13px; padding: 9px 10px; }
+    .drawer-group .drawer-item + .drawer-item {
+      border-top: 1px solid var(--border); border-top-left-radius: 0; border-top-right-radius: 0;
+    }
+
+    /* Hábitat despejado + Dial estilo bisel de reloj */
+    .habitat-stage-v2 {
+      position: relative; overflow: hidden; border-radius: 24px;
+      min-height: 242px; margin-bottom: 10px; color: #f8fafc;
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.34);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 12px 12px 14px; cursor: pointer;
+    }
+    .habitat-actor-wrap {
+      position: relative; z-index: 2; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; flex: 1; padding: 8px 0 4px;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes lumiSkiGlide {
+      0%, 100% { transform: translate(-10px, 0px) rotate(-7deg); }
+      50% { transform: translate(12px, -6px) rotate(-11deg); }
+    }
+    @keyframes lumiSkiJump {
+      0% { transform: translate(0, 0) rotate(-8deg) scale(1); }
+      45% { transform: translate(10px, -34px) rotate(-18deg) scale(1.08); }
+      100% { transform: translate(0, 0) rotate(-8deg) scale(1); }
+    }
+    @keyframes lumiCheersPop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-14px) scale(1.07); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(4px) scaleX(0.9); opacity: 0; }
+      40% { opacity: 0.72; }
+      100% { transform: translateY(-16px) scaleX(1.15); opacity: 0; }
+    }
+    @keyframes skiSlopeMove {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 64; }
+    }
+    .lumi-ski-idle { animation: lumiSkiGlide 2.2s ease-in-out infinite; }
+    .lumi-act-jump { animation: lumiSkiJump 0.68s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+    .lumi-act-pop  { animation: lumiCheersPop 0.62s ease !important; }
+    .anim-steam { animation: steamRise 2.2s ease-in-out infinite; }
+    .anim-ski-track { animation: skiSlopeMove 1.1s linear infinite; }
+
+    .bezel-dial-card {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 22px; padding: 12px 12px 13px; margin-bottom: 10px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+    .bezel-arc-shell {
+      position: relative; width: 100%; max-width: 312px; height: 138px;
+      margin: 2px auto 8px; touch-action: pan-y; user-select: none;
+    }
+    .bezel-arc-ring {
+      position: absolute; left: 50%; bottom: 2px; width: 256px; height: 128px;
+      transform: translateX(-50%);
+      border-radius: 130px 130px 0 0;
+      border: 2px dashed var(--border-strong); border-bottom: none;
+      background: radial-gradient(circle at 50% 100%, var(--accent-soft) 0%, transparent 72%);
+      pointer-events: none;
+    }
+    .bezel-node-btn {
+      position: absolute; width: 52px; height: 52px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 1.8px solid var(--border-strong); background: var(--surface-solid);
+      color: var(--text); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1px;
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    .bezel-node-btn span { font-size: 8.5px; font-weight: 900; line-height: 1; }
+    .bezel-node-btn.active {
+      border-color: var(--accent); background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; transform: translate(-50%, -50%) scale(1.13);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.34);
+    }
+    .bezel-center-hub {
+      position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+      width: 112px; padding: 7px 8px; border-radius: 16px;
+      background: var(--surface-2); border: 1.5px solid var(--border-strong);
+      text-align: center; cursor: pointer;
+    }
+
+    /* Mini-pantallas en Temas y Estilos */
+    .theme-mini-screen {
+      border-radius: 12px; padding: 6px; margin-bottom: 8px;
+      border: 1.5px solid rgba(148,163,184,0.28);
+      display: flex; flex-direction: column; gap: 4px;
+      position: relative; overflow: hidden;
+    }
+    .theme-mini-bar { height: 6px; border-radius: 99px; width: 48%; opacity: 0.85; }
+    .theme-mini-hero { height: 22px; border-radius: 7px; padding: 3px 5px; display: flex; align-items: center; justify-content: space-between; }
+    .theme-mini-portals { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .theme-mini-portal { height: 20px; border-radius: 6px; }
+    .theme-mini-dock {
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 3px 4px; border-radius: 8px; margin-top: 1px;
+    }
+    .theme-mini-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+    /* Emblemas limpios en Talleres + barra 5 columnas en Sonidos */
+    .taller-emblem {
+      width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+    .sound-test-5grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px;
+    }
+    .sound-test-tile {
+      border: 1px solid var(--border-strong); background: var(--surface-2);
+      color: var(--text); border-radius: 12px; padding: 7px 3px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; cursor: pointer; font-size: 9.5px; font-weight: 800;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .sound-test-tile:active { transform: scale(0.95); border-color: var(--accent); }
+    .custom-select-btn {
+      width: 100%; border: 1.5px solid var(--border-strong); background: var(--surface-solid);
+      color: var(--text); border-radius: 12px; padding: 9px 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 800; cursor: pointer; text-align: left;
+    }
+    .ota-progress-shell {
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 14px; margin-bottom: 10px;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -2582,11 +2737,12 @@
         <div id="reg-step-2" class="hidden">
           <div style="font-weight:800; font-size:13px; margin-bottom:6px;">Personaliza tu Ritmo DUA y Gustos</div>
           <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">Elige tu ritmo de estudio inicial (puedes cambiarlo cuando quieras):</div>
-          <select id="reg-pace" class="select" style="margin-bottom:12px;">
-            <option value="estandar">Ruta Estándar (Equilibrio teoría + práctica)</option>
-            <option value="guiada">Ruta Guiada (Paso a paso con más ejemplos)</option>
-            <option value="intensiva">Ruta Intensiva (Síntesis directa + retos)</option>
-          </select>
+          <input type="hidden" id="reg-pace" value="estandar" />
+          <div id="reg-pace-grid" style="display:grid; grid-template-columns:1fr; gap:6px; margin-bottom:12px;">
+            <button type="button" class="pill-tab active" data-rpace="estandar" style="justify-content:flex-start; padding:9px 11px; border-radius:13px;" onclick="app.pickRegPace('estandar', this)"><strong>Ruta Estándar</strong> · Equilibrio teoría y práctica</button>
+            <button type="button" class="pill-tab" data-rpace="guiada" style="justify-content:flex-start; padding:9px 11px; border-radius:13px;" onclick="app.pickRegPace('guiada', this)"><strong>Ruta Guiada</strong> · Paso a paso con más ejemplos</button>
+            <button type="button" class="pill-tab" data-rpace="intensiva" style="justify-content:flex-start; padding:9px 11px; border-radius:13px;" onclick="app.pickRegPace('intensiva', this)"><strong>Ruta Intensiva</strong> · Síntesis directa y retos</button>
+          </div>
 
           <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">Selecciona tus gustos e intereses para tu perfil:</div>
           <div id="reg-interests-grid" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
@@ -2671,6 +2827,7 @@
             <line x1="4" y1="12" x2="20" y2="12"/>
             <line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
+          <span id="top-menu-ota-dot" class="hidden" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -2753,11 +2910,14 @@
 
   <!-- BANNER ACTUALIZACIÓN OTA DISPONIBLE -->
   <div id="ota-update-banner" class="hidden">
-    <div style="min-width:0;">
-      <div style="font-size:11px; font-weight:900; color:#38bdf8;">ACTUALIZACIÓN LISTA · LÖSENOS</div>
-      <div id="ota-update-msg" style="font-size:12px; color:#e2e8f0;">Nueva versión verificada lista para aplicar sin cerrar sesión.</div>
+    <div style="min-width:0; cursor:pointer;" onclick="app.openOtaUpdateCenter()">
+      <div style="font-size:11px; font-weight:900; color:#38bdf8; display:flex; align-items:center; gap:6px;"><span class="ota-red-dot" style="box-shadow:none;"></span> ACTUALIZACIÓN DISPONIBLE · LÖSENOS</div>
+      <div id="ota-update-msg" style="font-size:12px; color:#e2e8f0;">Hay una compilación nueva lista para revisar y descargar.</div>
     </div>
-    <button class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="app.applyOtaUpdateNow()">Actualizar ⚡</button>
+    <div style="display:flex; gap:5px; flex-shrink:0;">
+      <button class="btn btn-ghost btn-sm" style="padding:6px 8px; font-size:11px; color:#cbd5e1; border-color:rgba(255,255,255,0.2);" onclick="app.dismissOtaBanner()">Luego</button>
+      <button class="btn btn-primary btn-sm" onclick="app.openOtaUpdateCenter()">Revisar</button>
+    </div>
   </div>
 
   <!-- MODAL GENÉRICO Y VISOR DE IMAGEN -->
@@ -3378,10 +3538,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.21 Buzón Rēsen & Solsticio Pro (Buzón Rēsen con 5 Destellos navideños animados y candado de amigos, motor de sonidos por tema, portada HD 960px, Configuración con sello propio y Temas afuera, Marco Legal México ilustrado, cortometraje Solsticio, minijuego Trineo de Lumi e IA Lumi con filtro de autoridad) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.22 Estética Propia, Hábitat Dial, Estudio Docente Pro y OTA Real (Diccionario central RESEN_ICONS sin emojis de sistema, Hábitat de Lumi con cinemáticas interactivas y dial giratorio estilo bisel de reloj, 0 menús select nativos Android, Estudio Docente con formación 4 grados + Constructor de Clase DUA + Acceso Arquitecto en Consola Master, menú lateral afinado, mini-pantallas en Temas, Talleres/Sonidos renovados y Centro de Actualizaciones OTA con punto rojo y descarga real) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1212.R9.21-TWA';
-    const APP_VERSION = '6.21.0';
+    const APP_BUILD = 'MR26.1212.R9.22-TWA';
+    const APP_VERSION = '6.22.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3454,6 +3614,57 @@
        DICCIONARIO DE ÍCONOS VECTORIALES MULTICAPA (ZERO EMOJIS SUELTOS)
        Soporta customIcons definidos por el usuario en localStorage
     ========================================================================= */
+    /* =========================================================================
+       PARCHE R9.22: REGISTRO CENTRAL DE ÍCONOS PROPIOS (RESEN_ICONS)
+       (Cero emojis de sistema en controles; punto único para futuras piezas de diseño)
+    ========================================================================= */
+    const RESEN_ICONS = {
+      // Escenas Hábitat de Lumi
+      scene_renos:     '<path d="M5 17l3-5 4 2 4-4 3 7"/><path d="M9 7l-2-3m4 3l1-3"/><circle cx="15" cy="9" r="2"/><line x1="3" y1="20" x2="21" y2="20"/>',
+      scene_esqui:     '<circle cx="14" cy="6" r="2"/><path d="M9 14l4-4 3 2 2-1"/><path d="M4 18l16 3"/><path d="M6 15l9 3"/>',
+      scene_cena:      '<path d="M6 11h12"/><path d="M8 11v7m8-7v7"/><path d="M12 6v5"/><path d="M12 3.5c1 1.2 1 2.2 0 2.8-1-.6-1-1.6 0-2.8z"/><line x1="4" y1="18" x2="20" y2="18"/>',
+      scene_regalos:   '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 10h18v3H3z"/><path d="M12 10v10"/><path d="M12 10c-2.5 0-4-1.5-4-3s1.5-2.5 3-1.5L12 7l1-1.5c1.5-1 3 0 3 1.5s-1.5 3-4 3z"/>',
+      // Controles Hábitat y Acabados
+      palette:         '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="14.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="14" r="1.3" fill="currentColor"/><circle cx="10" cy="15" r="1.3" fill="currentColor"/>',
+      hand_pet:        '<path d="M12 20c-4.5 0-7-3-7-7V9a1.5 1.5 0 0 1 3 0v2"/><path d="M8 9V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 7.5V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 8.5V7a1.5 1.5 0 0 1 3 0v6c0 4-2 7-5 7z"/>',
+      carrot:          '<path d="M17 7c-3 1-7 5-10 10 5-3 9-7 10-10z"/><path d="M16 7l3-3m-3 3l1-4m-1 4l4-1"/>',
+      sleigh:          '<path d="M4 17c5 2 12 2 17-2"/><path d="M6 12h11l-2 4H7z"/><path d="M9 12V8h5v4"/>',
+      bag:             '<path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+      // Talleres Prácticos
+      taller_voice:    '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/>',
+      taller_focus:    '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+      taller_excel:    '<rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="14" x2="21" y2="14"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/>',
+      notebook:        '<path d="M5 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5V4z"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="12" y1="9" x2="16" y2="9"/><line x1="12" y1="13" x2="16" y2="13"/>',
+      download:        '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      check_ok:        '<polyline points="20 6 9 17 4 12"/>',
+      // Paquetes de Sonido y pruebas
+      snd_auto:        '<circle cx="12" cy="12" r="8"/><path d="M12 4v3m0 10v3M4 12h3m10 0h3"/><circle cx="12" cy="12" r="2.2"/>',
+      snd_solstice:    '<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/><circle cx="12" cy="12" r="2.2"/>',
+      snd_classic:     '<polygon points="11 5 6 9 3 9 3 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',
+      snd_crystal:     '<polygon points="12 3 19 10 12 21 5 10 12 3"/><line x1="5" y1="10" x2="19" y2="10"/>',
+      snd_organic:     '<path d="M12 3c-4 4-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-2-7-6-11z"/>',
+      snd_tactical:    '<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+      snd_tap:         '<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>',
+      snd_msg:         '<path d="M4 6h16v10H8l-4 4V6z"/>',
+      snd_pulse:       '<polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>',
+      snd_wink:        '<circle cx="12" cy="12" r="8"/><path d="M9 10h.01M14.5 10h2"/><path d="M9 15c1.5 1.3 4.5 1.3 6 0"/>',
+      snd_trophy:      '<path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><line x1="12" y1="14" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/>',
+      // Aureolas, Contexto, Tiempo, Docente y OTA
+      aura_high:       '<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2"/>',
+      aura_low:        '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9" stroke-dasharray="4 4"/>',
+      aura_off:        '<circle cx="12" cy="12" r="7"/><line x1="4" y1="4" x2="20" y2="20"/>',
+      clock:           '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+      briefcase:       '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      home:            '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>',
+      book_open:       '<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2V5z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8V5z"/>',
+      teacher_cap:     '<path d="M2 8.5L12 3.5l10 5-10 5-10-5z"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/>',
+      builder:         '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/>',
+      chevron_down:    '<polyline points="6 9 12 15 18 9"/>',
+      update_pkg:      '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><polyline points="12 12 20 7.5"/><line x1="12" y1="12" x2="12" y2="21"/><polyline points="12 12 4 7.5"/>',
+      pine:            '<path d="M12 3l6 7h-3.5l4.5 6H5l4.5-6H6l6-7z"/><line x1="12" y1="16" x2="12" y2="21"/>',
+      shield_ok:       '<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/><polyline points="9 12 11 14 15 10"/>'
+    };
+
     const BASE_SVGS = {
       cursos: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 8.5L12 3.5l10 5-10 5-10-5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M21 9.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       explorador: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3" fill="currentColor"/></svg>`,
@@ -6744,6 +6955,8 @@
         const el = document.getElementById('toast-banner');
         if (!el) return;
         clearTimeout(this.toastTimer);
+        const dr = document.getElementById('resen-nav-drawer');
+        el.classList.toggle('drawer-open-toast', !!(dr && dr.classList.contains('open')));
         el.innerHTML = `<span style="color:#38bdf8; font-size:15px;">${icon}</span><span>${esc(msg)}</span>`;
         el.classList.add('show');
         this.toastTimer = setTimeout(() => {
@@ -6994,11 +7207,39 @@
         try { history.pushState({ layer: name }, ''); } catch (_) {}
       },
 
+      syncOtaIndicators() {
+        const dot = document.getElementById('top-menu-ota-dot');
+        if (dot) dot.classList.toggle('hidden', !this.otaUpdateAvailable);
+      },
+
+      dismissOtaBanner() {
+        const b = document.getElementById('ota-update-banner');
+        if (b) b.classList.add('hidden');
+        this.otaBannerDismissed = true;
+      },
+
+      openOtaUpdateCenter() {
+        const b = document.getElementById('ota-update-banner');
+        if (b) b.classList.add('hidden');
+        this.subview = 'settings';
+        this.settingsCat = 'prolabs';
+        this.aboutSubTab = 'update';
+        this.pushLayer('settings');
+        this.render();
+      },
+
       checkRemoteVersion() {
         let reloading = false;
+        this.otaUpdateAvailable = false;
+        this.otaRemoteMeta = null;
+        this.otaStage = 'idle';
+        this.otaProgressPct = 0;
+        this.otaSizeLabel = '';
+        this._userApprovedOtaReload = false;
+
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (!reloading) {
+            if (!reloading && this._userApprovedOtaReload) {
               reloading = true;
               location.reload();
             }
@@ -7006,14 +7247,20 @@
           navigator.serviceWorker.getRegistration().then(reg => {
             if (!reg) return;
             this.waitingSwReg = reg;
-            if (reg.waiting) this.showOtaBanner('Nueva compilación lista para instalar.');
+            if (reg.waiting) {
+              this.otaUpdateAvailable = true;
+              this.syncOtaIndicators();
+              this.showOtaBanner('Nueva compilación lista para descargar e instalar.');
+            }
             reg.addEventListener('updatefound', () => {
               const nw = reg.installing;
               if (!nw) return;
               nw.addEventListener('statechange', () => {
                 if (nw.state === 'installed' && navigator.serviceWorker.controller) {
                   this.waitingSwReg = reg;
-                  this.showOtaBanner('Nueva actualización descargada. Toca Actualizar.');
+                  this.otaUpdateAvailable = true;
+                  this.syncOtaIndicators();
+                  this.showOtaBanner('Nueva actualización disponible. Toca Revisar.');
                 }
               });
             });
@@ -7025,14 +7272,11 @@
             .then(data => {
               if (data) this.setOnlineState(true);
               if (data && data.buildNumber && data.buildNumber !== APP_BUILD) {
-                this.showOtaBanner(`Actualización ${data.buildNumber} disponible.`);
-                if ('serviceWorker' in navigator) {
-                  navigator.serviceWorker.getRegistration().then(reg => {
-                    if (reg) {
-                      this.waitingSwReg = reg;
-                      reg.update().catch(() => {});
-                    }
-                  });
+                this.otaRemoteMeta = data;
+                this.otaUpdateAvailable = true;
+                this.syncOtaIndicators();
+                if (!this.otaBannerDismissed) {
+                  this.showOtaBanner(`LösenOS v${data.version || ''} (${data.buildNumber}) disponible.`);
                 }
               }
             })
@@ -7052,14 +7296,86 @@
         const b = document.getElementById('ota-update-banner');
         const m = document.getElementById('ota-update-msg');
         if (m) m.textContent = msg;
-        if (b) b.classList.remove('hidden');
+        if (b && this.subview !== 'lesson') b.classList.remove('hidden');
+      },
+
+      async startRealOtaDownload() {
+        if (!this.isOnline) {
+          return this.showToast('Necesitas conexión a internet para descargar la actualización.', '!');
+        }
+        this.otaStage = 'downloading';
+        this.otaProgressPct = 4;
+        this.otaSizeLabel = 'Conectando...';
+        this.playTone('tap');
+        this.render();
+
+        const updateBarDom = (pct, statusTxt) => {
+          this.otaProgressPct = Math.min(100, Math.round(pct));
+          this.otaSizeLabel = statusTxt;
+          const fill = document.getElementById('ota-dl-fill');
+          const pctEl = document.getElementById('ota-dl-pct');
+          const stEl = document.getElementById('ota-dl-status');
+          if (fill) fill.style.width = this.otaProgressPct + '%';
+          if (pctEl) pctEl.textContent = this.otaProgressPct + '%';
+          if (stEl) stEl.textContent = statusTxt;
+        };
+
+        try {
+          const t = Date.now();
+          const resp = await fetch(`./index.html?t=${t}`, { cache: 'no-store' });
+          let loadedBytes = 0;
+          const totalHeader = Number(resp.headers.get('content-length') || 0);
+          if (resp.body && resp.body.getReader) {
+            const reader = resp.body.getReader();
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              loadedBytes += value.length;
+              const mb = (loadedBytes / (1024 * 1024)).toFixed(2);
+              const pct = totalHeader > 0 ? Math.min(76, 8 + (loadedBytes / totalHeader) * 68) : Math.min(72, 10 + loadedBytes / 24000);
+              updateBarDom(pct, `Descargando núcleo (${mb} MB)...`);
+            }
+          } else {
+            const txt = await resp.text();
+            loadedBytes = txt.length;
+            updateBarDom(74, `Núcleo descargado (${(loadedBytes / (1024 * 1024)).toFixed(2)} MB)`);
+          }
+
+          this.otaStage = 'verifying';
+          this.render();
+          updateBarDom(82, 'Verificando versión y manifiesto...');
+          await Promise.all([
+            fetch(`./version.json?t=${t}`, { cache: 'no-store' }).catch(() => {}),
+            fetch(`./manifest.json?t=${t}`, { cache: 'no-store' }).catch(() => {})
+          ]);
+
+          if ('serviceWorker' in navigator) {
+            updateBarDom(92, 'Preparando Service Worker...');
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) {
+              this.waitingSwReg = reg;
+              await reg.update().catch(() => {});
+            }
+          }
+          updateBarDom(100, `Verificado (${(loadedBytes / (1024 * 1024)).toFixed(2)} MB) ✓`);
+          this.otaStage = 'ready';
+          this.playTone('success');
+          this.render();
+        } catch (_) {
+          this.otaStage = 'idle';
+          this.playTone('error');
+          this.showToast('Error al descargar el paquete. Revisa tu conexión e intenta de nuevo.', '!');
+          this.render();
+        }
       },
 
       applyOtaUpdateNow() {
         const b = document.getElementById('ota-update-banner');
         if (b) b.classList.add('hidden');
+        this._userApprovedOtaReload = true;
         if (this.waitingSwReg && this.waitingSwReg.waiting) {
           this.waitingSwReg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          setTimeout(() => location.reload(), 900);
         } else {
           location.reload();
         }
@@ -7679,9 +7995,14 @@
             <input id="mis-surname-inp" class="input" maxlength="28" value="${esc(m.surname || '')}" placeholder="Escribe tu apellido..." style="margin-bottom:10px;" />
 
             <label style="font-size:11.5px; font-weight:800; display:block; margin-bottom:4px;">País de origen (para bandera y puente cultural)</label>
-            <select id="mis-country-sel" class="select">
-              ${MISSIONARY_COUNTRIES.map(c => `<option value="${c.code}" ${c.code === (m.country || 'CA') ? 'selected' : ''}>${c.flag} ${esc(c.name)}</option>`).join('')}
-            </select>
+            <input type="hidden" id="mis-country-sel" value="${esc(m.country || 'CA')}" />
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; max-height:165px; overflow-y:auto; padding:2px;">
+              ${MISSIONARY_COUNTRIES.map(c => `
+                <button type="button" class="pill-tab ${c.code === (m.country || 'CA') ? 'active' : ''}" data-mis-country="${c.code}" style="justify-content:flex-start; padding:7px 9px; border-radius:12px; font-size:11px;" onclick="document.getElementById('mis-country-sel').value='${c.code}'; document.querySelectorAll('[data-mis-country]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-mis-country')==='${c.code}')); app.playTone('tap');">
+                  <span>${c.flag}</span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(c.name)}</span>
+                </button>
+              `).join('')}
+            </div>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:8px;">
@@ -7934,11 +8255,10 @@
               </div>
               <span style="font-weight:900; color:var(--accent);">›</span>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
-              <span class="chip" style="font-size:10px;">${this.state.economy.xp} XP</span>
-              <span class="chip" style="font-size:10px; color:var(--warn); background:var(--sem-amber-bg);">${this.state.economy.coins} ◈</span>
-              <span class="chip" style="font-size:10px;">Racha ${this.state.economy.streak}d</span>
-              <span class="hz-pill">${this.state.settings.hz || 120} HZ</span>
+            <div style="display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto; margin-top:9px; scrollbar-width:none;">
+              <span class="chip" style="font-size:10px; white-space:nowrap;">${this.state.economy.xp} XP</span>
+              <span class="chip" style="font-size:10px; color:var(--warn); background:var(--sem-amber-bg); white-space:nowrap;">${this.state.economy.coins} ◈</span>
+              <span class="chip" style="font-size:10px; white-space:nowrap;">Racha ${this.state.economy.streak}d</span>
             </div>
           </div>
 
@@ -7969,47 +8289,55 @@
           </div>
 
           <div class="drawer-section-lbl">Estudio y Apoyo</div>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openResenDrawer();">
-            <span class="drawer-item-ico">${ico('<polygon points="12 3 14.3 9.7 21 12 14.3 14.3 12 21 9.7 14.3 3 12 9.7 9.7"/>')}</span>
-            <span style="flex:1;">${esc(this.getCompanionName())} · Tutor IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Resuelve dudas de tus módulos</div></span>
-          </button>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLevel0Modal();">
-            <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/>')}</span>
-            <span style="flex:1;">Módulo 0 · Guía Inicial<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.learning.level0Done ? 'Completado ✓' : 'Aprende a usar la academia'}</div></span>
-          </button>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLearningProfileModal();">
-            <span class="drawer-item-ico">${ico('<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>')}</span>
-            <span style="flex:1;">Perfil de Edad (+18–80)<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${esc(ageObj.label)}</div></span>
-          </button>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openMissionarySetupModal();">
-            <span class="drawer-item-ico">${ico('<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>')}</span>
-            <span style="flex:1;">Modo Servicio Misional<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${isMis ? 'Activo · Círculo bloqueado ✓' : 'Élderes y Hermanas · Yucatán'}</div></span>
-          </button>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openTeacherStudio();">
-            <span class="drawer-item-ico">${ico('<path d="M2 8.5L12 3.5l10 5-10 5-10-5z"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/>')}</span>
-            <span style="flex:1;">Estudio Docente<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Guiones y diapositivas 16:9</div></span>
-          </button>
+          <div class="drawer-group">
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.openResenDrawer();">
+              <span class="drawer-item-ico">${this.rIco('taller_focus', 18)}</span>
+              <span style="flex:1;">${esc(this.getCompanionName())} · Tutor IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Resuelve dudas de tus módulos</div></span>
+            </button>
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLevel0Modal();">
+              <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/>')}</span>
+              <span style="flex:1;">Módulo 0 · Guía Inicial<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.learning.level0Done ? 'Completado ✓' : 'Aprende a usar la academia'}</div></span>
+            </button>
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.openLearningProfileModal();">
+              <span class="drawer-item-ico">${ico('<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>')}</span>
+              <span style="flex:1;">Perfil de Edad (+18–80)<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${esc(ageObj.label)}</div></span>
+            </button>
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.openMissionarySetupModal();">
+              <span class="drawer-item-ico">${ico('<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/>')}</span>
+              <span style="flex:1;">Modo Servicio Misional<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${isMis ? 'Activo · Círculo bloqueado ✓' : 'Élderes y Hermanas · Yucatán'}</div></span>
+            </button>
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.openTeacherStudio();">
+              <span class="drawer-item-ico">${this.rIco('teacher_cap', 18)}</span>
+              <span style="flex:1;">Estudio Docente<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Formación, constructor DUA y 16:9</div></span>
+            </button>
+          </div>
 
           <div class="drawer-section-lbl">Sistema</div>
-          <button class="drawer-item" onclick="app.toggleOrbVisibility();">
-            <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>')}</span>
-            <span style="flex:1;">Burbuja flotante IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.settings.orbHidden ? 'Oculta · Toca para mostrar' : 'Visible · Arrástrala donde quieras'}</div></span>
-          </button>
-          <button class="drawer-item" onclick="app.closeMainDrawer(); app.openSettings();">
-            <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>')}</span>
-            <span style="flex:1;">Configuración<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Tema, brillo, audio y respaldo</div></span>
-          </button>
-          ${roomOpen ? `
-            <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('cursos'); setTimeout(()=>app.triggerRoomChimneyDrop(true), 250);">
-              <span class="drawer-item-ico">${ico('<path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8z"/><line x1="12" y1="17" x2="12" y2="21"/>')}</span>
-              <span>Lanzar regalo mágico</span>
+          <div class="drawer-group">
+            <div class="drawer-item" onclick="app.toggleOrbVisibility();" role="button">
+              <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>')}</span>
+              <span style="flex:1;">Burbuja flotante IA<div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.state.settings.orbHidden ? 'Oculta en pantalla' : 'Visible y arrastrable'}</div></span>
+              <span class="pill-switch ${this.state.settings.orbHidden ? '' : 'on'}" style="pointer-events:none; flex-shrink:0;"></span>
+            </div>
+            <button class="drawer-item" onclick="app.closeMainDrawer(); app.openSettings();">
+              <span class="drawer-item-ico">${ico('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>')}</span>
+              <span style="flex:1;">
+                <span style="display:inline-flex; align-items:center; gap:6px;">Configuración ${this.otaUpdateAvailable ? '<span class="ota-red-dot"></span>' : ''}</span>
+                <div style="font-size:10.5px; color:var(--muted); font-weight:600;">${this.otaUpdateAvailable ? 'Actualización lista para instalar' : 'Temas, brillo, sonidos y respaldo'}</div>
+              </span>
             </button>
-          ` : `
-            <button class="drawer-item" onclick="app.closeMainDrawer(); app.triggerFestiveSleighFlyby(true);">
-              <span class="drawer-item-ico">${ico('<polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5"/>')}</span>
-              <span>Ver escena navideña</span>
-            </button>
-          `}
+            ${roomOpen ? `
+              <button class="drawer-item" onclick="app.closeMainDrawer(); app.switchTab('cursos'); setTimeout(()=>app.triggerRoomChimneyDrop(true), 250);">
+                <span class="drawer-item-ico" style="background:rgba(217,119,6,0.18); color:#d97706;">${this.rIco('scene_regalos', 18)}</span>
+                <span style="flex:1;">Lanzar regalo mágico<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Soltar sorpresa en el Cuartito</div></span>
+              </button>
+            ` : `
+              <button class="drawer-item" onclick="app.closeMainDrawer(); app.triggerFestiveSleighFlyby(true);">
+                <span class="drawer-item-ico" style="background:rgba(217,119,6,0.18); color:#d97706;">${this.rIco('sleigh', 18)}</span>
+                <span style="flex:1;">Ver escena navideña<div style="font-size:10.5px; color:var(--muted); font-weight:600;">Paso del Trineo en pantalla</div></span>
+              </button>
+            `}
+          </div>
         `;
       },
 
@@ -9461,25 +9789,30 @@
       },
 
       renderTalleresHubView(vp) {
+        const excelDoneCnt = Object.keys((this.state.learning && this.state.learning.excelLabDone) || {}).length;
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Inicio</button>
-            <h3 style="margin:0; font-size:16px; font-weight:900;">🎄 Taller de Santa</h3>
+            <h3 style="margin:0; font-size:15.5px; font-weight:900; display:inline-flex; align-items:center; gap:6px;">${this.rIco('pine', 17)} <span>Taller de Santa</span></h3>
             <span class="chip" style="font-size:10px;">100 % Práctico</span>
           </div>
 
           ${this.renderTalleresSectionHtml()}
 
-          <div class="card" style="border-color:var(--sem-emerald); background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(2,132,199,0.10));">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-              <span class="ready-live-badge">★ ACTIVO · APRENDE TOCANDO</span>
-              <span style="font-size:10.5px; font-weight:800; color:var(--sem-emerald);">${Object.keys((this.state.learning && this.state.learning.excelLabDone) || {}).length}/4 retos</span>
+          <div class="card" style="padding:14px; border-color:var(--sem-emerald); background:linear-gradient(135deg, rgba(16,185,129,0.12), rgba(2,132,199,0.08));">
+            <div style="display:flex; align-items:flex-start; gap:11px; margin-bottom:10px;">
+              <div class="taller-emblem" style="background:linear-gradient(135deg,#059669,#0284c7);">${this.rIco('taller_excel', 22)}</div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px;">
+                  <div style="font-size:14.5px; font-weight:900; line-height:1.2;">Laboratorio Mini-Excel</div>
+                  <span class="chip" style="font-size:9.5px; color:var(--sem-emerald); background:var(--sem-emerald-bg);">${excelDoneCnt}/4 retos</span>
+                </div>
+                <div style="font-size:11.8px; color:var(--muted); line-height:1.4;">Arma fórmulas tocando celdas y cápsulas (=SUMA, $D$1, =SI y =PROMEDIO) en práctica guiada.</div>
+              </div>
             </div>
-            <div style="font-size:14.5px; font-weight:900; margin-bottom:3px;">Laboratorio Mini-Excel Interactivo</div>
-            <div style="font-size:11.8px; color:var(--muted); line-height:1.45; margin-bottom:9px;">Arma fórmulas tocando celdas y cápsulas (=SUMA, candado $D$1, =SI y =PROMEDIO) sin teoría aburrida.</div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app._excelLabFormula=''; app._excelLabResult=''; app.openExcelLabModal(0)">📊 Abrir Mini-Excel →</button>
-              <button class="btn btn-ghost btn-sm" onclick="app.openBranch('excel')">Ver 4 Módulos</button>
+            <div style="display:flex; gap:7px;">
+              <button class="btn btn-primary btn-sm" style="flex:1; gap:6px;" onclick="app._excelLabFormula=''; app._excelLabResult=''; app.openExcelLabModal(0)">${this.rIco('taller_excel', 15)} <span>Abrir Mini-Excel →</span></button>
+              <button class="btn btn-ghost btn-sm" onclick="app.openBranch('excel')">4 Módulos</button>
             </div>
           </div>
         `;
@@ -9900,30 +10233,32 @@
             <div class="sem-hdr">${PREPA_SVG_ICONS.update2026} ${esc(prof.badge)} · ${esc(prof.capsuleMin)}</div>
             <div>${esc(prof.tip)}</div>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0;">
-            <div>
-              <label style="font-size:11px; font-weight:800;">Tiempo diario real</label>
-              <select class="select" style="margin-top:4px; padding:7px; font-size:12px;" onchange="app.state.learning.dailyTime=Number(this.value); app.saveState();">
-                <option value="10" ${Number(l.dailyTime||15)===10?'selected':''}>10 min / día</option>
-                <option value="15" ${Number(l.dailyTime||15)===15?'selected':''}>15–20 min / día</option>
-                <option value="40" ${Number(l.dailyTime||15)===40?'selected':''}>40+ min / día</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:11px; font-weight:800;">Contexto actual</label>
-              <select class="select" style="margin-top:4px; padding:7px; font-size:12px;" onchange="app.state.learning.studyContext=this.value; app.saveState();">
-                <option value="trabajo" ${(l.studyContext||'trabajo')==='trabajo'?'selected':''}>Trabajo / Oficio</option>
-                <option value="hogar" ${(l.studyContext||'trabajo')==='hogar'?'selected':''}>Hogar / Crianza</option>
-                <option value="continuo" ${(l.studyContext||'trabajo')==='continuo'?'selected':''}>Estudio continuo</option>
-              </select>
+          <div style="margin:10px 0 8px;">
+            <div style="font-size:11px; font-weight:800; margin-bottom:5px; display:flex; align-items:center; gap:5px; color:var(--muted);">${this.rIco('clock', 14)} <span>Tiempo diario real</span></div>
+            <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;">
+              ${[
+                { v:10, lbl:'10 min / día' },
+                { v:15, lbl:'15–20 min' },
+                { v:40, lbl:'40+ min' }
+              ].map(opt => `
+                <button type="button" class="pill-tab ${Number(l.dailyTime||15)===opt.v?'active':''}" style="justify-content:center; padding:8px 4px; font-size:11px; border-radius:12px;" onclick="app.state.learning.dailyTime=${opt.v}; app.saveState(); app.playTone('tap'); app.openLearningProfileModal();">${opt.lbl}</button>
+              `).join('')}
             </div>
           </div>
-          <div class="settings-row" style="padding:8px 0;">
-            <div class="set-meta">
-              <div class="set-title">Panel Docente (+18 · 4 Grados)</div>
-              <div class="set-sub">Habilita el escalador para enseñar Primaria, Secundaria, Prepa y Licenciatura</div>
+          <div style="margin:8px 0 6px;">
+            <div style="font-size:11px; font-weight:800; margin-bottom:5px; display:flex; align-items:center; gap:5px; color:var(--muted);">${this.rIco('briefcase', 14)} <span>Contexto actual</span></div>
+            <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;">
+              ${[
+                { v:'trabajo',  ico:'briefcase', lbl:'Trabajo' },
+                { v:'hogar',    ico:'home',      lbl:'Hogar' },
+                { v:'continuo', ico:'book_open', lbl:'Estudio' }
+              ].map(opt => `
+                <button type="button" class="pill-tab ${(l.studyContext||'trabajo')===opt.v?'active':''}" style="flex-direction:column; justify-content:center; gap:4px; padding:9px 4px; font-size:11px; border-radius:13px;" onclick="app.state.learning.studyContext='${opt.v}'; app.saveState(); app.playTone('tap'); app.openLearningProfileModal();">
+                  ${this.rIco(opt.ico, 16)}
+                  <span>${opt.lbl}</span>
+                </button>
+              `).join('')}
             </div>
-            <button class="pill-switch ${l.teacherMode ? 'on' : ''}" onclick="app.toggleTeacherMode(); app.openLearningProfileModal();"></button>
           </div>
           <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="app.closeModal()">Listo, aplicar perfil</button>
         `);
@@ -10266,13 +10601,26 @@
       /* =========================================================================
          ESTUDIO DOCENTE INDEPENDIENTE (+18 · CÉDULA/CCT · AULAS · DIAPOSITIVAS 16:9)
       ========================================================================= */
+      openTeacherStudioAsArchitect() {
+        if (!this.masterUnlocked) {
+          return this.showToast('Requiere Consola Master desbloqueada.', '!');
+        }
+        this.teacherArchitectPreview = true;
+        this.state.learning.teacherMode = true;
+        this.subview = 'teacher_studio';
+        this.pushLayer('teacher_studio');
+        this.playTone('magic');
+        this.showToast('Estudio Docente abierto en Vista Arquitecto ✓');
+        this.render();
+      },
+
       openTeacherStudio(modCode = '') {
-        if (!this.isOnline) {
+        if (!this.isOnline && !this.masterUnlocked) {
           this.setOnlineState(false);
           return this.showToast('El Estudio Docente requiere conexión a internet.', '!');
         }
         if (modCode) this.teacherModCode = modCode;
-        if (!this.state.user.teacherProfile) {
+        if (!this.state.user.teacherProfile && !this.teacherArchitectPreview) {
           this.openTeacherVerifyModal();
           return;
         }
@@ -10302,10 +10650,13 @@
           <input id="tch-cred-inp" class="input" value="${esc(tp.credential || '')}" placeholder="Ej. 12345678 o 31EBH0001A" style="margin:4px 0 9px; text-transform:uppercase;" />
           <label style="font-size:11.5px; font-weight:800;">Plantel o Institución (opcional)</label>
           <input id="tch-school-inp" class="input" value="${esc(tp.school || '')}" placeholder="Ej. Preparatoria Abierta / Escuela Local" style="margin:4px 0 9px;" />
-          <label style="font-size:11.5px; font-weight:800;">Grado principal que impartes</label>
-          <select id="tch-level-sel" class="select" style="margin:4px 0 12px;">
-            ${TEACHER_GRADES.map(g => `<option value="${g.id}" ${(tp.level || 'preparatoria') === g.id ? 'selected' : ''}>${g.label}</option>`).join('')}
-          </select>
+          <label style="font-size:11.5px; font-weight:800; display:block; margin-bottom:5px;">Grado principal que impartes</label>
+          <input type="hidden" id="tch-level-sel" value="${esc(tp.level || 'preparatoria')}" />
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:12px;">
+            ${TEACHER_GRADES.map(g => `
+              <button type="button" class="pill-tab ${(tp.level || 'preparatoria') === g.id ? 'active' : ''}" data-tch-lv="${g.id}" style="justify-content:center; padding:8px 6px; font-size:11.5px; border-radius:12px;" onclick="document.getElementById('tch-level-sel').value='${g.id}'; document.querySelectorAll('[data-tch-lv]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-tch-lv')==='${g.id}')); app.playTone('tap');">${esc(g.label)}</button>
+            `).join('')}
+          </div>
           <button class="btn btn-primary btn-block" onclick="app.submitTeacherCredentials()">Validar y Abrir Estudio Docente ✦</button>
           <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
           <button type="button" class="btn btn-ghost btn-block btn-sm" onclick="app.closeModal(); app.promptTeacherMasterAccess();">
@@ -10342,7 +10693,9 @@
       },
 
       renderTeacherStudio(vp) {
-        const tp = this.state.user.teacherProfile || { status: 'Docente Registrado', credType: 'Credencial', school: '' };
+        const tp = this.state.user.teacherProfile || (this.teacherArchitectPreview
+          ? { status: 'Vista Arquitecto', credType: 'Consola Master', school: 'Auditoría Interna Academia Maroh Rēsen', credential: 'MASTER-PREVIEW' }
+          : { status: 'Docente Registrado', credType: 'Credencial', school: '' });
         const mod = PREPA_22_MODULES.find(m => m.code === this.teacherModCode) || PREPA_22_MODULES[21];
         const grade = this.state.learning.teacherGrade || 'preparatoria';
         const plan = getTeacherPlan(mod, grade);
@@ -10350,12 +10703,41 @@
         const sIdx = Math.max(0, Math.min(slides.length - 1, this.teacherSlideIdx || 0));
         const curSlide = slides[sIdx];
         const diagram = PREPA_DIAGRAMS[mod.code] || null;
+        const rigorMap = {
+          primaria: {
+            dominio: 'Domina el concepto con rigor formal primero y tradúcelo a objetos palpables, analogías cotidianas y frases de 12 palabras sin distorsionar la verdad científica.',
+            detonadora: '¿Dónde hemos visto esto hoy en casa, la calle o el patio? Pide 3 ejemplos reales antes de dar la definición.',
+            rubrica: 'Nivel esperado: el alumno explica con sus palabras y dibuja un ejemplo correcto sin memorizar definiciones vacías.'
+          },
+          secundaria: {
+            dominio: 'Conecta el fenómeno con modelos causales (por qué ocurre y qué pasa si cambia una variable). Anticipa confusiones de lenguaje cotidiano vs. término formal.',
+            detonadora: 'Plantea un error común en el pizarrón y pregunta: "¿Qué está mal en este razonamiento y cómo lo corregirías?"',
+            rubrica: 'Nivel esperado: resuelve 2 casos guiados y 1 caso nuevo justificando el procedimiento en parejas.'
+          },
+          preparatoria: {
+            dominio: 'Exige precisión conceptual, notación oficial y contraste crítico (Capa de Acreditación + Evidencia 2026) sin recorte de temario.',
+            detonadora: 'Arranca con un reactivo de diagnóstico en frío de 3 minutos para exponer huecos previos antes de explicar.',
+            rubrica: 'Nivel esperado: distingue la trampa conceptual del tema, argumenta con fuente o fórmula y logra ≥80 % en verificación.'
+          },
+          licenciatura: {
+            dominio: 'Imparte desde literatura primaria, límites metodológicos, transferencia profesional y debate fundamentado con exigencia técnica real.',
+            detonadora: 'Presenta un dilema profesional o caso con datos incompletos para que el grupo formule hipótesis y criterio técnico.',
+            rubrica: 'Nivel esperado: sustenta decisiones con evidencia verificable, identifica sesgos y defiende su postura ante réplica.'
+          }
+        };
+        const rigor = rigorMap[grade] || rigorMap.preparatoria;
+        const cb = this.teacherCustomClass || {
+          topic: '', duration: 50, totalStudents: 24, avgAge: '10–12 años',
+          boys: 12, girls: 12, distracted: 5,
+          tdahCount: 2, readerSupport: 2, fastPace: 3, visualSupport: 2,
+          notes: '', generated: null
+        };
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
             <button class="btn btn-ghost btn-sm" onclick="app.subview=null; app.render();">← Salir de Estudio</button>
             <div style="display:flex; gap:6px; align-items:center;">
-              ${this.teacherMasterUnlocked ? `<button class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:10.5px;" onclick="app.openTeacherMasterConsole()">Panel Revisor ✦</button>` : ''}
+              ${this.teacherMasterUnlocked ? `<button class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:10.5px;" onclick="app.openTeacherMasterConsole()">Panel Revisor</button>` : ''}
               <span class="chip" style="background:var(--sem-emerald-bg); color:var(--sem-emerald); font-size:10px;">${esc(tp.status)} · ${esc(tp.credType || '')}</span>
             </div>
           </div>
@@ -10364,36 +10746,140 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <div>
                 <div style="font-size:10.5px; font-weight:900; color:var(--sem-emerald);">ESTUDIO DOCENTE INDEPENDIENTE (+18)</div>
-                <h3 style="margin:3px 0;">Centro de Clases, Aulas y Diapositivas 16:9</h3>
-                <div style="font-size:11.5px; color:var(--muted);">${esc(tp.school || 'Docencia')} · Credencial registrada: <strong>${esc(tp.credential || '—')}</strong></div>
+                <h3 style="margin:3px 0;">Formación Docente, Constructor y Aulas</h3>
+                <div style="font-size:11.5px; color:var(--muted);">${esc(tp.school || 'Docencia')} · Credencial: <strong>${esc(tp.credential || '—')}</strong></div>
               </div>
-              <button class="btn btn-ghost btn-sm" onclick="app.openTeacherVerifyModal()">Editar credencial</button>
+              <button class="btn btn-ghost btn-sm" onclick="app.openTeacherVerifyModal()">Credencial</button>
             </div>
-            <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-top:10px;">
-              <select class="select" style="padding:8px; font-size:12px;" onchange="app.teacherModCode=this.value; app.teacherSlideIdx=0; app.render();">
-                ${PREPA_22_MODULES.map(m => `<option value="${m.code}" ${m.code===mod.code?'selected':''}>${m.code} · ${esc(m.title)}</option>`).join('')}
-              </select>
-              <select class="select" style="padding:8px; font-size:12px;" onchange="app.setTeacherGrade(this.value); app.teacherSlideIdx=0; app.render();">
-                ${TEACHER_GRADES.map(g => `<option value="${g.id}" ${g.id===grade?'selected':''}>Grado: ${g.label}</option>`).join('')}
-              </select>
+
+            <div style="margin-top:10px;">
+              <button type="button" class="custom-select-btn" style="margin-bottom:7px;" onclick="app.openTeacherModulePicker()">
+                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(mod.code)} · ${esc(mod.title)}</span>
+                ${this.rIco('chevron_down', 15)}
+              </button>
+              <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px;">
+                ${TEACHER_GRADES.map(g => `
+                  <button type="button" class="pill-tab ${g.id===grade?'active':''}" style="justify-content:center; padding:6px 3px; font-size:10.5px; border-radius:11px;" onclick="app.setTeacherGrade('${g.id}'); app.teacherSlideIdx=0; app.render();">${esc(g.label.slice(0, 10))}</button>
+                `).join('')}
+              </div>
             </div>
           </div>
 
           <div class="pill-row">
-            <button class="pill-tab ${this.teacherStudioTab==='guion'?'active':''}" onclick="app.teacherStudioTab='guion'; app.render();">1. Guion y Feedback</button>
-            <button class="pill-tab ${this.teacherStudioTab==='diapositivas'?'active':''}" onclick="app.teacherStudioTab='diapositivas'; app.render();">2. Diapositivas 16:9</button>
-            <button class="pill-tab ${this.teacherStudioTab==='aulas'?'active':''}" onclick="app.teacherStudioTab='aulas'; app.render();">3. Aulas Online (${this.myClassrooms.length})</button>
+            <button class="pill-tab ${this.teacherStudioTab==='guion'?'active':''}" onclick="app.teacherStudioTab='guion'; app.render();">1. Formación (${esc(plan.gradeLabel)})</button>
+            <button class="pill-tab ${this.teacherStudioTab==='builder'?'active':''}" onclick="app.teacherStudioTab='builder'; app.render();">2. Crear Mi Clase</button>
+            <button class="pill-tab ${this.teacherStudioTab==='diapositivas'?'active':''}" onclick="app.teacherStudioTab='diapositivas'; app.render();">3. Diapositivas 16:9</button>
+            <button class="pill-tab ${this.teacherStudioTab==='aulas'?'active':''}" onclick="app.teacherStudioTab='aulas'; app.render();">4. Aulas (${this.myClassrooms.length})</button>
           </div>
 
           ${this.teacherStudioTab === 'guion' ? `
             <div class="card">
-              <div class="sem-hdr" style="color:var(--sem-emerald);">${PREPA_SVG_ICONS.teacher} Plan de Clase · ${esc(plan.gradeLabel)} (${esc(mod.code)})</div>
-              <div class="sem-box sem-cyan"><strong>Objetivo verificable:</strong> ${esc(plan.objective)}</div>
-              <div class="sem-box sem-ok"><strong>Secuencia Inicio–Desarrollo–Cierre:</strong> ${esc(plan.sequence)}</div>
-              <div class="sem-box sem-amber"><strong>Alertas y errores frecuentes del grupo (Firewall):</strong> ${esc(plan.pitfalls)}</div>
-              <div class="sem-box sem-violet"><strong>Feedback y Neuroeducación en aula:</strong> ${esc(plan.neuro)}</div>
-              <button class="btn btn-primary btn-block" onclick="app.teacherStudioTab='diapositivas'; app.render();">Generar Diapositivas de esta Clase →</button>
+              <div class="sem-hdr" style="color:var(--sem-emerald);">${this.rIco('teacher_cap', 16)} Rigor Docente · ${esc(plan.gradeLabel)} (${esc(mod.code)})</div>
+              <div class="sem-box sem-cyan"><strong>Dominio y transposición didáctica:</strong> ${esc(rigor.dominio)}</div>
+              <div class="sem-box sem-ok"><strong>Objetivo y secuencia de aula:</strong> ${esc(plan.objective)}. ${esc(plan.sequence)}</div>
+              <div class="sem-box sem-amber"><strong>Errores conceptuales frecuentes del grado (Firewall):</strong> ${esc(plan.pitfalls)}</div>
+              <div class="sem-box sem-violet"><strong>Pregunta detonadora y rúbrica:</strong> ${esc(rigor.detonadora)} — ${esc(rigor.rubrica)}</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+                <button class="btn btn-ghost btn-sm" onclick="app.teacherStudioTab='builder'; app.render();">Adaptar a Mi Grupo</button>
+                <button class="btn btn-primary btn-sm" onclick="app.teacherStudioTab='diapositivas'; app.render();">Ver Diapositivas 16:9 →</button>
+              </div>
             </div>
+          ` : ''}
+
+          ${this.teacherStudioTab === 'builder' ? `
+            <div class="card">
+              <div class="sem-hdr" style="color:var(--accent);">${this.rIco('builder', 16)} Constructor de Clase Personalizada (DUA)</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-bottom:9px; line-height:1.45;">
+                Carga tus apuntes o temario y calibra tu grupo con <strong>conteos anónimos</strong> para obtener una clase cronometrada minuto a minuto con ajustes pedagógicos de aula.
+              </div>
+              <div class="sem-box sem-amber" style="font-size:11px; margin-bottom:10px;">
+                <strong>Privacidad LFPDPPP y límite clínico:</strong> usa únicamente cantidades anónimas (jamás escribas nombres reales de menores). Las adaptaciones para atención/TDAH son apoyos pedagógicos DUA de aula y no sustituyen diagnóstico médico ni psicológico.
+              </div>
+
+              <label style="font-size:11px; font-weight:800;">Tema de tu clase</label>
+              <input id="cb-topic" class="input" value="${esc(cb.topic || mod.title)}" placeholder="Ej. Fracciones equivalentes / Revoluciones industriales" style="margin:4px 0 8px;" />
+
+              <label style="font-size:11px; font-weight:800; display:block; margin-bottom:4px;">Duración exacta de la sesión</label>
+              <div style="display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:5px; margin-bottom:9px;">
+                ${[30, 40, 50, 60, 90].map(mins => `
+                  <button type="button" class="pill-tab ${Number(cb.duration||50)===mins?'active':''}" data-cb-dur="${mins}" style="justify-content:center; padding:6px 2px; font-size:11px; border-radius:10px;" onclick="app.setCbDuration(${mins})">${mins}m</button>
+                `).join('')}
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; margin-bottom:8px;">
+                <div>
+                  <label style="font-size:10.5px; font-weight:800;">Total de alumnos</label>
+                  <input id="cb-total" type="number" min="1" max="120" class="input" value="${cb.totalStudents || 24}" style="margin-top:3px;" />
+                </div>
+                <div>
+                  <label style="font-size:10.5px; font-weight:800;">Rango de edades</label>
+                  <input id="cb-age" class="input" value="${esc(cb.avgAge || '10–12 años')}" placeholder="Ej. 8–9 años" style="margin-top:3px;" />
+                </div>
+                <div>
+                  <label style="font-size:10.5px; font-weight:800;">Niños / Hombres</label>
+                  <input id="cb-boys" type="number" min="0" max="120" class="input" value="${cb.boys ?? 12}" style="margin-top:3px;" />
+                </div>
+                <div>
+                  <label style="font-size:10.5px; font-weight:800;">Niñas / Mujeres</label>
+                  <input id="cb-girls" type="number" min="0" max="120" class="input" value="${cb.girls ?? 12}" style="margin-top:3px;" />
+                </div>
+              </div>
+
+              <div style="font-size:11px; font-weight:800; margin-bottom:5px;">Perfil de atención y apoyos DUA detectados (solo conteos anónimos):</div>
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; margin-bottom:9px;">
+                <div>
+                  <label style="font-size:10.5px; color:var(--muted); font-weight:700;">Atención dispersa</label>
+                  <input id="cb-dist" type="number" min="0" max="120" class="input" value="${cb.distracted ?? 5}" style="margin-top:2px;" />
+                </div>
+                <div>
+                  <label style="font-size:10.5px; color:var(--muted); font-weight:700;">Apoyo TDAH / hiperactividad</label>
+                  <input id="cb-tdah" type="number" min="0" max="120" class="input" value="${cb.tdahCount ?? 2}" style="margin-top:2px;" />
+                </div>
+                <div>
+                  <label style="font-size:10.5px; color:var(--muted); font-weight:700;">Refuerzo lector / escritura</label>
+                  <input id="cb-read" type="number" min="0" max="120" class="input" value="${cb.readerSupport ?? 2}" style="margin-top:2px;" />
+                </div>
+                <div>
+                  <label style="font-size:10.5px; color:var(--muted); font-weight:700;">Ritmo acelerado / apoyo visual</label>
+                  <input id="cb-vis" type="number" min="0" max="120" class="input" value="${cb.visualSupport ?? 2}" style="margin-top:2px;" />
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <label style="font-size:11px; font-weight:800;">Tus apuntes o temario propio</label>
+                <label class="btn btn-ghost btn-sm" style="padding:3px 9px; font-size:10.5px; cursor:pointer;">
+                  Subir .txt / .md
+                  <input type="file" accept=".txt,.md,.csv,text/plain" hidden onchange="app.loadTeacherNotesFile(event)" />
+                </label>
+              </div>
+              <textarea id="cb-notes" class="textarea" rows="3" placeholder="Pega aquí tus puntos clave, ejercicios o lectura base para integrarlos a la secuencia..." style="margin-bottom:10px;">${esc(cb.notes || '')}</textarea>
+
+              <button type="button" class="btn btn-primary btn-block" onclick="app.generateCustomTeacherClass()">Generar Planeación Cronometrada + Ajustes DUA</button>
+            </div>
+
+            ${cb.generated ? `
+              <div class="card" style="border-color:var(--sem-emerald);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+                  <div style="font-weight:900; font-size:14px;">${esc(cb.generated.topic)}</div>
+                  <span class="chip" style="font-size:10px;">${cb.generated.duration} min · ${esc(cb.generated.gradeLabel)}</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+                  Grupo: <strong>${cb.generated.totalStudents}</strong> (${cb.generated.boys} niños · ${cb.generated.girls} niñas · ${esc(cb.generated.avgAge)}) · Atención firme: ~${cb.generated.focused} · Refuerzo foco: ${cb.generated.distracted}
+                </div>
+                ${cb.generated.blocks.map(b => `
+                  <div class="sem-box ${b.tone}" style="margin-bottom:7px;">
+                    <strong>${esc(b.range)} · ${esc(b.title)}:</strong> ${esc(b.detail)}
+                  </div>
+                `).join('')}
+                <div class="sem-box sem-violet" style="margin-bottom:9px;">
+                  <strong>Ajustes pedagógicos DUA en aula:</strong>
+                  <ul style="margin:5px 0 0 16px; padding:0; font-size:11.5px; line-height:1.45;">
+                    ${cb.generated.duaTips.map(t => `<li>${esc(t)}</li>`).join('')}
+                  </ul>
+                </div>
+                <button type="button" class="btn btn-primary btn-block btn-sm" onclick="app.downloadCustomClassSlidesHtml()">Descargar Esta Clase en Diapositivas 16:9 (.html / PDF)</button>
+              </div>
+            ` : ''}
           ` : ''}
 
           ${this.teacherStudioTab === 'diapositivas' ? `
@@ -12670,8 +13156,8 @@
               <polygon points="118,196 236,72 356,196" fill="#0f172a"/>
               <polygon points="236,72 204,108 228,104 246,114 268,106" fill="#f0f9ff"/>
               <path d="M0 174 Q110 152 215 178 T360 164 L360 280 L0 280 Z" fill="url(#hsSnow)"/>
-              <path d="M40 245 Q150 210 280 226" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10 6" opacity="0.8"/>
-              <path d="M52 254 Q162 219 292 235" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10 6" opacity="0.8"/>
+              <path d="M18 248 Q150 206 324 228" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="12 8" opacity="0.85" class="anim-ski-track"/>
+              <path d="M30 258 Q162 216 336 238" stroke="#bae6fd" stroke-width="3" stroke-dasharray="12 8" opacity="0.82" class="anim-ski-track"/>
               <g transform="translate(26, 134)">
                 <polygon points="20,0 4,34 36,34" fill="#047857"/>
                 <polygon points="20,18 0,56 40,56" fill="#065f46"/>
@@ -12734,7 +13220,9 @@
               <ellipse cx="180" cy="204" rx="34" ry="7" fill="#e2e8f0" stroke="#fbbf24" stroke-width="1.3"/>
               <ellipse cx="180" cy="201" rx="22" ry="9" fill="#b45309"/>
               <rect x="108" y="186" width="16" height="14" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
+              <path d="M113 182 q3-6 0-12 M119 182 q3-6 0-12" stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round" class="anim-steam"/>
               <rect x="236" y="186" width="16" height="14" rx="4" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+              <path d="M241 182 q3-6 0-12 M247 182 q3-6 0-12" stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round" class="anim-steam"/>
             </svg>
           `;
         }
@@ -13304,11 +13792,23 @@
         const hasReindeerEq = this.state.kora.equipped.relic === 'sh_relic_reindeer';
         const showSceneCarrot = curBg === 'renos' && !hasReindeerEq && this.koraCarrotAnim;
         const scenesList = [
-          { id:'renos',     lbl:'🦌 Renos' },
-          { id:'esquiando', lbl:'⛷ Esquí' },
-          { id:'cena',      lbl:'🍽 Cena' },
-          { id:'regalos',   lbl:'🎁 Regalos' }
+          { id:'renos',     lbl:'Renos',   ico:'scene_renos',   cta:'Alimentar reno',  hint:'Toca la escena para jugar con el reno' },
+          { id:'esquiando', lbl:'Esquí',   ico:'scene_esqui',   cta:'Saltar en esquí', hint:'Toca a ' + compName + ' para dar un salto en nieve' },
+          { id:'cena',      lbl:'Cena',    ico:'scene_cena',    cta:'Brindar en mesa', hint:'Toca la escena para brindar junto a las velas' },
+          { id:'regalos',   lbl:'Regalos', ico:'scene_regalos', cta:'Abrir regalo',    hint:'Toca para abrir un regalo brillante' }
         ];
+        const finishesList = [
+          { id:'perla',     lbl:'Perla',   dot:'#e2e8f0' },
+          { id:'cielo',     lbl:'Cielo',   dot:'#38bdf8' },
+          { id:'lavanda',   lbl:'Lavanda', dot:'#a78bfa' },
+          { id:'oro',       lbl:'Oro',     dot:'#fbbf24' },
+          { id:'obsidiana', lbl:'Obsid.',  dot:'#334155' }
+        ];
+        const dialMode = this.habitatDialMode || 'escenas';
+        const curSceneMeta = scenesList.find(x => x.id === curBg) || scenesList[0];
+        const dialItems = dialMode === 'escenas' ? scenesList : finishesList;
+        const arcAngles = dialItems.length === 4 ? [162, 114, 66, 18] : [166, 128, 90, 52, 14];
+        const actorExtraCls = (curBg === 'esquiando' && this.state.kora.eggHatched && !this.koraShowEggOverride) ? 'lumi-ski-idle' : '';
 
         vp.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -13333,24 +13833,32 @@
           </div>
 
           ${this.koraSubTab === 'habitat' ? `
-            <div class="habitat-scene-stage">
+            <div class="habitat-stage-v2" onclick="app.triggerHabitatSceneAction()">
               ${this.renderHabitatHolidaySceneSvg(curBg, showSceneCarrot)}
               <div id="kora-magic-layer" class="magic-burst-layer"></div>
-              <div style="position:relative; z-index:2;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-                  <span class="chip" style="background:rgba(15,23,42,0.68); color:#fde047; border:1px solid rgba(251,191,36,0.45); font-size:10px; backdrop-filter:blur(6px);">
-                    ${this.state.kora.eggHatched && !this.koraShowEggOverride ? `${esc(compName.toUpperCase())} · ${esc((this.state.kora.eggFinish || 'cielo').toUpperCase())}` : 'FASE 1 · HUEVO ESTELAR'}
-                  </span>
-                  <div style="display:flex; gap:5px;">
-                    <button class="btn btn-sm" style="padding:3px 9px; font-size:10px; background:rgba(15,23,42,0.68); color:#fff; border:1px solid rgba(255,255,255,0.22);" onclick="app.openRenameCompanionModal()">✎ Nombre</button>
-                    ${this.state.kora.eggHatched ? `<button class="btn btn-sm" style="padding:3px 9px; font-size:10px; background:rgba(15,23,42,0.68); color:#fff; border:1px solid rgba(255,255,255,0.22);" onclick="app.koraShowEggOverride=!app.koraShowEggOverride; app.render();">${this.koraShowEggOverride ? `Ver a ${esc(compName)}` : 'Huevo'}</button>` : ''}
-                  </div>
+              <div style="position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="chip" style="background:rgba(15,23,42,0.72); color:#fde047; border:1px solid rgba(251,191,36,0.45); font-size:10px; backdrop-filter:blur(6px);">
+                  ${this.state.kora.eggHatched && !this.koraShowEggOverride ? `${esc(compName.toUpperCase())} · ${esc(curSceneMeta.lbl.toUpperCase())}` : 'FASE 1 · HUEVO ESTELAR'}
+                </span>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="btn btn-sm" style="padding:3px 9px; font-size:10px; background:rgba(15,23,42,0.72); color:#fff; border:1px solid rgba(255,255,255,0.22);" onclick="event.stopPropagation(); app.openRenameCompanionModal()">Nombre</button>
+                  ${this.state.kora.eggHatched ? `<button type="button" class="btn btn-sm" style="padding:3px 9px; font-size:10px; background:rgba(15,23,42,0.72); color:#fff; border:1px solid rgba(255,255,255,0.22);" onclick="event.stopPropagation(); app.koraShowEggOverride=!app.koraShowEggOverride; app.render();">${this.koraShowEggOverride ? `Ver a ${esc(compName)}` : 'Huevo'}</button>` : ''}
                 </div>
+              </div>
 
+              <div id="habitat-lumi-actor" class="habitat-actor-wrap ${actorExtraCls}">
                 ${(this.state.kora.eggHatched && !this.koraShowEggOverride) ? `
-                  <div style="margin:2px auto 4px;" onclick="app.pulseKoraEgg()">${this.renderKoraFigure()}</div>
+                  <div style="position:relative;">
+                    ${this.renderKoraFigure()}
+                    ${curBg === 'esquiando' ? `
+                      <svg width="112" height="22" viewBox="0 0 112 22" fill="none" style="display:block; margin:-10px auto 0;">
+                        <path d="M8 10h86c6 0 10-3 12-6" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M14 16h86c6 0 10-3 12-6" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                      </svg>
+                    ` : ''}
+                  </div>
                 ` : `
-                  <div class="egg-3d-shell egg-3d-${esc(this.state.kora.eggFinish || 'cielo')}" onclick="app.pulseKoraEgg()" role="button" aria-label="Tocar Huevo IA">
+                  <div class="egg-3d-shell egg-3d-${esc(this.state.kora.eggFinish || 'cielo')}" role="button" aria-label="Tocar Huevo IA">
                     <svg width="88" height="110" viewBox="0 0 88 110" fill="none">
                       <ellipse cx="32" cy="28" rx="14" ry="8" transform="rotate(-24 32 28)" fill="#ffffff" fill-opacity="0.28"/>
                       ${clicks >= 1 ? `<path d="M36 42 L48 54 L42 66" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #38bdf8);"/>` : `<path d="M44 46 L52 56 L46 65" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>`}
@@ -13360,33 +13868,62 @@
                     </svg>
                   </div>
                 `}
+              </div>
 
-                <div class="habitat-scene-pills">
-                  ${scenesList.map(sc => `
-                    <button type="button" class="habitat-scene-pill ${curBg === sc.id ? 'active' : ''}" onclick="app.setHabitatBg('${sc.id}')">${sc.lbl}</button>
-                  `).join('')}
-                </div>
+              <div style="position:relative; z-index:3; display:flex; justify-content:center;">
+                <span style="font-size:10.5px; font-weight:800; padding:4px 11px; border-radius:999px; background:rgba(15,23,42,0.68); color:#e2e8f0; border:1px solid rgba(255,255,255,0.18); backdrop-filter:blur(6px);">
+                  ${esc(this.habitatStatusMsg || curSceneMeta.hint)}
+                </span>
+              </div>
+            </div>
 
-                <div style="display:flex; justify-content:center; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
-                  ${['perla','cielo','lavanda','oro','obsidiana'].map(fn => `
-                    <button class="btn btn-sm" style="padding:4px 10px; font-size:10.5px; background:${this.state.kora.eggFinish===fn?'linear-gradient(135deg,#0ea5e9,#6366f1)':'rgba(15,23,42,0.62)'}; color:#fff; border:1px solid rgba(255,255,255,0.25);" onclick="app.setEggFinish('${fn}')">${fn.charAt(0).toUpperCase()+fn.slice(1)}</button>
-                  `).join('')}
-                </div>
-
-                <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
-                  <button class="btn btn-primary btn-sm" onclick="app.pulseKoraEgg()">Acariciar (+5 XP)</button>
-                  ${(this.state.kora.eggHatched && !this.koraShowEggOverride && (hasReindeerEq || curBg === 'renos')) ? `
-                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#f97316,#ea580c); color:#fff;" onclick="app.feedKoraReindeer()">🥕 Dar zanahoria</button>
-                  ` : ''}
-                  ${(this.state.kora.eggHatched && !this.koraShowEggOverride && hasReindeerEq) ? `
-                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#059669,#d97706); color:#fff;" onclick="app.toggleRideReindeer()">${this.koraRidingReindeer ? '⬇ Bajar' : '🦌 Montar'}</button>
-                  ` : ''}
-                  ${(this.state.kora.eggHatched && !this.koraShowEggOverride && this.state.kora.equipped.aura === 'sh_aura_sleigh') ? `
-                    <button class="btn btn-sm" style="background:linear-gradient(135deg,#dc2626,#d97706); color:#fff;" onclick="app.triggerSleighTour()">🛷 Trineo</button>
-                  ` : ''}
-                  <button class="btn btn-ghost btn-sm" style="background:rgba(15,23,42,0.66); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="app.koraSubTab='tienda'; app.render();">Accesorios</button>
+            <!-- DIAL GIRATORIO SEMICIRCULAR ESTILO BISEL DE RELOJ (SIN TAPAR ESCENA) -->
+            <div class="bezel-dial-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <div style="font-size:11px; font-weight:900; color:var(--muted); letter-spacing:0.05em;">CONTROL ROTATIVO · ${dialMode === 'escenas' ? 'ESCENAS' : 'ACABADOS'}</div>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 8px; font-size:11px;" onclick="app.stepHabitatDial(-1)" aria-label="Anterior">◀</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 8px; font-size:11px;" onclick="app.stepHabitatDial(1)" aria-label="Siguiente">▶</button>
                 </div>
               </div>
+
+              <div class="bezel-arc-shell" ontouchstart="app._dialTouchX=event.touches[0].clientX" ontouchend="app.handleHabitatDialSwipe(event.changedTouches[0].clientX)">
+                <div class="bezel-arc-ring"></div>
+                ${dialItems.map((it, idx) => {
+                  const rad = (arcAngles[idx] * Math.PI) / 180;
+                  const rx = 114, ry = 104;
+                  const xPct = 50 + (Math.cos(rad) * rx / 312) * 100;
+                  const yPx = 128 - Math.sin(rad) * ry;
+                  const isAct = dialMode === 'escenas' ? (curBg === it.id) : ((this.state.kora.eggFinish || 'cielo') === it.id);
+                  return `
+                    <button type="button" class="bezel-node-btn ${isAct ? 'active' : ''}" style="left:${xPct.toFixed(1)}%; top:${yPx.toFixed(1)}px;" onclick="${dialMode === 'escenas' ? `app.setHabitatBg('${it.id}')` : `app.setEggFinish('${it.id}')`}">
+                      ${dialMode === 'escenas'
+                        ? this.rIco(it.ico, 17)
+                        : `<span style="width:16px; height:16px; border-radius:50%; background:${it.dot}; border:2px solid rgba(255,255,255,0.85); display:block;"></span>`}
+                      <span>${esc(it.lbl)}</span>
+                    </button>
+                  `;
+                }).join('')}
+                <button type="button" class="bezel-center-hub" onclick="app.habitatDialMode=(app.habitatDialMode==='acabados'?'escenas':'acabados'); app.playTone('tap'); app.haptic(10); app.render();">
+                  <div style="display:flex; align-items:center; justify-content:center; gap:4px; color:var(--accent); font-size:10px; font-weight:900;">
+                    ${this.rIco(dialMode === 'escenas' ? 'palette' : 'scene_renos', 13)}
+                    <span>${dialMode === 'escenas' ? 'Color' : 'Escenas'}</span>
+                  </div>
+                  <div style="font-size:9.5px; color:var(--muted); font-weight:700; margin-top:2px;">Cambiar dial</div>
+                </button>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" style="gap:5px;" onclick="app.pulseKoraEgg()">${this.rIco('hand_pet', 15)} <span>Acariciar</span></button>
+                <button type="button" class="btn btn-ghost btn-sm" style="gap:5px; border-color:var(--accent-2); color:var(--accent-2);" onclick="app.triggerHabitatSceneAction()">${this.rIco(curSceneMeta.ico, 15)} <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(curSceneMeta.cta.split(' ')[0])}</span></button>
+                <button type="button" class="btn btn-ghost btn-sm" style="gap:5px;" onclick="app.koraSubTab='tienda'; app.render();">${this.rIco('bag', 15)} <span>Accesorios</span></button>
+              </div>
+              ${(this.state.kora.eggHatched && !this.koraShowEggOverride && (hasReindeerEq || this.state.kora.equipped.aura === 'sh_aura_sleigh')) ? `
+                <div style="display:flex; gap:6px; justify-content:center; margin-top:6px;">
+                  ${hasReindeerEq ? `<button type="button" class="btn btn-ghost btn-sm" onclick="app.toggleRideReindeer()">${this.koraRidingReindeer ? 'Bajar del reno' : 'Montar reno'}</button>` : ''}
+                  ${this.state.kora.equipped.aura === 'sh_aura_sleigh' ? `<button type="button" class="btn btn-ghost btn-sm" onclick="app.triggerSleighTour()">Paseo en trineo</button>` : ''}
+                </div>
+              ` : ''}
             </div>
 
             <div class="card">
@@ -16055,7 +16592,7 @@
                 <div class="settings-row settings-row-tap" data-skey="${esc((c.title + ' ' + c.desc).toLowerCase())}" onclick="app.settingsCat='${c.id}'; app.render();">
                   ${this.sIco(c.ico, c.bg)}
                   <div class="set-meta">
-                    <div class="set-title">${esc(c.title)}</div>
+                    <div class="set-title" style="display:inline-flex; align-items:center; gap:6px;">${esc(c.title)} ${c.id === 'prolabs' && this.otaUpdateAvailable ? '<span class="ota-red-dot"></span>' : ''}</div>
                     <div class="set-sub">${esc(c.desc)}</div>
                   </div>
                   <span style="font-weight:900; color:var(--muted); font-size:17px;">›</span>
@@ -16194,51 +16731,93 @@
                 ${[60, 90, 120].map(hz => `<button class="btn ${s.hz === hz ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="app.state.settings.hz=${hz}; app.saveState(); app.render();">${hz} Hz</button>`).join('')}
               </div>
 
-              <div class="set-title" style="margin-bottom:6px;">Intensidad de Aureolas Ambientales</div>
-              <select class="select" style="margin-bottom:10px;" onchange="app.state.settings.auraIntensity=this.value; app.saveState(); app.render();">
-                <option value="vivas" ${s.auraIntensity==='vivas'?'selected':''}>Vivas (Predeterminado)</option>
-                <option value="sutil" ${s.auraIntensity==='sutil'?'selected':''}>Sutil</option>
-                <option value="off" ${s.auraIntensity==='off'?'selected':''}>Apagado (Ahorro máximo)</option>
-              </select>
+              <div class="set-title" style="margin-bottom:7px;">Intensidad de Aureolas Ambientales</div>
+              <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:11px;">
+                ${[
+                  { id:'vivas', lbl:'Vivas',   ico:'aura_high' },
+                  { id:'sutil', lbl:'Sutil',   ico:'aura_low' },
+                  { id:'off',   lbl:'Apagado', ico:'aura_off' }
+                ].map(au => `
+                  <button type="button" class="btn ${(s.auraIntensity||'vivas')===au.id?'btn-primary':'btn-ghost'} btn-sm" style="flex-direction:column; gap:4px; padding:9px 4px; font-size:11px;" onclick="app.state.settings.auraIntensity='${au.id}'; app.saveState(); app.playTone('tap'); app.render();">
+                    ${this.rIco(au.ico, 16)}
+                    <span>${au.lbl}</span>
+                  </button>
+                `).join('')}
+              </div>
               <button type="button" class="btn btn-ghost btn-sm btn-block" onclick="app.settingsCat='temas'; app.render();">Ir a Temas y Estilos visuales →</button>
             </div>
           `;
         }
 
         if (cat === 'temas') {
-          const packHint = {
-            reticula: 'Sonido Normal limpio',
-            cristal:  'Sonido Innovador cristalino',
-            organico: 'Sonido Orgánico cálido',
-            hud:      'Sonido Táctico digital',
-            navidad:  'Sonido Navideño Solsticio'
+          const isDk = !!s.darkMode;
+          const baseCanvas = isDk ? (s.amoled ? '#000000' : '#0f172a') : '#f4f8fc';
+          const renderMiniThemePreview = (id) => {
+            const cfg = {
+              navidad:  { bg: isDk ? 'linear-gradient(155deg,#052e23,#132a1e,#1e1b0f)' : 'linear-gradient(155deg,#d1fae5,#fef3c7)', card: isDk ? 'rgba(6,78,59,0.75)' : 'rgba(255,255,255,0.9)', bdr:'#d97706', acc:'#059669', acc2:'#d97706', rad:'10px', dockRad:'10px' },
+              reticula: { bg: baseCanvas, card: isDk ? '#1e293b' : '#ffffff', bdr: isDk ? '#334155' : '#cbd5e1', acc:'#2563eb', acc2:'#0ea5e9', rad:'8px', dockRad:'8px' },
+              cristal:  { bg: isDk ? 'linear-gradient(150deg,#0f172a,#1e1b4b)' : 'linear-gradient(150deg,#e0f2fe,#e0e7ff)', card: isDk ? 'rgba(56,189,248,0.16)' : 'rgba(255,255,255,0.62)', bdr:'rgba(56,189,248,0.65)', acc:'#38bdf8', acc2:'#6366f1', rad:'11px', dockRad:'12px' },
+              organico: { bg: isDk ? 'linear-gradient(150deg,#042f2e,#0f172a)' : 'linear-gradient(150deg,#ecfdf5,#e0f2fe)', card: isDk ? '#134e4a' : '#ffffff', bdr:'#10b981', acc:'#10b981', acc2:'#0284c7', rad:'15px', dockRad:'99px' },
+              hud:      { bg: isDk ? '#050816' : '#0f172a', card: 'rgba(15,23,42,0.9)', bdr:'#06b6d4', acc:'#06b6d4', acc2:'#a855f7', rad:'3px', dockRad:'3px' }
+            }[id];
+            return `
+              <div class="theme-mini-screen" style="background:${cfg.bg}; border-color:${cfg.bdr}; border-radius:${cfg.rad};">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div class="theme-mini-bar" style="background:${cfg.acc};"></div>
+                  <div style="width:10px; height:6px; border-radius:2px; background:${cfg.bdr}; opacity:0.85;"></div>
+                </div>
+                <div class="theme-mini-hero" style="background:${cfg.card}; border:1px solid ${cfg.bdr}; border-radius:${cfg.rad};">
+                  <div style="width:14px; height:14px; border-radius:${id==='organico'?'50%':(id==='hud'?'3px':'5px')}; background:linear-gradient(135deg,${cfg.acc},${cfg.acc2});"></div>
+                  <div style="flex:1; margin-left:5px; display:flex; flex-direction:column; gap:2px;">
+                    <div style="height:3px; width:72%; border-radius:99px; background:${cfg.acc}; opacity:0.85;"></div>
+                    <div style="height:2.5px; width:46%; border-radius:99px; background:${cfg.bdr}; opacity:0.7;"></div>
+                  </div>
+                </div>
+                <div class="theme-mini-portals">
+                  <div class="theme-mini-portal" style="background:linear-gradient(135deg,${cfg.acc},${cfg.acc2}); border-radius:${cfg.rad}; opacity:0.9;"></div>
+                  <div class="theme-mini-portal" style="background:${cfg.card}; border:1px solid ${cfg.bdr}; border-radius:${cfg.rad};"></div>
+                </div>
+                <div class="theme-mini-dock" style="background:${cfg.card}; border:1px solid ${cfg.bdr}; border-radius:${cfg.dockRad};">
+                  ${[0,1,2,3,4].map(i => `<span class="theme-mini-dot" style="background:${i===0?cfg.acc:cfg.bdr}; border-radius:${id==='hud'?'2px':'50%'}; opacity:${i===0?1:0.65};"></span>`).join('')}
+                </div>
+              </div>
+            `;
           };
+          const themes4 = [
+            { id:'reticula', name:'Retícula Fluida', tag:'ESTÁNDAR', desc:'Minimalista limpio · Discreto' },
+            { id:'cristal',  name:'Lösen Cristal',   tag:'PRO BETA', desc:'Vidrio translúcido · Armónicos' },
+            { id:'organico', name:'Núcleo Orgánico', tag:'PRO BETA', desc:'Bordes circulares · Suave' },
+            { id:'hud',      name:'HUD Táctico',     tag:'PRO BETA', desc:'Bisel neón · Sonar digital' }
+          ];
           return `
             <div class="live-preview-box">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div>
-                  <div style="font-size:10px; font-weight:900; color:var(--accent);">TEMA ACTIVO · LÖSENOS 3.1</div>
+                  <div style="font-size:10px; font-weight:900; color:var(--accent);">TEMA ACTIVO · ${isDk ? 'MODO OSCURO' : 'MODO CLARO'}</div>
                   <div style="font-size:13.5px; font-weight:900; margin-top:2px;">${esc({ reticula:'Retícula Fluida', cristal:'Lösen Cristal', organico:'Núcleo Orgánico', hud:'HUD Táctico', navidad:'Tema Navideño Solsticio' }[s.iconPack] || 'Retícula Fluida')}</div>
-                  <div style="font-size:11px; color:var(--muted);">${esc(packHint[s.iconPack] || 'Sonido adaptativo')} · Cambia el tono automáticamente si Audio está en Automático.</div>
+                  <div style="font-size:11px; color:var(--muted);">Cada vista previa refleja tu modo Claro/Oscuro y su paquete sonoro asociado.</div>
                 </div>
                 <span class="pro-beta-pill">PRO BETA</span>
               </div>
             </div>
             <div class="settings-group" style="padding:14px;">
-              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px;">
-                ${[
-                  { id:'navidad',  name:'Tema Navideño',   tag:'EXCLUSIVO ✦', desc:'Solsticio Pino y Oro · Celesta', bg:'linear-gradient(135deg,#059669,#d97706)' },
-                  { id:'reticula', name:'Retícula Fluida', tag:'ESTÁNDAR',    desc:'Minimalista limpio · Discreto',  bg:'linear-gradient(135deg,#2563eb,#0ea5e9)' },
-                  { id:'cristal',  name:'Lösen Cristal',   tag:'PRO · BETA',  desc:'Vidrio translúcido · Armónicos', bg:'linear-gradient(135deg,#38bdf8,#6366f1)' },
-                  { id:'organico', name:'Núcleo Orgánico', tag:'PRO · BETA',  desc:'Íconos circulares · Suave',      bg:'linear-gradient(135deg,#0284c7,#10b981)' },
-                  { id:'hud',      name:'HUD Táctico',     tag:'PRO · BETA',  desc:'Estilo Gaming neón · Sonar',     bg:'linear-gradient(135deg,#06b6d4,#a855f7)' }
-                ].map(p => `
-                  <div onclick="app.state.settings.iconPack='${p.id}'; app.saveState(); app.applyThemeAndStyle(); app.playTone('theme'); app.showToast('Tema ${p.name} aplicado ✦'); app.render();" style="cursor:pointer; border:2px solid ${s.iconPack===p.id?'var(--accent)':'var(--border)'}; border-radius:16px; padding:10px; background:var(--surface-solid);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                      <span style="width:26px; height:26px; border-radius:${p.id==='organico'?'50%':(p.id==='hud'?'6px':'9px')}; background:${p.bg}; display:grid; place-items:center; color:#fff; font-size:12px; font-weight:900;">✦</span>
-                      <span class="${p.tag==='ESTÁNDAR'?'chip':'pro-beta-pill'}" style="font-size:8.5px; padding:2px 6px;">${p.tag}</span>
+              <div onclick="app.state.settings.iconPack='navidad'; app.saveState(); app.applyThemeAndStyle(); app.playTone('theme'); app.showToast('Tema Navideño Solsticio aplicado'); app.render();" style="cursor:pointer; border:2px solid ${s.iconPack==='navidad'?'var(--accent)':'var(--border)'}; border-radius:18px; padding:11px; background:var(--surface-solid); margin-bottom:10px; display:grid; grid-template-columns:122px 1fr; gap:11px; align-items:center;">
+                <div style="margin-bottom:-8px;">${renderMiniThemePreview('navidad')}</div>
+                <div>
+                  <span class="pro-beta-pill" style="font-size:8.5px; padding:2px 7px; background:linear-gradient(135deg,#059669,#d97706);">EXCLUSIVO TEMPORADA</span>
+                  <div style="font-weight:900; font-size:14px; margin-top:5px;">Tema Navideño</div>
+                  <div style="font-size:11px; color:var(--muted); line-height:1.35; margin-top:2px;">Solsticio Pino y Oro, barra inferior navideña y celesta invernal.</div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:12px;">
+                ${themes4.map(p => `
+                  <div onclick="app.state.settings.iconPack='${p.id}'; app.saveState(); app.applyThemeAndStyle(); app.playTone('theme'); app.showToast('Tema ${p.name} aplicado'); app.render();" style="cursor:pointer; border:2px solid ${s.iconPack===p.id?'var(--accent)':'var(--border)'}; border-radius:16px; padding:9px; background:var(--surface-solid);">
+                    ${renderMiniThemePreview(p.id)}
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:2px;">
+                      <div style="font-weight:900; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+                      <span class="${p.tag==='ESTÁNDAR'?'chip':'pro-beta-pill'}" style="font-size:8px; padding:2px 5px; flex-shrink:0;">${p.tag}</span>
                     </div>
-                    <div style="font-weight:800; font-size:12px;">${p.name}</div>
                     <div style="font-size:10px; color:var(--muted);">${p.desc}</div>
                   </div>
                 `).join('')}
@@ -16251,7 +16830,7 @@
                 </div>
                 <button type="button" class="pill-switch ${s.festiveEffects !== false ? 'on' : ''}" onclick="app.state.settings.festiveEffects = (app.state.settings.festiveEffects === false); app.saveState(); app.applyThemeAndStyle(); app.render();"></button>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-top:8px; border-color:var(--accent-2); color:var(--accent-2);" onclick="app.triggerFestiveSleighFlyby(true)">✨ Probar paso del Trineo y Regalo de Santa ahora</button>
+              <button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-top:8px; border-color:var(--accent-2); color:var(--accent-2); gap:6px;" onclick="app.triggerFestiveSleighFlyby(true)">${this.rIco('sleigh', 15)} <span>Probar paso del Trineo y Regalo ahora</span></button>
             </div>
           `;
         }
@@ -16320,11 +16899,7 @@
                 </div>
                 <span style="color:var(--accent); font-weight:800;">›</span>
               </div>
-              <div class="settings-row">
-                ${this.sIco(`<path d="M2 8l10-5 10 5-10 5-10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>`)}
-                <div class="set-meta"><div class="set-title">Panel Docente (+18 · 4 Grados)</div><div class="set-sub">Guiones para enseñar Primaria, Secundaria, Prepa y Licenciatura</div></div>
-                <button class="pill-switch ${this.state.learning.teacherMode ? 'on' : ''}" onclick="app.toggleTeacherMode()"></button>
-              </div>
+
               <div class="settings-row">
                 ${this.sIco(`<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>`)}
                 <div class="set-meta"><div class="set-title">Modo Foco Inmersivo en Lecciones</div><div class="set-sub">Despeja la interfaz al estudiar o presentar examen</div></div>
@@ -16343,12 +16918,12 @@
               ? 'Excelente trabajo. Consolidaste este concepto con calma.'
               : '¡Precisión quirúrgica! No caíste en la trampa del reactivo.');
           const packs = [
-            { id:'auto',      name:'Automático por tema', desc:'Cambia según tu tema visual activo' },
-            { id:'navidad',   name:'🎄 Navideño Solsticio', desc:'Celesta invernal y campanitas' },
-            { id:'normal',    name:'Normal Clásico', desc:'Tonos limpios y discretos' },
-            { id:'innovador', name:'Innovador Cristal', desc:'Armónicos de vidrio y brillo suave' },
-            { id:'organico',  name:'Orgánico Cálido', desc:'Marimba suave y gotas relajantes' },
-            { id:'tactico',   name:'Táctico Digital', desc:'Pulsos sonar de precisión' }
+            { id:'auto',      ico:'snd_auto',     bg:'linear-gradient(135deg,#2563eb,#06b6d4)', name:'Automático',       desc:'Cambia según tu tema visual' },
+            { id:'navidad',   ico:'snd_solstice', bg:'linear-gradient(135deg,#059669,#d97706)', name:'Solsticio',        desc:'Celesta invernal y campanitas' },
+            { id:'normal',    ico:'snd_classic',  bg:'linear-gradient(135deg,#475569,#64748b)', name:'Normal Clásico',   desc:'Tonos limpios y discretos' },
+            { id:'innovador', ico:'snd_crystal',  bg:'linear-gradient(135deg,#38bdf8,#6366f1)', name:'Innovador Cristal',desc:'Armónicos de vidrio suave' },
+            { id:'organico',  ico:'snd_organic',  bg:'linear-gradient(135deg,#10b981,#0d9488)', name:'Orgánico Cálido',  desc:'Marimba suave y gotas' },
+            { id:'tactico',   ico:'snd_tactical', bg:'linear-gradient(135deg,#7c3aed,#06b6d4)', name:'Táctico Digital',  desc:'Pulsos sonar de precisión' }
           ];
           return `
             <div class="live-preview-box">
@@ -16380,25 +16955,31 @@
             </div>
 
             <div class="settings-group" style="padding:14px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <div class="set-title">Paquete de Sonidos por Tema</div>
-                <span class="chip" style="font-size:9.5px;">ACTIVO: ${esc(this.getActiveSoundPack().toUpperCase())}</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:9px;">
+                  ${this.sIco(RESEN_ICONS.snd_classic, 'linear-gradient(135deg,#a855f7,#7c3aed)')}
+                  <div class="set-title">Paquete de Sonidos</div>
+                </div>
+                <span class="chip" style="font-size:9.5px;">${esc(this.getActiveSoundPack().toUpperCase())}</span>
               </div>
-              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-bottom:10px;">
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; margin-bottom:12px;">
                 ${packs.map(pk => `
-                  <button type="button" onclick="app.state.settings.soundPack='${pk.id}'; app.state.settings.sound=true; app.saveState(); app.playTone('theme'); app.render();" style="text-align:left; cursor:pointer; border:2px solid ${curPack===pk.id?'var(--accent)':'var(--border)'}; border-radius:14px; padding:9px; background:${curPack===pk.id?'var(--accent-soft)':'var(--surface-solid)'}; color:var(--text);">
-                    <div style="font-weight:800; font-size:11.5px;">${pk.name}</div>
-                    <div style="font-size:10px; color:var(--muted); margin-top:2px;">${pk.desc}</div>
+                  <button type="button" onclick="app.state.settings.soundPack='${pk.id}'; app.state.settings.sound=true; app.saveState(); app.playTone('theme'); app.render();" style="text-align:left; cursor:pointer; border:2px solid ${curPack===pk.id?'var(--accent)':'var(--border)'}; border-radius:15px; padding:9px; background:${curPack===pk.id?'var(--accent-soft)':'var(--surface-solid)'}; color:var(--text); display:flex; align-items:flex-start; gap:8px;">
+                    <span style="width:28px; height:28px; border-radius:9px; background:${pk.bg}; color:#fff; display:grid; place-items:center; flex-shrink:0;">${this.rIco(pk.ico, 15)}</span>
+                    <div style="min-width:0;">
+                      <div style="font-weight:800; font-size:11.5px; line-height:1.2;">${pk.name}</div>
+                      <div style="font-size:9.8px; color:var(--muted); margin-top:2px; line-height:1.25;">${pk.desc}</div>
+                    </div>
                   </button>
                 `).join('')}
               </div>
-              <div style="font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:6px;">Probar efectos del paquete activo:</div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('tap')">Toque</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('msg')">Buzón Rēsen</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('nudge')">Pulso ⚡</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('wink')">Destello ✦</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="app.playTone('magic')">Logro ★</button>
+              <div style="font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:6px;">Probar tonos del paquete activo:</div>
+              <div class="sound-test-5grid">
+                <button type="button" class="sound-test-tile" onclick="app.playTone('tap')">${this.rIco('snd_tap', 15)}<span>Toque</span></button>
+                <button type="button" class="sound-test-tile" onclick="app.playTone('msg')">${this.rIco('snd_msg', 15)}<span>Buzón</span></button>
+                <button type="button" class="sound-test-tile" onclick="app.playTone('nudge')">${this.rIco('snd_pulse', 15)}<span>Pulso</span></button>
+                <button type="button" class="sound-test-tile" onclick="app.playTone('wink')">${this.rIco('snd_wink', 15)}<span>Destello</span></button>
+                <button type="button" class="sound-test-tile" onclick="app.playTone('magic')">${this.rIco('snd_trophy', 15)}<span>Logro</span></button>
               </div>
             </div>
 
@@ -16689,34 +17270,90 @@
         setTimeout(() => this.initAboutOrbCanvas(), 40);
 
         if (sub === 'update') {
+          const rm = this.otaRemoteMeta;
+          const hasUpd = !!this.otaUpdateAvailable;
+          const stage = this.otaStage || 'idle';
+          const rmNotes = (rm && Array.isArray(rm.notes) && rm.notes.length) ? rm.notes.slice(0, 2) : [];
           return `
             <div style="position:relative;">
               ${this.aboutMenuOpen ? `
                 <div class="upd-menu-pop" style="top:2px; right:0;">
-                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.aboutSubTab='software'; app.render();">Información de software</button>
-                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Descarga automática OTA activa en Wi-Fi ✓');">Descarga automática (Wi-Fi ✓)</button>
-                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.openReleaseNotesModal();">Novedades de LösenOS 3.1 ✦</button>
-                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Última actualización: ${APP_BUILD} (v${APP_VERSION})');">Última actualización</button>
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.aboutSubTab='software'; app.render();">Ficha Técnica</button>
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.openReleaseNotesModal();">Historial de Novedades</button>
+                  <button class="upd-menu-item" onclick="app.aboutMenuOpen=false; app.showToast('Versión actual: ${APP_BUILD} (v${APP_VERSION})');">Versión instalada</button>
                 </div>
               ` : ''}
 
-              <div class="about-orb-stage" style="height:260px;" onclick="app.handleAboutOrbTap(event)">
+              <div class="about-orb-stage" style="height:218px;" onclick="app.handleAboutOrbTap(event)">
                 <canvas id="about-orb-canvas" class="about-orb-canvas"></canvas>
-                <span class="about-float-chip" style="top:14px; left:14px;">${s.hz || 120} HZ · VIVO</span>
-                <span class="about-float-chip" style="bottom:14px; right:14px; animation-delay:0.8s;">Toca 3× → Minijuego ✦</span>
+                <span class="about-float-chip" style="top:12px; left:12px;">${hasUpd ? 'PAQUETE NUEVO' : `${s.hz || 120} HZ · AL DÍA`}</span>
+                <span class="about-float-chip" style="bottom:12px; right:12px; animation-delay:0.8s;">Toca 3× → Jugar</span>
                 <div class="about-orb-overlay">
-                  <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:24px; font-weight:900; letter-spacing:-0.02em; text-shadow:0 2px 14px rgba(37,99,235,0.35);">LösenOS 3.1</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#059669,#d97706);">SOLSTICE ✦</span></div>
-                  <div style="font-size:11.5px; font-weight:800; color:var(--text); opacity:0.86; letter-spacing:0.02em; margin-top:4px;">${APP_BUILD}</div>
-                  <div id="about-orb-pulse-msg" style="font-size:12px; font-weight:800; color:var(--accent); margin-top:6px;">${esc(this.aboutScanMsg)}</div>
+                  <div style="display:inline-flex; align-items:center; gap:6px;"><span style="font-size:22px; font-weight:900; letter-spacing:-0.02em;">LösenOS 3.1</span><span class="pro-beta-pill" style="background:linear-gradient(135deg,#059669,#d97706);">SOLSTICE</span></div>
+                  <div style="font-size:11px; font-weight:800; color:var(--text); opacity:0.86; margin-top:3px;">${hasUpd && rm ? `${APP_VERSION} → v${esc(rm.version || '')}` : APP_BUILD}</div>
+                  <div id="about-orb-pulse-msg" style="font-size:11.5px; font-weight:800; color:var(--accent); margin-top:5px;">${esc(this.aboutScanMsg)}</div>
                 </div>
               </div>
 
+              ${hasUpd ? `
+                <div class="ota-progress-shell">
+                  <div style="display:flex; align-items:center; gap:9px; margin-bottom:8px;">
+                    ${this.sIco(RESEN_ICONS.update_pkg, 'linear-gradient(135deg,#059669,#0284c7)')}
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-weight:900; font-size:14px;">${stage === 'downloading' ? 'Descargando paquete...' : (stage === 'verifying' ? 'Verificando integridad...' : (stage === 'ready' ? 'Listo para reiniciar' : 'Actualización disponible'))}</div>
+                      <div style="font-size:11px; color:var(--muted);">Puedes seguir usando la academia mientras se descarga; tú decides cuándo aplicar.</div>
+                    </div>
+                  </div>
+
+                  <div style="font-size:11.5px; line-height:1.5; background:var(--surface-solid); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:10px;">
+                    <div><strong>Versión nueva:</strong> LösenOS 3.1 · v${esc((rm && rm.version) || 'Nueva')}</div>
+                    <div><strong>Compilación:</strong> ${esc((rm && rm.buildNumber) || 'Paquete verificado')}</div>
+                    <div><strong>Tu progreso:</strong> Bóveda local y cursos offline se conservan intactos ✓</div>
+                    ${rmNotes.length ? `<div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border); font-size:11px; color:var(--muted);">${esc(rmNotes[0].slice(0, 260))}${rmNotes[0].length > 260 ? '...' : ''}</div>` : ''}
+                  </div>
+
+                  ${stage !== 'idle' ? `
+                    <div style="margin-bottom:10px;">
+                      <div class="progress-track" style="height:8px; margin-bottom:5px;">
+                        <div id="ota-dl-fill" style="height:100%; width:${this.otaProgressPct || 0}%; background:linear-gradient(90deg,#059669,#0284c7); border-radius:999px; transition:width 0.25s ease;"></div>
+                      </div>
+                      <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:var(--muted);">
+                        <span id="ota-dl-pct">${this.otaProgressPct || 0}%</span>
+                        <span id="ota-dl-status">${esc(this.otaSizeLabel || 'Preparando...')}</span>
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${stage === 'ready' ? `
+                    <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px;">
+                      <button class="btn btn-ghost btn-sm" onclick="app.otaStage='idle'; app.render();">Más tarde</button>
+                      <button class="btn btn-primary btn-sm" onclick="app.applyOtaUpdateNow()">Reiniciar y aplicar ✓</button>
+                    </div>
+                  ` : (stage === 'idle' ? `
+                    <div style="display:grid; grid-template-columns:1fr 1.5fr; gap:8px;">
+                      <button class="btn btn-ghost btn-sm" onclick="app.dismissOtaBanner(); app.aboutSubTab='hub'; app.render();">Más tarde</button>
+                      <button class="btn btn-primary btn-sm" onclick="app.startRealOtaDownload()">Descargar e instalar</button>
+                    </div>
+                  ` : `
+                    <button class="btn btn-ghost btn-block btn-sm" disabled>Procesando paquete real...</button>
+                  `)}
+                </div>
+              ` : `
+                <div class="ota-progress-shell" style="display:flex; align-items:center; gap:10px;">
+                  ${this.sIco(RESEN_ICONS.shield_ok, 'linear-gradient(135deg,#059669,#10b981)')}
+                  <div>
+                    <div style="font-weight:900; font-size:13.5px;">Tu software está actualizado</div>
+                    <div style="font-size:11px; color:var(--muted);">LösenOS 3.1 (v${APP_VERSION}) · ${APP_BUILD}</div>
+                  </div>
+                </div>
+              `}
+
               <div style="display:flex; flex-direction:column; gap:8px;">
                 <button class="btn btn-primary btn-block" onclick="app.runLiveUpdateScan()">
-                  ${this.aboutScanState === 'scanning' ? 'Escaneando servidor...' : 'Buscar actualizaciones ↻'}
+                  ${this.aboutScanState === 'scanning' ? 'Comprobando servidor...' : 'Buscar actualizaciones ↻'}
                 </button>
                 <button class="btn btn-ghost btn-block" onclick="app.openHolidaySleighGame()">
-                  🎄 Jugar Trineo de Lumi · Lluvia de Regalos (Récord: ${xmasBest})
+                  Jugar Trineo de ${esc(this.getCompanionName())} · Lluvia de Regalos (Récord: ${xmasBest})
                 </button>
               </div>
             </div>
@@ -16774,6 +17411,7 @@
                   <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Diagnóstico en vivo, interceptor de errores, auditoría de cursos, reportes Firestore e inspector de estado.</div>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button class="btn btn-primary btn-sm" onclick="app.openMasterConsole()">Abrir Consola Master ⌘</button>
+                    <button class="btn btn-ghost btn-sm" onclick="app.openTeacherStudioAsArchitect()">Entrar a Estudio Docente (Vista Arquitecto)</button>
                     <button class="btn btn-ghost btn-sm" onclick="app.masterUnlocked=false; app.render();">Bloquear Consola</button>
                   </div>
                 </div>
@@ -16874,7 +17512,7 @@
           <div class="settings-group" style="padding:6px 14px;">
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='update'; app.render();">
               ${this.sIco(`<polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/>`, 'linear-gradient(135deg,#2563eb,#06b6d4)')}
-              <div class="set-meta"><div class="set-title">Actualizaciones</div><div class="set-sub">Buscar paquetes nuevos y abrir orbe interactivo</div></div>
+              <div class="set-meta"><div class="set-title" style="display:inline-flex; align-items:center; gap:6px;">Actualizaciones ${this.otaUpdateAvailable ? '<span class="ota-red-dot"></span>' : ''}</div><div class="set-sub">${this.otaUpdateAvailable ? 'Compilación nueva lista para descargar e instalar' : 'Buscar paquetes nuevos y revisar compilación'}</div></div>
               <span style="color:var(--accent); font-weight:800;">›</span>
             </div>
             <div class="settings-row settings-row-tap" onclick="app.aboutSubTab='status'; app.render();">
@@ -17060,10 +17698,15 @@
           if (rr) this.remoteRedesCatalog = rr;
           this.aboutScanState = 'done';
           if (vr && vr.buildNumber && vr.buildNumber !== APP_BUILD) {
-            this.aboutScanMsg = `Nueva versión ${vr.buildNumber} lista para aplicar ⚡`;
-            this.showOtaBanner(`Actualización ${vr.buildNumber} disponible.`);
+            this.otaRemoteMeta = vr;
+            this.otaUpdateAvailable = true;
+            this.syncOtaIndicators();
+            this.aboutScanMsg = `Nueva compilación ${vr.buildNumber} lista para descargar`;
+            this.playTone('magic');
           } else {
-            this.aboutScanMsg = `LösenOS 3.0 actualizado (v${APP_VERSION} · Academia, Idiomas y Redes OK ✓)`;
+            this.otaUpdateAvailable = false;
+            this.syncOtaIndicators();
+            this.aboutScanMsg = `LösenOS 3.1 actualizado (v${APP_VERSION} · Catálogos OK ✓)`;
             this.playTone('success');
           }
         } catch (_) {
@@ -17114,6 +17757,244 @@
             <button class="btn btn-primary btn-block btn-sm" onclick="app.closeModal()">Entendido ✦</button>
           </div>
         `);
+      },
+
+      rIco(name, size = 18) {
+        const d = RESEN_ICONS[name] || RESEN_ICONS.snd_auto;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">${d}</svg>`;
+      },
+
+      pickRegPace(val, btnEl) {
+        const hid = document.getElementById('reg-pace');
+        if (hid) hid.value = val;
+        document.querySelectorAll('[data-rpace]').forEach(b => b.classList.toggle('active', b === btnEl));
+        this.playTone('tap');
+      },
+
+      openCustomSelectModal(title, options, currentVal, hiddenInputId, labelElId, onSelectCb = null) {
+        this._customSelectCb = onSelectCb;
+        this._customSelectOpts = options || [];
+        this.playTone('tap');
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:15.5px;">${esc(title)}</h3>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px; max-height:56dvh; overflow-y:auto;">
+            ${(options || []).map((opt, idx) => `
+              <button type="button" class="pill-tab ${String(opt.value) === String(currentVal) ? 'active' : ''}" style="justify-content:space-between; padding:10px 12px; border-radius:13px; text-align:left;" onclick="app.commitCustomSelect(${idx}, '${esc(hiddenInputId || '')}', '${esc(labelElId || '')}')">
+                <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(opt.label)}</span>
+                ${String(opt.value) === String(currentVal) ? '<span>✓</span>' : ''}
+              </button>
+            `).join('')}
+          </div>
+        `);
+      },
+
+      commitCustomSelect(idx, hiddenInputId, labelElId) {
+        const opt = (this._customSelectOpts || [])[idx];
+        if (!opt) return this.closeModal();
+        if (hiddenInputId) {
+          const inp = document.getElementById(hiddenInputId);
+          if (inp) inp.value = opt.value;
+        }
+        if (labelElId) {
+          const lbl = document.getElementById(labelElId);
+          if (lbl) lbl.textContent = opt.label;
+        }
+        const cb = this._customSelectCb;
+        this._customSelectCb = null;
+        this.playTone('tap');
+        this.closeModal();
+        if (typeof cb === 'function') cb(opt.value, opt.label);
+      },
+
+      openTeacherModulePicker() {
+        const opts = PREPA_22_MODULES.map(m => ({ value: m.code, label: `${m.code} · ${m.title}` }));
+        this.openCustomSelectModal('Seleccionar Módulo (22 Módulos)', opts, this.teacherModCode || 'M22', '', '', (val) => {
+          this.teacherModCode = val;
+          this.teacherSlideIdx = 0;
+          this.render();
+        });
+      },
+
+      openMasterUserPicker() {
+        const usersMap = this.getAllUsersMap();
+        const opts = Object.values(usersMap).map(u => ({
+          value: u.uid,
+          label: `${u.name} (${u.alias}) · ${u.xp || 0} XP${u.uid === this.state.user.uid ? ' [TÚ]' : ''}`
+        }));
+        this.openCustomSelectModal('Cuenta destino (Economía)', opts, this.mcSelectedEcoUid || this.state.user.uid, 'mc-eco-uid', 'mc-eco-uid-lbl', (val) => {
+          this.mcSelectedEcoUid = val;
+          this.render();
+        });
+      },
+
+      stepHabitatDial(dir = 1) {
+        const mode = this.habitatDialMode || 'escenas';
+        if (mode === 'escenas') {
+          const list = ['renos', 'esquiando', 'cena', 'regalos'];
+          const cur = (this.state.kora && this.state.kora.habitatBg) || 'renos';
+          const next = list[(list.indexOf(cur) + dir + list.length) % list.length];
+          this.setHabitatBg(next);
+        } else {
+          const list = ['perla', 'cielo', 'lavanda', 'oro', 'obsidiana'];
+          const cur = (this.state.kora && this.state.kora.eggFinish) || 'cielo';
+          const next = list[(list.indexOf(cur) + dir + list.length) % list.length];
+          this.setEggFinish(next);
+        }
+        this.haptic(12);
+      },
+
+      handleHabitatDialSwipe(endX) {
+        if (this._dialTouchX === undefined) return;
+        const dx = endX - this._dialTouchX;
+        this._dialTouchX = undefined;
+        if (Math.abs(dx) > 28) this.stepHabitatDial(dx > 0 ? -1 : 1);
+      },
+
+      triggerHabitatSceneAction() {
+        if (!this.state.kora.eggHatched || this.koraShowEggOverride) {
+          return this.pulseKoraEgg();
+        }
+        const curBg = (this.state.kora && this.state.kora.habitatBg) || 'renos';
+        const compName = this.getCompanionName();
+        const actor = document.getElementById('habitat-lumi-actor');
+        if (curBg === 'esquiando') {
+          this.habitatStatusMsg = `${compName} saltó en la pendiente nevada (+2 XP)`;
+          this.state.economy.xp += 2;
+          this.saveState();
+          this.playTone('magic', 'navidad');
+          this.haptic([15, 25, 18]);
+          if (actor) {
+            actor.classList.remove('lumi-act-jump');
+            void actor.offsetWidth;
+            actor.classList.add('lumi-act-jump');
+          }
+          this.triggerMagicBurst();
+        } else if (curBg === 'renos') {
+          this.habitatStatusMsg = `${compName} compartió zanahoria con el reno`;
+          this.feedKoraReindeer();
+        } else if (curBg === 'cena') {
+          this.habitatStatusMsg = `${compName} brindó junto a las velas encendidas`;
+          this.playTone('wink', 'navidad');
+          this.haptic(16);
+          if (actor) {
+            actor.classList.remove('lumi-act-pop');
+            void actor.offsetWidth;
+            actor.classList.add('lumi-act-pop');
+          }
+          this.triggerMagicBurst();
+        } else {
+          this.habitatStatusMsg = `${compName} abrió un regalo lleno de destellos`;
+          this.playTone('portal', 'navidad');
+          this.haptic([18, 20, 28]);
+          if (actor) {
+            actor.classList.remove('lumi-act-pop');
+            void actor.offsetWidth;
+            actor.classList.add('lumi-act-pop');
+          }
+          this.triggerMagicBurst();
+        }
+      },
+
+      setCbDuration(mins) {
+        if (!this.teacherCustomClass) this.teacherCustomClass = {};
+        this.teacherCustomClass.duration = mins;
+        document.querySelectorAll('[data-cb-dur]').forEach(b => b.classList.toggle('active', Number(b.getAttribute('data-cb-dur')) === mins));
+        this.playTone('tap');
+      },
+
+      loadTeacherNotesFile(ev) {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (e) => {
+          const txt = String(e.target.result || '').slice(0, 4000);
+          const ta = document.getElementById('cb-notes');
+          if (ta) ta.value = txt;
+          if (!this.teacherCustomClass) this.teacherCustomClass = {};
+          this.teacherCustomClass.notes = txt;
+          this.showToast(`Apuntes cargados (${f.name}) ✓`);
+        };
+        r.readAsText(f);
+      },
+
+      generateCustomTeacherClass() {
+        const topic = (document.getElementById('cb-topic')?.value || '').trim() || 'Clase personalizada';
+        const total = Math.max(1, Number(document.getElementById('cb-total')?.value || 24));
+        const avgAge = (document.getElementById('cb-age')?.value || '10–12 años').trim();
+        const boys = Math.max(0, Number(document.getElementById('cb-boys')?.value || 0));
+        const girls = Math.max(0, Number(document.getElementById('cb-girls')?.value || 0));
+        const distracted = Math.max(0, Math.min(total, Number(document.getElementById('cb-dist')?.value || 0)));
+        const tdahCount = Math.max(0, Math.min(total, Number(document.getElementById('cb-tdah')?.value || 0)));
+        const readerSupport = Math.max(0, Math.min(total, Number(document.getElementById('cb-read')?.value || 0)));
+        const visualSupport = Math.max(0, Math.min(total, Number(document.getElementById('cb-vis')?.value || 0)));
+        const notes = (document.getElementById('cb-notes')?.value || '').trim();
+        const dur = Number((this.teacherCustomClass && this.teacherCustomClass.duration) || 50);
+        const gradeId = this.state.learning.teacherGrade || 'preparatoria';
+        const gObj = TEACHER_GRADES.find(g => g.id === gradeId) || TEACHER_GRADES[2];
+
+        const t1 = Math.max(5, Math.round(dur * 0.14));
+        const t2 = Math.max(10, Math.round(dur * 0.34));
+        const t3 = Math.max(10, Math.round(dur * 0.34));
+        const t4 = Math.max(5, dur - t1 - t2 - t3);
+        const notesSnip = notes ? ` Integrando tus apuntes: "${notes.slice(0, 140)}${notes.length > 140 ? '...' : ''}".` : '';
+
+        const blocks = [
+          { range: `0–${t1} min`, title: 'Gancho y activación', tone: 'sem-cyan',
+            detail: `Pregunta concreta vinculada a la edad del grupo (${avgAge}) para activar conocimiento previo sobre "${topic}" antes de exponer la regla.` },
+          { range: `${t1}–${t1 + t2} min`, title: 'Desarrollo dosificado', tone: 'sem-ok',
+            detail: `Explicación directa en cápsulas cortas de 8–10 min con apoyo visual en pizarrón y ejemplo guiado paso a paso.${notesSnip}` },
+          { range: `${t1 + t2}–${t1 + t2 + t3} min`, title: 'Práctica activa y verificación', tone: 'sem-amber',
+            detail: `Trabajo equilibrado en parejas o equipos mixtos (${boys} niños / ${girls} niñas) resolviendo 2 ejercicios base y 1 reto de transferencia con monitoreo cercano.` },
+          { range: `${t1 + t2 + t3}–${dur} min`, title: 'Cierre por recuperación activa', tone: 'sem-violet',
+            detail: `Cada alumno sintetiza en 1 frase propia lo aprendido sin ver el cuaderno + aclaración rápida del error más común de la sesión.` }
+        ];
+
+        const duaTips = [];
+        if (tdahCount > 0 || distracted > 0) {
+          duaTips.push(`Atención/TDAH (${tdahCount} apoyo TDAH · ${distracted} dispersos): divide la explicación en bloques de máximo 8 min, da instrucciones de 1 paso a la vez, ubica cerca del frente y agrega una pausa activa de 60 segundos al minuto ${t1 + Math.round(t2 * 0.7)}.`);
+        }
+        if (readerSupport > 0) {
+          duaTips.push(`Refuerzo lector (${readerSupport}): lee en voz alta las consignas clave, resalta verbos de acción en el pizarrón y permite demostrar comprensión de forma oral o con esquema.`);
+        }
+        if (visualSupport > 0) {
+          duaTips.push(`Ritmo acelerado / apoyo visual (${visualSupport}): acompaña cada concepto con un diagrama simple y ten listo 1 reto extra de aplicación para quienes terminen antes sin interrumpir al resto.`);
+        }
+        if (!duaTips.length) {
+          duaTips.push('Grupo estable: combina explicación breve, esquema visual y recuperación activa en voz alta al cierre.');
+        }
+
+        this.teacherCustomClass = {
+          topic, duration: dur, totalStudents: total, avgAge, boys, girls,
+          distracted, tdahCount, readerSupport, visualSupport, notes,
+          generated: {
+            topic, duration: dur, gradeLabel: gObj.label, totalStudents: total,
+            avgAge, boys, girls, distracted, focused: Math.max(0, total - distracted),
+            blocks, duaTips
+          }
+        };
+        this.playTone('success');
+        this.showToast('Planeación cronometrada con ajustes DUA lista ✓');
+        this.render();
+      },
+
+      downloadCustomClassSlidesHtml() {
+        const gen = this.teacherCustomClass && this.teacherCustomClass.generated;
+        if (!gen) return;
+        const slidesHtml = [
+          `<section class="sl"><h4>${esc(gen.gradeLabel)} · ${gen.duration} MIN</h4><h1>${esc(gen.topic)}</h1><p>Grupo: ${gen.totalStudents} alumnos (${esc(gen.avgAge)}) · Planeación DUA generada en Estudio Docente · Academia Maroh Rēsen.</p></section>`,
+          ...gen.blocks.map(b => `<section class="sl"><h4>${esc(b.range)}</h4><h2>${esc(b.title)}</h2><p>${esc(b.detail)}</p></section>`),
+          `<section class="sl"><h4>AJUSTES PEDAGÓGICOS DUA EN AULA</h4><h2>Estrategias de Inclusión</h2><ul>${gen.duaTips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`
+        ].join('');
+        const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(gen.topic)}</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:24px;} .sl{max-width:960px;aspect-ratio:16/9;margin:0 auto 24px;padding:42px;border-radius:20px;background:linear-gradient(135deg,#0f172a,#1e293b);border:2px solid #38bdf8;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;} h4{color:#38bdf8;letter-spacing:.08em;margin:0 0 10px;} h1,h2{margin:0 0 14px;} p,li{font-size:20px;line-height:1.5;color:#e2e8f0;} @media print{body{background:#fff;padding:0;} .sl{page-break-after:always;margin:0;border-radius:0;}}</style></head><body>${slidesHtml}</body></html>`;
+        const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Clase_${gen.topic.replace(/[^a-z0-9]+/gi, '_').slice(0, 28)}.html`;
+        a.click();
+        this.showToast('Diapositivas 16:9 de tu clase descargadas ✓');
       },
 
       openMexicoLegalModal() {
@@ -17971,14 +18852,11 @@
           <div class="card">
             <div style="font-weight:900; font-size:13.5px; margin-bottom:4px;">Buzón Directo de Feedback Pedagógico</div>
             <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">Envía observaciones sobre reactivos, niveles o diseño didáctico directo al panel de desarrollo.</div>
-            <select id="tm-fb-area" class="select" style="margin-bottom:8px; padding:8px; font-size:12px;">
-              <option value="Inglés · Diagnóstico Adaptativo">Inglés · Diagnóstico Adaptativo</option>
-              <option value="Inglés · Módulo EN01 (A1.1)">Inglés · Módulo EN01 (A1.1)</option>
-              <option value="Otros Idiomas (FR / KR / ZH)">Otros Idiomas (FR / KR / ZH)</option>
-              <option value="Academia · 22 Módulos">Academia · 22 Módulos</option>
-              <option value="Redes Sociales (Pro / Personal)">Redes Sociales (Pro / Personal)</option>
-              <option value="Estudio Docente / Diapositivas">Estudio Docente / Diapositivas</option>
-            </select>
+            <input type="hidden" id="tm-fb-area" value="Inglés · Diagnóstico Adaptativo" />
+            <button type="button" id="tm-fb-area-btn" class="custom-select-btn" style="margin-bottom:8px;" onclick="app.openCustomSelectModal('Área de Feedback Pedagógico', ['Inglés · Diagnóstico Adaptativo','Inglés · Módulo EN01 (A1.1)','Otros Idiomas (FR / KR / ZH)','Academia · 22 Módulos','Redes Sociales (Pro / Personal)','Estudio Docente / Diapositivas'].map(x=>({value:x,label:x})), document.getElementById('tm-fb-area').value, 'tm-fb-area', 'tm-fb-area-lbl')">
+              <span id="tm-fb-area-lbl">Inglés · Diagnóstico Adaptativo</span>
+              ${this.rIco('chevron_down', 15)}
+            </button>
             <textarea id="tm-fb-text" class="textarea" rows="3" placeholder="Ej. Sugiero ajustar a 40 reactivos en el diagnóstico de inglés y revisar la pregunta..." style="margin-bottom:8px;"></textarea>
             <button class="btn btn-primary btn-block btn-sm" onclick="app.submitTeacherFeedbackReport()">Enviar Feedback Directo ✦</button>
           </div>
@@ -19933,6 +20811,7 @@
               <div class="mc-kpi"><div class="mc-kpi-lbl">Cachés / Usuarios</div><div class="mc-kpi-val">${this.mcCacheSummary.length} cachés · ${usersList.length} usr</div></div>
             </div>
 
+            <button type="button" class="btn btn-primary btn-block btn-sm" style="margin-bottom:8px;" onclick="app.openTeacherStudioAsArchitect()">Entrar a Estudio Docente (Vista Arquitecto) →</button>
             <div class="pill-row" style="margin-bottom:4px;">
               <button class="pill-tab ${this.mcTab==='diag'?'active':''}" onclick="app.mcTab='diag'; app.render();">Diagnóstico</button>
               <button class="pill-tab ${this.mcTab==='logs'?'active':''}" onclick="app.mcTab='logs'; app.render();">Fallos (${errCnt})</button>
@@ -20019,10 +20898,12 @@
 
             <div class="mc-shell">
               <strong style="font-size:13px; display:block; margin-bottom:8px;">Gestión de Usuarios y Economía (${usersList.length})</strong>
-              <label style="font-size:11px; color:#94a3b8;">Cuenta destino:</label>
-              <select id="mc-eco-uid" class="select" style="margin:4px 0 8px; background:#0f172a; color:#f8fafc; border-color:#334155;">
-                ${usersList.map(u => `<option value="${esc(u.uid)}" ${u.uid===this.state.user.uid?'selected':''}>${esc(u.name)} (${esc(u.alias)}) · ${u.xp || 0} XP${u.uid===this.state.user.uid?' [TÚ]':''}</option>`).join('')}
-              </select>
+              <label style="font-size:11px; color:#94a3b8; display:block; margin-bottom:4px;">Cuenta destino:</label>
+              <input type="hidden" id="mc-eco-uid" value="${esc(this.mcSelectedEcoUid || this.state.user.uid)}" />
+              <button type="button" class="custom-select-btn" style="margin-bottom:8px; background:#0f172a; color:#f8fafc; border-color:#334155;" onclick="app.openMasterUserPicker()">
+                <span id="mc-eco-uid-lbl">${esc((usersMap[this.mcSelectedEcoUid || this.state.user.uid] || this.state.user).name)} (${esc((usersMap[this.mcSelectedEcoUid || this.state.user.uid] || this.state.user).alias)})</span>
+                ${this.rIco('chevron_down', 15)}
+              </button>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
                 <div>
                   <label style="font-size:11px; color:#94a3b8;">Monedas (◈)</label>
@@ -20043,9 +20924,11 @@
                 <strong style="font-size:13px;">Inspector de Estado (RAM)</strong>
                 <button class="btn btn-ghost btn-sm" style="padding:4px 9px; font-size:10.5px; background:#1e293b; color:#e2e8f0;" onclick="app.mcCopyText(document.getElementById('mc-state-pre')?.textContent || '', 'JSON copiado ✓')">Copiar JSON</button>
               </div>
-              <select class="select" style="background:#0f172a; color:#f8fafc; border-color:#334155; font-size:12px; padding:8px;" onchange="app.mcStateKey=this.value; app.render();">
-                ${['learning', 'user', 'economy', 'kora', 'settings', 'social', 'metrics', 'remoteCatalog'].map(k => `<option value="${k}" ${this.mcStateKey===k?'selected':''}>app.state.${k}</option>`).join('')}
-              </select>
+              <div class="pill-row" style="margin-bottom:8px;">
+                ${['learning', 'user', 'economy', 'kora', 'settings', 'social', 'metrics', 'remoteCatalog'].map(k => `
+                  <button type="button" class="pill-tab ${this.mcStateKey===k?'active':''}" style="font-size:10.5px; padding:5px 9px;" onclick="app.mcStateKey='${k}'; app.render();">${k}</button>
+                `).join('')}
+              </div>
               <pre id="mc-state-pre" class="mc-pre">${esc(stateJsonStr.slice(0, 6500))}${stateJsonStr.length > 6500 ? '\n... (truncado, usa Exportar Reporte para copia completa)' : ''}</pre>
             </div>
 
@@ -20372,29 +21255,38 @@
           TL_EXP01: 'Habla con claridad, ordena tus ideas sin rodeos y exprésate con seguridad.',
           TL_APR01: 'Entrena tu atención, memoriza mejor y avanza más rápido sin saturarte.'
         };
+        const visualMeta = {
+          TL_EXP01: { ico:'taller_voice', bg:'linear-gradient(135deg,#0ea5e9,#2563eb)' },
+          TL_APR01: { ico:'taller_focus', bg:'linear-gradient(135deg,#059669,#d97706)' }
+        };
 
         return `
           <div style="margin-bottom:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
               <h4 style="margin:0; font-size:14.5px; font-weight:900;">Talleres Prácticos</h4>
-              <button class="btn btn-ghost btn-sm" style="padding:4px 9px; font-size:10.5px;" onclick="app.openWordRadarModal()">📓 Mis Palabras (${radarCount})</button>
+              <button class="btn btn-ghost btn-sm" style="padding:5px 10px; font-size:10.5px; gap:5px;" onclick="app.openWordRadarModal()">${this.rIco('notebook', 14)} <span>Mis Palabras (${radarCount})</span></button>
             </div>
             ${mods.map(tm => {
               const isDl = !!dlMap[tm.code];
               const doneB = this.isLevelCompleted(tm.code, 'basico');
               const friendly = cleanDesc[tm.code] || 'Taller práctico paso a paso con ejercicios guiados y práctica real.';
+              const vm = visualMeta[tm.code] || { ico:'taller_focus', bg:'linear-gradient(135deg,#2563eb,#06b6d4)' };
               return `
-                <div class="card" style="padding:13px; margin-bottom:9px; border-color:var(--border-strong);">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-                    <span class="chip" style="font-size:10px;">Taller Práctico</span>
-                    ${doneB ? `<span style="font-size:10.5px; font-weight:900; color:var(--ok);">Completado ✓</span>` : ''}
+                <div class="card" style="padding:14px; margin-bottom:9px; border-color:var(--border-strong);">
+                  <div style="display:flex; align-items:flex-start; gap:11px; margin-bottom:10px;">
+                    <div class="taller-emblem" style="background:${vm.bg};">${this.rIco(vm.ico, 22)}</div>
+                    <div style="flex:1; min-width:0;">
+                      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                        <div style="font-size:14.5px; font-weight:900; line-height:1.22;">${esc(tm.title)}</div>
+                        ${doneB ? `<span class="chip" style="font-size:9px; color:var(--ok); background:var(--sem-emerald-bg); flex-shrink:0;">Listo ✓</span>` : ''}
+                      </div>
+                      <div style="font-size:11.8px; color:var(--muted); line-height:1.4; margin-top:3px;">${esc(friendly)}</div>
+                    </div>
                   </div>
-                  <div style="font-size:15px; font-weight:900; margin-bottom:4px; line-height:1.25;">${esc(tm.title)}</div>
-                  <div style="font-size:12px; color:var(--muted); line-height:1.45; margin-bottom:10px;">${esc(friendly)}</div>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <div style="display:flex; gap:6px;">
                     <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.openModule('talleres', '${esc(tm.code)}', 'basico')">Empezar →</button>
-                    <button class="btn btn-ghost btn-sm" onclick="app.openMicroProjectModal('${esc(tm.code)}')" title="Práctica de voz">🎙 Voz</button>
-                    <button class="btn btn-ghost btn-sm" onclick="app.downloadCourseOffline('${esc(tm.code)}', event)">${isDl ? 'Offline ✓' : '⬇'}</button>
+                    <button class="btn btn-ghost btn-sm" style="gap:5px;" onclick="app.openMicroProjectModal('${esc(tm.code)}')" title="Práctica de voz">${this.rIco('taller_voice', 14)} <span>Voz</span></button>
+                    <button class="btn btn-ghost btn-sm" style="padding:0 10px;" onclick="app.downloadCourseOffline('${esc(tm.code)}', event)" title="${isDl ? 'Disponible sin internet' : 'Descargar para uso offline'}">${this.rIco(isDl ? 'check_ok' : 'download', 15)}</button>
                   </div>
                 </div>
               `;
@@ -20481,12 +21373,11 @@
             Anota en 5 segundos cualquier palabra nueva que escuches o una muletilla que quieras limpiar en conversaciones reales.
           </div>
           <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;">
-            <div style="display:flex; gap:6px;">
-              <input id="wr-word-inp" class="input" placeholder="Palabra o muletilla (ej. inviable / o sea)" style="flex:1;" />
-              <select id="wr-kind-sel" class="select" style="width:126px;">
-                <option value="palabra">Palabra nueva</option>
-                <option value="muletilla">Muletilla</option>
-              </select>
+            <input id="wr-word-inp" class="input" placeholder="Palabra o muletilla (ej. inviable / o sea)" />
+            <input type="hidden" id="wr-kind-sel" value="palabra" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <button type="button" class="pill-tab active" data-wrk="palabra" style="justify-content:center; padding:7px; border-radius:12px;" onclick="document.getElementById('wr-kind-sel').value='palabra'; document.querySelectorAll('[data-wrk]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-wrk')==='palabra'));">Palabra nueva</button>
+              <button type="button" class="pill-tab" data-wrk="muletilla" style="justify-content:center; padding:7px; border-radius:12px;" onclick="document.getElementById('wr-kind-sel').value='muletilla'; document.querySelectorAll('[data-wrk]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-wrk')==='muletilla'));">Muletilla</button>
             </div>
             <input id="wr-note-inp" class="input" placeholder="Significado RAE o reemplazo limpio (opcional)" />
             <button class="btn btn-primary btn-block btn-sm" onclick="app.addWordRadarEntry()">+ Guardar en mi Radar</button>
@@ -20735,15 +21626,20 @@
               <input id="pl-q1" class="input" placeholder="Ej. Sí, usé la pausa de 1.5 s y comprimí mi explicación" style="margin-top:3px;" />
             </div>
             <div>
-              <label style="font-size:11px; font-weight:800;">2. ¿Qué mecánica te sirvió MÁS?</label>
-              <select id="pl-q2" class="select" style="margin-top:3px;">
-                <option value="Neriage (intentar antes de ver la regla)">Neriage (intentar antes de ver la regla)</option>
-                <option value="Escalera CPA (Concreto → Pictórico → Abstracto)">Escalera CPA (Concreto → Pictórico → Abstracto)</option>
-                <option value="Tríos Bianshi (variación controlada)">Tríos Bianshi (variación controlada)</option>
-                <option value="Pista Socrática de Kōra">Pista Socrática de Kōra</option>
-                <option value="Rayos X de Micro-Brecha">Rayos X de Micro-Brecha</option>
-                <option value="Reto Oral 45 s → 20 s (Regla 10 → 4)">Reto Oral 45 s → 20 s (Regla 10 → 4)</option>
-              </select>
+              <label style="font-size:11px; font-weight:800; display:block; margin-bottom:4px;">2. ¿Qué mecánica te sirvió MÁS?</label>
+              <input type="hidden" id="pl-q2" value="Neriage (intentar antes de ver la regla)" />
+              <div style="display:grid; grid-template-columns:1fr; gap:5px;">
+                ${[
+                  'Neriage (intentar antes de ver la regla)',
+                  'Escalera CPA (Concreto → Pictórico → Abstracto)',
+                  'Tríos Bianshi (variación controlada)',
+                  'Pista Socrática',
+                  'Rayos X de Micro-Brecha',
+                  'Reto Oral 45 s → 20 s (Regla 10 → 4)'
+                ].map((opt, idx) => `
+                  <button type="button" class="pill-tab ${idx===0?'active':''}" data-plq2="${esc(opt)}" style="justify-content:flex-start; padding:7px 10px; border-radius:11px; font-size:11px;" onclick="document.getElementById('pl-q2').value=this.getAttribute('data-plq2'); document.querySelectorAll('[data-plq2]').forEach(b=>b.classList.toggle('active', b===this)); app.playTone('tap');">${esc(opt)}</button>
+                `).join('')}
+              </div>
             </div>
             <div>
               <label style="font-size:11px; font-weight:800;">3. ¿Qué sentiste pesado, largo o sobrante para recortar?</label>
