@@ -2472,6 +2472,90 @@
       border-radius: 18px; padding: 14px; margin-bottom: 10px;
     }
 
+    /* PARCHE R9.23 (v6.23.0): CONVIVENCIA DE LUMIS, REPARTO DE REGALOS, BRINDIS Y VEHÍCULOS */
+    @keyframes giftDropToRoof {
+      0%   { transform: translate(var(--gx0, 0px), -36px) scale(0.6) rotate(-14deg); opacity: 0; }
+      18%  { opacity: 1; }
+      78%  { transform: translate(var(--gx1, 0px), 78px) scale(1.06) rotate(12deg); opacity: 1; }
+      92%  { transform: translate(var(--gx1, 0px), 84px) scale(1.22) rotate(0deg); opacity: 0.9; }
+      100% { transform: translate(var(--gx1, 0px), 84px) scale(0.4) rotate(0deg); opacity: 0; }
+    }
+    @keyframes toastCupLeft {
+      0%   { transform: translate(-44px, 16px) rotate(-18deg) scale(0.8); opacity: 0; }
+      28%  { transform: translate(-10px, -6px) rotate(12deg) scale(1.08); opacity: 1; }
+      52%  { transform: translate(-14px, -2px) rotate(6deg) scale(1); opacity: 1; }
+      85%  { transform: translate(-12px, -8px) rotate(10deg) scale(1.02); opacity: 1; }
+      100% { transform: translate(-26px, 8px) rotate(-8deg) scale(0.85); opacity: 0; }
+    }
+    @keyframes toastCupRight {
+      0%   { transform: translate(44px, 16px) rotate(18deg) scale(0.8); opacity: 0; }
+      28%  { transform: translate(10px, -6px) rotate(-12deg) scale(1.08); opacity: 1; }
+      52%  { transform: translate(14px, -2px) rotate(-6deg) scale(1); opacity: 1; }
+      85%  { transform: translate(12px, -8px) rotate(-10deg) scale(1.02); opacity: 1; }
+      100% { transform: translate(26px, 8px) rotate(8deg) scale(0.85); opacity: 0; }
+    }
+    @keyframes clinkFlash {
+      0%   { transform: scale(0.2); opacity: 0; }
+      28%  { transform: scale(1.25); opacity: 1; }
+      65%  { transform: scale(1.55); opacity: 0.65; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes lumiSoarDeliver {
+      0%   { transform: translateY(0) scale(1); }
+      30%  { transform: translate(-14px, -24px) rotate(-6deg) scale(1.04); }
+      68%  { transform: translate(16px, -20px) rotate(6deg) scale(1.04); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes vehicleTurboRun {
+      0%   { transform: translateX(0) rotate(0deg); }
+      22%  { transform: translateX(-16px) rotate(-3deg); }
+      58%  { transform: translateX(26px) rotate(2deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    .anim-vehicle-turbo { animation: vehicleTurboRun 1.25s cubic-bezier(0.22, 1, 0.36, 1) 2; }
+    .lumi-act-deliver   { animation: lumiSoarDeliver 1.55s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+    .habitat-fx-overlay {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gift-drop-box {
+      position: absolute; top: 38%; left: 50%;
+      animation: giftDropToRoof 1.35s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+    }
+    .toast-clink-wrap {
+      position: relative; width: 170px; height: 90px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .toast-cup-l { position: absolute; animation: toastCupLeft 1.65s ease-in-out forwards; }
+    .toast-cup-r { position: absolute; animation: toastCupRight 1.65s ease-in-out forwards; }
+    .toast-spark { position: absolute; top: 8px; animation: clinkFlash 1.25s ease-out forwards; }
+
+    .habitat-friends-strip {
+      position: relative; z-index: 3; display: flex; justify-content: center; align-items: flex-end;
+      gap: 6px; margin-top: -6px; margin-bottom: 4px; flex-wrap: nowrap;
+    }
+    .habitat-friend-mini {
+      display: flex; flex-direction: column; align-items: center; cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .habitat-friend-mini:active { transform: scale(0.92); }
+    .habitat-friend-tag {
+      font-size: 8.8px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78); color: #f8fafc; margin-top: -6px;
+      border: 1px solid rgba(255, 255, 255, 0.2); max-width: 66px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hangout-stage {
+      position: relative; overflow: hidden; border-radius: 20px; min-height: 224px;
+      border: 1.5px solid rgba(251, 191, 36, 0.45); margin-bottom: 10px;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
+      color: #f8fafc;
+    }
+    .hangout-duo {
+      position: relative; z-index: 2; display: flex; align-items: flex-end;
+      justify-content: center; gap: 4px; flex: 1; padding-top: 8px;
+    }
+
   </style>
 </head>
 <body class="style-reticula">
@@ -3538,10 +3622,10 @@
         return origWarn.apply(console, arguments);
       };
     })();
-    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.22 Estética Propia, Hábitat Dial, Estudio Docente Pro y OTA Real (Diccionario central RESEN_ICONS sin emojis de sistema, Hábitat de Lumi con cinemáticas interactivas y dial giratorio estilo bisel de reloj, 0 menús select nativos Android, Estudio Docente con formación 4 grados + Constructor de Clase DUA + Acceso Arquitecto en Consola Master, menú lateral afinado, mini-pantallas en Temas, Talleres/Sonidos renovados y Centro de Actualizaciones OTA con punto rojo y descarga real) iniciado · Monitor de sistema activo');
+    window.__resenPushLog('ok', 'BOOT', 'LösenOS 3.1 · R9.23 Economía Blindada, Tienda 27 Artículos y Convivencia de Lumis (Cofre Beta bloqueado a 1 vez por cuenta con respaldo Firestore + Asistencia Diaria +15◈/+10XP cada 24 h; Tienda ampliada a 27 artículos con Uso Diario, Vehículos interactivos [Moto, Auto, Patinete], Gorra, Aviador, Audífonos, Beanie, Árbol Luminoso, Pavo de Gala y Muñeco de Nieve; convivencia real entre Lumis al tocar el Lumi en perfiles con Paseo en Trineo, Reparto de Regalos y Brindis; amigos visibles en tu Hábitat rotando de 4 en 4; y cinemáticas reales de cajas cayendo en Regalos y copas chocando en Cena) iniciado · Monitor de sistema activo');
 
-    const APP_BUILD = 'MR26.1212.R9.22-TWA';
-    const APP_VERSION = '6.22.0';
+    const APP_BUILD = 'MR26.1212.R9.23-TWA';
+    const APP_VERSION = '6.23.0';
     const STORAGE_KEY = 'maroh_resen_r8_state';
     const AI_BRIDGE_URL = '';
     const LEGACY_KEYS = ['maroh_resen_r7_state', 'maroh_resen_r6_state', 'maroh_resen_r5_state', 'losenos_mr26_state'];
@@ -3662,7 +3746,10 @@
       chevron_down:    '<polyline points="6 9 12 15 18 9"/>',
       update_pkg:      '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><polyline points="12 12 20 7.5"/><line x1="12" y1="12" x2="12" y2="21"/><polyline points="12 12 4 7.5"/>',
       pine:            '<path d="M12 3l6 7h-3.5l4.5 6H5l4.5-6H6l6-7z"/><line x1="12" y1="16" x2="12" y2="21"/>',
-      shield_ok:       '<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/><polyline points="9 12 11 14 15 10"/>'
+      shield_ok:       '<path d="M12 3l7 3v5c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V6l7-3z"/><polyline points="9 12 11 14 15 10"/>',
+      vehicle:         '<path d="M5 16l1.5-5h11L19 16"/><rect x="3" y="15" width="18" height="4" rx="2"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
+      users_group:     '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 19a5 5 0 0 1 6-3"/>',
+      calendar_check:  '<rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 15 11.2 17.2 15.5 13"/>'
     };
 
     const BASE_SVGS = {
@@ -4705,7 +4792,17 @@
       { id:'sh_outfit_neon', name:'Armadura Hacker Violeta', slot:'outfit', price:220, cat:'Atuendos', color:'#9333ea', desc:'Chaqueta neón con líneas de circuito energizadas.' },
       { id:'sh_relic_orb', name:'Orbe Sináptico Flotante', slot:'relic', price:160, cat:'Reliquias', color:'#10b981', desc:'Esfera de datos que orbita junto a tu compañero.' },
       { id:'sh_aura_nova', name:'Aura Supernova Índigo', slot:'aura', price:240, cat:'Auras', color:'#ec4899', desc:'Halo radial luminoso de alta frecuencia alrededor de Kōra.' },
-      { id:'sh_util_shield', name:'Escudo de Racha 24h', slot:'util', price:95, cat:'Utilidad', color:'#14b8a6', desc:'Protege tu racha diaria automáticamente si un día no puedes entrar.' }
+      { id:'sh_util_shield', name:'Escudo de Racha 24h', slot:'util', price:95, cat:'Utilidad', color:'#14b8a6', desc:'Protege tu racha diaria automáticamente si un día no puedes entrar.' },
+      { id:'sh_head_cap', name:'Gorra Urbana Rēsen', slot:'head', price:120, cat:'Cabeza', color:'#2563eb', desc:'Uso diario: gorra moderna azul cobalto con visera curva y emblema minimalista.' },
+      { id:'sh_head_beanie', name:'Gorro Beanie Minimalista', slot:'head', price:110, cat:'Cabeza', color:'#475569', desc:'Uso diario: tejido urbano cómodo gris pizarra para todo el año.' },
+      { id:'sh_head_headphones', name:'Audífonos Estudio Pro', slot:'head', price:160, cat:'Cabeza', color:'#0ea5e9', desc:'Uso diario: diadema acústica inalámbrica para sesiones de enfoque profundo.' },
+      { id:'sh_visor_aviator', name:'Lentes Oscuros Aviador', slot:'visor', price:140, cat:'Visores', color:'#0f172a', desc:'Uso diario: armazón metálico oscuro con cristales polarizados clásicos.' },
+      { id:'sh_aura_scooter', name:'Patinete Eléctrico Urbano', slot:'aura', price:340, cat:'Vehículos', color:'#10b981', desc:'Vehículo interactivo: movilidad eléctrica ligera con recorrido rápido en tu Hábitat.' },
+      { id:'sh_aura_moto', name:'Moto Deportiva Neón', slot:'aura', price:520, cat:'Vehículos', color:'#e11d48', desc:'Vehículo interactivo: motocicleta deportiva aerodinámica con ráfaga luminosa en pista.' },
+      { id:'sh_aura_car', name:'Auto Deportivo Cobalto', slot:'aura', price:680, cat:'Vehículos', color:'#2563eb', desc:'Vehículo interactivo: coupé deportivo azul cobalto con faros activos y paseo en tu Hábitat.' },
+      { id:'sh_relic_xmastree', name:'Árbol de Navidad Luminoso', slot:'relic', price:320, cat:'Exclusivo Invierno', exclusive:true, color:'#059669', desc:'Edición Navidad 2026: pino esmeralda con estrella dorada y luces animadas junto a tu compañero.' },
+      { id:'sh_util_turkey', name:'Pavo Navideño de Gala', slot:'util', price:210, cat:'Exclusivo Invierno', exclusive:true, color:'#b45309', desc:'Edición Navidad 2026: platillo festivo dorado que luce en la mesa de Cena y junto a tu compañero.' },
+      { id:'sh_relic_snowman', name:'Muñeco de Nieve Compañero', slot:'relic', price:290, cat:'Exclusivo Invierno', exclusive:true, color:'#38bdf8', desc:'Edición Navidad 2026: compañero invernal con bufanda carmesí y sombrero de copa junto a Lumi.' }
     ];
 
     const MISSIONARY_COUNTRIES = [
@@ -6502,6 +6599,8 @@
             bookNotes: {},
             bookQuizzes: {},
             lastSleighGiftDate: '',
+            betaChestClaimed: false,
+            lastDailyCheckinDate: '',
             holidayRoomUnlocked: false,
             reactionsGiven: 0,
             arcadeBest: 0,
@@ -6696,6 +6795,8 @@
                 bookNotes: (this.state.metrics && this.state.metrics.bookNotes) || {},
                 bookQuizzes: (this.state.metrics && this.state.metrics.bookQuizzes) || {},
                 lastSleighGiftDate: (this.state.metrics && this.state.metrics.lastSleighGiftDate) || '',
+                betaChestClaimed: !!(this.state.metrics && this.state.metrics.betaChestClaimed),
+                lastDailyCheckinDate: (this.state.metrics && this.state.metrics.lastDailyCheckinDate) || '',
                 holidayRoomUnlocked: !!(this.state.metrics && this.state.metrics.holidayRoomUnlocked),
                 level0Done: !!this.state.learning.level0Done,
                 xp: this.state.economy.xp,
@@ -7741,6 +7842,8 @@
               if (cp.bookNotes) this.state.metrics.bookNotes = { ...cp.bookNotes, ...(this.state.metrics.bookNotes || {}) };
               if (cp.bookQuizzes) this.state.metrics.bookQuizzes = { ...cp.bookQuizzes, ...(this.state.metrics.bookQuizzes || {}) };
               if (cp.lastSleighGiftDate && !this.state.metrics.lastSleighGiftDate) this.state.metrics.lastSleighGiftDate = cp.lastSleighGiftDate;
+              if (cp.betaChestClaimed) this.state.metrics.betaChestClaimed = true;
+              if (cp.lastDailyCheckinDate && cp.lastDailyCheckinDate > (this.state.metrics.lastDailyCheckinDate || '')) this.state.metrics.lastDailyCheckinDate = cp.lastDailyCheckinDate;
               if (cp.holidayRoomUnlocked) this.state.metrics.holidayRoomUnlocked = true;
               if (cp.level0Done) this.state.learning.level0Done = true;
               if (cp.kora) {
@@ -13217,8 +13320,10 @@
               <path d="M68.5 166 C65 171, 66 175, 68.5 176 C71 175, 72 171, 68.5 166 Z" fill="#f97316" class="anim-flame"/>
               <rect x="286" y="176" width="9" height="22" rx="2" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>
               <path d="M290.5 166 C287 171, 288 175, 290.5 176 C293 175, 294 171, 290.5 166 Z" fill="#f97316" class="anim-flame-2"/>
-              <ellipse cx="180" cy="204" rx="34" ry="7" fill="#e2e8f0" stroke="#fbbf24" stroke-width="1.3"/>
-              <ellipse cx="180" cy="201" rx="22" ry="9" fill="#b45309"/>
+              <ellipse cx="180" cy="204" rx="38" ry="8" fill="#e2e8f0" stroke="#fbbf24" stroke-width="1.6"/>
+              <ellipse cx="180" cy="199" rx="25" ry="11" fill="#b45309" stroke="#fde68a" stroke-width="1.4"/>
+              <path d="M161 196 q-9-6-6-13 M199 196 q9-6 6-13" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="172" cy="195" r="2.2" fill="#f59e0b"/><circle cx="188" cy="196" r="2.2" fill="#10b981"/>
               <rect x="108" y="186" width="16" height="14" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
               <path d="M113 182 q3-6 0-12 M119 182 q3-6 0-12" stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round" class="anim-steam"/>
               <rect x="236" y="186" width="16" height="14" rx="4" fill="#059669" stroke="#fff" stroke-width="1.2"/>
@@ -13334,6 +13439,10 @@
         const uidSuffix = (customKora ? 'fr_' : (previewItem ? 'prev_' : 'main_')) + Math.floor(Math.random() * 9999);
         const hasAura = !!eq.aura;
         const hasSleigh = eq.aura === 'sh_aura_sleigh';
+        const hasMoto = eq.aura === 'sh_aura_moto';
+        const hasCar = eq.aura === 'sh_aura_car';
+        const hasScooter = eq.aura === 'sh_aura_scooter';
+        const hasVehicle = hasMoto || hasCar || hasScooter;
         const hasCoat = eq.outfit === 'sh_outfit_coat';
         const hasNeon = eq.outfit === 'sh_outfit_neon';
         const hasGala = eq.outfit === 'sh_outfit_gala';
@@ -13341,18 +13450,26 @@
         const hasCyberVisor = eq.visor === 'sh_visor_cyber';
         const hasSolarVisor = eq.visor === 'sh_visor_solar';
         const hasFrostVisor = eq.visor === 'sh_visor_frost';
+        const hasAviator = eq.visor === 'sh_visor_aviator';
         const hasCrown = eq.head === 'sh_head_crown';
         const hasWinter = eq.head === 'sh_head_winter';
         const hasSantaCap = eq.head === 'sh_head_santa';
         const hasAntlers = eq.head === 'sh_head_antlers';
+        const hasCap = eq.head === 'sh_head_cap';
+        const hasBeanie = eq.head === 'sh_head_beanie';
+        const hasHeadphones = eq.head === 'sh_head_headphones';
         const hasOrb = eq.relic === 'sh_relic_orb';
         const hasReindeer = eq.relic === 'sh_relic_reindeer';
+        const hasXmasTree = eq.relic === 'sh_relic_xmastree';
+        const hasSnowman = eq.relic === 'sh_relic_snowman';
         const hasShield = eq.util === 'sh_util_shield';
         const hasWreath = eq.util === 'sh_util_wreath';
+        const hasTurkey = eq.util === 'sh_util_turkey';
 
         const isRiding = !customKora && hasReindeer && this.koraRidingReindeer;
         const showCarrot = !customKora && hasReindeer && this.koraCarrotAnim;
         const isTurbo = !customKora && hasSleigh && this.koraSleighTurbo;
+        const isVehTurbo = !customKora && hasVehicle && this.koraVehicleTurbo;
 
         // Reusable Kōra character inner SVG (centered around 90, 92)
         const koraCoreMarkup = `
@@ -13400,17 +13517,24 @@
           ${hasCyberVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#06b6d4" fill-opacity="0.42" stroke="#22d3ee" stroke-width="2.2"/><line x1="64" y1="64" x2="116" y2="64" stroke="#cffafe" stroke-opacity="0.6" stroke-width="1.2"/>` : ''}
           ${hasSolarVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#f59e0b" fill-opacity="0.46" stroke="#fde047" stroke-width="2.2"/>` : ''}
           ${hasFrostVisor ? `<rect x="56" y="55" width="68" height="19" rx="9.5" fill="#bae6fd" fill-opacity="0.46" stroke="#e0f2fe" stroke-width="2.2"/><path d="M72 64h8M76 60v8M100 64h8M104 60v8" stroke="#ffffff" stroke-width="1.4"/>` : ''}
+          ${hasAviator ? `<path d="M60 58 h26 c0 12-5 18-13 18 s-13-6-13-18 Z M94 58 h26 c0 12-5 18-13 18 s-13-6-13-18 Z" fill="#020617" fill-opacity="0.82" stroke="#94a3b8" stroke-width="2"/><line x1="86" y1="61" x2="94" y2="61" stroke="#cbd5e1" stroke-width="2.2"/><path d="M65 62 l7 4 M99 62 l7 4" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>` : ''}
 
           <!-- Accesorios de cabeza -->
           ${hasCrown ? `<polygon points="90 12 95 24 107 28 95 32 90 44 85 32 73 28 85 24" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4" class="anim-pulse"/>` : ''}
           ${hasWinter ? `<path d="M58 46 c6-20 58-20 64 0 z" fill="#6366f1" stroke="#c7d2fe" stroke-width="2"/><circle cx="90" cy="22" r="7" fill="#ffffff"/>` : ''}
           ${hasSantaCap ? `<path d="M58 44 C64 20, 102 14, 126 30 L118 44 Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.8"/><rect x="56" y="40" width="66" height="8" rx="4" fill="#f8fafc"/><circle cx="128" cy="30" r="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4"/>` : ''}
           ${hasAntlers ? `<path d="M68 40 L54 14 M61 27 L48 24 M64 20 L68 11 M112 40 L126 14 M119 27 L132 24 M116 20 L112 11" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="38" r="4" fill="#ef4444"/><circle cx="83" cy="39" r="3" fill="#10b981"/><circle cx="97" cy="39" r="3" fill="#10b981"/>` : ''}
+          ${hasCap ? `<path d="M56 44 C60 22, 118 22, 122 44 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/><path d="M54 44 L138 46 C134 52, 114 53, 92 50 L54 48 Z" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="1.5"/><circle cx="90" cy="34" r="3.5" fill="#fde047"/>` : ''}
+          ${hasBeanie ? `<path d="M55 46 C59 19, 121 19, 125 46 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2"/><rect x="53" y="41" width="74" height="9" rx="4.5" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/><line x1="72" y1="41" x2="72" y2="50" stroke="#64748b" stroke-width="1.4"/><line x1="90" y1="41" x2="90" y2="50" stroke="#64748b" stroke-width="1.4"/><line x1="108" y1="41" x2="108" y2="50" stroke="#64748b" stroke-width="1.4"/>` : ''}
+          ${hasHeadphones ? `<path d="M48 64 C48 22, 132 22, 132 64" stroke="#0ea5e9" stroke-width="5.5" stroke-linecap="round" fill="none"/><rect x="40" y="54" width="13" height="26" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><rect x="127" y="54" width="13" height="26" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>` : ''}
 
-          <!-- Reliquia orbital + Escudos -->
+          <!-- Reliquias + Utilidades -->
           ${hasOrb ? `<g class="anim-pulse"><circle cx="146" cy="58" r="10" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/><ellipse cx="146" cy="58" rx="16" ry="5" transform="rotate(-24 146 58)" stroke="#6ee7b7" stroke-width="1.4"/></g>` : ''}
+          ${hasXmasTree ? `<g transform="translate(132, 62)"><polygon points="22,6 6,34 38,34" fill="#059669"/><polygon points="22,22 2,54 42,54" fill="#047857"/><polygon points="22,40 -2,74 46,74" fill="#065f46"/><rect x="17" y="74" width="10" height="12" rx="2" fill="#78350f"/><polygon points="22,-4 24.5,3 31,4 26,8.5 27.5,15 22,11.5 16.5,15 18,8.5 13,4 19.5,3" fill="#fde047" class="anim-pulse"/><circle cx="16" cy="30" r="2.6" fill="#ef4444" class="anim-twinkle"/><circle cx="29" cy="46" r="2.6" fill="#fde047" class="anim-twinkle-2"/><circle cx="14" cy="60" r="2.6" fill="#38bdf8" class="anim-twinkle-3"/></g>` : ''}
+          ${hasSnowman ? `<g transform="translate(134, 86)"><circle cx="22" cy="46" r="17" fill="#f8fafc" stroke="#bae6fd" stroke-width="1.8"/><circle cx="22" cy="22" r="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/><rect x="12" y="4" width="20" height="8" rx="2" fill="#0f172a"/><rect x="9" y="10" width="26" height="3.5" rx="1.5" fill="#dc2626"/><circle cx="18" cy="20" r="1.5" fill="#0f172a"/><circle cx="26" cy="20" r="1.5" fill="#0f172a"/><polygon points="22,22 32,24 22,26" fill="#f97316"/><path d="M12 31 Q22 36 32 31" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></g>` : ''}
           ${hasShield ? `<path d="M30 74 l13 5 v10 c0 8-5 14-13 16 -8-2-13-8-13-16 v-10 l13-5 z" fill="#14b8a6" fill-opacity="0.78" stroke="#ffffff" stroke-width="1.6"/>` : ''}
           ${hasWreath ? `<g class="anim-pulse"><circle cx="28" cy="84" r="14" stroke="#059669" stroke-width="5"/><circle cx="28" cy="84" r="14" stroke="#34d399" stroke-width="2" stroke-dasharray="3 4"/><circle cx="28" cy="70" r="3" fill="#ef4444"/><circle cx="28" cy="98" r="3" fill="#fbbf24"/></g>` : ''}
+          ${hasTurkey ? `<g transform="translate(6, 108)"><ellipse cx="26" cy="28" rx="22" ry="6" fill="#e2e8f0" stroke="#fbbf24" stroke-width="1.6"/><ellipse cx="26" cy="21" rx="16" ry="10" fill="#b45309" stroke="#fde68a" stroke-width="1.5"/><path d="M14 19 q-8-6-5-12" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><path d="M38 19 q8-6 5-12" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="18" r="2.2" fill="#f59e0b"/><circle cx="31" cy="20" r="2.2" fill="#10b981"/></g>` : ''}
         `;
 
         return `
@@ -13579,13 +13703,54 @@
                     ` : ''}
                   </g>
                 `}
+              ` : (hasCar ? `
+                <!-- AUTO DEPORTIVO COBALTO -->
+                <ellipse cx="118" cy="166" rx="84" ry="8" fill="#020617" fill-opacity="0.34"/>
+                <g class="${isVehTurbo ? 'anim-vehicle-turbo' : 'anim-float'}">
+                  <g clip-path="url(#sleighCockpitClip_${uidSuffix})">
+                    <g transform="translate(106, 86) scale(0.74) translate(-90, -92)">
+                      ${koraCoreMarkup}
+                    </g>
+                  </g>
+                  <path d="M26 126 Q40 104 72 104 L152 106 Q188 108 208 128 L206 146 L26 146 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2.2"/>
+                  <path d="M62 114 L158 114 L194 128 L44 128 Z" fill="#38bdf8" fill-opacity="0.32"/>
+                  <rect x="194" y="128" width="12" height="6" rx="3" fill="#fde047" class="anim-pulse"/>
+                  <rect x="28" y="130" width="9" height="6" rx="2" fill="#ef4444"/>
+                  <circle cx="66" cy="148" r="16" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="66" cy="148" r="7" fill="#38bdf8"/>
+                  <circle cx="168" cy="148" r="16" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="168" cy="148" r="7" fill="#38bdf8"/>
+                </g>
+              ` : (hasMoto ? `
+                <!-- MOTO DEPORTIVA NEÓN -->
+                <ellipse cx="118" cy="166" rx="76" ry="7" fill="#020617" fill-opacity="0.32"/>
+                <g class="${isVehTurbo ? 'anim-vehicle-turbo' : 'anim-float'}">
+                  <g transform="translate(108, 76) scale(0.76) translate(-90, -92)">
+                    ${koraCoreMarkup}
+                  </g>
+                  <circle cx="64" cy="146" r="18" fill="#0f172a" stroke="#f43f5e" stroke-width="3"/><circle cx="64" cy="146" r="7" fill="#fde047"/>
+                  <circle cx="172" cy="146" r="18" fill="#0f172a" stroke="#f43f5e" stroke-width="3"/><circle cx="172" cy="146" r="7" fill="#fde047"/>
+                  <path d="M56 130 L96 112 L152 114 L182 132 L156 142 L74 142 Z" fill="#e11d48" stroke="#fda4af" stroke-width="2"/>
+                  <path d="M146 112 L162 94 L176 96" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="182" cy="126" r="4.5" fill="#38bdf8" class="anim-pulse"/>
+                </g>
+              ` : (hasScooter ? `
+                <!-- PATINETE ELÉCTRICO URBANO -->
+                <ellipse cx="118" cy="166" rx="64" ry="7" fill="#020617" fill-opacity="0.28"/>
+                <g class="${isVehTurbo ? 'anim-vehicle-turbo' : 'anim-float'}">
+                  <g transform="translate(104, 82) scale(0.84) translate(-90, -92)">
+                    ${koraCoreMarkup}
+                  </g>
+                  <rect x="64" y="144" width="104" height="9" rx="4.5" fill="#059669" stroke="#6ee7b7" stroke-width="1.8"/>
+                  <path d="M156 144 L164 82 L150 82" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="72" cy="154" r="10" fill="#0f172a" stroke="#34d399" stroke-width="2.4"/>
+                  <circle cx="164" cy="154" r="10" fill="#0f172a" stroke="#34d399" stroke-width="2.4"/>
+                </g>
               ` : `
                 <!-- Kōra estándar centrada -->
                 <ellipse cx="118" cy="160" rx="36" ry="7" fill="${pal.glow}" fill-opacity="0.26"/>
                 <g class="anim-float" transform="translate(118, 92) translate(-90, -92)">
                   ${koraCoreMarkup}
                 </g>
-              `}
+              `)))}
             `}
           </svg>
         `;
@@ -13610,7 +13775,17 @@
           sh_outfit_santa_suit: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M10 6l6 5 6-5 5 5-3 4v11H8V15l-3-4 5-5z" fill="#dc2626" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.9" stroke-linejoin="round"/><rect x="8" y="18" width="16" height="3" fill="#0f172a"/><rect x="14" y="17.5" width="4" height="4" stroke="#fbbf24" stroke-width="1.2"/></svg>`,
           sh_head_antlers: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M11 25L6 8M9 16L4 14M10 11L13 6M21 25L26 8M23 16L28 14M22 11L19 6" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="24" r="2.5" fill="#ef4444"/></svg>`,
           sh_util_wreath: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#059669" stroke-width="4.5"/><circle cx="16" cy="16" r="10" stroke="#34d399" stroke-width="1.8" stroke-dasharray="3 4"/><circle cx="16" cy="6" r="2.4" fill="#ef4444"/><circle cx="16" cy="26" r="2.4" fill="#fbbf24"/></svg>`,
-          sh_visor_frost: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><rect x="3" y="10" width="26" height="12" rx="6" fill="#bae6fd" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/><path d="M10 16h4M12 14v4M18 16h4M20 14v4" stroke="#ffffff" stroke-width="1.5"/></svg>`
+          sh_visor_frost: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><rect x="3" y="10" width="26" height="12" rx="6" fill="#bae6fd" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2"/><path d="M10 16h4M12 14v4M18 16h4M20 14v4" stroke="#ffffff" stroke-width="1.5"/></svg>`,
+          sh_head_cap: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M6 19c1-9 17-9 18 0H6z" fill="#2563eb" fill-opacity="0.35" stroke="#2563eb" stroke-width="2"/><path d="M5 19h23c-2 4-7 4-12 3H5v-3z" fill="#1d4ed8"/></svg>`,
+          sh_head_beanie: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M7 20c1-10 17-10 18 0H7z" fill="#475569" fill-opacity="0.35" stroke="#475569" stroke-width="2"/><rect x="6" y="19" width="20" height="5" rx="2.5" fill="#334155"/></svg>`,
+          sh_head_headphones: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M6 18a10 10 0 0 1 20 0" stroke="#0ea5e9" stroke-width="2.4" stroke-linecap="round"/><rect x="4" y="16" width="5" height="9" rx="2.5" fill="#0ea5e9"/><rect x="23" y="16" width="5" height="9" rx="2.5" fill="#0ea5e9"/></svg>`,
+          sh_visor_aviator: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M4 12h10c0 6-2 9-5 9s-5-3-5-9zM18 12h10c0 6-2 9-5 9s-5-3-5-9z" fill="#0f172a" fill-opacity="0.72" stroke="#64748b" stroke-width="1.8"/><line x1="14" y1="14" x2="18" y2="14" stroke="#64748b" stroke-width="2"/></svg>`,
+          sh_aura_scooter: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M7 22h16l2-13h-4" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="24" r="3" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/><circle cx="23" cy="24" r="3" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/></svg>`,
+          sh_aura_moto: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M7 21l6-7h9l4 6H7z" fill="#e11d48" fill-opacity="0.35" stroke="#e11d48" stroke-width="2"/><circle cx="9" cy="23" r="4" fill="#0f172a" stroke="#e11d48" stroke-width="1.8"/><circle cx="24" cy="23" r="4" fill="#0f172a" stroke="#e11d48" stroke-width="1.8"/></svg>`,
+          sh_aura_car: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M4 21l3-7h16l5 7H4z" fill="#2563eb" fill-opacity="0.35" stroke="#2563eb" stroke-width="2"/><circle cx="9" cy="23" r="3.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/><circle cx="23" cy="23" r="3.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/></svg>`,
+          sh_relic_xmastree: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><polygon points="16,5 8,16 24,16" fill="#059669"/><polygon points="16,12 6,24 26,24" fill="#047857"/><rect x="14" y="24" width="4" height="4" fill="#78350f"/><circle cx="16" cy="4" r="2" fill="#fde047"/></svg>`,
+          sh_util_turkey: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="23" rx="12" ry="3.5" fill="#cbd5e1" stroke="#f59e0b" stroke-width="1.4"/><ellipse cx="16" cy="18" rx="9" ry="6" fill="#b45309" stroke="#fde68a" stroke-width="1.5"/><path d="M9 16l-3-4M23 16l3-4" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/></svg>`,
+          sh_relic_snowman: `<svg width="36" height="36" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="22" r="7" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.8"/><circle cx="16" cy="12" r="4.8" fill="#ffffff" stroke="#38bdf8" stroke-width="1.8"/><rect x="11" y="5" width="10" height="3.5" rx="1" fill="#0f172a"/><path d="M12 16h8" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/></svg>`
         };
         return icons[item.id] || `<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.8"/></svg>`;
       },
@@ -13762,15 +13937,78 @@
         }).join('');
       },
 
+      matchesShopCategory(item, cat) {
+        if (cat === 'Todo') return true;
+        if (cat === 'Uso Diario') return !item.exclusive;
+        return item.cat === cat;
+      },
+
       filterShopGrid() {
         const grid = document.getElementById('shop-items-grid');
         if (!grid) return;
         const sel = SHOP_CATALOG.find(x => x.id === this.shopSelectedId) || SHOP_CATALOG[0];
         const items = SHOP_CATALOG.filter(x =>
-          (this.shopCat === 'Todo' || x.cat === this.shopCat) &&
+          this.matchesShopCategory(x, this.shopCat) &&
           (!this.shopSearch || x.name.toLowerCase().includes(this.shopSearch.toLowerCase()))
         );
         grid.innerHTML = this.buildShopCardsHtml(items, sel);
+      },
+
+      triggerVehicleTour() {
+        const vehMap = {
+          sh_aura_moto: 'Moto Deportiva Neón',
+          sh_aura_car: 'Auto Deportivo Cobalto',
+          sh_aura_scooter: 'Patinete Eléctrico Urbano'
+        };
+        const eqAura = this.state.kora.equipped && this.state.kora.equipped.aura;
+        const selItem = SHOP_CATALOG.find(x => x.id === this.shopSelectedId);
+        const vehName = vehMap[eqAura] || (selItem && vehMap[selItem.id]) || 'Vehículo';
+        this.koraVehicleTurbo = true;
+        this.playTone('portal');
+        this.haptic([18, 22, 18]);
+        this.state.economy.xp += 3;
+        this.saveState();
+        this.showToast(`${this.getCompanionName()} aceleró en ${vehName} (+3 XP)`);
+        this.render();
+        setTimeout(() => this.triggerMagicBurst(), 20);
+        setTimeout(() => {
+          this.koraVehicleTurbo = false;
+          if (this.tab === 'kora' || this.subview === 'shop') this.render();
+        }, 2500);
+      },
+
+      claimBetaWelcomeChest() {
+        if (!this.state.metrics) this.state.metrics = {};
+        if (this.state.metrics.betaChestClaimed) {
+          this.playTone('error');
+          return this.showToast('El Cofre de Bienvenida Beta ya fue reclamado en esta cuenta.', '🔒');
+        }
+        this.state.metrics.betaChestClaimed = true;
+        this.state.economy.coins += 100;
+        this.saveState();
+        this.playTone('magic');
+        this.haptic([20, 30, 20]);
+        this.showToast('Cofre de Bienvenida reclamado: +100 ◈ (único por cuenta)', '★');
+        this.render();
+        setTimeout(() => this.triggerMagicBurst(), 20);
+      },
+
+      claimDailyCheckinBonus() {
+        if (!this.state.metrics) this.state.metrics = {};
+        const today = new Date().toISOString().slice(0, 10);
+        if (this.state.metrics.lastDailyCheckinDate === today) {
+          this.playTone('tap');
+          return this.showToast('Ya reclamaste tu asistencia de hoy. Regresa mañana para otro bono.');
+        }
+        this.state.metrics.lastDailyCheckinDate = today;
+        this.state.economy.coins += 15;
+        this.state.economy.xp += 10;
+        this.saveState();
+        this.playTone('success');
+        this.haptic(18);
+        this.showToast('Asistencia diaria registrada: +15 ◈ y +10 XP ✓', '★');
+        this.render();
+        setTimeout(() => this.triggerMagicBurst(), 20);
       },
 
       renderShopView(vp) {
@@ -13779,9 +14017,9 @@
         const isOwned = this.state.kora.owned.includes(sel.id);
         const isEquipped = this.state.kora.equipped[sel.slot] === sel.id;
         const canAfford = this.state.economy.coins >= sel.price;
-        const cats = ['Todo', 'Exclusivo Invierno', 'Cabeza', 'Visores', 'Atuendos', 'Reliquias', 'Auras', 'Utilidad'];
+        const cats = ['Todo', 'Uso Diario', 'Vehículos', 'Exclusivo Invierno', 'Cabeza', 'Visores', 'Atuendos', 'Reliquias', 'Auras', 'Utilidad'];
         const items = SHOP_CATALOG.filter(x =>
-          (this.shopCat === 'Todo' || x.cat === this.shopCat) &&
+          this.matchesShopCategory(x, this.shopCat) &&
           (!this.shopSearch || x.name.toLowerCase().includes(this.shopSearch.toLowerCase()))
         );
         const clicks = Math.min(5, this.state.kora.eggClicks || 0);
@@ -13795,7 +14033,7 @@
           { id:'renos',     lbl:'Renos',   ico:'scene_renos',   cta:'Alimentar reno',  hint:'Toca la escena para jugar con el reno' },
           { id:'esquiando', lbl:'Esquí',   ico:'scene_esqui',   cta:'Saltar en esquí', hint:'Toca a ' + compName + ' para dar un salto en nieve' },
           { id:'cena',      lbl:'Cena',    ico:'scene_cena',    cta:'Brindar en mesa', hint:'Toca la escena para brindar junto a las velas' },
-          { id:'regalos',   lbl:'Regalos', ico:'scene_regalos', cta:'Abrir regalo',    hint:'Toca para abrir un regalo brillante' }
+          { id:'regalos',   lbl:'Regalos', ico:'scene_regalos', cta:'Repartir regalos', hint:'Toca para repartir regalos a las casas nevadas' }
         ];
         const finishesList = [
           { id:'perla',     lbl:'Perla',   dot:'#e2e8f0' },
@@ -13836,6 +14074,7 @@
             <div class="habitat-stage-v2" onclick="app.triggerHabitatSceneAction()">
               ${this.renderHabitatHolidaySceneSvg(curBg, showSceneCarrot)}
               <div id="kora-magic-layer" class="magic-burst-layer"></div>
+              <div id="habitat-fx-layer" class="habitat-fx-overlay"></div>
               <div style="position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <span class="chip" style="background:rgba(15,23,42,0.72); color:#fde047; border:1px solid rgba(251,191,36,0.45); font-size:10px; backdrop-filter:blur(6px);">
                   ${this.state.kora.eggHatched && !this.koraShowEggOverride ? `${esc(compName.toUpperCase())} · ${esc(curSceneMeta.lbl.toUpperCase())}` : 'FASE 1 · HUEVO ESTELAR'}
@@ -13870,10 +14109,32 @@
                 `}
               </div>
 
-              <div style="position:relative; z-index:3; display:flex; justify-content:center;">
-                <span style="font-size:10.5px; font-weight:800; padding:4px 11px; border-radius:999px; background:rgba(15,23,42,0.68); color:#e2e8f0; border:1px solid rgba(255,255,255,0.18); backdrop-filter:blur(6px);">
+              ${(() => {
+                if ((curBg !== 'cena' && curBg !== 'regalos') || !this.state.kora.eggHatched || this.koraShowEggOverride) return '';
+                const grp = this.getHabitatFriendsPage();
+                if (!grp.slice.length) return '';
+                return `
+                  <div class="habitat-friends-strip">
+                    ${grp.slice.map(fr => {
+                      const fKora = fr.kora || { equipped: {}, eggFinish: 'cielo', eggHatched: true };
+                      const fName = (fr.name || 'Amigo').split(' ')[0];
+                      return `
+                        <div class="habitat-friend-mini" onclick="event.stopPropagation(); app.openLumiHangoutModal('${esc(fr.uid)}', '${curBg === 'cena' ? 'brindis' : 'regalos'}')" title="Convivir con ${esc(this.getCompanionName(fKora))} de ${esc(fName)}">
+                          ${this.renderKoraFigure(null, fKora, 50)}
+                          <span class="habitat-friend-tag">${esc(fName)}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `;
+              })()}
+              <div style="position:relative; z-index:3; display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:10.5px; font-weight:800; padding:4px 11px; border-radius:999px; background:rgba(15,23,42,0.72); color:#e2e8f0; border:1px solid rgba(255,255,255,0.18); backdrop-filter:blur(6px);">
                   ${esc(this.habitatStatusMsg || curSceneMeta.hint)}
                 </span>
+                ${((curBg === 'cena' || curBg === 'regalos') && (this.state.social.friends || []).length > 4) ? `
+                  <button type="button" class="btn btn-sm" style="padding:3px 9px; font-size:9.5px; background:rgba(15,23,42,0.76); color:#fde047; border:1px solid rgba(251,191,36,0.45);" onclick="event.stopPropagation(); app.rotateHabitatFriends();">Rotar amigos ↻</button>
+                ` : ''}
               </div>
             </div>
 
@@ -13918,10 +14179,11 @@
                 <button type="button" class="btn btn-ghost btn-sm" style="gap:5px; border-color:var(--accent-2); color:var(--accent-2);" onclick="app.triggerHabitatSceneAction()">${this.rIco(curSceneMeta.ico, 15)} <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(curSceneMeta.cta.split(' ')[0])}</span></button>
                 <button type="button" class="btn btn-ghost btn-sm" style="gap:5px;" onclick="app.koraSubTab='tienda'; app.render();">${this.rIco('bag', 15)} <span>Accesorios</span></button>
               </div>
-              ${(this.state.kora.eggHatched && !this.koraShowEggOverride && (hasReindeerEq || this.state.kora.equipped.aura === 'sh_aura_sleigh')) ? `
-                <div style="display:flex; gap:6px; justify-content:center; margin-top:6px;">
+              ${(this.state.kora.eggHatched && !this.koraShowEggOverride && (hasReindeerEq || this.state.kora.equipped.aura === 'sh_aura_sleigh' || ['sh_aura_moto','sh_aura_car','sh_aura_scooter'].includes(this.state.kora.equipped.aura))) ? `
+                <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
                   ${hasReindeerEq ? `<button type="button" class="btn btn-ghost btn-sm" onclick="app.toggleRideReindeer()">${this.koraRidingReindeer ? 'Bajar del reno' : 'Montar reno'}</button>` : ''}
                   ${this.state.kora.equipped.aura === 'sh_aura_sleigh' ? `<button type="button" class="btn btn-ghost btn-sm" onclick="app.triggerSleighTour()">Paseo en trineo</button>` : ''}
+                  ${['sh_aura_moto','sh_aura_car','sh_aura_scooter'].includes(this.state.kora.equipped.aura) ? `<button type="button" class="btn btn-ghost btn-sm" style="gap:5px;" onclick="app.triggerVehicleTour()">${this.rIco('vehicle', 14)} <span>Recorrido</span></button>` : ''}
                 </div>
               ` : ''}
             </div>
@@ -14001,7 +14263,12 @@
                     ` : ''}
                     ${sel.id === 'sh_aura_sleigh' ? `
                       <div style="margin-top:6px;">
-                        <button class="btn btn-sm btn-block" style="padding:5px 6px; font-size:10.5px; background:linear-gradient(135deg,#dc2626,#d97706); color:#fff;" onclick="app.triggerSleighTour()">🛷 Probar paseo en trineo</button>
+                        <button class="btn btn-sm btn-block" style="padding:5px 6px; font-size:10.5px; background:linear-gradient(135deg,#dc2626,#d97706); color:#fff; gap:5px;" onclick="app.triggerSleighTour()">${this.rIco('sleigh', 14)} <span>Probar paseo en trineo</span></button>
+                      </div>
+                    ` : ''}
+                    ${['sh_aura_moto','sh_aura_car','sh_aura_scooter'].includes(sel.id) ? `
+                      <div style="margin-top:6px;">
+                        <button class="btn btn-sm btn-block" style="padding:5px 6px; font-size:10.5px; background:linear-gradient(135deg,#2563eb,#0ea5e9); color:#fff; gap:5px;" onclick="app.triggerVehicleTour()">${this.rIco('vehicle', 14)} <span>Probar recorrido</span></button>
                       </div>
                     ` : ''}
                   </div>
@@ -14009,23 +14276,43 @@
               </div>
 
               <div class="shop-scroll">
-                <input class="input" style="padding:8px 11px; font-size:12px; margin-bottom:8px;" placeholder="Buscar artículo para Kōra..." value="${esc(this.shopSearch)}" oninput="app.shopSearch=this.value; app.filterShopGrid();" />
+                <input class="input" style="padding:8px 11px; font-size:12px; margin-bottom:8px;" placeholder="Buscar artículo para ${esc(compName)}..." value="${esc(this.shopSearch)}" oninput="app.shopSearch=this.value; app.filterShopGrid();" />
                 <div class="pill-row">
                   ${cats.map(c => `<button class="pill-tab ${this.shopCat === c ? 'active' : ''}" onclick="app.shopCat='${c}'; app.render();">${esc(c)}</button>`).join('')}
                 </div>
                 <div id="shop-items-grid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
                   ${this.buildShopCardsHtml(items, sel)}
                 </div>
-                <div class="card" style="margin-top:10px; background:var(--surface-2);">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <div>
-                      <span class="pro-beta-pill">BETA ABIERTA</span>
-                      <div style="font-weight:800; font-size:12.5px; margin-top:3px;">Cofre de Impulso (+100 ◈)</div>
-                      <div style="font-size:11px; color:var(--muted);">Créditos de cortesía para Beta Testers.</div>
+
+                ${(() => {
+                  const betaDone = !!(this.state.metrics && this.state.metrics.betaChestClaimed);
+                  const todayIso = new Date().toISOString().slice(0, 10);
+                  const dailyDone = (this.state.metrics && this.state.metrics.lastDailyCheckinDate) === todayIso;
+                  return `
+                    <div class="card" style="margin-top:10px; background:var(--surface-2); padding:12px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                          ${this.sIco(RESEN_ICONS.calendar_check, 'linear-gradient(135deg,#059669,#0ea5e9)')}
+                          <div style="min-width:0;">
+                            <div style="font-weight:800; font-size:12.5px;">Asistencia Diaria (+15 ◈ · +10 XP)</div>
+                            <div style="font-size:10.8px; color:var(--muted);">${dailyDone ? 'Ya registrada hoy · Vuelve mañana por más.' : '1 vez cada 24 h por entrar a la academia.'}</div>
+                          </div>
+                        </div>
+                        <button type="button" class="btn ${dailyDone ? 'btn-ghost' : 'btn-primary'} btn-sm" style="flex-shrink:0;" ${dailyDone ? 'disabled' : ''} onclick="app.claimDailyCheckinBonus()">${dailyDone ? 'Listo ✓' : 'Reclamar'}</button>
+                      </div>
                     </div>
-                    <button class="btn btn-primary btn-sm" onclick="app.state.economy.coins+=100; app.saveState(); app.playTone('magic'); app.showToast('+100 monedas BETA acreditadas ◈'); app.render();">+100 BETA</button>
-                  </div>
-                </div>
+                    <div class="card" style="margin-top:8px; background:var(--surface-2); padding:12px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <div style="min-width:0;">
+                          <span class="pro-beta-pill">${betaDone ? 'RECLAMADO' : 'BIENVENIDA BETA'}</span>
+                          <div style="font-weight:800; font-size:12.5px; margin-top:3px;">Cofre de Impulso (+100 ◈)</div>
+                          <div style="font-size:10.8px; color:var(--muted);">${betaDone ? 'Cortesía única por cuenta ya acreditada ✓' : 'Cortesía única (1 sola vez por cuenta Beta).'}</div>
+                        </div>
+                        <button type="button" class="btn ${betaDone ? 'btn-ghost' : 'btn-primary'} btn-sm" style="flex-shrink:0;" ${betaDone ? 'disabled' : ''} onclick="app.claimBetaWelcomeChest()">${betaDone ? 'Usado ✓' : '+100 ◈'}</button>
+                      </div>
+                    </div>
+                  `;
+                })()}
               </div>
             </div>
           ` : ''}
@@ -16041,7 +16328,7 @@
           <div class="profile-kora-showcase" style="background:${koraPal.bg};">
             <div class="egg-aurora-bg" style="opacity:0.55;"></div>
             <div style="position:relative; z-index:2; display:flex; align-items:center; gap:12px;">
-              <div style="flex-shrink:0; cursor:pointer;" onclick="${isOwn ? "app.switchTab('kora')" : `app.greetFriendKora('${esc(prof.name)}')`}">
+              <div style="flex-shrink:0; cursor:pointer;" onclick="${isOwn ? "app.switchTab('kora')" : `app.openLumiHangoutModal('${esc(prof.uid)}')`}">
                 ${this.renderKoraFigure(null, profKora, 110)}
               </div>
               <div style="flex:1; min-width:0;">
@@ -16056,7 +16343,7 @@
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   ${isOwn
                     ? `<button class="btn btn-primary btn-sm" onclick="app.koraSubTab='habitat'; app.switchTab('kora');">Visitar a ${esc(this.getCompanionName())} ✦</button>`
-                    : `<button class="btn btn-primary btn-sm" onclick="app.greetFriendKora('${esc(prof.name)}')">Saludar a ${esc(this.getCompanionName(profKora))} ✦</button>`
+                    : `<button class="btn btn-primary btn-sm" style="gap:5px;" onclick="app.openLumiHangoutModal('${esc(prof.uid)}')">${this.rIco('users_group', 14)} <span>Convivir con ${esc(this.getCompanionName(profKora))}</span></button>`
                   }
                 </div>
               </div>
@@ -17876,24 +18163,36 @@
           this.habitatStatusMsg = `${compName} compartió zanahoria con el reno`;
           this.feedKoraReindeer();
         } else if (curBg === 'cena') {
-          this.habitatStatusMsg = `${compName} brindó junto a las velas encendidas`;
+          const frCnt = this.getHabitatFriendsPage().slice.length;
+          this.habitatStatusMsg = frCnt
+            ? `¡Salud! ${compName} brindó en la mesa con ${frCnt} amigo${frCnt === 1 ? '' : 's'} (+2 XP)`
+            : `¡Salud! ${compName} alzó su copa junto a las velas (+2 XP)`;
+          this.state.economy.xp += 2;
+          this.saveState();
           this.playTone('wink', 'navidad');
-          this.haptic(16);
+          this.haptic([16, 28, 20]);
           if (actor) {
             actor.classList.remove('lumi-act-pop');
             void actor.offsetWidth;
             actor.classList.add('lumi-act-pop');
           }
+          this.spawnToastClinkFx('habitat-fx-layer');
           this.triggerMagicBurst();
         } else {
-          this.habitatStatusMsg = `${compName} abrió un regalo lleno de destellos`;
+          const frCnt = this.getHabitatFriendsPage().slice.length;
+          this.habitatStatusMsg = frCnt
+            ? `${compName} y ${frCnt} amigo${frCnt === 1 ? '' : 's'} repartieron regalos en las casas (+2 XP)`
+            : `${compName} despegó y repartió 6 regalos a las casas nevadas (+2 XP)`;
+          this.state.economy.xp += 2;
+          this.saveState();
           this.playTone('portal', 'navidad');
           this.haptic([18, 20, 28]);
           if (actor) {
-            actor.classList.remove('lumi-act-pop');
+            actor.classList.remove('lumi-act-deliver');
             void actor.offsetWidth;
-            actor.classList.add('lumi-act-pop');
+            actor.classList.add('lumi-act-deliver');
           }
+          this.spawnGiftDropFx('habitat-fx-layer');
           this.triggerMagicBurst();
         }
       },
@@ -17995,6 +18294,185 @@
         a.download = `Clase_${gen.topic.replace(/[^a-z0-9]+/gi, '_').slice(0, 28)}.html`;
         a.click();
         this.showToast('Diapositivas 16:9 de tu clase descargadas ✓');
+      },
+
+      getHabitatFriendsPage() {
+        const uMap = this.getAllUsersMap();
+        const fUids = Array.isArray(this.state && this.state.social && this.state.social.friends) ? this.state.social.friends : [];
+        const all = fUids.map(uid => uMap[uid]).filter(Boolean);
+        const total = all.length;
+        if (!total) return { slice: [], total: 0 };
+        const off = (this.habitatFriendsOffset || 0) % total;
+        const slice = [];
+        for (let i = 0; i < Math.min(4, total); i++) {
+          slice.push(all[(off + i) % total]);
+        }
+        return { slice, total };
+      },
+
+      rotateHabitatFriends() {
+        const total = ((this.state && this.state.social && this.state.social.friends) || []).length;
+        if (total <= 4) return;
+        this.habitatFriendsOffset = ((this.habitatFriendsOffset || 0) + 4) % total;
+        this.playTone('tap');
+        this.render();
+      },
+
+      spawnGiftDropFx(layerId = 'habitat-fx-layer') {
+        const layer = document.getElementById(layerId);
+        if (!layer) return;
+        const boxes = [
+          { x0: -20, x1: -118, col: '#ef4444', rib: '#fde047', delay: 0 },
+          { x0: 10,  x1: 0,    col: '#10b981', rib: '#ffffff', delay: 110 },
+          { x0: 24,  x1: 112,  col: '#38bdf8', rib: '#fde047', delay: 220 },
+          { x0: -10, x1: -62,  col: '#a855f7', rib: '#fde047', delay: 340 },
+          { x0: 16,  x1: 58,   col: '#f59e0b', rib: '#ffffff', delay: 440 },
+          { x0: 0,   x1: 2,    col: '#ec4899', rib: '#fde047', delay: 540 }
+        ];
+        layer.innerHTML = boxes.map(b => `
+          <div class="gift-drop-box" style="--gx0:${b.x0}px; --gx1:${b.x1}px; animation-delay:${b.delay}ms;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="8" width="18" height="13" rx="3" fill="${b.col}" stroke="${b.rib}" stroke-width="1.6"/>
+              <line x1="12" y1="8" x2="12" y2="21" stroke="${b.rib}" stroke-width="2.4"/>
+              <line x1="3" y1="14.5" x2="21" y2="14.5" stroke="${b.rib}" stroke-width="2.2"/>
+              <path d="M12 8c-2.5 0-4-1.5-4-3s1.6-2 3-1L12 5.5 13 4c1.4-1 3-.5 3 1s-1.5 3-4 3z" fill="${b.rib}"/>
+            </svg>
+          </div>
+        `).join('');
+        clearTimeout(this._fxClearTimer);
+        this._fxClearTimer = setTimeout(() => {
+          const el = document.getElementById(layerId);
+          if (el) el.innerHTML = '';
+        }, 2050);
+      },
+
+      spawnToastClinkFx(layerId = 'habitat-fx-layer') {
+        const layer = document.getElementById(layerId);
+        if (!layer) return;
+        layer.innerHTML = `
+          <div class="toast-clink-wrap">
+            <svg class="toast-cup-l" width="54" height="54" viewBox="0 0 48 48" fill="none">
+              <path d="M12 12h18l-2 16a7 7 0 0 1-14 0l-2-16z" fill="#fbbf24" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/>
+              <path d="M30 16h4a3 3 0 0 1 0 6h-3" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="16" y1="36" x2="26" y2="36" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="21" y1="28" x2="21" y2="36" stroke="#fef3c7" stroke-width="2.4"/>
+            </svg>
+            <svg class="toast-cup-r" width="54" height="54" viewBox="0 0 48 48" fill="none">
+              <path d="M18 12h18l-2 16a7 7 0 0 1-14 0l-2-16z" fill="#34d399" fill-opacity="0.88" stroke="#fef3c7" stroke-width="2"/>
+              <path d="M18 16h-4a3 3 0 0 0 0 6h3" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="22" y1="36" x2="32" y2="36" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="27" y1="28" x2="27" y2="36" stroke="#fef3c7" stroke-width="2.4"/>
+            </svg>
+            <svg class="toast-spark" width="56" height="56" viewBox="0 0 48 48" fill="none">
+              <polygon points="24 4 27 18 40 20 28 26 32 40 24 31 16 40 20 26 8 20 21 18" fill="#fde047"/>
+              <circle cx="10" cy="10" r="2.4" fill="#ffffff"/>
+              <circle cx="38" cy="12" r="2.4" fill="#38bdf8"/>
+            </svg>
+          </div>
+        `;
+        clearTimeout(this._fxClearTimer);
+        this._fxClearTimer = setTimeout(() => {
+          const el = document.getElementById(layerId);
+          if (el) el.innerHTML = '';
+        }, 1750);
+      },
+
+      openLumiHangoutModal(targetUid, activity = 'trineo') {
+        const uMap = this.getAllUsersMap();
+        const peer = uMap[targetUid] || { uid: targetUid, name: 'Amigo', kora: { equipped: {}, eggFinish: 'cielo', eggHatched: true } };
+        const peerKora = peer.kora || { equipped: {}, eggFinish: 'cielo', eggHatched: true };
+        const myKora = this.state.kora || { equipped: {}, eggFinish: 'cielo', eggHatched: true };
+        const myName = this.getCompanionName(myKora);
+        const peerName = this.getCompanionName(peerKora);
+        const peerFirst = (peer.name || 'Amigo').split(' ')[0];
+        const act = activity || 'trineo';
+        const isFr = this.isFriendUser(peer.uid);
+        const sceneKey = act === 'brindis' ? 'cena' : (act === 'regalos' ? 'regalos' : 'esquiando');
+        const descMap = {
+          trineo:  `${myName} y ${peerName} comparten un paseo invernal juntos en trineo.`,
+          regalos: `${myName} y ${peerName} sobrevuelan las casas repartiendo regalos.`,
+          brindis: `${myName} y ${peerName} alzan sus copas brindando en la mesa navideña.`
+        };
+        this._hangoutTargetUid = targetUid;
+        this._hangoutAct = act;
+
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div>
+              <div style="font-size:10px; font-weight:900; color:var(--accent-2); letter-spacing:0.06em;">CONVIVENCIA DE COMPAÑEROS</div>
+              <h3 style="margin:2px 0 0; font-size:15.5px;">${esc(myName)} & ${esc(peerName)} de ${esc(peerFirst)}</h3>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="app.closeModal()">Cerrar</button>
+          </div>
+
+          <div class="hangout-stage" onclick="app.triggerHangoutFx()">
+            ${this.renderHabitatHolidaySceneSvg(sceneKey, false)}
+            <div id="hangout-fx-layer" class="habitat-fx-overlay"></div>
+            <div style="position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center;">
+              <span class="chip" style="background:rgba(15,23,42,0.72); color:#fde047; font-size:9.5px; border:1px solid rgba(251,191,36,0.45);">${act === 'trineo' ? 'PASEO EN TRINEO' : (act === 'regalos' ? 'REPARTO DE REGALOS' : 'BRINDIS EN MESA')}</span>
+              <span style="font-size:10px; font-weight:800; color:#e2e8f0; background:rgba(15,23,42,0.68); padding:3px 8px; border-radius:999px;">Toca la escena</span>
+            </div>
+
+            <div id="hangout-duo-wrap" class="hangout-duo ${act === 'trineo' ? 'lumi-ski-idle' : ''}">
+              <div style="text-align:center;">
+                ${this.renderKoraFigure(null, myKora, 102)}
+                <div class="habitat-friend-tag" style="margin:-6px auto 0;">${esc(myName)} (Tú)</div>
+              </div>
+              <div style="text-align:center;">
+                ${this.renderKoraFigure(null, peerKora, 102)}
+                <div class="habitat-friend-tag" style="margin:-6px auto 0; border-color:rgba(251,191,36,0.5); color:#fde047;">${esc(peerName)}</div>
+              </div>
+            </div>
+
+            ${act === 'trineo' ? `
+              <svg width="240" height="32" viewBox="0 0 240 32" fill="none" style="position:relative; z-index:3; display:block; margin:-10px auto 2px;">
+                <path d="M12 24 Q120 34 226 16" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M22 6 C30 22, 206 24, 218 8 L206 22 L32 22 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+              </svg>
+            ` : ''}
+
+            <div style="position:relative; z-index:3; text-align:center; font-size:11px; font-weight:800; padding:5px 10px; border-radius:12px; background:rgba(15,23,42,0.74); border:1px solid rgba(255,255,255,0.16); margin-top:4px;">
+              ${esc(descMap[act] || descMap.trineo)}
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:10px;">
+            <button type="button" class="pill-tab ${act==='trineo'?'active':''}" style="justify-content:center; gap:4px; padding:8px 4px; font-size:11px; border-radius:12px;" onclick="app.openLumiHangoutModal('${esc(peer.uid)}', 'trineo')">${this.rIco('sleigh', 14)} <span>Trineo</span></button>
+            <button type="button" class="pill-tab ${act==='regalos'?'active':''}" style="justify-content:center; gap:4px; padding:8px 4px; font-size:11px; border-radius:12px;" onclick="app.openLumiHangoutModal('${esc(peer.uid)}', 'regalos')">${this.rIco('scene_regalos', 14)} <span>Regalos</span></button>
+            <button type="button" class="pill-tab ${act==='brindis'?'active':''}" style="justify-content:center; gap:4px; padding:8px 4px; font-size:11px; border-radius:12px;" onclick="app.openLumiHangoutModal('${esc(peer.uid)}', 'brindis')">${this.rIco('scene_cena', 14)} <span>Brindis</span></button>
+          </div>
+
+          <div style="display:flex; gap:7px;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="app.triggerHangoutFx()">${act === 'brindis' ? 'Chocar copas ahora' : (act === 'regalos' ? 'Soltar regalos juntos' : 'Acelerar trineo')}</button>
+            ${isFr ? `<button type="button" class="btn btn-ghost btn-sm" onclick="app.closeModal(); app.openChatWith('${esc(peer.uid)}')">Enviar Rēsen</button>` : ''}
+          </div>
+        `);
+        setTimeout(() => this.triggerHangoutFx(true), 80);
+      },
+
+      triggerHangoutFx(silentXp = false) {
+        const act = this._hangoutAct || 'trineo';
+        const duo = document.getElementById('hangout-duo-wrap');
+        if (act === 'brindis') {
+          this.playTone('wink', 'navidad');
+          this.haptic([16, 24, 18]);
+          this.spawnToastClinkFx('hangout-fx-layer');
+          if (duo) { duo.classList.remove('lumi-act-pop'); void duo.offsetWidth; duo.classList.add('lumi-act-pop'); }
+        } else if (act === 'regalos') {
+          this.playTone('portal', 'navidad');
+          this.haptic([16, 20, 24]);
+          this.spawnGiftDropFx('hangout-fx-layer');
+          if (duo) { duo.classList.remove('lumi-act-deliver'); void duo.offsetWidth; duo.classList.add('lumi-act-deliver'); }
+        } else {
+          this.playHolidayChime();
+          this.haptic(18);
+          if (duo) { duo.classList.remove('lumi-act-jump'); void duo.offsetWidth; duo.classList.add('lumi-act-jump'); }
+        }
+        if (!silentXp) {
+          this.state.economy.xp += 3;
+          this.saveState();
+          this.showToast('¡Momento compartido registrado! (+3 XP)');
+        }
       },
 
       openMexicoLegalModal() {
